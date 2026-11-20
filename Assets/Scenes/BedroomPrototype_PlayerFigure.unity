@@ -20264,12 +20264,13 @@ MonoBehaviour:
   morningBodyAnchor: {fileID: 2126461205}
   nightBodyAnchor: {fileID: 1528121328}
   sleepingSpot: {fileID: 1899834407}
-  bodyModel: {fileID: 2069797495}
-  bodyAnimator: {fileID: 2069797496}
+  bodyModel: {fileID: 1162868340925017431}
+  bodyAnimator: {fileID: 1162868340925017432}
   seatedController: {fileID: 9100000, guid: 33339c0290dd896498d7b5b3ee46f6f9, type: 2}
   lyingController: {fileID: 9100000, guid: 2302f2d04321902488f6a776f2e7a477, type: 2}
   chairSeat: {fileID: 1679093367}
   protagonistPillow: {fileID: 4734665}
+  seatedHipsAboveSeat: 0.005
   windowPane: {fileID: 893184397}
   cameraTransitionSeconds: 0.65
   deskYawLimit: 65
@@ -24154,16 +24155,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BedroomInteractable
   action: 0
   phases: {fileID: 1736513951}
---- !u!4 &2069797495 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 2333446266558040438, guid: 7461832bbac44b44ab8085cb4cdf5ce4, type: 3}
-  m_PrefabInstance: {fileID: 1162868340925017429}
-  m_PrefabAsset: {fileID: 0}
---- !u!95 &2069797496 stripped
-Animator:
-  m_CorrespondingSourceObject: {fileID: 8539455809860047628, guid: 7461832bbac44b44ab8085cb4cdf5ce4, type: 3}
-  m_PrefabInstance: {fileID: 1162868340925017429}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2082507070
 GameObject:
   m_ObjectHideFlags: 0
@@ -25095,6 +25086,16 @@ PrefabInstance:
 --- !u!4 &1162868340925017430 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8450707451058221791, guid: 7461832bbac44b44ab8085cb4cdf5ce4, type: 3}
+  m_PrefabInstance: {fileID: 1162868340925017429}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1162868340925017431 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 612273186187047608, guid: 7461832bbac44b44ab8085cb4cdf5ce4, type: 3}
+  m_PrefabInstance: {fileID: 1162868340925017429}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &1162868340925017432 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 6818194665612847298, guid: 7461832bbac44b44ab8085cb4cdf5ce4, type: 3}
   m_PrefabInstance: {fileID: 1162868340925017429}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1208569497885642074

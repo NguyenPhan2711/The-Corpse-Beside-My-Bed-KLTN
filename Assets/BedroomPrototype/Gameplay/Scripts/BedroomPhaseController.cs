@@ -35,6 +35,8 @@ public sealed class BedroomPhaseController : MonoBehaviour
     public Animator bodyAnimator;
     public RuntimeAnimatorController seatedController, lyingController;
     public Collider chairSeat, protagonistPillow;
+    [Tooltip("Height of the body model's Hips bone above the chair seat when sitting. Depends on where the model's rig puts the hips.")]
+    public float seatedHipsAboveSeat = .10f;
     public Renderer windowPane;
     [Min(.05f)] public float cameraTransitionSeconds = .65f;
     public float deskYawLimit = 65, deskPitchLimit = 40, nightYawLimit = 165, nightPitchLimit = 65;
@@ -111,13 +113,17 @@ public sealed class BedroomPhaseController : MonoBehaviour
         if (!lying)
         {
             var hips = bodyAnimator.GetBoneTransform(HumanBodyBones.Hips);
-            bodyModel.position += new Vector3(morningBodyAnchor.position.x - hips.position.x, chairSeat.bounds.max.y + .10f - hips.position.y, morningBodyAnchor.position.z - hips.position.z);
+            bodyModel.position += new Vector3(morningBodyAnchor.position.x - hips.position.x, chairSeat.bounds.max.y + seatedHipsAboveSeat - hips.position.y, morningBodyAnchor.position.z - hips.position.z);
         }
         else
         {
-            var r = bodyAnimator.GetComponentInChildren<SkinnedMeshRenderer>(); var mesh = new Mesh(); r.BakeMesh(mesh);
-            var min = new Vector3(float.MaxValue, float.MaxValue, float.MaxValue); var max = -min;
-            foreach (var v in mesh.vertices) { var p = r.transform.TransformPoint(v); min = Vector3.Min(min, p); max = Vector3.Max(max, p); }
+            // Measure every skinned mesh (body, hair...) so the whole figure is centred, not just the first renderer.
+            var min = new Vector3(float.MaxValue, float.MaxValue, float.MaxValue); var max = -min; var mesh = new Mesh();
+            foreach (var r in bodyAnimator.GetComponentsInChildren<SkinnedMeshRenderer>())
+            {
+                r.BakeMesh(mesh);
+                foreach (var v in mesh.vertices) { var p = r.transform.TransformPoint(v); min = Vector3.Min(min, p); max = Vector3.Max(max, p); }
+            }
             Destroy(mesh); var center = (min + max) * .5f;
             bodyModel.position += new Vector3(nightBodyAnchor.position.x - center.x, protagonistPillow.bounds.max.y + .01f - min.y, nightBodyAnchor.position.z - center.z);
         }
