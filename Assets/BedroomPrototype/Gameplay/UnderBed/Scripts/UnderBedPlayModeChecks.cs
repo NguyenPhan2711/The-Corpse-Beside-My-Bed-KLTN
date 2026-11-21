@@ -105,11 +105,11 @@ public sealed class UnderBedPlayModeChecks : MonoBehaviour
         var hud = phase.ui.GetComponent<UnderBedEncounterHUD>();
         Check(!hud.debugPanel.activeSelf && !hud.allowDebugInReleaseBuild, "development overlay defaults hidden and is excluded from ordinary release gameplay");
         phase.SitAtDesk(); yield return Wait(() => phase.State == BedroomPhase.MorningDesk && !phase.IsTransitioning);
-        phase.ui.OpenLaptop(); Reply();
+        phase.ui.OpenLaptop(); while (phase.tasks.PendingStep("mom") != null) phase.tasks.ChooseChatReply("mom", 0);
         var field = typeof(TimeOfDayLightingController).GetField("windowBlock", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
         field.SetValue(phase.timeOfDayLighting, null); yield return null; yield return null;
         Check(field.GetValue(phase.timeOfDayLighting) != null, "lighting recreates a nonserialized material block during an active blend");
-        Reply(); yield return null; phase.ui.CloseModal(); phase.ui.OpenTruth();
+        phase.tasks.DebugFinishAllChats();yield return null; phase.ui.CloseModal(); phase.ui.OpenTruth();
         for (int i = 0; i < phase.tasks.Definition.conversation.Length; i++) { Reply(); yield return null; }
         phase.ui.CloseModal(); phase.StandUp(); yield return Wait(() => phase.State == BedroomPhase.MorningExploration && !phase.IsTransitioning);
         phase.ceilingSwitch.Interact(phase.interactor); phase.GoToBed(); yield return Wait(() => phase.State == BedroomPhase.NightGameplay && !phase.IsTransitioning);
@@ -149,7 +149,7 @@ public sealed class UnderBedPlayModeChecks : MonoBehaviour
         yield return PressSpace(true); Check(!blanket.InputActive && !blanket.IsCovering, "Space has no blanket effect on morning controls"); yield return PressSpace(false);
         Check(originals.Length == 3 && originals[0].initialDelay == 15 && originals[0].reactionWindow == 1.75f && originals[0].requiredHidingDuration == 3, "three separate configs retain requested forgiving Night 1 defaults");
         phase.SitAtDesk(); yield return Wait(() => phase.State == BedroomPhase.MorningDesk && !phase.IsTransitioning);
-        phase.ui.OpenLaptop(); for (int i = 0; i < phase.tasks.Definition.messages.Length; i++) { Reply(); yield return null; } phase.ui.CloseModal();
+        phase.ui.OpenLaptop(); phase.tasks.DebugFinishAllChats();yield return null; phase.ui.CloseModal();
         phase.ui.OpenTruth(); for (int i = 0; i < phase.tasks.Definition.conversation.Length; i++) { Reply(); yield return null; } phase.ui.CloseModal();
         phase.StandUp(); yield return Wait(() => phase.State == BedroomPhase.MorningExploration && !phase.IsTransitioning);
         phase.ceilingSwitch.Interact(phase.interactor); Check(phase.GoToBed(), "existing completed morning and light switch enter the bed transition");

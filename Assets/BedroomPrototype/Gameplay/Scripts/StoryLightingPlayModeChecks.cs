@@ -82,10 +82,10 @@ public sealed class StoryLightingPlayModeChecks : MonoBehaviour
         for (int i = 0; i < 3; i++) { phase.ui.OpenLaptop(); yield return null; phase.ui.CloseModal(); yield return null; }
         Check(lighting.MilestoneCount == 0 && lighting.CurrentStage == StoryTimeOfDay.Morning, "opening and closing laptop earns no time progress");
         yield return Picture("StoryMorning");
-        phase.ui.OpenLaptop(); Reply(); yield return null;
-        Check(lighting.CurrentStage == StoryTimeOfDay.Afternoon && lighting.MilestoneCount == 1, "one actual laptop reply advances toward afternoon");
+        phase.ui.OpenLaptop(); while (phase.tasks.PendingStep("mom") != null) phase.tasks.ChooseChatReply("mom", 0); yield return null;
+        Check(lighting.CurrentStage == StoryTimeOfDay.Afternoon && lighting.MilestoneCount == 1, "finishing the first chat advances toward afternoon");
         int choices = phase.tasks.Choices.Count;
-        Check(!phase.tasks.ReplyToMessage("class", 0), "duplicate reply rejected");
+        Check(!phase.tasks.ChooseChatReply("mom", 0) && !phase.tasks.LeaveChatOnRead("mom"), "finished chat rejects further replies");
         lighting.ReevaluateMilestones(); lighting.ReevaluateMilestones();
         Check(lighting.MilestoneCount == 1 && phase.tasks.Choices.Count == choices, "duplicate progress notifications count each milestone once");
         phase.ui.CloseModal(); yield return Wait(() => !lighting.IsBlending); yield return Picture("StoryAfternoon");
@@ -93,12 +93,13 @@ public sealed class StoryLightingPlayModeChecks : MonoBehaviour
         Check(lighting.CurrentStage == StoryTimeOfDay.Evening && !phase.tasks.BedUnlocked, "conversation replies reach evening before all objectives complete");
         Check(phase.ceilingSwitch.IsOn, "ceiling becomes the evening interior light");
         Reply(); yield return null; phase.ui.CloseModal();
-        Check(!phase.tasks.BedUnlocked && lighting.CurrentStage == StoryTimeOfDay.Evening, "remaining laptop reply still required in mixed completion order");
+        Check(!phase.tasks.BedUnlocked && lighting.CurrentStage == StoryTimeOfDay.Evening, "remaining laptop chats still required in mixed completion order");
         yield return Wait(() => !lighting.IsBlending); yield return Picture("StoryEvening");
         phase.ceilingSwitch.SetLight(false);
-        phase.ui.OpenLaptop(); Reply(); yield return null; phase.ui.CloseModal();
+        phase.ui.OpenLaptop(); phase.tasks.DebugFinishAllChats();yield return null; phase.ui.CloseModal();
         Check(phase.tasks.BedUnlocked && lighting.CurrentStage == StoryTimeOfDay.LateEvening, "all required objectives reach late evening regardless of event order");
         Check(phase.ceilingSwitch.IsOn, "late evening forces lamp on even if switched off earlier");
+        int day1Choices = phase.tasks.Choices.Count;
         yield return Wait(() => !lighting.IsBlending);
         Check(lighting.windowDaylight.intensity < .2f && RenderSettings.ambientLight.maxColorComponent > 0, "late exterior is dark while ambient stays readable");
         phase.StandUp(); yield return Wait(() => phase.State == BedroomPhase.MorningExploration && !phase.IsTransitioning);
@@ -124,12 +125,12 @@ public sealed class StoryLightingPlayModeChecks : MonoBehaviour
         yield return Wait(() => phase.State == BedroomPhase.NightWon); phase.NextMorning();
         yield return Wait(() => phase.State == BedroomPhase.MorningExploration && !phase.IsTransitioning);
         Check(phase.tasks.CurrentDay == 2 && lighting.CurrentStage == StoryTimeOfDay.Morning && lighting.MilestoneCount == 0 && !phase.ceilingSwitch.IsOn, "next day resets narrative lighting and initial lamp state");
-        Check(phase.tasks.Choices.Count == 5 && !phase.tasks.BedUnlocked, "previous choices survive but new-day objectives reset");
+        Check(phase.tasks.Choices.Count == day1Choices && !phase.tasks.BedUnlocked, "previous choices survive but new-day objectives reset");
         phase.SitAtDesk(); yield return Wait(() => phase.State == BedroomPhase.MorningDesk && !phase.IsTransitioning);
         lighting.enabled = false; lighting.enabled = true; lighting.enabled = false; lighting.enabled = true;
         phase.ui.OpenTruth(); for (int i = 0; i < 3; i++) { Reply(); yield return null; } phase.ui.CloseModal();
         Check(lighting.CurrentStage == StoryTimeOfDay.Evening && lighting.MilestoneCount == 3, "conversation-first order and re-subscription remain idempotent");
-        phase.ui.OpenLaptop(); for (int i = 0; i < 2; i++) { Reply(); yield return null; } phase.ui.CloseModal();
+        phase.ui.OpenLaptop(); phase.tasks.DebugFinishAllChats();yield return null; phase.ui.CloseModal();
         Check(lighting.CurrentStage == StoryTimeOfDay.LateEvening && lighting.MilestoneCount == 5 && phase.ceilingSwitch.IsOn, "opposite valid order reaches the same late-evening gate");
     }
 }

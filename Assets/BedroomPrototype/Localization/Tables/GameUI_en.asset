@@ -253,6 +253,94 @@ MonoBehaviour:
     m_Localized: 
     m_Metadata:
       m_Items: []
+  - m_Id: 8352348079861760
+    m_Localized: Leave it on read
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720741781504
+    m_Localized: CHATS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696064
+    m_Localized: Search...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696065
+    m_Localized: 'REPLY:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696066
+    m_Localized: NOTHING LEFT TO SAY.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696067
+    m_Localized: YOU LEFT IT ON READ.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696068
+    m_Localized: SELECT A CHAT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696069
+    m_Localized: CONNECTED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696070
+    m_Localized: IDLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696071
+    m_Localized: '{0} IS TYPING...'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696072
+    m_Localized: TYPING...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696073
+    m_Localized: SENT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696074
+    m_Localized: SEEN {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696075
+    m_Localized: 'You: '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696076
+    m_Localized: MENU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696077
+    m_Localized: BATT {0}%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696078
+    m_Localized: DAY {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696079
+    m_Localized: File    Edit    View    Help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696080
+    m_Localized: MY PC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696081
+    m_Localized: SEMINAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696082
+    m_Localized: TRASH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8373374599770112
+    m_Localized: Check your messages
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

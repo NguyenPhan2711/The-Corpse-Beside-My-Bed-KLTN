@@ -247,6 +247,94 @@ MonoBehaviour:
     m_Key: speaker.Thought
     m_Metadata:
       m_Items: []
+  - m_Id: 8352348079861760
+    m_Key: laptop.leaveOnRead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720741781504
+    m_Key: laptop.chats
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696064
+    m_Key: laptop.search
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696065
+    m_Key: laptop.reply
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696066
+    m_Key: laptop.nothingLeft
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696067
+    m_Key: laptop.leftOnReadDone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696068
+    m_Key: laptop.selectChat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696069
+    m_Key: laptop.connected
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696070
+    m_Key: laptop.idle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696071
+    m_Key: laptop.isTyping
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696072
+    m_Key: laptop.typing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696073
+    m_Key: laptop.sent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696074
+    m_Key: laptop.seen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696075
+    m_Key: laptop.you
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696076
+    m_Key: laptop.menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696077
+    m_Key: laptop.battery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696078
+    m_Key: laptop.day
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696079
+    m_Key: laptop.menuRow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696080
+    m_Key: laptop.icon.pc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696081
+    m_Key: laptop.icon.seminar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696082
+    m_Key: laptop.icon.trash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8373374599770112
+    m_Key: objective.checkMessages
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

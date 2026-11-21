@@ -52,8 +52,8 @@ public sealed class TimeOfDayLightingController : MonoBehaviour
     public LightingProfile night = new LightingProfile { daylightColor = new Color(.40f, .52f, .82f), daylightIntensity = .08f, lightRotation = new Vector3(25, 180, 0), ambient = new Color(.04f, .05f, .085f), windowColor = new Color(.025f, .035f, .075f), windowEmission = new Color(.01f, .016f, .04f), exteriorSky = new Color(.035f, .05f, .1f), hallwayColor = new Color(.02f, .022f, .03f), hallwayLightIntensity = .025f, reflectionIntensity = .1f };
     public StoryMilestone[] milestones =
     {
-        new StoryMilestone { id = "message-class", kind = MilestoneKind.LaptopReply, messageOrObjectiveId = "class" },
-        new StoryMilestone { id = "message-friend", kind = MilestoneKind.LaptopReply, messageOrObjectiveId = "friend" },
+        new StoryMilestone { id = "chat-mom", kind = MilestoneKind.LaptopReply, messageOrObjectiveId = "mom" },
+        new StoryMilestone { id = "chat-khoa", kind = MilestoneKind.LaptopReply, messageOrObjectiveId = "khoa" },
         new StoryMilestone { id = "truth-1", kind = MilestoneKind.TruthReplyCount, replyCount = 1 },
         new StoryMilestone { id = "truth-2", kind = MilestoneKind.TruthReplyCount, replyCount = 2 },
         new StoryMilestone { id = "truth-3", kind = MilestoneKind.TruthReplyCount, replyCount = 3 }
@@ -94,7 +94,7 @@ public sealed class TimeOfDayLightingController : MonoBehaviour
     {
         switch (milestone.kind)
         {
-            case MilestoneKind.LaptopReply: return tasks.Current.repliedMessages.Contains(milestone.messageOrObjectiveId);
+            case MilestoneKind.LaptopReply: return tasks.IsChatFinished(milestone.messageOrObjectiveId); // chat contact id, finished = replied through or left on read
             case MilestoneKind.TruthReplyCount: return tasks.Current.conversationStep >= milestone.replyCount;
             default: return tasks.IsComplete(milestone.messageOrObjectiveId);
         }

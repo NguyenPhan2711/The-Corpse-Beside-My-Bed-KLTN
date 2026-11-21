@@ -258,6 +258,94 @@ MonoBehaviour:
     m_Localized: 
     m_Metadata:
       m_Items: []
+  - m_Id: 8352348079861760
+    m_Localized: "\u0110\xE3 xem, kh\xF4ng tr\u1EA3 l\u1EDDi"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720741781504
+    m_Localized: "TR\xD2 CHUY\u1EC6N"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696064
+    m_Localized: "T\xECm ki\u1EBFm..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696065
+    m_Localized: "TR\u1EA2 L\u1EDCI:"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696066
+    m_Localized: "KH\xD4NG C\xD2N G\xCC \u0110\u1EC2 N\xD3I."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696067
+    m_Localized: "B\u1EA0N \u0110\xC3 XEM V\xC0 KH\xD4NG TR\u1EA2 L\u1EDCI."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696068
+    m_Localized: "CH\u1ECCN M\u1ED8T CU\u1ED8C TR\xD2 CHUY\u1EC6N"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696069
+    m_Localized: "\u0110\xC3 K\u1EBET N\u1ED0I"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696070
+    m_Localized: "CH\u1EDC"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696071
+    m_Localized: "{0} \u0110ANG NH\u1EACP..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696072
+    m_Localized: "\u0110ANG NH\u1EACP..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696073
+    m_Localized: "\u0110\xC3 G\u1EECI"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696074
+    m_Localized: "\u0110\xC3 XEM {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696075
+    m_Localized: "B\u1EA1n: "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696076
+    m_Localized: MENU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696077
+    m_Localized: PIN {0}%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696078
+    m_Localized: "NG\xC0Y {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696079
+    m_Localized: "T\u1EC7p    S\u1EEDa    Xem    Tr\u1EE3 gi\xFAp"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696080
+    m_Localized: "M\xC1Y T\xCDNH"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696081
+    m_Localized: SEMINAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696082
+    m_Localized: "TH\xD9NG R\xC1C"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8373374599770112
+    m_Localized: "Xem tin nh\u1EAFn"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

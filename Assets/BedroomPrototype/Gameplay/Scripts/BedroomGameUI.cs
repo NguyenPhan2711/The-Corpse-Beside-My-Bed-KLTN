@@ -12,7 +12,10 @@ public sealed partial class BedroomGameUI : MonoBehaviour
     public Transform buttonRoot;
     public UnityEngine.UI.Button buttonTemplate, closeButton;
     public UnityEngine.UI.Image fade;
-    public bool ModalOpen => modalPanel.activeSelf || DialogueActive;
+    [Tooltip("Retro messenger on the laptop screen. Leave empty to use the plain text window.")] public LaptopChatUI laptop;
+    public bool LaptopOpen => laptop && laptop.IsOpen;
+    public bool LaptopFramed => laptop && laptop.IsFramed;
+    public bool ModalOpen => modalPanel.activeSelf || DialogueActive || LaptopOpen;
     static readonly string[] ClockKeys = { "clock.0", "clock.1", "clock.2", "clock.3", "clock.4", "clock.5", "clock.6" };
     void Awake() { buttonTemplate.gameObject.SetActive(false); modalPanel.SetActive(false); closeButton.onClick.AddListener(CloseModal); SetFade(0); InitializeDialogue(); }
     void Update()
@@ -20,7 +23,7 @@ public sealed partial class BedroomGameUI : MonoBehaviour
         UpdateDialogue();
         bool desk = phases.State == BedroomPhase.MorningDesk && !phases.IsTransitioning && !(phases.opening && phases.opening.HidesChecklist);
         prompt.text = !ModalOpen && !phases.IsTransitioning ? interactor.CurrentPrompt : "";
-        checklistPanel.SetActive(desk);
+        checklistPanel.SetActive(desk && !LaptopOpen);
         if (desk) checklist.text = GameText.Format(GameText.GameUI, "checklist.header", tasks.CurrentDay) + "\n" + string.Join("\n", tasks.Definition.objectives.Select(o => (tasks.IsComplete(o.id) ? "[x] " : "[ ] ") + o.Label)) + "\n\n" + GameText.UI("checklist.footer");
         status.text = (phases.State == BedroomPhase.NightIntroduction || phases.State == BedroomPhase.NightGameplay || phases.State == BedroomPhase.NightWon || phases.State == BedroomPhase.NightLost) ? GameText.Format(GameText.GameUI, "status.night", tasks.CurrentDay, GameText.UI(ClockKeys[phases.night.Hour])) : GameText.Format(GameText.GameUI, "status.day", tasks.CurrentDay);
         status.gameObject.SetActive(!(phases.opening && phases.opening.HidesHud));
@@ -39,6 +42,7 @@ public sealed partial class BedroomGameUI : MonoBehaviour
     public void CloseModal()
     {
         if (DialogueActive) { CancelDialogue(); return; }
+        if (LaptopOpen) { laptop.Close(); if (!phases.IsTransitioning) phases.CaptureCursor(); return; }
         if (phases.State == BedroomPhase.NightWon || phases.State == BedroomPhase.NightLost) return;
         modalPanel.SetActive(false); ClearButtons(); if (!phases.IsTransitioning) phases.CaptureCursor();
     }
@@ -46,10 +50,20 @@ public sealed partial class BedroomGameUI : MonoBehaviour
     public void OpenLaptop()
     {
         if (phases.State != BedroomPhase.MorningDesk || phases.IsTransitioning) return;
-        var message = tasks.Definition.messages.FirstOrDefault(m => !tasks.Current.repliedMessages.Contains(m.id));
-        if (message == null) { Show(GameText.UI("laptop.title"), GameText.UI("laptop.allDone")); return; }
-        Show(GameText.Format(GameText.GameUI, "laptop.titleSender", message.Sender), message.Body);
-        for (int i = 0; i < message.ReplyCount; i++) { int reply = i; AddButton(message.Reply(i), () => { if (tasks.ReplyToMessage(message.id, reply)) OpenLaptop(); }); }
+        if (laptop) { if (!modalPanel.activeSelf && !DialogueActive) laptop.Open(); return; }
+        // Interim text view of the chat threads (replaced by the retro laptop screen).
+        var thread = tasks.Definition.chats.FirstOrDefault(t => !tasks.IsChatFinished(t.contactId));
+        if (thread == null) { Show(GameText.UI("laptop.title"), GameText.UI("laptop.allDone")); return; }
+        tasks.MarkChatOpened(thread.contactId);
+        var contact = tasks.content.Contact(thread.contactId);
+        var body = string.Join("\n", tasks.Transcript(thread.contactId).Select(l =>
+            l.kind == MorningContent.ChatLineKind.DateSeparator ? "— " + l.Text + " —" :
+            l.kind == MorningContent.ChatLineKind.System ? "** " + l.Text + " " + l.time + " **" :
+            (l.kind == MorningContent.ChatLineKind.Outgoing ? "> " : "") + l.Text + (string.IsNullOrEmpty(l.time) ? "" : "  " + l.time)));
+        Show(GameText.Format(GameText.GameUI, "laptop.titleSender", contact != null ? contact.Name : thread.contactId), body);
+        var step = tasks.PendingStep(thread.contactId); string id = thread.contactId;
+        if (step != null) for (int i = 0; i < step.choices.Length; i++) { int reply = i; AddButton(step.choices[i].Text, () => { if (tasks.ChooseChatReply(id, reply)) OpenLaptop(); }); }
+        AddButton(GameText.UI("laptop.leaveOnRead"), () => { if (tasks.LeaveChatOnRead(id)) OpenLaptop(); });
     }
     public void OpenTruth()
     {

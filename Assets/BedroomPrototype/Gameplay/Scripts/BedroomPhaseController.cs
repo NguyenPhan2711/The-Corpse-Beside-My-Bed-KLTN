@@ -37,6 +37,10 @@ public sealed class BedroomPhaseController : MonoBehaviour
     public Collider chairSeat, protagonistPillow;
     [Tooltip("Height of the body model's Hips bone above the chair seat when sitting. Depends on where the model's rig puts the hips.")]
     public float seatedHipsAboveSeat = .10f;
+    [Header("Laptop")]
+    [Tooltip("Camera pose that frames the laptop screen while the laptop is open.")] public Transform laptopFrameAnchor;
+    [Min(.01f)] public float laptopFrameSeconds = .35f;
+    float laptopFrameBlend;
     public Renderer windowPane;
     [Min(.05f)] public float cameraTransitionSeconds = .65f;
     public float deskYawLimit = 65, deskPitchLimit = 40, nightYawLimit = 165, nightPitchLimit = 65;
@@ -86,7 +90,16 @@ public sealed class BedroomPhaseController : MonoBehaviour
         if (State == BedroomPhase.MorningOpening && !IsTransitioning) { ApplyOpeningCamera(); return; }
         if (IsTransitioning || NightStanding || (State != BedroomPhase.MorningDesk && State != BedroomPhase.NightGameplay && State != BedroomPhase.NightIntroduction)) return;
         var anchor = State == BedroomPhase.MorningDesk ? morningCameraAnchor : nightCameraAnchor;
-        view.transform.SetPositionAndRotation(anchor.position, anchor.rotation * Quaternion.Euler(pitch, yaw, 0));
+        Vector3 position = anchor.position; Quaternion rotation = anchor.rotation * Quaternion.Euler(pitch, yaw, 0);
+        // Ease the same camera in front of the laptop screen while it is open, and back out when it closes.
+        if (State == BedroomPhase.MorningDesk && laptopFrameAnchor)
+        {
+            laptopFrameBlend = Mathf.MoveTowards(laptopFrameBlend, ui.LaptopFramed ? 1 : 0, Time.unscaledDeltaTime / laptopFrameSeconds);
+            float k = Mathf.SmoothStep(0, 1, laptopFrameBlend);
+            position = Vector3.Lerp(position, laptopFrameAnchor.position, k); rotation = Quaternion.Slerp(rotation, laptopFrameAnchor.rotation, k);
+        }
+        else laptopFrameBlend = 0;
+        view.transform.SetPositionAndRotation(position, rotation);
         if (State == BedroomPhase.NightIntroduction && narrativeFocus) { view.transform.position += Vector3.up*(narrativeFocusLift*narrativeFocusBlend); view.transform.rotation = Quaternion.Slerp(view.transform.rotation, Quaternion.LookRotation(narrativeFocus.position-view.transform.position, Vector3.up), narrativeFocusBlend); }
         if (State == BedroomPhase.NightGameplay && corpse) corpse.ApplyCameraEffect(view.transform);
     }

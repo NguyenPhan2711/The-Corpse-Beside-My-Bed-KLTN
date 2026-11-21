@@ -207,6 +207,10 @@ MonoBehaviour:
     m_Key: opening.day1.line03
     m_Metadata:
       m_Items: []
+  - m_Id: 8373373429559296
+    m_Key: opening.checkMessages
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

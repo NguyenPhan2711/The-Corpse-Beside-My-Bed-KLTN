@@ -1,0 +1,10 @@
+start step=Waking
+waking; prompt via interactor='[E] Get up'
+thought shown: 'I should check my messages.' movement=True objectiveVisible=False
+after thought: objective='' visible=False cue=False
+glow now=0.26
+at desk: step=Finished objectiveVisible=True text='Check your messages' cue=True
+laptop open: objectiveVisible=False cue=False
+chats done: laptopObjective=True messagesActive=False objectiveVisible=False cue=False glow=0.12
+day 2 start: thought='I should check my messages.' step=Finished
+day 2 objective visible=True text='Check your messages' cue=True

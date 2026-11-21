@@ -230,6 +230,10 @@ MonoBehaviour:
     m_Localized: "D\xF9 m\xF9i th\xEC th\u1EADt kinh kh\u1EE7ng."
     m_Metadata:
       m_Items: []
+  - m_Id: 8373373429559296
+    m_Localized: "M\xECnh n\xEAn xem tin nh\u1EAFn."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

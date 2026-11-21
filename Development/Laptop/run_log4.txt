@@ -1,0 +1,2 @@
+before: step=Intro running=True
+after F7: step=Finished state=MorningExploration dialogue=False messagesActive=True objectiveVisible=True text='Check your messages' cue=True audioSources=32

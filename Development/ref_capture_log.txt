@@ -1,0 +1,2 @@
+Morning done (state MorningExploration)
+Night done (state NightIntroduction)

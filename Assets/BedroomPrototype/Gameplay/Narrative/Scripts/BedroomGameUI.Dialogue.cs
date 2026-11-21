@@ -15,7 +15,7 @@ public sealed partial class BedroomGameUI
  public InputAction dialogueAdvance=CreateAdvance();public UnityEngine.Events.UnityEvent<string> dialogueEvent=new UnityEngine.Events.UnityEvent<string>();
  public bool DialogueActive{get;private set;}public bool DialogueBusy{get;private set;}public bool DialogueTyping{get;private set;}public int DialogueLineIndex{get;private set;}=-1;
  public DialogueSequence CurrentDialogue{get;private set;}public bool DialogueAllowsLook=>DialogueActive&&CurrentDialogue&&CurrentDialogue.allowLook&&!DialogueBusy;
- public Transform ActiveButtonRoot=>DialogueActive?dialogueChoiceRoot:buttonRoot;
+ public Transform ActiveButtonRoot=>DialogueActive?dialogueChoiceRoot:LaptopOpen?laptop.ReplyButtonRoot:buttonRoot;
  public bool GameplayInputSuppressed=>DialogueActive||Time.frameCount<=releaseInputFrame;
  Func<string,IEnumerator> eventHandler;Action completed;Action<int,int> choiceHandler;bool restoreMovement;CursorLockMode previousCursor;bool previousCursorVisible;BedroomPhase previousPhase;int openedFrame,advancedFrame=-1,releaseInputFrame=-1,characterCount;float revealCount,revealSpeed,nextAdvance,autoAdvanceAt=-1;Coroutine blockingEvent;
  static InputAction CreateAdvance(){var action=new InputAction("Dialogue advance",InputActionType.Button,"<Mouse>/leftButton");action.AddBinding("<Keyboard>/enter");return action;}
@@ -35,7 +35,7 @@ public sealed partial class BedroomGameUI
  bool HasChoices=>CurrentDialogue&&DialogueLineIndex>=0&&DialogueLineIndex<CurrentDialogue.lines.Length&&CurrentDialogue.lines[DialogueLineIndex].choices!=null&&CurrentDialogue.lines[DialogueLineIndex].choices.Length>0;
  public bool TryShowDialogue(DialogueSequence sequence,Action onComplete=null,Func<string,IEnumerator> handler=null,Action<int,int> onChoice=null)
  {
-  if(!sequence||DialogueActive||modalPanel.activeSelf||!dialoguePanel)return false;
+  if(!sequence||DialogueActive||modalPanel.activeSelf||LaptopOpen||!dialoguePanel)return false;
   CurrentDialogue=sequence;completed=onComplete;eventHandler=handler;choiceHandler=onChoice;DialogueActive=true;DialogueBusy=false;openedFrame=Time.frameCount;nextAdvance=Time.unscaledTime+minimumAdvanceInterval;
   previousPhase=phases.State;restoreMovement=sequence.blockMovement&&phases.movement.enabled;previousCursor=Cursor.lockState;previousCursorVisible=Cursor.visible;
   if(restoreMovement)phases.movement.enabled=false;

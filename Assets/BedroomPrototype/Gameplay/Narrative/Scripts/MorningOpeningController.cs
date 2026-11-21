@@ -6,7 +6,9 @@ using UnityEngine.Events;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
 using UnityEngine.InputSystem;
 #endif
-// Morning opening: wake in bed beside the glass corpse, look closer, get up, go to the desk.
+// Morning opening: wake in bed beside the glass corpse, look closer, get up, think "I should check my messages",
+// then the Check your messages objective (with a laptop cue) stays up until the laptop chats are done.
+// Days without the opening play the same thought and objective when the morning starts.
 // BedroomPhaseController owns the body, camera and fades; this owns timing, audio, prompts and the desk hook.
 // E only reaches this through PlayerInteractor (it is the interactor's target while the phase is MorningOpening).
 [DefaultExecutionOrder(100)]
@@ -19,8 +21,10 @@ public sealed class MorningOpeningController:MonoBehaviour,IInteractable
   [Tooltip("Off: [E] Get up is offered from the start and looking closer is optional.")]public bool requireLookCloser=true;
   public DialogueSequence thoughts;
   [Tooltip("Show the Go to the desk objective and run the desk hook when the player sits.")]public bool deskObjective=true;
+  [Tooltip("Inner thought after getting up. On days without the opening it plays when the morning starts.")]public DialogueSequence wakeThought;
+  [Tooltip("After the thought, show Check your messages (and the laptop cue) until the laptop chats are done.")]public bool messagesObjective=true;
  }
- public enum Step{Inactive,Intro,Waking,PushingIn,Thoughts,EasingBack,ReadyToGetUp,GettingUp,GoToDesk,DeskHook,Finished}
+ public enum Step{Inactive,Intro,Waking,PushingIn,Thoughts,EasingBack,ReadyToGetUp,GettingUp,WakeThought,GoToDesk,DeskHook,Finished}
  public BedroomPhaseController phases;
  [Tooltip("Point on the corpse the player must look toward for [E] Look closer.")]public Transform lookCloserFocus;
  [Tooltip("Standing position after getting up.")]public Transform standPoint;
@@ -61,7 +65,9 @@ public sealed class MorningOpeningController:MonoBehaviour,IInteractable
  public bool HidesHud=>CurrentStep==Step.Intro;
  public bool LookEnabled=>CurrentStep>=Step.Waking&&CurrentStep<=Step.ReadyToGetUp;
  public bool FacingCorpse=>lookCloserFocus&&phases.view&&Vector3.Angle(phases.view.transform.forward,lookCloserFocus.position-phases.view.transform.position)<=lookCloserAngle;
- DaySettings settings;float wakingSince,mouseTravel;bool lookedCloser,fliesOn,breathingOn,ambienceOn,patchesOn;int playingDay;
+ DaySettings settings;float wakingSince,mouseTravel;bool lookedCloser,fliesOn,breathingOn,ambienceOn,patchesOn,messagesActive;int playingDay,wakeThoughtDay=-1;
+ public bool MessagesObjectiveActive=>messagesActive;
+ bool LaptopDone=>phases.tasks.IsComplete(phases.tasks.Definition.laptopObjectiveId);
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
  InputAction skipAction;
 #endif
@@ -145,8 +151,12 @@ public sealed class MorningOpeningController:MonoBehaviour,IInteractable
   if(CurrentStep==Step.Waking&&Cursor.lockState==CursorLockMode.Locked)mouseTravel+=phases.interactor.Look.magnitude;
   bool hint=CurrentStep==Step.Waking&&!lookedCloser&&mouseTravel<lookHintMouseThreshold&&Time.unscaledTime-wakingSince>=lookHintDelay&&!FacingCorpse;
   if(hintText){hintText.gameObject.SetActive(hint);if(hint)hintText.text=GameText.UI("opening.lookHint");}
-  bool objective=CurrentStep==Step.GoToDesk&&phases.State==BedroomPhase.MorningExploration;
-  if(objectiveText){objectiveText.gameObject.SetActive(objective);if(objective)objectiveText.text=GameText.UI("objective.goToDesk");}
+  if(messagesActive&&(LaptopDone||phases.IsNightPhase))messagesActive=false;
+  bool morning=phases.State==BedroomPhase.MorningExploration||phases.State==BedroomPhase.MorningDesk;
+  bool messages=messagesActive&&morning&&!phases.IsTransitioning&&!phases.ui.LaptopOpen&&!phases.ui.DialogueActive;
+  bool desk=!messagesActive&&CurrentStep==Step.GoToDesk&&phases.State==BedroomPhase.MorningExploration;
+  if(objectiveText){objectiveText.gameObject.SetActive(messages||desk);if(messages)objectiveText.text=GameText.UI("objective.checkMessages");else if(desk)objectiveText.text=GameText.UI("objective.goToDesk");}
+  if(phases.ui.laptop)phases.ui.laptop.AttentionCue=messagesActive&&morning&&!phases.ui.LaptopOpen;
  }
  void UpdateAudio()
  {
@@ -170,8 +180,14 @@ public sealed class MorningOpeningController:MonoBehaviour,IInteractable
  float DaylightFactor{get{var lighting=phases.timeOfDayLighting;return lighting&&lighting.windowDaylight&&lighting.morning.daylightIntensity>0?Mathf.Clamp01(lighting.windowDaylight.intensity/lighting.morning.daylightIntensity):1;}}
  void OnPhaseChanged(BedroomPhase state)
  {
-  if(phases.IsNightPhase){fliesOn=breathingOn=ambienceOn=patchesOn=false;if(IsRunning)Cancel();}
+  if(phases.IsNightPhase){fliesOn=breathingOn=ambienceOn=patchesOn=messagesActive=false;if(IsRunning)Cancel();}
   else if(state==BedroomPhase.MorningDesk&&CurrentStep==Step.GoToDesk)StartCoroutine(DeskHook());
+  else if(state==BedroomPhase.MorningExploration&&!IsRunning)
+  {
+   // Days without the opening: the same thought and objective once the morning has faded in.
+   int day=phases.tasks.CurrentDay;var s=SettingsFor(day);
+   if(s!=null&&!s.enabled&&wakeThoughtDay!=day)StartCoroutine(MorningStartThought(day,s));
+  }
  }
  bool OffersLookCloser=>CurrentStep==Step.Waking&&!lookedCloser&&FacingCorpse;
  bool OffersGetUp=>CurrentStep==Step.ReadyToGetUp||(CurrentStep==Step.Waking&&!settings.requireLookCloser);
@@ -195,7 +211,25 @@ public sealed class MorningOpeningController:MonoBehaviour,IInteractable
   if(!phases.FinishOpeningGetUp(standPoint))return;
   CurrentStep=Step.GettingUp;breathingOn=false;StartCoroutine(AfterGetUp());
  }
- IEnumerator AfterGetUp(){while(phases.IsTransitioning)yield return null;CurrentStep=settings.deskObjective?Step.GoToDesk:Step.Finished;}
+ IEnumerator AfterGetUp()
+ {
+  while(phases.IsTransitioning)yield return null;
+  CurrentStep=Step.WakeThought;yield return WakeThoughtThenObjective(settings,playingDay);
+  CurrentStep=settings.deskObjective?Step.GoToDesk:Step.Finished;
+ }
+ IEnumerator MorningStartThought(int day,DaySettings s)
+ {
+  wakeThoughtDay=day;
+  while(phases.IsTransitioning||phases.ui.ModalOpen)yield return null;
+  if(phases.State!=BedroomPhase.MorningExploration||phases.tasks.CurrentDay!=day)yield break;
+  yield return WakeThoughtThenObjective(s,day);
+ }
+ IEnumerator WakeThoughtThenObjective(DaySettings s,int day)
+ {
+  wakeThoughtDay=day;
+  if(s!=null&&s.wakeThought){bool done=false;if(phases.ui.TryShowDialogue(s.wakeThought,()=>done=true))while(!done&&phases.ui.DialogueActive)yield return null;}
+  messagesActive=s!=null&&s.messagesObjective&&!LaptopDone&&!phases.IsNightPhase;
+ }
  IEnumerator DeskHook()
  {
   CurrentStep=Step.DeskHook;while(phases.IsTransitioning)yield return null;
@@ -207,13 +241,15 @@ public sealed class MorningOpeningController:MonoBehaviour,IInteractable
  public void Cancel()
  {
   if(!IsRunning)return;StopAllCoroutines();if(phases.ui.DialogueActive)phases.ui.CancelDialogue();
-  SetEyelids(1);breathingOn=false;CurrentStep=Step.Finished;
+  SetEyelids(1);breathingOn=false;CurrentStep=Step.Finished;wakeThoughtDay=playingDay;
  }
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
  public void DebugSkipOpening()
  {
   if(!IsRunning)return;Cancel();
-  phases.DebugEndOpening(standPoint);Debug.Log("[Opening] Skipped (development only).");
+  phases.DebugEndOpening(standPoint);
+  messagesActive=settings!=null&&settings.messagesObjective&&!LaptopDone;// skip the thought, keep the objective
+  Debug.Log("[Opening] Skipped (development only).");
  }
 #endif
 }
