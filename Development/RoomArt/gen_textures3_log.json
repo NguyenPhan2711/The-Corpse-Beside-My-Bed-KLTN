@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "files": [
+    {
+      "name": "T_Props_Atlas.png",
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "name": "T_Furniture_Light.png",
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "name": "T_Calendar.png",
+      "size": [
+        128,
+        128
+      ]
+    }
+  ]
+}

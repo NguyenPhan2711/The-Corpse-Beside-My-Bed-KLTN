@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "blanket_tris": 456,
+  "trim_tris": 72,
+  "blanket_unity_bounds": [
+    [
+      -2.368,
+      0.44,
+      -0.818
+    ],
+    [
+      -0.232,
+      0.771,
+      0.507
+    ]
+  ],
+  "collections": [
+    "Room_Shell",
+    "Anchors",
+    "Props",
+    "Lights_Ref"
+  ]
+}

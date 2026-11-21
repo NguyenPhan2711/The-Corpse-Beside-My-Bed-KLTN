@@ -21,6 +21,8 @@ public sealed class TimeOfDayLightingController : MonoBehaviour
         [Tooltip("Base color of the hallway surfaces behind the main door.")]
         public Color hallwayColor = new Color(.3f, .29f, .27f);
         [Min(0)] public float hallwayLightIntensity = .35f;
+        [Tooltip("Sodium streetlight shining in through the window (0 = off).")]
+        [Min(0)] public float streetLightIntensity = 0;
         [Range(0, 1)] public float reflectionIntensity = 1;
     }
     public enum MilestoneKind { LaptopReply, TruthReplyCount, ObjectiveComplete }
@@ -42,6 +44,8 @@ public sealed class TimeOfDayLightingController : MonoBehaviour
     public Renderer exteriorBackdrop;
     public Renderer[] hallwaySurfaces;
     public Light hallwayLight;
+    [Tooltip("Optional spot light outside the window; its intensity follows each profile's streetLightIntensity.")]
+    public Light streetLight;
     [Min(.01f)] public float transitionSeconds = 3f;
     [Range(0, 1)] public float afternoonThreshold = .2f;
     [Range(0, 1)] public float eveningThreshold = .6f;
@@ -130,7 +134,7 @@ public sealed class TimeOfDayLightingController : MonoBehaviour
     LightingProfile Capture()
     {
         return new LightingProfile { daylightColor = windowDaylight.color, daylightIntensity = windowDaylight.intensity, lightRotation = windowDaylight.transform.eulerAngles, shadowStrength = windowDaylight.shadowStrength, ambient = RenderSettings.ambientLight, windowColor = appliedWindowColor, windowEmission = appliedWindowEmission,
-            exteriorSky = appliedExterior, hallwayColor = appliedHallway, hallwayLightIntensity = hallwayLight != null ? hallwayLight.intensity : 0, reflectionIntensity = RenderSettings.reflectionIntensity };
+            exteriorSky = appliedExterior, hallwayColor = appliedHallway, hallwayLightIntensity = hallwayLight != null ? hallwayLight.intensity : 0, streetLightIntensity = streetLight != null && streetLight.enabled ? streetLight.intensity : 0, reflectionIntensity = RenderSettings.reflectionIntensity };
     }
     void BlendTo(LightingProfile profile, bool immediate)
     {
@@ -145,9 +149,9 @@ public sealed class TimeOfDayLightingController : MonoBehaviour
     }
     void Apply(float t)
     {
-        windowDaylight.enabled = true;
         windowDaylight.color = Color.Lerp(start.daylightColor, destination.daylightColor, t);
         windowDaylight.intensity = Mathf.Lerp(start.daylightIntensity, destination.daylightIntensity, t);
+        windowDaylight.enabled = windowDaylight.intensity > .001f; // a profile with no daylight (night) frees the light slot
         windowDaylight.transform.rotation = Quaternion.Slerp(Quaternion.Euler(start.lightRotation), Quaternion.Euler(destination.lightRotation), t);
         windowDaylight.shadowStrength = Mathf.Lerp(start.shadowStrength, destination.shadowStrength, t);
         RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
@@ -169,5 +173,6 @@ public sealed class TimeOfDayLightingController : MonoBehaviour
         if (exteriorBackdrop != null) { exteriorBlock.Clear(); exteriorBlock.SetColor("_BaseColor", appliedExterior); exteriorBackdrop.SetPropertyBlock(exteriorBlock); }
         if (hallwaySurfaces != null) { exteriorBlock.Clear(); exteriorBlock.SetColor("_BaseColor", appliedHallway); foreach (var surface in hallwaySurfaces) if (surface != null) surface.SetPropertyBlock(exteriorBlock); }
         if (hallwayLight != null) { hallwayLight.intensity = Mathf.Lerp(start.hallwayLightIntensity, destination.hallwayLightIntensity, t); hallwayLight.enabled = hallwayLight.intensity > .001f; }
+        if (streetLight != null) { streetLight.intensity = Mathf.Lerp(start.streetLightIntensity, destination.streetLightIntensity, t); streetLight.enabled = streetLight.intensity > .001f; }
     }
 }

@@ -1,0 +1,27 @@
+corpse bodyRoot StainedGlassFigurePlaceholder/CorpseBody pos (-1.825, 0.875, -0.617) rot (90.0, 0.0, 0.0) lossy (1.000, 1.000, 1.000) parent StainedGlassFigurePlaceholder
+corpse controller on StainedGlassFigurePlaceholder head StainedGlassFigurePlaceholder/CorpseBody/MaleModel/Rig/B-root/B-hips/B-spine/B-chest/B-neck/B-head (-1.825, 0.889, 0.881) arm StainedGlassFigurePlaceholder/CorpseBody/MaleModel/Rig/B-root/B-hips/B-spine/B-chest/B-shoulder.R/B-upperArm.R
+corpse animator StainedGlassFigurePlaceholder/CorpseBody/MaleModel ctrl CorpseBody
+  corpse renderer StainedGlassFigurePlaceholder/CorpseBody/VisualModel/HumanF_BodyMesh en True active False b (-2.63, 0.60, -0.72)-(-1.02, 1.26, 1.08)
+  corpse renderer StainedGlassFigurePlaceholder/CorpseBody/VisualModel/HumanF_BodyMesh/RiggedGlassPanels en True active False b (-2.11, 0.60, -0.72)-(-1.54, 1.26, 1.08)
+  corpse renderer StainedGlassFigurePlaceholder/CorpseBody/MaleModel/HumanM_BodyMesh en True active True b (-2.73, 0.62, -0.82)-(-0.92, 1.26, 1.11)
+window monster visual WindowMonsterEncounter/WindowMonsterVisual pos (-0.550, 0.600, 4.300) active False head (-0.550, 2.186, 4.283)
+  monster bounds rel to visual (-0.90, -0.12, -0.39) .. (0.90, 1.81, 0.25) headOffset (0.00, 1.59, -0.02) visualRot (0, 180, 0)
+  WindowHiddenPosition (-0.55, 0.60, 4.30) rot (0, 180, 0)
+  WindowApproachPosition (-0.55, 0.60, 3.65) rot (0, 180, 0)
+  WindowHeadPosition (-0.55, 0.60, 2.95) rot (0, 180, 0)
+  WindowAttackPosition (0.70, 1.63, -0.95) rot (0, 0, 0)
+window panel openingAngle -95 hinge Window/WindowPanelHinge (-0.960, 1.700, 2.850) rot (0.0, 0.0, 0.0)
+hallway light Exterior (time of day)/Hallway behind main door/Hallway faint light Point pos (0.15, 2.50, -4.70) range 4 color RGBA(0.720, 0.760, 0.900, 1.000) shadows None intensity 0.35
+hallway night color RGBA(0.020, 0.022, 0.030, 1.000) intensity 0.025 | morning RGBA(0.300, 0.290, 0.270, 1.000) 0.35
+  hallway surface Exterior (time of day)/Hallway behind main door/Hallway floor
+  hallway surface Exterior (time of day)/Hallway behind main door/Hallway ceiling
+  hallway surface Exterior (time of day)/Hallway behind main door/Hallway left wall
+  hallway surface Exterior (time of day)/Hallway behind main door/Hallway right wall
+  hallway surface Exterior (time of day)/Hallway behind main door/Hallway end wall
+light BedroomGameplay/MorningOpening rig/Stained-glass light patches Spot en False act True int 0.00 shadows None mode Realtime
+light Study desk/Laptop/Laptop subtle glow Point en True act True int 0.12 shadows None mode Realtime
+light Player/First Person Camera/NightFlashlight Spot en False act True int 2.20 shadows Soft mode Realtime
+light StainedGlassFigurePlaceholder/RevealFaceFill Point en False act True int 0.70 shadows None mode Realtime
+light Exterior (time of day)/Hallway behind main door/Hallway faint light Point en True act True int 0.35 shadows None mode Realtime
+light Ceiling light Point en False act True int 3.00 shadows Soft mode Realtime
+light Window daylight and moonlight Directional en True act True int 1.80 shadows Soft mode Realtime

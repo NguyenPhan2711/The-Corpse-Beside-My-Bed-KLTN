@@ -1,0 +1,82 @@
+{
+  "ok": true,
+  "files": [
+    {
+      "name": "T_Wall_Left.png",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "name": "T_Wall_Right.png",
+      "size": [
+        256,
+        128
+      ]
+    },
+    {
+      "name": "T_Wall_Front.png",
+      "size": [
+        256,
+        144
+      ]
+    },
+    {
+      "name": "T_Wall_Back.png",
+      "size": [
+        256,
+        144
+      ]
+    },
+    {
+      "name": "T_Floor_Tiles.png",
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "name": "T_Ceiling.png",
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "name": "T_Wood_Dark.png",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "name": "T_Door.png",
+      "size": [
+        128,
+        256
+      ]
+    },
+    {
+      "name": "T_Sheet.png",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "name": "T_Pillow.png",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "name": "T_Blanket.png",
+      "size": [
+        128,
+        128
+      ]
+    }
+  ]
+}

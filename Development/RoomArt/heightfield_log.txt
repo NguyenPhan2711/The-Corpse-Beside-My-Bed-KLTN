@@ -1,0 +1,3 @@
+root ProtagonistModel active True
+root CorpseBody active True
+verts 16011 state NightIntroduction

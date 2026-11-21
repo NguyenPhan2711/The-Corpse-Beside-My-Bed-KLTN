@@ -1,0 +1,2 @@
+Morning realtime lights on: 5 -> Hallway faint light (Point, 0.35, shadows None); Standby LED glow (Point, 0.02, shadows None); Laptop subtle glow (Point, 0.12, shadows None); Window daylight and moonlight (Directional, 1.80, shadows Soft); Stained-glass light patches (Spot, 1.40, shadows None)
+Night realtime lights on: 4 -> Hallway faint light (Point, 0.30, shadows None); Streetlight (sodium) (Spot, 4.50, shadows Soft); Standby LED glow (Point, 0.02, shadows None); Laptop subtle glow (Point, 0.12, shadows None)

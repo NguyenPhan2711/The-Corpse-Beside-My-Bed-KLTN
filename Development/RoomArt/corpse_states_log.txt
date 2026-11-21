@@ -1,0 +1,7 @@
+day 3 revealFinished True
+Rest sampled state=Dormant pull=0.00 elapsed=3.49 bodyRoot=(-1.825, 0.875, -0.617)
+force True
+Beckoning sampled state=Beckoning pull=0.00 elapsed=4.00 bodyRoot=(-1.825, 0.875, -0.617)
+Reaching sampled state=Reaching pull=0.90 elapsed=3.60 bodyRoot=(-1.825, 0.875, -0.617)
+SurrenderHalf sampled state=Surrender pull=1.00 elapsed=1.26 bodyRoot=(-1.297, 0.837, -0.715)
+SurrenderEnd sampled state=Surrender pull=1.00 elapsed=2.38 bodyRoot=(-0.782, 0.801, -0.811)
