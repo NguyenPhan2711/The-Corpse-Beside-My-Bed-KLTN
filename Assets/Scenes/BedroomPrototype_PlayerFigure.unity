@@ -4731,15 +4731,13 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: 6908f889a6d6144499302c543b556dc8, type: 2}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 7106763449392701023, guid: 92b46f74d16be7042ba49c55c637a931, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 5161792931876563646, guid: 92b46f74d16be7042ba49c55c637a931, type: 3}
       insertIndex: -1
       addedObject: {fileID: 412266163}
-    - targetCorrespondingSourceObject: {fileID: 7106763449392701023, guid: 92b46f74d16be7042ba49c55c637a931, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 412266162}
     - targetCorrespondingSourceObject: {fileID: -7838626118829548232, guid: 92b46f74d16be7042ba49c55c637a931, type: 3}
       insertIndex: -1
       addedObject: {fileID: 412266161}
@@ -4768,11 +4766,6 @@ GameObject:
 --- !u!1 &412266156 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -7838626118829548232, guid: 92b46f74d16be7042ba49c55c637a931, type: 3}
-  m_PrefabInstance: {fileID: 412266152}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &412266157 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7106763449392701023, guid: 92b46f74d16be7042ba49c55c637a931, type: 3}
   m_PrefabInstance: {fileID: 412266152}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &412266158 stripped
@@ -4843,27 +4836,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.3913995, y: 0.27, z: 0.3913995}
   m_Center: {x: 0.000000059604645, y: 0.135, z: -0.000000059604645}
---- !u!65 &412266162
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 412266157}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.4232304, y: 1.1817569, z: 0.3199687}
-  m_Center: {x: 0.011540294, y: 0.5908784, z: 0}
 --- !u!65 &412266163
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -7648,6 +7620,7 @@ GameObject:
   m_Component:
   - component: {fileID: 699111973}
   - component: {fileID: 699111974}
+  - component: {fileID: 699111975}
   m_Layer: 0
   m_Name: Standby LED glow
   m_TagString: Untagged
@@ -7735,6 +7708,35 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!114 &699111975
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 699111972}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!114 &709183479
 MonoBehaviour:
   m_ObjectHideFlags: 0
