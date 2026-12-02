@@ -1,4 +1,4 @@
-status=done seconds=8
+status=done seconds=10
 phase at end: state=MorningDesk day=2 | intro auto-skip after suite=False
 finished=True passed=True
 checks (37):

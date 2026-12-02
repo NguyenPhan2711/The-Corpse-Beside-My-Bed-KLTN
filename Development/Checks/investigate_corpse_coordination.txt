@@ -1,0 +1,77 @@
+0.30  phase=NightGameplay corpse=Dormant door=Dormant auto=True active= defenders=0 doorWhy='disabled' doorDormant=0.0 doorWeight=0 overlap=True nextPick=0.05
+0.38  phase=NightGameplay corpse=Dormant door=Dormant auto=False active= defenders=0 doorWhy='disabled' doorDormant=0.0 doorWeight=0 overlap=True nextPick=0.10
+0.42  phase=NightGameplay corpse=Beckoning door=Dormant auto=True active=StainedGlassFigurePlaceholder defenders=0 doorWhy='' doorDormant=0.0 doorWeight=1 overlap=True nextPick=0.05
+0.51  phase=NightGameplay corpse=Beckoning door=Approaching auto=True active=StainedGlassFigurePlaceholder, DoorMonsterEncounter defenders=0 doorWhy='encounter already active' doorDormant=0.0 doorWeight=1 overlap=True nextPick=0.10
+0.69  phase=NightGameplay corpse=Beckoning door=GentleKnocking auto=True active=StainedGlassFigurePlaceholder, DoorMonsterEncounter defenders=0 doorWhy='encounter already active' doorDormant=0.0 doorWeight=1 overlap=True nextPick=0.41
+0.79  phase=NightGameplay corpse=Beckoning door=AggressiveKnocking auto=True active=StainedGlassFigurePlaceholder, DoorMonsterEncounter defenders=0 doorWhy='encounter already active' doorDormant=0.0 doorWeight=1 overlap=True nextPick=0.30
+0.99  phase=NightGameplay corpse=Beckoning door=DoorOpening auto=True active=StainedGlassFigurePlaceholder, DoorMonsterEncounter defenders=0 doorWhy='encounter already active' doorDormant=0.0 doorWeight=1 overlap=True nextPick=0.10
+1.21  phase=NightGameplay corpse=Beckoning door=Listening auto=False active=StainedGlassFigurePlaceholder, DoorMonsterEncounter defenders=1 doorWhy='encounter already active' doorDormant=0.0 doorWeight=1 overlap=True nextPick=0.41
+2.83  phase=NightGameplay corpse=Beckoning door=Retreat auto=False active=StainedGlassFigurePlaceholder, DoorMonsterEncounter defenders=1 doorWhy='encounter already active' doorDormant=0.0 doorWeight=1 overlap=True nextPick=0.00
+3.03  phase=NightGameplay corpse=Beckoning door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=0 doorWhy='cooldown 12.58s' doorDormant=12.6 doorWeight=1 overlap=True nextPick=0.00
+3.04  phase=NightGameplay corpse=Beckoning door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=0 doorWhy='cooldown 12.56s' doorDormant=12.6 doorWeight=1 overlap=True nextPick=0.00
+3.06  phase=NightGameplay corpse=Beckoning door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=0 doorWhy='cooldown 12.55s' doorDormant=12.6 doorWeight=1 overlap=True nextPick=0.00
+3.07  phase=NightGameplay corpse=Beckoning door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=0 doorWhy='cooldown 12.54s' doorDormant=12.5 doorWeight=1 overlap=True nextPick=0.00
+3.08  phase=NightGameplay corpse=Beckoning door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=0 doorWhy='cooldown 12.53s' doorDormant=12.5 doorWeight=1 overlap=True nextPick=0.00
+3.09  phase=NightGameplay corpse=Beckoning door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=0 doorWhy='cooldown 12.52s' doorDormant=12.5 doorWeight=1 overlap=True nextPick=0.00
+3.11  phase=NightGameplay corpse=Reaching door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 12.50s' doorDormant=12.5 doorWeight=1 overlap=True nextPick=0.00
+3.13  phase=NightGameplay corpse=Reaching door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 12.49s' doorDormant=12.5 doorWeight=1 overlap=True nextPick=0.00
+3.13  phase=NightGameplay corpse=Reaching door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 12.47s' doorDormant=12.5 doorWeight=1 overlap=True nextPick=0.00
+3.15  phase=NightGameplay corpse=Reaching door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 12.46s' doorDormant=12.5 doorWeight=1 overlap=True nextPick=0.00
+3.16  phase=NightGameplay corpse=Reaching door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 12.45s' doorDormant=12.4 doorWeight=1 overlap=True nextPick=0.00
+3.16  phase=NightGameplay corpse=Reaching door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 12.44s' doorDormant=12.4 doorWeight=1 overlap=True nextPick=0.00
+3.17  phase=NightGameplay corpse=Reaching door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 12.43s' doorDormant=12.4 doorWeight=1 overlap=True nextPick=0.00
+3.19  phase=NightGameplay corpse=Resisting door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 12.42s' doorDormant=12.4 doorWeight=1 overlap=True nextPick=0.00
+3.20  phase=NightGameplay corpse=Resisting door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 12.41s' doorDormant=12.4 doorWeight=1 overlap=True nextPick=0.00
+3.21  phase=NightGameplay corpse=Resisting door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 12.39s' doorDormant=12.4 doorWeight=1 overlap=True nextPick=0.00
+3.23  phase=NightGameplay corpse=Resisting door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 12.38s' doorDormant=12.4 doorWeight=1 overlap=True nextPick=0.00
+3.24  phase=NightGameplay corpse=Resisting door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 12.37s' doorDormant=12.4 doorWeight=1 overlap=True nextPick=0.00
+3.25  phase=NightGameplay corpse=Resisting door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 12.35s' doorDormant=12.4 doorWeight=1 overlap=True nextPick=0.00
+3.26  phase=NightGameplay corpse=Resisting door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 12.34s' doorDormant=12.3 doorWeight=1 overlap=True nextPick=0.00
+3.27  phase=NightGameplay corpse=Resisting door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 12.33s' doorDormant=12.3 doorWeight=1 overlap=True nextPick=0.00
+3.28  phase=NightGameplay corpse=Resisting door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 12.32s' doorDormant=12.3 doorWeight=1 overlap=True nextPick=0.00
+3.30  phase=NightGameplay corpse=Resisting door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 12.30s' doorDormant=12.3 doorWeight=1 overlap=True nextPick=0.00
+3.31  phase=NightGameplay corpse=Resisting door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 12.29s' doorDormant=12.3 doorWeight=1 overlap=True nextPick=0.00
+3.32  phase=NightGameplay corpse=Resisting door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 12.28s' doorDormant=12.3 doorWeight=1 overlap=True nextPick=0.00
+3.33  phase=NightGameplay corpse=Resisting door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 12.27s' doorDormant=12.3 doorWeight=1 overlap=True nextPick=0.00
+3.35  phase=NightGameplay corpse=Resisting door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 12.25s' doorDormant=12.3 doorWeight=1 overlap=True nextPick=0.00
+3.36  phase=NightGameplay corpse=Resisting door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 12.24s' doorDormant=12.2 doorWeight=1 overlap=True nextPick=0.00
+3.38  phase=NightGameplay corpse=Resisting door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 12.23s' doorDormant=12.2 doorWeight=1 overlap=True nextPick=0.00
+3.39  phase=NightGameplay corpse=Resisting door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 12.22s' doorDormant=12.2 doorWeight=1 overlap=True nextPick=0.00
+3.40  phase=NightGameplay corpse=Resisting door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 12.20s' doorDormant=12.2 doorWeight=1 overlap=True nextPick=0.00
+3.41  phase=NightGameplay corpse=Resisting door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 12.19s' doorDormant=12.2 doorWeight=1 overlap=True nextPick=0.00
+3.43  phase=NightGameplay corpse=Resisting door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 12.18s' doorDormant=12.2 doorWeight=1 overlap=True nextPick=0.00
+3.44  phase=NightGameplay corpse=Resisting door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 12.16s' doorDormant=12.2 doorWeight=1 overlap=True nextPick=0.00
+3.46  phase=NightGameplay corpse=Resisting door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 12.15s' doorDormant=12.1 doorWeight=1 overlap=True nextPick=0.00
+3.46  phase=NightGameplay corpse=Resisting door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 12.14s' doorDormant=12.1 doorWeight=1 overlap=True nextPick=0.00
+3.47  phase=NightGameplay corpse=Resisting door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 12.13s' doorDormant=12.1 doorWeight=1 overlap=True nextPick=0.00
+3.48  phase=NightGameplay corpse=Resisting door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 12.12s' doorDormant=12.1 doorWeight=1 overlap=True nextPick=0.00
+3.49  phase=NightGameplay corpse=Resisting door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 12.11s' doorDormant=12.1 doorWeight=1 overlap=True nextPick=0.00
+3.51  phase=NightGameplay corpse=Resisting door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 12.10s' doorDormant=12.1 doorWeight=1 overlap=True nextPick=0.00
+3.53  phase=NightGameplay corpse=Resisting door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 12.08s' doorDormant=12.1 doorWeight=1 overlap=True nextPick=0.00
+3.54  phase=NightGameplay corpse=Resisting door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 12.07s' doorDormant=12.1 doorWeight=1 overlap=True nextPick=0.00
+3.54  phase=NightGameplay corpse=Resisting door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 12.06s' doorDormant=12.1 doorWeight=1 overlap=True nextPick=0.00
+3.55  phase=NightGameplay corpse=Resisting door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 12.05s' doorDormant=12.1 doorWeight=1 overlap=True nextPick=0.00
+3.56  phase=NightGameplay corpse=Resisting door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 12.04s' doorDormant=12.0 doorWeight=1 overlap=True nextPick=0.00
+3.57  phase=NightGameplay corpse=Resisting door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 12.03s' doorDormant=12.0 doorWeight=1 overlap=True nextPick=0.00
+3.58  phase=NightGameplay corpse=Resisting door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 12.02s' doorDormant=12.0 doorWeight=1 overlap=True nextPick=0.00
+3.59  phase=NightGameplay corpse=Retreat door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 12.01s' doorDormant=12.0 doorWeight=1 overlap=True nextPick=0.00
+3.61  phase=NightGameplay corpse=Retreat door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 11.99s' doorDormant=12.0 doorWeight=1 overlap=True nextPick=0.00
+3.62  phase=NightGameplay corpse=Retreat door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 11.98s' doorDormant=12.0 doorWeight=1 overlap=True nextPick=0.00
+3.63  phase=NightGameplay corpse=Retreat door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 11.97s' doorDormant=12.0 doorWeight=1 overlap=True nextPick=0.00
+3.64  phase=NightGameplay corpse=Retreat door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 11.96s' doorDormant=12.0 doorWeight=1 overlap=True nextPick=0.00
+3.65  phase=NightGameplay corpse=Retreat door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 11.95s' doorDormant=12.0 doorWeight=1 overlap=True nextPick=0.00
+3.66  phase=NightGameplay corpse=Retreat door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 11.94s' doorDormant=11.9 doorWeight=1 overlap=True nextPick=0.00
+3.68  phase=NightGameplay corpse=Retreat door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 11.93s' doorDormant=11.9 doorWeight=1 overlap=True nextPick=0.00
+3.69  phase=NightGameplay corpse=Retreat door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 11.92s' doorDormant=11.9 doorWeight=1 overlap=True nextPick=0.00
+3.70  phase=NightGameplay corpse=Retreat door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 11.91s' doorDormant=11.9 doorWeight=1 overlap=True nextPick=0.00
+3.72  phase=NightGameplay corpse=Retreat door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 11.89s' doorDormant=11.9 doorWeight=1 overlap=True nextPick=0.00
+3.73  phase=NightGameplay corpse=Retreat door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 11.88s' doorDormant=11.9 doorWeight=1 overlap=True nextPick=0.00
+3.73  phase=NightGameplay corpse=Retreat door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 11.87s' doorDormant=11.9 doorWeight=1 overlap=True nextPick=0.00
+3.74  phase=NightGameplay corpse=Retreat door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 11.86s' doorDormant=11.9 doorWeight=1 overlap=True nextPick=0.00
+3.75  phase=NightGameplay corpse=Retreat door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 11.85s' doorDormant=11.9 doorWeight=1 overlap=True nextPick=0.00
+3.76  phase=NightGameplay corpse=Retreat door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 11.84s' doorDormant=11.8 doorWeight=1 overlap=True nextPick=0.00
+3.77  phase=NightGameplay corpse=Retreat door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 11.83s' doorDormant=11.8 doorWeight=1 overlap=True nextPick=0.00
+3.78  phase=NightGameplay corpse=Retreat door=Dormant auto=False active=StainedGlassFigurePlaceholder defenders=1 doorWhy='cooldown 11.82s' doorDormant=11.8 doorWeight=1 overlap=True nextPick=0.00
+3.80  phase=NightGameplay corpse=Dormant door=Dormant auto=False active= defenders=0 doorWhy='disabled' doorDormant=0.0 doorWeight=1 overlap=True nextPick=0.10
+3.91  phase=NightGameplay corpse=Dormant door=Dormant auto=False active= defenders=0 doorWhy='mandatory player transition/closing' doorDormant=0.0 doorWeight=1 overlap=True nextPick=0.00
+6.55  phase=NightGameplay corpse=Dormant door=Dormant auto=False active= defenders=0 doorWhy='disabled' doorDormant=0.0 doorWeight=1 overlap=True nextPick=0.00

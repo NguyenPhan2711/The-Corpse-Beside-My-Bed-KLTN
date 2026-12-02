@@ -1,0 +1,7 @@
+status=done seconds=12
+phase at end: state=NightLost day=3 | intro auto-skip after suite=True
+finished=True passed=False
+error: System.Exception: Timed out: corpse=Dormant door=Dormant phase=NightLost
+checks (2):
+  PASS: existing director genuinely selects Night 3 corpse from its fourth weighted candidate
+  PASS: corpse warning starts before coordinated door encounter

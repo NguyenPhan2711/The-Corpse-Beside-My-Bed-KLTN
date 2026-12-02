@@ -1,0 +1,29 @@
+status=done seconds=44
+phase at end: state=NightGameplay day=3 | intro auto-skip after suite=False
+finished=True passed=True
+checks (25):
+  PASS: saved Night 3 schedule allows overlapping warnings and concurrent defense
+  PASS: Night 3 schedule lists corpse + door as incompatible
+  PASS: Night 3 corpse test encounter starts
+  PASS: door defense waits while corpse owns its defense
+  PASS: door starts only after the corpse encounter ends plus the quiet gap, with its full reaction time (gap 0.65 s)
+  PASS: player survives corpse then door one after the other
+  PASS: Night 3 schedule lists window + under-bed as incompatible
+  PASS: Night 3 window test encounter starts
+  PASS: under-bed defense waits while window owns its defense
+  PASS: under-bed starts only after the window encounter ends plus the quiet gap, with its full reaction time (gap 0.51 s)
+  PASS: player survives window then under-bed one after the other
+  PASS: Night 3 schedule lists window + corpse as incompatible
+  PASS: Night 3 window test encounter starts
+  PASS: corpse defense waits while window owns its defense
+  PASS: corpse starts only after the window encounter ends plus the quiet gap, with its full reaction time (gap 0.51 s)
+  PASS: player survives window then corpse one after the other
+  PASS: Night 3 schedule lists corpse + under-bed as incompatible
+  PASS: Night 3 corpse test encounter starts
+  PASS: under-bed defense waits while corpse owns its defense
+  PASS: under-bed starts only after the corpse encounter ends plus the quiet gap, with its full reaction time (gap 0.50 s)
+  PASS: player survives corpse then under-bed one after the other
+  PASS: Night 3 schedule lists door + window as compatible
+  PASS: Night 3 door test encounter starts
+  PASS: door and window defenses still overlap on Night 3 (window gets the concurrent grace)
+  PASS: holding R while lighting the window survives both at once

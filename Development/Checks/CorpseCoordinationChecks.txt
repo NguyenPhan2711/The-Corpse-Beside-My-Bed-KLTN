@@ -1,4 +1,4 @@
-status=done seconds=13
+status=done seconds=12
 phase at end: state=NightLost day=3 | intro auto-skip after suite=True
 finished=True passed=False
 error: System.Exception: Timed out: corpse=Dormant door=Dormant phase=NightLost

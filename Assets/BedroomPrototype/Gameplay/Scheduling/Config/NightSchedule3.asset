@@ -25,6 +25,11 @@ MonoBehaviour:
   maximumWarningConcurrency: 2
   allowConcurrentDefense: 1
   concurrentDefenseGrace: 0.75
+  compatibleDefensePairs:
+  - first: 1
+    second: 2
+  - first: 1
+    second: 0
   intervalRamp:
     serializedVersion: 2
     m_Curve:
