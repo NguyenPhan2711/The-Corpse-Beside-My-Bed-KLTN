@@ -1,0 +1,11 @@
+status=done seconds=14
+phase at end: state=NightIntroduction day=1 dialogue=truth-night-1 truthDone=True
+finished=True passed=False
+error: System.Exception: closed window starts audible knocking mode
+  at SilentSchedulingPlayModeChecks.Check (System.Boolean condition, System.String label) [0x0002f] in G:\Unity Project\The Corpse Beside My Bed\Assets\BedroomPrototype\Gameplay\Scheduling\Scripts\SilentSchedulingPlayModeChecks.cs:14 
+  at SilentSchedulingPlayModeChecks+<Run>d__25.MoveNext () [0x00264] in G:\Unity Project\The Corpse Beside My Bed\Assets\BedroomPrototype\Gameplay\Scheduling\Scripts\SilentSchedulingPlayModeChecks.cs:55 
+  at SilentSchedulingPlayModeChecks+<Start>d__22.MoveNext () [0x0046b] in G:\Unity Project\The Corpse Beside My Bed\Assets\BedroomPrototype\Gameplay\Scheduling\Scripts\SilentSchedulingPlayModeChecks.cs:32 
+checks (2):
+  PASS: window force rejects morning
+  FAIL: closed window starts audible knocking mode
+sequences (0):

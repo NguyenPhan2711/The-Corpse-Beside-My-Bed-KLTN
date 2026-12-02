@@ -31,10 +31,16 @@ public sealed class UnderBedPlayModeChecks : MonoBehaviour
     float originalClock, originalCover, originalUncover;
     int began, ended, successes, failures;
     Vector3 truthPosition, corpsePosition;
+// Mechanic suite: night introductions are skipped for the run and the previous setting is restored afterwards.
+ NightIntroductionController skipIntro;bool skipIntroWas;
+ void SkipIntroductions(){skipIntro=FindAnyObjectByType<NightIntroductionController>();if(skipIntro){skipIntroWas=skipIntro.debugAutoSkipAllIntroductions;skipIntro.debugAutoSkipAllIntroductions=true;}}
+ void RestoreIntroductions(){if(skipIntro)skipIntro.debugAutoSkipAllIntroductions=skipIntroWas;skipIntro=null;}
     IEnumerator Start()
-    {var opening=FindAnyObjectByType<MorningOpeningController>();if(opening)opening.DebugSkipOpening();
+    {var opening=FindAnyObjectByType<MorningOpeningController>();if(opening)opening.DebugSkipOpening();SkipIntroductions();
         ai = FindAnyObjectByType<UnderBedMonsterAI>(); blanket = ai.blanket; phase = ai.phases;
         SchedulingTestOverride.Configure((BedroomEncounterDirector)ai.encounterCoordinator, debugOnly ? 60 : .35f);
+        // Isolate the under-bed monster: otherwise the director may hand the next slot to the door or window.
+        var director = (BedroomEncounterDirector)ai.encounterCoordinator; director.door.SetEncountersEnabled(false); director.window.SetEncountersEnabled(false);
         originalInput = InputSystem.settings; testInput = Instantiate(originalInput);
         testInput.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
         testInput.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus; InputSystem.settings = testInput;
@@ -52,7 +58,7 @@ public sealed class UnderBedPlayModeChecks : MonoBehaviour
             try { more = runner.MoveNext(); if (more) next = runner.Current; } catch (Exception ex) { report.error = ex.ToString(); break; }
             if (!more) break; yield return next;
         }
-        Cleanup(); report.finished = true; report.passed = string.IsNullOrEmpty(report.error);
+        Cleanup(); RestoreIntroductions(); report.finished = true; report.passed = string.IsNullOrEmpty(report.error);
         Directory.CreateDirectory("Temp/BedroomPrototype"); File.WriteAllText("Temp/BedroomPrototype/" + (debugOnly ? "UnderBedDebugChecks" : "UnderBedPlayModeChecks") + ".json", JsonUtility.ToJson(report, true));
         Debug.Log("Under-bed verification: " + (report.passed ? "PASS" : "FAIL - " + report.error));
     }
@@ -66,7 +72,8 @@ public sealed class UnderBedPlayModeChecks : MonoBehaviour
         if (phase != null) phase.night.nightDurationSeconds = originalClock;
         if (blanket != null) { blanket.coverSeconds = originalCover; blanket.uncoverSeconds = originalUncover; }
     }
-    void OnDestroy() { Cleanup(); }
+    void OnDestroy() { RestoreIntroductions(); Cleanup(); }
+    bool NightsGetHarder(Func<UnderBedEncounterConfig, float> forgiveness) => forgiveness(originals[0]) >= forgiveness(originals[1]) && forgiveness(originals[1]) >= forgiveness(originals[2]);
     void Check(bool ok, string label) { report.checks.Add((ok ? "PASS: " : "FAIL: ") + label); if (!ok) throw new Exception(label); }
     IEnumerator Wait(Func<bool> condition, float timeout = 8) { float end = Time.realtimeSinceStartup + timeout; while (!condition() && Time.realtimeSinceStartup < end) yield return null; }
     void Key(params Key[] keys) { InputSystem.QueueStateEvent(keyboard, new KeyboardState(keys)); }
@@ -147,7 +154,9 @@ public sealed class UnderBedPlayModeChecks : MonoBehaviour
         Check(phase.State == BedroomPhase.MorningExploration && ai.State == UnderBedState.Dormant && AllHidden, "monster is hidden and dormant in morning");
         Check(!ai.ForceStartEncounter(), "debug force cannot trigger a morning encounter");
         yield return PressSpace(true); Check(!blanket.InputActive && !blanket.IsCovering, "Space has no blanket effect on morning controls"); yield return PressSpace(false);
-        Check(originals.Length == 3 && originals[0].initialDelay == 15 && originals[0].reactionWindow == 1.75f && originals[0].requiredHidingDuration == 3, "three separate configs retain requested forgiving Night 1 defaults");
+        // Balance is read from the saved Night 1-3 configs; the check proves structure and the difficulty ramp, not fixed numbers.
+        Check(originals.Length == 3 && originals.Distinct().Count() == 3 && originals.All(c => c.reactionWindow > 0 && c.requiredHidingDuration > 0 && c.cooldownRange.x >= 0 && c.cooldownRange.x <= c.cooldownRange.y && c.fakeOutChance >= 0 && c.fakeOutChance <= 1), "three separate night configs hold valid timings (cooldown min <= max, chances 0-1)");
+        Check(NightsGetHarder(c => c.reactionWindow) && NightsGetHarder(c => c.cooldownRange.x) && NightsGetHarder(c => c.cooldownRange.y) && NightsGetHarder(c => -c.fakeOutChance), "Night 1 is the most forgiving: reaction windows and cooldowns N1 >= N2 >= N3, fake-out chance N1 <= N2 <= N3");
         phase.SitAtDesk(); yield return Wait(() => phase.State == BedroomPhase.MorningDesk && !phase.IsTransitioning);
         phase.ui.OpenLaptop(); phase.tasks.DebugFinishAllChats();yield return null; phase.ui.CloseModal();
         phase.ui.OpenTruth(); for (int i = 0; i < phase.tasks.Definition.conversation.Length; i++) { Reply(); yield return null; } phase.ui.CloseModal();

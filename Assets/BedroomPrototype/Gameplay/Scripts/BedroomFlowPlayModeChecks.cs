@@ -59,6 +59,17 @@ public sealed class BedroomFlowPlayModeChecks : MonoBehaviour
         float end = Time.realtimeSinceStartup + seconds;
         while (!condition() && Time.realtimeSinceStartup < end) yield return null;
     }
+    // Plays the night introduction like a player: Enter completes a typed line, Enter again advances it.
+    IEnumerator FinishIntroductionDialogue(float seconds = 90)
+    {
+        float end = Time.realtimeSinceStartup + seconds;
+        while (phase.State == BedroomPhase.NightIntroduction && phase.ui.DialogueActive && Time.realtimeSinceStartup < end)
+        {
+            if (phase.ui.DialogueBusy) { yield return null; continue; }
+            yield return new WaitForSecondsRealtime(.12f);
+            Key(UnityEngine.InputSystem.Key.Enter); yield return null; yield return null; Key(); yield return null;
+        }
+    }
     void ReplyButton()
     {
         var button = phase.ui.ActiveButtonRoot.GetComponentsInChildren<UnityEngine.UI.Button>().First(b => b.gameObject.activeSelf && b != phase.ui.buttonTemplate);
@@ -142,8 +153,12 @@ public sealed class BedroomFlowPlayModeChecks : MonoBehaviour
             phase.ceilingSwitch.Interact(phase.interactor);
             Check(!phase.ceilingSwitch.IsOn && phase.CanStartNight, "manual switch interaction permits bed use");
             phase.night.nightDurationSeconds = 2f; Use("Bed");
+            yield return Wait(() => phase.State == BedroomPhase.NightIntroduction && !phase.IsTransitioning && phase.ui.DialogueActive, 10);
+            Check(phase.State == BedroomPhase.NightIntroduction && phase.ui.DialogueActive, "day " + day + " bed interaction starts the night introduction");
+            yield return FinishIntroductionDialogue();
+            Check(!phase.ui.DialogueActive, "day " + day + " night introduction dialogue finishes");
             yield return Wait(() => phase.State == BedroomPhase.NightGameplay && !phase.IsTransitioning);
-            Check(phase.State == BedroomPhase.NightGameplay, "day " + day + " bed interaction starts night");
+            Check(phase.State == BedroomPhase.NightGameplay, "day " + day + " finished introduction reaches night gameplay");
             Check(Vector3.Distance(phase.view.transform.position, phase.nightCameraAnchor.position) < .01f, "night camera remains at head anchor");
             Check(!phase.movement.enabled && !phase.capsule.enabled && !phase.StandUp(), "night cannot stand or freely walk");
             var fixedPosition = phase.movement.transform.position;
@@ -153,7 +168,10 @@ public sealed class BedroomFlowPlayModeChecks : MonoBehaviour
             if (day == 2)
             {
                 phase.LoseNight(); Check(phase.State == BedroomPhase.NightLost && phase.ui.ModalOpen, "temporary night-loss result supported");
-                ReplyButton(); yield return null; Check(phase.State == BedroomPhase.NightGameplay && !phase.ui.ModalOpen, "retry restarts night in same scene");
+                ReplyButton(); yield return null;
+                if (phase.State == BedroomPhase.NightIntroduction) yield return FinishIntroductionDialogue();
+                yield return Wait(() => phase.State == BedroomPhase.NightGameplay && !phase.IsTransitioning);
+                Check(phase.State == BedroomPhase.NightGameplay && !phase.ui.ModalOpen, "retry restarts night in same scene");
             }
             yield return Wait(() => phase.State == BedroomPhase.NightWon);
             Check(phase.State == BedroomPhase.NightWon && phase.night.Clock == "6 AM", "day " + day + " prototype clock reaches 6 AM/victory");

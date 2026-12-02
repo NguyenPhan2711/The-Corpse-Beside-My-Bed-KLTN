@@ -18,8 +18,13 @@ public sealed class SilentSchedulingPlayModeChecks : MonoBehaviour
  void AimNow(Vector3 target){p.CaptureCursor();var wanted=Quaternion.LookRotation(target-p.view.transform.position);InputSystem.QueueDeltaStateEvent(mouse.delta,new Vector2(Mathf.DeltaAngle(p.view.transform.eulerAngles.y,wanted.eulerAngles.y),-Mathf.DeltaAngle(p.view.transform.eulerAngles.x,wanted.eulerAngles.x))/p.movement.mouseSensitivity);}
  IEnumerator Aim(Vector3 target){AimNow(target);yield return null;yield return null;}
  void Reply(){p.ui.ActiveButtonRoot.GetComponentsInChildren<UnityEngine.UI.Button>().First(b=>b.gameObject.activeSelf&&b!=p.ui.buttonTemplate).onClick.Invoke();}
+ // Mechanic suite: night introductions are skipped for the run and the previous setting is restored afterwards.
+ NightIntroductionController skipIntro;bool skipIntroWas;
+ void SkipIntroductions(){skipIntro=FindAnyObjectByType<NightIntroductionController>();if(skipIntro){skipIntroWas=skipIntro.debugAutoSkipAllIntroductions;skipIntro.debugAutoSkipAllIntroductions=true;}}
+ void RestoreIntroductions(){if(skipIntro)skipIntro.debugAutoSkipAllIntroductions=skipIntroWas;skipIntro=null;}
+ void OnDestroy(){RestoreIntroductions();}
  IEnumerator Start()
- {var opening=FindAnyObjectByType<MorningOpeningController>();if(opening)opening.DebugSkipOpening();
+ {var opening=FindAnyObjectByType<MorningOpeningController>();if(opening)opening.DebugSkipOpening();SkipIntroductions();
   p=FindAnyObjectByType<BedroomPhaseController>();director=FindAnyObjectByType<BedroomEncounterDirector>();w=director.window;d=director.door;u=director.underBed;
   SchedulingTestOverride.Configure(director,.2f);director.automaticScheduling=false;director.quietInterval=.05f;director.selectionInterval=.05f;
   originalInput=InputSystem.settings;testInput=Instantiate(originalInput);testInput.editorInputBehaviorInPlayMode=InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;testInput.backgroundBehavior=InputSettings.BackgroundBehavior.IgnoreFocus;InputSystem.settings=testInput;keyboard=InputSystem.AddDevice<Keyboard>("SilentSchedulerVerification");mouse=InputSystem.AddDevice<Mouse>("SilentSchedulerMouse");
@@ -31,7 +36,7 @@ public sealed class SilentSchedulingPlayModeChecks : MonoBehaviour
   p.night.nightDurationSeconds=300;w.flashlight.batteryEnabled=false;u.blanket.coverSeconds=.08f;u.blanket.uncoverSeconds=.07f;
   var runner=Run();while(true){bool more=false;object next=null;try{more=runner.MoveNext();if(more)next=runner.Current;}catch(Exception ex){report.error=ex.ToString();break;}if(!more)break;yield return next;}
   Key();InputSystem.RemoveDevice(keyboard);InputSystem.RemoveDevice(mouse);InputSystem.settings=originalInput;Destroy(testInput);foreach(var c in w.nightConfigs)Destroy(c);w.nightConfigs=oldWindow;foreach(var c in d.nightConfigs)Destroy(c);d.nightConfigs=oldDoor;foreach(var c in u.nightConfigs)Destroy(c);u.nightConfigs=oldUnder;Destroy(tone);
-  report.finished=true;report.passed=string.IsNullOrEmpty(report.error);System.IO.File.WriteAllText("Temp/BedroomPrototype/SilentSchedulingPlayModeChecks.json",JsonUtility.ToJson(report,true));Debug.Log("Silent/scheduling checks: "+report.passed+" "+report.error);
+  RestoreIntroductions(); report.finished=true;report.passed=string.IsNullOrEmpty(report.error);System.IO.File.WriteAllText("Temp/BedroomPrototype/SilentSchedulingPlayModeChecks.json",JsonUtility.ToJson(report,true));Debug.Log("Silent/scheduling checks: "+report.passed+" "+report.error);
  }
  IEnumerator CounterWindow(){yield return Aim(w.faceTarget.bounds.center);if(!w.flashlight.SwitchedOn){yield return Keys(UnityEngine.InputSystem.Key.F);yield return Keys();}yield return Aim(w.faceTarget.bounds.center);yield return Wait(()=>w.State==WindowMonsterState.Retreat);yield return Wait(()=>w.State==WindowMonsterState.Dormant);if(w.flashlight.SwitchedOn){yield return Keys(UnityEngine.InputSystem.Key.F);yield return Keys();}}
  IEnumerator SurviveSelections(int count,List<BedroomEncounterKind> observed,float timeout=30)

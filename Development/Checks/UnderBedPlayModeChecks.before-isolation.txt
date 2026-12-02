@@ -1,0 +1,31 @@
+status=done seconds=16
+phase at end: state=NightGameplay day=1 | intro auto-skip after suite=False
+finished=True passed=False
+error: System.Exception: new attempt begins only after cooldown
+checks (26):
+  PASS: monster is hidden and dormant in morning
+  PASS: debug force cannot trigger a morning encounter
+  PASS: Space has no blanket effect on morning controls
+  PASS: three separate night configs hold valid timings (cooldown min <= max, chances 0-1)
+  PASS: Night 1 is the most forgiving: reaction windows and cooldowns N1 >= N2 >= N3, fake-out chance N1 <= N2 <= N3
+  PASS: existing completed morning and light switch enter the bed transition
+  PASS: monster cannot start during fade or camera transition
+  PASS: night begins with hidden initial-delay state
+  PASS: initial timer does not start an immediate attack
+  PASS: initial delay leads to scratching with no visible monster
+  PASS: scratching warning leads to emergence
+  PASS: a hand becomes visible before the torso
+  PASS: emerging hand has an unobstructed viewport ray past the mattress lip
+  PASS: head and torso are fully revealed at bedside
+  PASS: exposed monster mesh clears mattress/frame/pillow colliders
+  PASS: holding Space during emergence does not count as a counter
+  PASS: early blanket still obscures vision and locks observation
+  PASS: fully exposed head is visible from the default night camera
+  PASS: a fresh post-exposure Space press starts valid hiding
+  PASS: covered camera ignores mouse rotation
+  PASS: opaque blanket reaches complete coverage
+  PASS: three-second hold includes retreat and returns safe to dormant
+  PASS: successful attempt reports begin/end exactly once and hides visual
+  PASS: uncover restores restricted night observation (lock=False, cursor=Locked, angle=11.99998)
+  PASS: successful defense enforces cooldown
+  FAIL: new attempt begins only after cooldown

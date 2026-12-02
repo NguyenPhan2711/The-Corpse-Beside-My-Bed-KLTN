@@ -1,10 +1,7 @@
-status=done seconds=9
-finished=True passed=False
-error: System.Exception: explicit E at bed starts existing night and clock
-  at StoryLightingPlayModeChecks.Check (System.Boolean condition, System.String name) [0x0002f] in G:\Unity Project\The Corpse Beside My Bed\Assets\BedroomPrototype\Gameplay\Scripts\StoryLightingPlayModeChecks.cs:49 
-  at StoryLightingPlayModeChecks+<Run>d__19.MoveNext () [0x00b7b] in G:\Unity Project\The Corpse Beside My Bed\Assets\BedroomPrototype\Gameplay\Scripts\StoryLightingPlayModeChecks.cs:133 
-  at StoryLightingPlayModeChecks+<Start>d__9.MoveNext () [0x000fd] in G:\Unity Project\The Corpse Beside My Bed\Assets\BedroomPrototype\Gameplay\Scripts\StoryLightingPlayModeChecks.cs:36 
-checks (29):
+status=done seconds=8
+phase at end: state=MorningDesk day=2 | intro auto-skip after suite=False
+finished=True passed=True
+checks (37):
   PASS: day starts with daylight and ceiling off
   PASS: dynamic sources are realtime
   PASS: incomplete narrative gives natural thought and blocks bed
@@ -33,4 +30,12 @@ checks (29):
   PASS: ceiling off preserves moonlight ambient and laptop source
   PASS: turning lamp back on immediately re-locks bed
   PASS: actual bed raycast offers sleep after switching off
-  FAIL: explicit E at bed starts existing night and clock
+  PASS: explicit E at bed starts existing night and clock
+  PASS: night remains stationary with lamp off
+  PASS: night uses existing head anchor and camera
+  PASS: next day resets narrative lighting and initial lamp state
+  PASS: previous choices survive but new-day objectives reset
+  PASS: conversation-first attempt earns no progress before the chats
+  PASS: re-subscribed controller counts the chat milestones once
+  PASS: Morning 2 has six Truth talks
+  PASS: laptop-then-conversation order reaches the same late-evening gate

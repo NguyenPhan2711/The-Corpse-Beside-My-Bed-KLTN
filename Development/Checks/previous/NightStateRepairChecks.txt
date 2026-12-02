@@ -1,0 +1,13 @@
+status=done seconds=12
+phase at end: state=NightIntroduction day=1 dialogue=truth-night-1 truthDone=True
+finished=True passed=False
+error: System.Exception: F works in bed
+  at NightStateRepairChecks.Check (System.Boolean condition, System.String label) [0x0002f] in G:\Unity Project\The Corpse Beside My Bed\Assets\BedroomPrototype\Gameplay\Window\Scripts\NightStateRepairChecks.cs:20 
+  at NightStateRepairChecks+<Run>d__24.MoveNext () [0x003f3] in G:\Unity Project\The Corpse Beside My Bed\Assets\BedroomPrototype\Gameplay\Window\Scripts\NightStateRepairChecks.cs:56 
+  at NightStateRepairChecks+<Start>d__23.MoveNext () [0x003d1] in G:\Unity Project\The Corpse Beside My Bed\Assets\BedroomPrototype\Gameplay\Window\Scripts\NightStateRepairChecks.cs:43 
+checks (5):
+  PASS: one centralized E handler remains enabled
+  PASS: morning laptop and Truth interactions remain intact
+  PASS: morning-to-night bed transition still works
+  PASS: InBed uses stationary night camera
+  FAIL: F works in bed

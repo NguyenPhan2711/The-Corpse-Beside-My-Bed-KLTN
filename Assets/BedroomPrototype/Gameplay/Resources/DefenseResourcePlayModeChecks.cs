@@ -17,8 +17,13 @@ public sealed class DefenseResourcePlayModeChecks : MonoBehaviour
  IEnumerator Wait(Func<bool> condition,float timeout=12){float end=Time.realtimeSinceStartup+timeout;while(!condition()&&Time.realtimeSinceStartup<end)yield return null;}
  IEnumerator Aim(Vector3 target){p.CaptureCursor();var q=Quaternion.LookRotation(target-p.view.transform.position);InputSystem.QueueDeltaStateEvent(mouse.delta,new Vector2(Mathf.DeltaAngle(p.view.transform.eulerAngles.y,q.eulerAngles.y),-Mathf.DeltaAngle(p.view.transform.eulerAngles.x,q.eulerAngles.x))/p.movement.mouseSensitivity);yield return null;yield return null;}
  void Reply(){p.ui.ActiveButtonRoot.GetComponentsInChildren<UnityEngine.UI.Button>().First(x=>x.gameObject.activeSelf&&x!=p.ui.buttonTemplate).onClick.Invoke();}
+// Mechanic suite: night introductions are skipped for the run and the previous setting is restored afterwards.
+ NightIntroductionController skipIntro;bool skipIntroWas;
+ void SkipIntroductions(){skipIntro=FindAnyObjectByType<NightIntroductionController>();if(skipIntro){skipIntroWas=skipIntro.debugAutoSkipAllIntroductions;skipIntro.debugAutoSkipAllIntroductions=true;}}
+ void RestoreIntroductions(){if(skipIntro)skipIntro.debugAutoSkipAllIntroductions=skipIntroWas;skipIntro=null;}
+ void OnDestroy(){RestoreIntroductions();}
  IEnumerator Start()
- {var opening=FindAnyObjectByType<MorningOpeningController>();if(opening)opening.DebugSkipOpening();
+ {var opening=FindAnyObjectByType<MorningOpeningController>();if(opening)opening.DebugSkipOpening();SkipIntroductions();
   director=FindAnyObjectByType<BedroomEncounterDirector>();p=director.phases;w=director.window;d=director.door;u=director.underBed;f=w.flashlight;b=d.breath;director.automaticScheduling=false;director.quietInterval=.05f;
   originalInput=InputSystem.settings;testInput=Instantiate(originalInput);testInput.editorInputBehaviorInPlayMode=InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;testInput.backgroundBehavior=InputSettings.BackgroundBehavior.IgnoreFocus;InputSystem.settings=testInput;keyboard=InputSystem.AddDevice<Keyboard>("DefenseResourceVerification");mouse=InputSystem.AddDevice<Mouse>("DefenseResourceMouse");
   oldDoor=d.nightConfigs;d.nightConfigs=oldDoor.Select(Instantiate).ToArray();foreach(var c in d.nightConfigs){c.footstepsDuration=.1f;c.approachSilence=.1f;c.gentleDuration=.15f;c.aggressiveDuration=.15f;c.silenceAfterBanging=.1f;c.handleDuration=.1f;c.openingDuration=.2f;c.attackDuration=.2f;c.retreatDuration=.2f;}
@@ -27,7 +32,7 @@ public sealed class DefenseResourcePlayModeChecks : MonoBehaviour
   d.SetEncountersEnabled(false);w.SetEncountersEnabled(false);u.SetEncountersEnabled(false);p.night.nightDurationSeconds=300;
   var run=Run();while(true){bool more=false;object next=null;try{more=run.MoveNext();if(more)next=run.Current;}catch(Exception ex){report.error=ex.ToString();break;}if(!more)break;yield return next;}
   Key();InputSystem.RemoveDevice(keyboard);InputSystem.RemoveDevice(mouse);InputSystem.settings=originalInput;Destroy(testInput);foreach(var c in d.nightConfigs)Destroy(c);d.nightConfigs=oldDoor;foreach(var c in w.nightConfigs)Destroy(c);w.nightConfigs=oldWindow;Destroy(testClip);b.gasp=null;f.emptyBatterySound=null;
-  report.finished=true;report.passed=string.IsNullOrEmpty(report.error);System.IO.File.WriteAllText("Temp/BedroomPrototype/DefenseResourcePlayModeChecks.json",JsonUtility.ToJson(report,true));Debug.Log("Defense resource checks: "+report.passed+" "+report.error);
+  RestoreIntroductions(); report.finished=true;report.passed=string.IsNullOrEmpty(report.error);System.IO.File.WriteAllText("Temp/BedroomPrototype/DefenseResourcePlayModeChecks.json",JsonUtility.ToJson(report,true));Debug.Log("Defense resource checks: "+report.passed+" "+report.error);
  }
  IEnumerator WindowReady(){w.SetEncountersEnabled(true);w.ResetEncounter();yield return new WaitForSeconds(.1f);Check(w.ForceStartEncounter(),"window test encounter starts under existing director");yield return Wait(()=>w.State==WindowMonsterState.AttackWarning);yield return Aim(w.faceTarget.bounds.center);}
  IEnumerator DoorReady(){d.SetEncountersEnabled(true);d.ResetEncounter();yield return new WaitForSeconds(.1f);Check(d.ForceStartEncounter(),"door test encounter starts under existing director");yield return Wait(()=>d.State==DoorMonsterState.Listening);}

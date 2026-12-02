@@ -18,8 +18,12 @@ public sealed class StoryLightingPlayModeChecks : MonoBehaviour
     Keyboard keyboard;
     InputSettings originalInputSettings, testInputSettings;
     float originalBlend, originalNight;
+ // Mechanic suite: night introductions are skipped for the run and the previous setting is restored afterwards.
+ NightIntroductionController skipIntro;bool skipIntroWas;
+ void SkipIntroductions(){skipIntro=FindAnyObjectByType<NightIntroductionController>();if(skipIntro){skipIntroWas=skipIntro.debugAutoSkipAllIntroductions;skipIntro.debugAutoSkipAllIntroductions=true;}}
+ void RestoreIntroductions(){if(skipIntro)skipIntro.debugAutoSkipAllIntroductions=skipIntroWas;skipIntro=null;}
     IEnumerator Start()
-    {var opening=FindAnyObjectByType<MorningOpeningController>();if(opening)opening.DebugSkipOpening();
+    {var opening=FindAnyObjectByType<MorningOpeningController>();if(opening)opening.DebugSkipOpening();SkipIntroductions();
         phase = FindAnyObjectByType<BedroomPhaseController>(); lighting = phase.timeOfDayLighting;
         originalBlend = lighting.transitionSeconds; originalNight = phase.night.nightDurationSeconds;
         originalInputSettings = InputSystem.settings;
@@ -40,12 +44,12 @@ public sealed class StoryLightingPlayModeChecks : MonoBehaviour
         }
         InputSystem.RemoveDevice(keyboard); lighting.transitionSeconds = originalBlend; phase.night.nightDurationSeconds = originalNight;
         RestoreInputSettings();
-        report.finished = true; report.passed = string.IsNullOrEmpty(report.error);
+        RestoreIntroductions(); report.finished = true; report.passed = string.IsNullOrEmpty(report.error);
         File.WriteAllText("Temp/BedroomPrototype/StoryLightingChecks.json", JsonUtility.ToJson(report, true));
         Debug.Log("Story lighting verification: " + (report.passed ? "PASS" : "FAIL - " + report.error));
     }
     void RestoreInputSettings() { if (originalInputSettings != null && InputSystem.settings == testInputSettings) InputSystem.settings = originalInputSettings; if (testInputSettings != null) Destroy(testInputSettings); }
-    void OnDestroy() { RestoreInputSettings(); }
+    void OnDestroy() { RestoreIntroductions(); RestoreInputSettings(); }
     void Check(bool condition, string name) { report.checks.Add((condition ? "PASS: " : "FAIL: ") + name); if (!condition) throw new Exception(name); }
     IEnumerator Wait(Func<bool> condition, float seconds = 5) { float end = Time.realtimeSinceStartup + seconds; while (!condition() && Time.realtimeSinceStartup < end) yield return null; }
     IEnumerator PressE()

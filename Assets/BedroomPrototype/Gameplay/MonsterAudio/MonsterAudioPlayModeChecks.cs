@@ -22,8 +22,13 @@ public sealed class MonsterAudioPlayModeChecks : MonoBehaviour
  AudioSource[] UnderSources()=>new[]{u.scratchingSource,u.emergingSource,u.exposedSource,u.breathingSource,u.retreatSource,u.safeCueSource,u.attackSource};
  AudioSource[] WindowSources()=>new[]{w.quietSource,w.aggressiveSource,w.latchSource,w.openingSource,w.breathingSource,w.retreatSource};
  AudioClip Clip(string path)=>AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/BedroomPrototype/Audios/"+path);
+// Mechanic suite: night introductions are skipped for the run and the previous setting is restored afterwards.
+ NightIntroductionController skipIntro;bool skipIntroWas;
+ void SkipIntroductions(){skipIntro=FindAnyObjectByType<NightIntroductionController>();if(skipIntro){skipIntroWas=skipIntro.debugAutoSkipAllIntroductions;skipIntro.debugAutoSkipAllIntroductions=true;}}
+ void RestoreIntroductions(){if(skipIntro)skipIntro.debugAutoSkipAllIntroductions=skipIntroWas;skipIntro=null;}
+ void OnDestroy(){RestoreIntroductions();}
  IEnumerator Start()
- {var opening=FindAnyObjectByType<MorningOpeningController>();if(opening)opening.DebugSkipOpening();
+ {var opening=FindAnyObjectByType<MorningOpeningController>();if(opening)opening.DebugSkipOpening();SkipIntroductions();
   director=FindAnyObjectByType<BedroomEncounterDirector>();p=director.phases;d=director.door;u=director.underBed;w=director.window;director.automaticScheduling=false;director.quietInterval=.05f;p.night.nightDurationSeconds=300;
   original=InputSystem.settings;test=Instantiate(original);test.editorInputBehaviorInPlayMode=InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;test.backgroundBehavior=InputSettings.BackgroundBehavior.IgnoreFocus;InputSystem.settings=test;keyboard=InputSystem.AddDevice<Keyboard>();mouse=InputSystem.AddDevice<Mouse>();
   oldD=d.nightConfigs;d.nightConfigs=oldD.Select(Instantiate).ToArray();oldU=u.nightConfigs;u.nightConfigs=oldU.Select(Instantiate).ToArray();oldW=w.nightConfigs;w.nightConfigs=oldW.Select(Instantiate).ToArray();
@@ -34,7 +39,7 @@ public sealed class MonsterAudioPlayModeChecks : MonoBehaviour
   d.SetEncountersEnabled(false);u.SetEncountersEnabled(false);w.SetEncountersEnabled(false);
   var stack=new Stack<IEnumerator>();stack.Push(Run());while(stack.Count>0){bool more=false;object next=null;try{more=stack.Peek().MoveNext();if(more)next=stack.Peek().Current;}catch(Exception ex){report.error=ex.ToString();break;}if(!more){stack.Pop();continue;}if(next is IEnumerator nested){stack.Push(nested);continue;}yield return next;}
   Key();InputSystem.RemoveDevice(keyboard);InputSystem.RemoveDevice(mouse);InputSystem.settings=original;Destroy(test);foreach(var c in d.nightConfigs)Destroy(c);d.nightConfigs=oldD;foreach(var c in u.nightConfigs)Destroy(c);u.nightConfigs=oldU;foreach(var c in w.nightConfigs)Destroy(c);w.nightConfigs=oldW;Destroy(sentinel);
-  report.finished=true;report.passed=string.IsNullOrEmpty(report.error);System.IO.File.WriteAllText("Temp/BedroomPrototype/MonsterAudio/PlayModeChecks.json",JsonUtility.ToJson(report,true));Debug.Log("Monster audio checks: "+report.passed+" "+report.error);
+  RestoreIntroductions(); report.finished=true;report.passed=string.IsNullOrEmpty(report.error);System.IO.File.WriteAllText("Temp/BedroomPrototype/MonsterAudio/PlayModeChecks.json",JsonUtility.ToJson(report,true));Debug.Log("Monster audio checks: "+report.passed+" "+report.error);
  }
  IEnumerator Run()
  {

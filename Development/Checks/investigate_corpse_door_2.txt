@@ -1,0 +1,90 @@
+Night 3 values used (from the saved assets): door reactionGrace=0.55 listeningDuration=3.5 | corpse beckoning=5 reaching=4 resistance=1.75 gaze=35 | schedule allowConcurrentDefense=True concurrentDefenseGrace=0.75 maxConcurrency=2
+
+=== A2 door listens first, corpse reaches 0.5 s later | strategy: R until door retreats, then Q
+    0.01  phase=NightGameplay door=Dormant corpse=Beckoning Rheld=False quiet=False canDefend=True facing=True  pull=0.00 resist=0.00 doorGrace=0.55 doorLeft=0.00
+    3.70  phase=NightGameplay door=Approaching corpse=Beckoning Rheld=False quiet=False canDefend=True facing=True  pull=0.00 resist=0.00 doorGrace=0.55 doorLeft=0.00
+  [3.70] door scheduled: Approaching (director allows overlapping warnings=True, concurrent defense=True, grace=0.75)
+    3.90  phase=NightGameplay door=GentleKnocking corpse=Beckoning Rheld=False quiet=False canDefend=True facing=True  pull=0.00 resist=0.00 doorGrace=0.55 doorLeft=0.00
+    4.01  phase=NightGameplay door=AggressiveKnocking corpse=Beckoning Rheld=False quiet=False canDefend=True facing=True  pull=0.00 resist=0.00 doorGrace=0.55 doorLeft=0.00
+    4.21  phase=NightGameplay door=DoorOpening corpse=Beckoning Rheld=False quiet=False canDefend=True facing=True  pull=0.00 resist=0.00 doorGrace=0.55 doorLeft=0.00
+    4.41  phase=NightGameplay door=Listening corpse=Beckoning Rheld=False quiet=False canDefend=True facing=True  pull=0.00 resist=0.00 doorGrace=0.55 doorLeft=4.05
+  [4.41] press R (door listening)
+    4.42  phase=NightGameplay door=Listening corpse=Beckoning Rheld=True quiet=True canDefend=True facing=True  pull=0.00 resist=0.00 doorGrace=0.55 doorLeft=4.04
+    5.00  phase=NightGameplay door=Listening corpse=Reaching Rheld=True quiet=True canDefend=True facing=True  pull=0.00 resist=0.00 doorGrace=0.55 doorLeft=3.46
+    8.47  phase=NightGameplay door=Retreat corpse=Reaching Rheld=True quiet=True canDefend=True facing=True  pull=0.68 resist=0.00 doorGrace=0.55 doorLeft=0.00
+  [8.72] release R, press Q (0.25 s reaction), facing corpse=True pull=0.74
+    8.73  phase=NightGameplay door=Retreat corpse=Resisting Rheld=False quiet=False canDefend=False facing=True  pull=0.74 resist=0.00 doorGrace=0.55 doorLeft=0.00
+   10.48  phase=NightGameplay door=Retreat corpse=Retreat Rheld=False quiet=False canDefend=True facing=True  pull=0.00 resist=1.00 doorGrace=0.55 doorLeft=0.00
+   11.47  phase=NightGameplay door=Dormant corpse=Retreat Rheld=False quiet=False canDefend=True facing=True  pull=0.00 resist=1.00 doorGrace=0.55 doorLeft=0.00
+   11.69  phase=NightGameplay door=Dormant corpse=Dormant Rheld=False quiet=False canDefend=True facing=True  pull=0.00 resist=1.00 doorGrace=0.55 doorLeft=0.00
+  RESULT: SURVIVED both
+
+=== B1 door listens first, corpse reaches at the same moment | strategy: R until door retreats, then Q
+    0.00  phase=NightGameplay door=Dormant corpse=Beckoning Rheld=False quiet=False canDefend=True facing=True  pull=0.00 resist=0.00 doorGrace=0.55 doorLeft=0.00
+    4.16  phase=NightGameplay door=Approaching corpse=Beckoning Rheld=False quiet=False canDefend=True facing=True  pull=0.00 resist=0.00 doorGrace=0.55 doorLeft=0.00
+  [4.16] door scheduled: Approaching (director allows overlapping warnings=True, concurrent defense=True, grace=0.75)
+    4.36  phase=NightGameplay door=GentleKnocking corpse=Beckoning Rheld=False quiet=False canDefend=True facing=True  pull=0.00 resist=0.00 doorGrace=0.55 doorLeft=0.00
+    4.46  phase=NightGameplay door=AggressiveKnocking corpse=Beckoning Rheld=False quiet=False canDefend=True facing=True  pull=0.00 resist=0.00 doorGrace=0.55 doorLeft=0.00
+    4.66  phase=NightGameplay door=DoorOpening corpse=Beckoning Rheld=False quiet=False canDefend=True facing=True  pull=0.00 resist=0.00 doorGrace=0.55 doorLeft=0.00
+    4.87  phase=NightGameplay door=Listening corpse=Beckoning Rheld=False quiet=False canDefend=True facing=True  pull=0.00 resist=0.00 doorGrace=0.55 doorLeft=4.05
+  [4.87] press R (door listening)
+    4.88  phase=NightGameplay door=Listening corpse=Beckoning Rheld=True quiet=True canDefend=True facing=True  pull=0.00 resist=0.00 doorGrace=0.55 doorLeft=4.04
+    5.01  phase=NightGameplay door=Listening corpse=Reaching Rheld=True quiet=True canDefend=True facing=True  pull=0.00 resist=0.00 doorGrace=0.55 doorLeft=3.91
+    8.93  phase=NightGameplay door=Retreat corpse=Reaching Rheld=True quiet=True canDefend=True facing=True  pull=0.79 resist=0.00 doorGrace=0.55 doorLeft=0.00
+  [9.18] release R, press Q (0.25 s reaction), facing corpse=True pull=0.85
+    9.18  phase=NightGameplay door=Retreat corpse=Resisting Rheld=False quiet=False canDefend=False facing=True  pull=0.85 resist=0.00 doorGrace=0.55 doorLeft=0.00
+   10.94  phase=NightGameplay door=Retreat corpse=Retreat Rheld=False quiet=False canDefend=True facing=True  pull=0.00 resist=1.00 doorGrace=0.55 doorLeft=0.00
+   11.93  phase=NightGameplay door=Dormant corpse=Retreat Rheld=False quiet=False canDefend=True facing=True  pull=0.00 resist=1.00 doorGrace=0.55 doorLeft=0.00
+   12.14  phase=NightGameplay door=Dormant corpse=Dormant Rheld=False quiet=False canDefend=True facing=True  pull=0.00 resist=1.00 doorGrace=0.55 doorLeft=0.00
+  RESULT: SURVIVED both
+
+=== C1 corpse reaches first, door listens 0.5 s later | strategy: Q first, then R
+    0.01  phase=NightGameplay door=Dormant corpse=Beckoning Rheld=False quiet=False canDefend=True facing=True  pull=0.00 resist=0.00 doorGrace=0.55 doorLeft=0.00
+    4.71  phase=NightGameplay door=Approaching corpse=Beckoning Rheld=False quiet=False canDefend=True facing=True  pull=0.00 resist=0.00 doorGrace=0.55 doorLeft=0.00
+  [4.71] door scheduled: Approaching (director allows overlapping warnings=True, concurrent defense=True, grace=0.75)
+    4.91  phase=NightGameplay door=GentleKnocking corpse=Beckoning Rheld=False quiet=False canDefend=True facing=True  pull=0.00 resist=0.00 doorGrace=0.55 doorLeft=0.00
+    5.00  phase=NightGameplay door=GentleKnocking corpse=Reaching Rheld=False quiet=False canDefend=True facing=True  pull=0.00 resist=0.00 doorGrace=0.55 doorLeft=0.00
+    5.01  phase=NightGameplay door=AggressiveKnocking corpse=Reaching Rheld=False quiet=False canDefend=True facing=True  pull=0.00 resist=0.00 doorGrace=0.55 doorLeft=0.00
+    5.22  phase=NightGameplay door=DoorOpening corpse=Reaching Rheld=False quiet=False canDefend=True facing=True  pull=0.05 resist=0.00 doorGrace=0.55 doorLeft=0.00
+  [5.25] press Q (0.25 s reaction)
+    5.26  phase=NightGameplay door=DoorOpening corpse=Resisting Rheld=False quiet=False canDefend=False facing=True  pull=0.06 resist=0.00 doorGrace=0.55 doorLeft=0.00
+    5.42  phase=NightGameplay door=Listening corpse=Resisting Rheld=False quiet=False canDefend=False facing=True  pull=0.06 resist=0.09 doorGrace=1.30 doorLeft=4.80
+    6.72  phase=NightGameplay door=Attack corpse=Resisting Rheld=False quiet=False canDefend=False facing=True  pull=0.06 resist=0.84 doorGrace=1.30 doorLeft=0.00
+    7.01  phase=NightGameplay door=Attack corpse=Retreat Rheld=False quiet=False canDefend=True facing=True  pull=0.00 resist=1.00 doorGrace=1.30 doorLeft=0.00
+  [7.12] release Q, press R
+    7.12  phase=NightGameplay door=Attack corpse=Retreat Rheld=True quiet=True canDefend=True facing=True  pull=0.00 resist=1.00 doorGrace=1.30 doorLeft=0.00
+    7.43  phase=NightLost door=Dormant corpse=Dormant Rheld=False quiet=False canDefend=False facing=True  pull=0.00 resist=0.00 doorGrace=0.55 doorLeft=0.00
+  RESULT: LOST (door failures=1, corpse failures=0)
+
+=== C2 corpse reaches first, door listens 0.5 s later | strategy: R until door retreats, then Q
+    0.01  phase=NightGameplay door=Dormant corpse=Beckoning Rheld=False quiet=False canDefend=True facing=True  pull=0.00 resist=0.00 doorGrace=0.55 doorLeft=0.00
+    4.71  phase=NightGameplay door=Approaching corpse=Beckoning Rheld=False quiet=False canDefend=True facing=True  pull=0.00 resist=0.00 doorGrace=0.55 doorLeft=0.00
+  [4.71] door scheduled: Approaching (director allows overlapping warnings=True, concurrent defense=True, grace=0.75)
+    4.91  phase=NightGameplay door=GentleKnocking corpse=Beckoning Rheld=False quiet=False canDefend=True facing=True  pull=0.00 resist=0.00 doorGrace=0.55 doorLeft=0.00
+    5.00  phase=NightGameplay door=GentleKnocking corpse=Reaching Rheld=False quiet=False canDefend=True facing=True  pull=0.00 resist=0.00 doorGrace=0.55 doorLeft=0.00
+    5.01  phase=NightGameplay door=AggressiveKnocking corpse=Reaching Rheld=False quiet=False canDefend=True facing=True  pull=0.00 resist=0.00 doorGrace=0.55 doorLeft=0.00
+    5.21  phase=NightGameplay door=DoorOpening corpse=Reaching Rheld=False quiet=False canDefend=True facing=True  pull=0.05 resist=0.00 doorGrace=0.55 doorLeft=0.00
+    5.42  phase=NightGameplay door=Listening corpse=Reaching Rheld=False quiet=False canDefend=True facing=True  pull=0.10 resist=0.00 doorGrace=1.30 doorLeft=4.80
+  [5.42] press R (door listening)
+    5.42  phase=NightGameplay door=Listening corpse=Reaching Rheld=True quiet=True canDefend=True facing=True  pull=0.10 resist=0.00 doorGrace=1.30 doorLeft=4.80
+    9.01  phase=NightGameplay door=Attack corpse=Surrender Rheld=False quiet=False canDefend=False facing=True  pull=1.00 resist=0.00 doorGrace=1.30 doorLeft=0.00
+    9.71  phase=NightLost door=Dormant corpse=Dormant Rheld=False quiet=False canDefend=False facing=True  pull=0.00 resist=0.00 doorGrace=0.55 doorLeft=0.00
+  [9.96] release R, press Q (0.25 s reaction), facing corpse=True pull=0.00
+  RESULT: LOST (door failures=2, corpse failures=1)
+
+=== C3 corpse reaches first, door listens 0.5 s later | strategy: hold R and Q together
+    0.01  phase=NightGameplay door=Dormant corpse=Beckoning Rheld=False quiet=False canDefend=True facing=True  pull=0.00 resist=0.00 doorGrace=0.55 doorLeft=0.00
+    4.71  phase=NightGameplay door=Approaching corpse=Beckoning Rheld=False quiet=False canDefend=True facing=True  pull=0.00 resist=0.00 doorGrace=0.55 doorLeft=0.00
+  [4.71] door scheduled: Approaching (director allows overlapping warnings=True, concurrent defense=True, grace=0.75)
+    4.91  phase=NightGameplay door=GentleKnocking corpse=Beckoning Rheld=False quiet=False canDefend=True facing=True  pull=0.00 resist=0.00 doorGrace=0.55 doorLeft=0.00
+    5.00  phase=NightGameplay door=GentleKnocking corpse=Reaching Rheld=False quiet=False canDefend=True facing=True  pull=0.00 resist=0.00 doorGrace=0.55 doorLeft=0.00
+    5.01  phase=NightGameplay door=AggressiveKnocking corpse=Reaching Rheld=False quiet=False canDefend=True facing=True  pull=0.00 resist=0.00 doorGrace=0.55 doorLeft=0.00
+    5.21  phase=NightGameplay door=DoorOpening corpse=Reaching Rheld=False quiet=False canDefend=True facing=True  pull=0.05 resist=0.00 doorGrace=0.55 doorLeft=0.00
+    5.41  phase=NightGameplay door=Listening corpse=Reaching Rheld=False quiet=False canDefend=True facing=True  pull=0.10 resist=0.00 doorGrace=1.30 doorLeft=4.80
+  [5.41] press R (door listening)
+    5.41  phase=NightGameplay door=Listening corpse=Reaching Rheld=True quiet=True canDefend=True facing=True  pull=0.10 resist=0.00 doorGrace=1.30 doorLeft=4.80
+  [5.67] press Q while still holding R, facing corpse=True
+    5.67  phase=NightGameplay door=Listening corpse=Resisting Rheld=False quiet=False canDefend=False facing=True  pull=0.17 resist=0.00 doorGrace=1.30 doorLeft=4.54
+    6.71  phase=NightGameplay door=Attack corpse=Resisting Rheld=False quiet=False canDefend=False facing=True  pull=0.17 resist=0.59 doorGrace=1.30 doorLeft=0.00
+    7.42  phase=NightLost door=Dormant corpse=Dormant Rheld=False quiet=False canDefend=False facing=True  pull=0.00 resist=0.00 doorGrace=0.55 doorLeft=0.00
+  RESULT: LOST (door failures=3, corpse failures=1)

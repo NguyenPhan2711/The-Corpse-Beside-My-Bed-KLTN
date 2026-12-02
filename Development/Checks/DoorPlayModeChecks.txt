@@ -1,10 +1,33 @@
-status=done seconds=14
-finished=True passed=False
-error: System.Exception: Timed out at Dormant
-  at DoorPlayModeChecks+<Wait>d__10.MoveNext () [0x00099] in G:\Unity Project\The Corpse Beside My Bed\Assets\BedroomPrototype\Gameplay\Door\Scripts\DoorPlayModeChecks.cs:15 
-  at DoorPlayModeChecks+<Start>d__11.MoveNext () [0x001db] in G:\Unity Project\The Corpse Beside My Bed\Assets\BedroomPrototype\Gameplay\Door\Scripts\DoorPlayModeChecks.cs:16 
-checks (3):
+status=done seconds=15
+phase at end: state=NightWon day=1 | intro auto-skip after suite=False
+finished=True passed=True
+checks (29):
   PASS: door cannot start in morning
   PASS: R inactive in morning
   PASS: existing morning laptop and Truth interactions unlock bed
-diagnostics (0):
+  PASS: player stationary in bed
+  PASS: door debug starts hidden
+  PASS: F4 displays state, listening timer and breath meter
+  PASS: closing F4 releases its own camera lock
+  PASS: force starts at night
+  PASS: footsteps precede knocks
+  PASS: door closed for gentle knocks
+  PASS: separate progressive knock channels
+  PASS: handle physically turns
+  PASS: door physically swings around hinge
+  PASS: humanoid appears in doorway
+  PASS: listening allows camera movement
+  PASS: R consumes capacity and suppresses breath
+  PASS: listening head faces protagonist after Animator update
+  PASS: survives full three-second listening check
+  PASS: retreat hides model and closes door
+  PASS: cooldown schedules new encounter
+  PASS: release during listening uses existing loss
+  PASS: loss cleans enemy and breath input
+  PASS: retry supports encounter reset
+  PASS: early hold consumes finite capacity before listening
+  PASS: exhaustion triggers involuntary gasp and attack
+  PASS: starts after second retry
+  PASS: director blocks simultaneous under-bed encounter
+  PASS: victory cancels encounter and closes door
+  PASS: one gameplay camera and listener
