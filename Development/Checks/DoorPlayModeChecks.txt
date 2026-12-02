@@ -1,0 +1,10 @@
+status=done seconds=14
+finished=True passed=False
+error: System.Exception: Timed out at Dormant
+  at DoorPlayModeChecks+<Wait>d__10.MoveNext () [0x00099] in G:\Unity Project\The Corpse Beside My Bed\Assets\BedroomPrototype\Gameplay\Door\Scripts\DoorPlayModeChecks.cs:15 
+  at DoorPlayModeChecks+<Start>d__11.MoveNext () [0x001db] in G:\Unity Project\The Corpse Beside My Bed\Assets\BedroomPrototype\Gameplay\Door\Scripts\DoorPlayModeChecks.cs:16 
+checks (3):
+  PASS: door cannot start in morning
+  PASS: R inactive in morning
+  PASS: existing morning laptop and Truth interactions unlock bed
+diagnostics (0):

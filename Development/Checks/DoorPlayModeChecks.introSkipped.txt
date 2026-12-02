@@ -1,0 +1,72 @@
+status=done seconds=22 (runner set NightIntroductionController.debugAutoSkipAllIntroductions=true; suite unchanged)
+phase at end: state=NightGameplay day=1 dialogue=none
+finished=True passed=False
+error: System.Exception: Timed out at Dormant
+  at DoorPlayModeChecks+<Wait>d__10.MoveNext () [0x00099] in G:\Unity Project\The Corpse Beside My Bed\Assets\BedroomPrototype\Gameplay\Door\Scripts\DoorPlayModeChecks.cs:15 
+  at DoorPlayModeChecks+<Start>d__11.MoveNext () [0x001db] in G:\Unity Project\The Corpse Beside My Bed\Assets\BedroomPrototype\Gameplay\Door\Scripts\DoorPlayModeChecks.cs:16 
+checks (19):
+  PASS: door cannot start in morning
+  PASS: R inactive in morning
+  PASS: existing morning laptop and Truth interactions unlock bed
+  PASS: player stationary in bed
+  PASS: door debug starts hidden
+  PASS: F4 displays state, listening timer and breath meter
+  PASS: closing F4 releases its own camera lock
+  PASS: force starts at night
+  PASS: footsteps precede knocks
+  PASS: door closed for gentle knocks
+  PASS: separate progressive knock channels
+  PASS: handle physically turns
+  PASS: door physically swings around hinge
+  PASS: humanoid appears in doorway
+  PASS: listening allows camera movement
+  PASS: R consumes capacity and suppresses breath
+  PASS: listening head faces protagonist after Animator update
+  PASS: survives full three-second listening check
+  PASS: retreat hides model and closes door
+diagnostics (45):
+  frame=946 listen=3.48 holding=True quiet=True cap=0.30 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True
+  frame=947 listen=3.48 holding=True quiet=True cap=0.30 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True
+  frame=948 listen=3.49 holding=True quiet=True cap=0.30 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True
+  frame=949 listen=3.49 holding=True quiet=True cap=0.30 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True
+  frame=950 listen=3.50 holding=True quiet=True cap=0.30 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True
+  frame=951 listen=3.51 holding=True quiet=True cap=0.30 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True
+  frame=952 listen=3.51 holding=True quiet=True cap=0.30 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True
+  frame=953 listen=3.52 holding=True quiet=True cap=0.29 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True
+  frame=954 listen=3.53 holding=True quiet=True cap=0.29 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True
+  frame=955 listen=3.53 holding=True quiet=True cap=0.29 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True
+  frame=956 listen=3.54 holding=True quiet=True cap=0.29 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True
+  frame=957 listen=3.54 holding=True quiet=True cap=0.29 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True
+  frame=958 listen=3.55 holding=True quiet=True cap=0.29 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True
+  frame=959 listen=3.55 holding=True quiet=True cap=0.29 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True
+  frame=960 listen=3.56 holding=True quiet=True cap=0.29 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True
+  frame=961 listen=3.57 holding=True quiet=True cap=0.29 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True
+  frame=962 listen=3.57 holding=True quiet=True cap=0.28 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True
+  frame=963 listen=3.58 holding=True quiet=True cap=0.28 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True
+  frame=964 listen=3.58 holding=True quiet=True cap=0.28 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True
+  frame=965 listen=3.59 holding=True quiet=True cap=0.28 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True
+  frame=966 listen=3.60 holding=True quiet=True cap=0.28 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True
+  frame=967 listen=3.60 holding=True quiet=True cap=0.28 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True
+  frame=968 listen=3.61 holding=True quiet=True cap=0.28 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True
+  frame=969 listen=3.62 holding=True quiet=True cap=0.28 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True
+  frame=970 listen=3.62 holding=True quiet=True cap=0.27 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True
+  frame=971 listen=3.63 holding=True quiet=True cap=0.27 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True
+  frame=972 listen=3.64 holding=True quiet=True cap=0.27 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True
+  frame=973 listen=3.64 holding=True quiet=True cap=0.27 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True
+  frame=974 listen=3.65 holding=True quiet=True cap=0.27 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True
+  frame=975 listen=3.65 holding=True quiet=True cap=0.27 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True
+  frame=976 listen=3.66 holding=True quiet=True cap=0.27 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True
+  frame=977 listen=3.66 holding=True quiet=True cap=0.27 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True
+  frame=978 listen=3.67 holding=True quiet=True cap=0.26 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True
+  frame=979 listen=3.68 holding=True quiet=True cap=0.26 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True
+  frame=980 listen=3.68 holding=True quiet=True cap=0.26 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True
+  frame=981 listen=3.69 holding=True quiet=True cap=0.26 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True
+  frame=982 listen=3.69 holding=True quiet=True cap=0.26 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True
+  frame=983 listen=3.70 holding=True quiet=True cap=0.26 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True
+  frame=984 listen=3.71 holding=True quiet=True cap=0.26 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True
+  frame=985 listen=3.71 holding=True quiet=True cap=0.26 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True
+  frame=986 listen=3.72 holding=True quiet=True cap=0.26 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True
+  frame=987 listen=3.72 holding=True quiet=True cap=0.25 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True
+  frame=988 listen=3.73 holding=True quiet=True cap=0.25 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True
+  frame=989 listen=3.74 holding=True quiet=True cap=0.25 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True
+  frame=990 listen=3.74 holding=True quiet=True cap=0.25 require=False allowed=True modal=False guard=False keyboard=38 physicalR=True actionR=True

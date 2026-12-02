@@ -335,6 +335,130 @@ MonoBehaviour:
     m_Key: objective.checkMessages
     m_Metadata:
       m_Items: []
+  - m_Id: 12554458619129856
+    m_Key: endcard.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267200
+    m_Key: endcard.line
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267201
+    m_Key: endcard.support
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267202
+    m_Key: endcard.credit1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267203
+    m_Key: endcard.credit2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267204
+    m_Key: endcard.credit3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267205
+    m_Key: endcard.thanks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267206
+    m_Key: endcard.continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267207
+    m_Key: speaker.Mom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267208
+    m_Key: prompt.answerPhone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267209
+    m_Key: objective.answerPhone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267210
+    m_Key: phone.calling
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267211
+    m_Key: pause.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267212
+    m_Key: pause.resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267213
+    m_Key: pause.settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267214
+    m_Key: pause.mainMenu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267215
+    m_Key: pause.quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267216
+    m_Key: pause.confirmNight
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267217
+    m_Key: pause.confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267218
+    m_Key: pause.yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267219
+    m_Key: pause.no
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267220
+    m_Key: pause.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267221
+    m_Key: gameover.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267222
+    m_Key: gameover.door
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267223
+    m_Key: gameover.window
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267224
+    m_Key: gameover.underbed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267225
+    m_Key: gameover.corpse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267226
+    m_Key: gameover.generic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267227
+    m_Key: result.mainMenu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458673655808
+    m_Key: result.wonSub
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458673655809
+    m_Key: prompt.truthLater
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

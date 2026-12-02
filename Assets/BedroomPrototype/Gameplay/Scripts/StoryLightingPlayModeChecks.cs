@@ -62,6 +62,12 @@ public sealed class StoryLightingPlayModeChecks : MonoBehaviour
     {
         phase.ui.ActiveButtonRoot.GetComponentsInChildren<UnityEngine.UI.Button>().First(b => b.gameObject.activeSelf && b != phase.ui.buttonTemplate).onClick.Invoke();
     }
+    // Waits until the Truth's reply buttons are on screen, then picks the first one.
+    IEnumerator ReplyToTruth()
+    {
+        yield return Wait(() => phase.ui.DialogueActive && phase.ui.ActiveButtonRoot.GetComponentsInChildren<UnityEngine.UI.Button>().Any(b => b.gameObject.activeSelf && b != phase.ui.buttonTemplate));
+        Reply(); yield return null;
+    }
     IEnumerator Picture(string name)
     {
         yield return new WaitForEndOfFrame();
@@ -89,14 +95,20 @@ public sealed class StoryLightingPlayModeChecks : MonoBehaviour
         lighting.ReevaluateMilestones(); lighting.ReevaluateMilestones();
         Check(lighting.MilestoneCount == 1 && phase.tasks.Choices.Count == choices, "duplicate progress notifications count each milestone once");
         phase.ui.CloseModal(); yield return Wait(() => !lighting.IsBlending); yield return Picture("StoryAfternoon");
-        phase.ui.OpenTruth(); Reply(); yield return null; Reply(); yield return null;
+        // The Truth only talks once every chat is finished (final dialogue flow): finish the chats, then reply.
+        phase.ui.OpenLaptop(); phase.tasks.DebugFinishAllChats(); yield return null; phase.ui.CloseModal(); yield return null;
+        Check(phase.tasks.IsComplete(phase.tasks.Definition.laptopObjectiveId) && lighting.CurrentStage == StoryTimeOfDay.Afternoon && !phase.tasks.BedUnlocked, "all chats finished keeps afternoon while the conversation is still required");
+        int talks = phase.tasks.Definition.conversation.Length;
+        Check(talks == 7, "Morning 1 has seven Truth talks");
+        phase.ui.OpenTruth(); yield return ReplyToTruth();
         Check(lighting.CurrentStage == StoryTimeOfDay.Evening && !phase.tasks.BedUnlocked, "conversation replies reach evening before all objectives complete");
         Check(phase.ceilingSwitch.IsOn, "ceiling becomes the evening interior light");
-        Reply(); yield return null; phase.ui.CloseModal();
-        Check(!phase.tasks.BedUnlocked && lighting.CurrentStage == StoryTimeOfDay.Evening, "remaining laptop chats still required in mixed completion order");
+        yield return ReplyToTruth();
+        Check(!phase.tasks.BedUnlocked && lighting.CurrentStage == StoryTimeOfDay.Evening, "remaining Truth talks still required before late evening");
         yield return Wait(() => !lighting.IsBlending); yield return Picture("StoryEvening");
         phase.ceilingSwitch.SetLight(false);
-        phase.ui.OpenLaptop(); phase.tasks.DebugFinishAllChats();yield return null; phase.ui.CloseModal();
+        for (int i = 2; i < talks; i++) yield return ReplyToTruth();
+        yield return Wait(() => !phase.ui.DialogueActive);
         Check(phase.tasks.BedUnlocked && lighting.CurrentStage == StoryTimeOfDay.LateEvening, "all required objectives reach late evening regardless of event order");
         Check(phase.ceilingSwitch.IsOn, "late evening forces lamp on even if switched off earlier");
         int day1Choices = phase.tasks.Choices.Count;
@@ -128,10 +140,16 @@ public sealed class StoryLightingPlayModeChecks : MonoBehaviour
         Check(phase.tasks.Choices.Count == day1Choices && !phase.tasks.BedUnlocked, "previous choices survive but new-day objectives reset");
         phase.SitAtDesk(); yield return Wait(() => phase.State == BedroomPhase.MorningDesk && !phase.IsTransitioning);
         lighting.enabled = false; lighting.enabled = true; lighting.enabled = false; lighting.enabled = true;
-        phase.ui.OpenTruth(); for (int i = 0; i < 3; i++) { Reply(); yield return null; } phase.ui.CloseModal();
-        Check(lighting.CurrentStage == StoryTimeOfDay.Evening && lighting.MilestoneCount == 3, "conversation-first order and re-subscription remain idempotent");
-        phase.ui.OpenLaptop(); phase.tasks.DebugFinishAllChats();yield return null; phase.ui.CloseModal();
-        Check(lighting.CurrentStage == StoryTimeOfDay.LateEvening && lighting.MilestoneCount == 5 && phase.ceilingSwitch.IsOn, "opposite valid order reaches the same late-evening gate");
+        // Trying the conversation first now only gives the "messages first" thought and earns nothing.
+        phase.ui.OpenTruth(); yield return null;
+        Check(phase.tasks.Current.conversationStep == 0 && lighting.MilestoneCount == 0 && lighting.CurrentStage == StoryTimeOfDay.Morning, "conversation-first attempt earns no progress before the chats");
+        phase.ui.CancelDialogue(); yield return null;
+        phase.ui.OpenLaptop(); phase.tasks.DebugFinishAllChats(); yield return null; phase.ui.CloseModal(); yield return null;
+        Check(lighting.CurrentStage == StoryTimeOfDay.Afternoon && lighting.MilestoneCount == 2, "re-subscribed controller counts the chat milestones once");
+        Check(phase.tasks.Definition.conversation.Length == 6, "Morning 2 has six Truth talks");
+        phase.ui.OpenTruth(); for (int i = 0; i < phase.tasks.Definition.conversation.Length; i++) yield return ReplyToTruth();
+        yield return Wait(() => !phase.ui.DialogueActive);
+        Check(lighting.CurrentStage == StoryTimeOfDay.LateEvening && lighting.MilestoneCount == 5 && phase.ceilingSwitch.IsOn, "laptop-then-conversation order reaches the same late-evening gate");
     }
 }
 #endif

@@ -69,7 +69,9 @@ public sealed class MorningTaskManager : MonoBehaviour
         var thread = Definition.Chat(contactId); if (thread == null || IsChatFinished(contactId)) return null;
         int step = Chat(contactId).picks.Count; return step < thread.steps.Length ? thread.steps[step] : null;
     }
-    public int UnreadCount(string contactId) { var t = Definition.Chat(contactId); return t == null || Chat(contactId).opened ? 0 : t.UnreadCount; }
+    public int UnreadCount(string contactId) { var t = Definition.Chat(contactId); return t == null || Chat(contactId).opened ? 0 : t.history.Count(l => l.kind == MorningContent.ChatLineKind.Incoming && l.unread && IsLineVisible(l)); }
+    // Conditional history lines (e.g. "what you answered yesterday") show only when their story value matches.
+    public bool IsLineVisible(MorningContent.ChatLine line) => line != null && (!line.HasCondition || GetStoryValue(line.storyValueId) == line.storyValue);
     public void MarkChatOpened(string contactId) { var c = Chat(contactId); if (c.opened) return; c.opened = true; Changed?.Invoke(); }
     public bool ChooseChatReply(string contactId, int choice)
     {
@@ -101,7 +103,7 @@ public sealed class MorningTaskManager : MonoBehaviour
     public List<MorningContent.ChatLine> Transcript(string contactId)
     {
         var thread = Definition.Chat(contactId); var lines = new List<MorningContent.ChatLine>(); if (thread == null) return lines;
-        lines.AddRange(thread.history); var picks = Chat(contactId).picks;
+        lines.AddRange(thread.history.Where(IsLineVisible)); var picks = Chat(contactId).picks;
         for (int i = 0; i < picks.Count && i < thread.steps.Length; i++)
         {
             var choice = thread.steps[i].choices[picks[i]];

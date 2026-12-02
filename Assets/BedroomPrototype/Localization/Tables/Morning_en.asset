@@ -19,231 +19,138 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 2053759250432
-    m_Localized: Read and reply to both laptop messages
+    m_Localized: Reply to your messages
     m_Metadata:
       m_Items: []
   - m_Id: 2053834747904
     m_Localized: Finish the conversation with The Truth
     m_Metadata:
       m_Items: []
-  - m_Id: 2053838942208
-    m_Localized: Class group - Morning 1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053838942209
-    m_Localized: The seminar starts at ten. Are you coming today?
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053838942210
-    m_Localized: I'll try to be there.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053838942211
-    m_Localized: Please send me the notes.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053838942212
-    m_Localized: A friend - Morning 1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053838942213
-    m_Localized: You have been quiet. Can you let me know you're awake?
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053838942214
-    m_Localized: I'm awake. Thank you.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053838942215
-    m_Localized: I need a little more time.
-    m_Metadata:
-      m_Items: []
   - m_Id: 2053838942216
-    m_Localized: You answered them. Did it make the room any less quiet?
+    m_Localized: Hello there.
     m_Metadata:
       m_Items: []
   - m_Id: 2053838942217
-    m_Localized: It was a start.
+    m_Localized: ...I haven't slept in days. I'm seeing things.
     m_Metadata:
       m_Items: []
   - m_Id: 2053838942218
-    m_Localized: I don't know yet.
+    m_Localized: Who are you?
     m_Metadata:
       m_Items: []
   - m_Id: 2053838942219
-    m_Localized: You could leave the chair. I would still be here when you came back.
+    m_Localized: I read your mother's messages with you. You hate them, huh?
     m_Metadata:
       m_Items: []
   - m_Id: 2053838942220
-    m_Localized: Then I'll stand up.
+    m_Localized: I don't.
     m_Metadata:
       m_Items: []
   - m_Id: 2053838942221
-    m_Localized: You sound very sure of that.
+    m_Localized: Don't say that.
     m_Metadata:
       m_Items: []
   - m_Id: 2053838942222
-    m_Localized: The bed is waiting. This morning is yours to finish.
+    m_Localized: Seems like it to me. "Ok." That's all she gets?
     m_Metadata:
       m_Items: []
   - m_Id: 2053838942223
-    m_Localized: I've done what I needed to.
+    m_Localized: I just... don't know how to talk to them.
     m_Metadata:
       m_Items: []
   - m_Id: 2053838942224
-    m_Localized: I'll decide when I'm ready.
+    m_Localized: What else am I supposed to say?
     m_Metadata:
       m_Items: []
   - m_Id: 2053838942225
-    m_Localized: Read and reply to both laptop messages
+    m_Localized: Reply to your messages
     m_Metadata:
       m_Items: []
   - m_Id: 2053838942226
     m_Localized: Finish the conversation with The Truth
     m_Metadata:
       m_Items: []
-  - m_Id: 2053838942227
-    m_Localized: Class group - Morning 2
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053838942228
-    m_Localized: We saved you a seat yesterday. Do you want the notes?
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053838942229
-    m_Localized: I'll try to be there.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053838942230
-    m_Localized: Please send me the notes.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053838942231
-    m_Localized: A friend - Morning 2
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053838942232
-    m_Localized: I can stop by after class, if you want company.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053838942233
-    m_Localized: I'm awake. Thank you.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053838942234
-    m_Localized: I need a little more time.
-    m_Metadata:
-      m_Items: []
   - m_Id: 2053838942235
-    m_Localized: You answered them. Did it make the room any less quiet?
+    m_Localized: You survived. Don't look so disappointed.
     m_Metadata:
       m_Items: []
   - m_Id: 2053838942236
-    m_Localized: It was a start.
+    m_Localized: I'm not.
     m_Metadata:
       m_Items: []
   - m_Id: 2053838942237
-    m_Localized: I don't know yet.
+    m_Localized: What was that last night?
     m_Metadata:
       m_Items: []
   - m_Id: 2053838942238
-    m_Localized: You could leave the chair. I would still be here when you came back.
+    m_Localized: Everything that came for you last night, you already knew. You've
+      been holding your breath around people for months.
     m_Metadata:
       m_Items: []
   - m_Id: 2053838942239
-    m_Localized: Then I'll stand up.
+    m_Localized: That's not the same.
     m_Metadata:
       m_Items: []
   - m_Id: 2053838942240
-    m_Localized: You sound very sure of that.
+    m_Localized: ...I know.
     m_Metadata:
       m_Items: []
   - m_Id: 2053838942241
-    m_Localized: The bed is waiting. This morning is yours to finish.
+    m_Localized: "Your mother asked about T\u1EBFt. Khoa asked about the reunion.
+      Vy is coming at six."
     m_Metadata:
       m_Items: []
   - m_Id: 2053838942242
-    m_Localized: I've done what I needed to.
+    m_Localized: I didn't ask them to.
     m_Metadata:
       m_Items: []
   - m_Id: 2053838942243
-    m_Localized: I'll decide when I'm ready.
+    m_Localized: Why do they keep trying?
     m_Metadata:
       m_Items: []
   - m_Id: 2053838942244
-    m_Localized: Read and reply to both laptop messages
+    m_Localized: Reply to your messages
     m_Metadata:
       m_Items: []
   - m_Id: 2053838942245
     m_Localized: Finish the conversation with The Truth
     m_Metadata:
       m_Items: []
-  - m_Id: 2053838942246
-    m_Localized: Class group - Morning 3
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053838942247
-    m_Localized: Your presentation slot is still open. Should we keep it?
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053843136512
-    m_Localized: I'll try to be there.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053843136513
-    m_Localized: Please send me the notes.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053843136514
-    m_Localized: A friend - Morning 3
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053843136515
-    m_Localized: We can talk whenever you're ready. No explanation needed.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053843136516
-    m_Localized: I'm awake. Thank you.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053843136517
-    m_Localized: I need a little more time.
-    m_Metadata:
-      m_Items: []
   - m_Id: 2053843136518
-    m_Localized: You answered them. Did it make the room any less quiet?
+    m_Localized: Last night.
     m_Metadata:
       m_Items: []
   - m_Id: 2053843136519
-    m_Localized: It was a start.
+    m_Localized: Don't.
     m_Metadata:
       m_Items: []
   - m_Id: 2053843136520
-    m_Localized: I don't know yet.
+    m_Localized: ...
     m_Metadata:
       m_Items: []
   - m_Id: 2053843136521
-    m_Localized: You could leave the chair. I would still be here when you came back.
+    m_Localized: He's heavier now, isn't he? He takes up more of the bed every night.
     m_Metadata:
       m_Items: []
   - m_Id: 2053843136522
-    m_Localized: Then I'll stand up.
+    m_Localized: He's always been there.
     m_Metadata:
       m_Items: []
   - m_Id: 2053843136523
-    m_Localized: You sound very sure of that.
+    m_Localized: I don't want to talk about him.
     m_Metadata:
       m_Items: []
   - m_Id: 2053843136524
-    m_Localized: The bed is waiting. This morning is yours to finish.
+    m_Localized: Your mother dreamt about you. She heard you laugh in her sleep.
+      When did you last laugh awake?
     m_Metadata:
       m_Items: []
   - m_Id: 2053843136525
-    m_Localized: I've done what I needed to.
+    m_Localized: I don't remember.
     m_Metadata:
       m_Items: []
   - m_Id: 2053843136526
-    m_Localized: I'll decide when I'm ready.
+    m_Localized: Leave her out of this.
     m_Metadata:
       m_Items: []
   - m_Id: 8352346385362944
@@ -354,64 +261,44 @@ MonoBehaviour:
     m_Localized: lol
     m_Metadata:
       m_Items: []
-  - m_Id: 8352346477637632
-    m_Localized: '[DRAFT] Mom, day 2 message'
-    m_Metadata:
-      m_Items: []
   - m_Id: 8352346477637633
-    m_Localized: '[DRAFT] reply A'
+    m_Localized: I'll try to come home.
     m_Metadata:
       m_Items: []
   - m_Id: 8352346477637634
-    m_Localized: '[DRAFT] reply B'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8352346477637635
-    m_Localized: '[DRAFT] Khoa, day 2 message'
+    m_Localized: I don't think I can this year.
     m_Metadata:
       m_Items: []
   - m_Id: 8352346477637636
-    m_Localized: '[DRAFT] reply A'
+    m_Localized: I'll think about it.
     m_Metadata:
       m_Items: []
   - m_Id: 8352346477637637
-    m_Localized: '[DRAFT] reply B'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8352346477637638
-    m_Localized: '[DRAFT] Vy, day 2 message'
+    m_Localized: Probably not.
     m_Metadata:
       m_Items: []
   - m_Id: 8352346477637639
-    m_Localized: '[DRAFT] reply A'
+    m_Localized: maybe another day.
     m_Metadata:
       m_Items: []
   - m_Id: 8352346477637640
-    m_Localized: '[DRAFT] reply B'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8352346477637641
-    m_Localized: '[DRAFT] Mom, day 3 message'
+    m_Localized: I'm okay. really.
     m_Metadata:
       m_Items: []
   - m_Id: 8352346477637642
-    m_Localized: '[DRAFT] reply A'
+    m_Localized: I'll call you tonight, Mom.
     m_Metadata:
       m_Items: []
   - m_Id: 8352346477637643
-    m_Localized: '[DRAFT] reply B'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8352346477637644
-    m_Localized: '[DRAFT] Khoa, day 3 message'
+    m_Localized: I'm sorry, Mom.
     m_Metadata:
       m_Items: []
   - m_Id: 8352346477637645
-    m_Localized: '[DRAFT] reply A'
+    m_Localized: Thanks, man. I won't.
     m_Metadata:
       m_Items: []
   - m_Id: 8352346477637646
-    m_Localized: '[DRAFT] reply B'
+    m_Localized: I'm fine.
     m_Metadata:
       m_Items: []
   - m_Id: 8352346477637647
@@ -456,6 +343,410 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 8352346481831945
     m_Localized: please stop coming.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554337949003776
+    m_Localized: weird way to say it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338037084160
+    m_Localized: but ok. glad you're still here
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338037084161
+    m_Localized: all good
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338037084162
+    m_Localized: you used to call me every night to complain about chemistry lol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338037084163
+    m_Localized: anyway. take care man
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338037084164
+    m_Localized: ok. tired is allowed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338037084165
+    m_Localized: drink some water. that's an order
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338037084166
+    m_Localized: lol is not an answer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338037084167
+    m_Localized: but i'll take it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278464
+    m_Localized: Go on. Say the rest. You've been rehearsing it for months.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278465
+    m_Localized: I feel like a burden. I'm not the son they wanted.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278466
+    m_Localized: ...I'm not a good son.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278467
+    m_Localized: And?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278468
+    m_Localized: I don't deserve their love.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278469
+    m_Localized: I don't deserve any of it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278470
+    m_Localized: There it is. You say it so easily. Like it's a fact, not a feeling.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278471
+    m_Localized: Isn't it?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278472
+    m_Localized: ...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278473
+    m_Localized: Go to bed. He's waiting for you. He always is.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278474
+    m_Localized: I know.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278475
+    m_Localized: Leave me alone.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278476
+    m_Localized: Ok.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278478
+    m_Localized: Your father asked about you at dinner.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278479
+    m_Localized: "He wants to know if you're coming home for T\u1EBFt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278480
+    m_Localized: I told him you're busy with school.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278481
+    m_Localized: Really?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278482
+    m_Localized: "I'll make th\u1ECBt kho tr\u1EE9ng. Your favorite."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278483
+    m_Localized: Don't tell your father yet. I want to see his face.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278484
+    m_Localized: Oh.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278485
+    m_Localized: Okay. School comes first.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278486
+    m_Localized: "We'll still save you some b\xE1nh ch\u01B0ng."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278487
+    m_Localized: Still here.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278488
+    m_Localized: Busy lately, sorry.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278489
+    m_Localized: class reunion is in january
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278490
+    m_Localized: everyone keeps asking about you
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278491
+    m_Localized: i told them you're alive. that's all i know lol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278492
+    m_Localized: that's more than you said last year
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278493
+    m_Localized: i'll save you a seat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278494
+    m_Localized: yeah. figured
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278495
+    m_Localized: it's not the same without you though
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278496
+    m_Localized: yeah. just tired.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278497
+    m_Localized: lol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278498
+    m_Localized: i'll bring snacks. or not. no pressure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278499
+    m_Localized: i'll pass by around 6 anyway
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278500
+    m_Localized: you don't have to open the door. i just want to know you're there
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278501
+    m_Localized: u said that yesterday too
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278502
+    m_Localized: i'll pass by around 6. you don't have to open the door
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278503
+    m_Localized: Look at all these doors people keep holding open for you. And you,
+      standing very still, hoping their arms get tired.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278504
+    m_Localized: Maybe they should.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278505
+    m_Localized: I'm scared of what they'll see.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278506
+    m_Localized: If she knocks tonight, you'll hold your breath. Just like you practiced.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278507
+    m_Localized: Stop.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278508
+    m_Localized: ...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278509
+    m_Localized: Things get louder once you start listening. Tonight will be worse.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278510
+    m_Localized: I'll get through it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278511
+    m_Localized: I'm tired.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278512
+    m_Localized: I'll try to come home.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278513
+    m_Localized: Your father smiled all evening after I told him.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278514
+    m_Localized: I don't think I can this year.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278515
+    m_Localized: I dreamt about you last night.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278516
+    m_Localized: You were small. You were laughing at something on TV.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278517
+    m_Localized: I woke up and couldn't remember the last time I heard you laugh.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278518
+    m_Localized: Call me when you wake up. Please.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278519
+    m_Localized: Okay.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278520
+    m_Localized: I'll wait.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278521
+    m_Localized: I love you, sweetheart.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278522
+    m_Localized: Sorry for what?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278523
+    m_Localized: You don't have to be sorry.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278524
+    m_Localized: Just come home sometime.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278525
+    m_Localized: I'll think about it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278526
+    m_Localized: Probably not.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278527
+    m_Localized: KHOA SENT A PHOTO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278528
+    m_Localized: remember this? you drew our homeroom teacher as a frog on the board
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278529
+    m_Localized: we cleaned the classroom for a week lol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278530
+    m_Localized: whatever's going on with you, you don't have to tell me
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278531
+    m_Localized: just don't disappear completely ok
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278532
+    m_Localized: ok. holding you to that
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278533
+    m_Localized: reunion's on the 18th btw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278534
+    m_Localized: ok
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278535
+    m_Localized: you always say that
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278536
+    m_Localized: i'm still here though
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278537
+    m_Localized: lol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278538
+    m_Localized: '!!!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278539
+    m_Localized: it was just instant porridge with extra steps
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278540
+    m_Localized: leave the bowl outside, i'll get it friday
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278541
+    m_Localized: ok.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278542
+    m_Localized: i won't knock anymore.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338049667072
+    m_Localized: but if you ever want me to, just say so. i'll come.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338049667073
+    m_Localized: You keep telling yourself you're protecting them by disappearing.
+      That they'd be lighter without you. That's his voice, not yours.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338049667074
+    m_Localized: How do you know the difference?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338049667075
+    m_Localized: Maybe he's right.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338049667076
+    m_Localized: Tonight he'll ask you to lie down with him. He'll be gentle about
+      it. He always is.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338049667077
+    m_Localized: And if I say no?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338049667078
+    m_Localized: I'm so tired.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338049667079
+    m_Localized: Then look at him. Really look. That's all I can tell you. I'm only
+      the truth. I can't choose for you.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338049667080
+    m_Localized: Will you be there?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338049667081
+    m_Localized: ...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338049667082
+    m_Localized: I'm always here. That's the problem, and the point.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338049667083
+    m_Localized: ...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338049667084
+    m_Localized: Okay.
     m_Metadata:
       m_Items: []
   references:

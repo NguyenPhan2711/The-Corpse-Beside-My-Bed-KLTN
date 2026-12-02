@@ -1,0 +1,10 @@
+status=done seconds=24
+finished=True passed=False
+error: System.Exception: Timed out waiting for encounter: door=Dormant, under=Dormant, window=Dormant, phase=NightIntroduction
+  at MonsterAudioPlayModeChecks+<Wait>d__19.MoveNext () [0x00116] in G:\Unity Project\The Corpse Beside My Bed\Assets\BedroomPrototype\Gameplay\MonsterAudio\MonsterAudioPlayModeChecks.cs:18 
+  at MonsterAudioPlayModeChecks+<Start>d__26.MoveNext () [0x00480] in G:\Unity Project\The Corpse Beside My Bed\Assets\BedroomPrototype\Gameplay\MonsterAudio\MonsterAudioPlayModeChecks.cs:35 
+checks (4):
+  PASS: monster audio silent during morning
+  PASS: existing monster sources are spatial with no Doppler or autoplay
+  PASS: player breathing and gasp remain camera-relative 2D
+  PASS: normal morning and bed interactions start night

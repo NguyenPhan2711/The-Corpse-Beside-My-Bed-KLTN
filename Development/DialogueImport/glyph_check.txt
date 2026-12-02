@@ -1,0 +1,6 @@
+distinct VI characters: 169 (non-ASCII: 100)
+all VI text is NFC (precomposed): True
+BeVietnamPro-Bold SDF | mode Dynamic | fallbacks [] | missing in atlas now: 147 (with fallbacks 63) | missing even after dynamic add: 0
+BeVietnamPro-Light SDF | mode Dynamic | fallbacks [] | missing in atlas now: 169 (with fallbacks 72) | missing even after dynamic add: 0
+BeVietnamPro-Regular SDF | mode Dynamic | fallbacks [] | missing in atlas now: 44 (with fallbacks 29) | missing even after dynamic add: 0
+VT323-Regular SDF | mode Dynamic | fallbacks [BeVietnamPro-Regular SDF] | missing in atlas now: 113 (with fallbacks 0) | missing even after dynamic add: 0

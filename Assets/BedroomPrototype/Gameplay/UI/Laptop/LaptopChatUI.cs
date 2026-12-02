@@ -203,7 +203,7 @@ public sealed class LaptopChatUI : MonoBehaviour
     {
         string id = SelectedContact; if (!IsOpen || id == null || IsBusy(id)) return;
         var step = tasks.PendingStep(id); if (step == null || index < 0 || index >= step.choices.Length) return;
-        int before = tasks.Transcript(id).Count; int replies = step.choices[index].replies.Length;
+        int before = tasks.Transcript(id).Count; var replies = step.choices[index].replies;
         if (!tasks.ChooseChatReply(id, index)) return;
         Play(sendClick);
         var p = Get(id); p.visible = before + 1; p.sentIndex = before;
@@ -238,16 +238,29 @@ public sealed class LaptopChatUI : MonoBehaviour
 
     // ---------------- playback ----------------
     Playback Get(string id) { if (!playback.TryGetValue(id, out var p)) playback[id] = p = new Playback(); return p; }
-    IEnumerator ReplyRoutine(string id, Playback p, int replies)
+    IEnumerator ReplyRoutine(string id, Playback p, MorningContent.ChatLine[] replies)
     {
         yield return new WaitForSeconds(seenAfter); p.sentIndex = -1; Refresh();
-        if (replies > 0)
+        float typingLead = Mathf.Max(0, replyAfter - typingAfter); // how long "typing..." shows before a delayed line
+        for (int i = 0; i < replies.Length; i++)
         {
-            yield return new WaitForSeconds(Mathf.Max(0, typingAfter - seenAfter)); SetTyping(p, true);
-            yield return new WaitForSeconds(Mathf.Max(0, replyAfter - typingAfter)); p.visible++; Play(messageReceived); Refresh();
-            for (int i = 1; i < replies; i++) { yield return new WaitForSeconds(betweenReplies); p.visible++; Play(messageReceived); Refresh(); }
-            SetTyping(p, false);
+            float custom = replies[i] != null ? replies[i].typingDelay : 0;
+            if (i == 0)
+            {
+                // Default: seen -> typing -> reply. A custom delay stretches the silence before typing starts.
+                float total = custom > 0 ? custom : replyAfter;
+                yield return new WaitForSeconds(Mathf.Max(0, total - seenAfter - typingLead)); SetTyping(p, true);
+                yield return new WaitForSeconds(Mathf.Min(typingLead, total));
+            }
+            else if (custom > 0)
+            {
+                SetTyping(p, false); yield return new WaitForSeconds(Mathf.Max(0, custom - typingLead)); SetTyping(p, true);
+                yield return new WaitForSeconds(Mathf.Min(typingLead, custom));
+            }
+            else yield return new WaitForSeconds(betweenReplies);
+            p.visible++; Play(messageReceived); Refresh();
         }
+        if (replies.Length > 0) SetTyping(p, false);
         p.visible = -1; p.routine = null; armed = false; Refresh();
     }
     IEnumerator LeftOnReadRoutine(string id, Playback p)

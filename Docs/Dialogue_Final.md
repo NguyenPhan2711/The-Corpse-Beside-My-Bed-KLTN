@@ -80,7 +80,6 @@ History:
 | chat.date.yesterday | Date | | | YESTERDAY *(exists)* | HÔM QUA *(exists)* |
 | chat.d1.mom.h5 | In | 07:02 | | How are you doing? *(reuse)* | Dạo này con thế nào? *(reuse)* |
 | chat.d2.mom.hy0 | Out | 07:40 | D1_MOM = replied_ok | Ok. | Vâng. |
-| chat.d2.mom.hy1 | Out | 07:40 | D1_MOM = replied_busy | Busy. Talk later. | Con bận. Nói sau nhé. |
 | chat.date.today | Date | | | TODAY *(exists)* | HÔM NAY *(exists)* |
 | chat.d2.mom.h1 | In | 06:15 | | Your father asked about you at dinner. | Tối qua bố hỏi về con lúc ăn cơm. |
 | chat.d2.mom.h2 | In | 06:15 | | He wants to know if you're coming home for Tết. | Bố hỏi Tết này con có về không. |
@@ -346,6 +345,8 @@ Plays after Night 3 is survived. Stage directions in *italics*.
 
 | Key | EN | VI |
 |---|---|---|
+| day1.obj.laptop / day2.obj.laptop / day3.obj.laptop | Reply to your messages | Trả lời tin nhắn |
+| truth.finished | The Truth has nothing more to say. | The Truth không còn gì để nói nữa. |
 | speaker.Mom | MOM | MẸ |
 | speaker.Protagonist | ME | MÌNH |
 | prompt.answerPhone | [E] Answer the phone | [E] Nghe điện thoại |

@@ -234,6 +234,79 @@ MonoBehaviour:
     m_Localized: "M\xECnh n\xEAn xem tin nh\u1EAFn."
     m_Metadata:
       m_Items: []
+  - m_Id: 12554457658634240
+    m_Localized: "Y\xEAn t\u0129nh qu\xE1."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457696382976
+    m_Localized: "...N\xF3 \u0111i r\u1ED3i."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457700577280
+    m_Localized: "Kh\xF4ng. Kh\xF4ng ph\u1EA3i \u0111i. M\xE0 v\u1EE1 r\u1ED3i."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457700577281
+    m_Localized: "Nh\u1EEFng m\u1EA3nh th\u1EE7y tinh m\xE0u v\u01B0\u01A1ng kh\u1EAFp
+      t\u1EA5m ga."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457700577282
+    m_Localized: "Ch\u1EAFc m\xECnh s\u1EBD c\xF2n nh\u1EB7t th\u1EA5y ch\xFAng r\u1EA5t
+      l\xE2u n\u1EEFa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457700577283
+    m_Localized: "Nh\u01B0ng c\xE1i m\xF9i th\xEC h\u1EBFt r\u1ED3i."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457700577284
+    m_Localized: "Ch\xE0o bu\u1ED5i s\xE1ng."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457700577285
+    m_Localized: "C\u1EADu v\u1EABn c\xF2n \u1EDF \u0111\xE2y."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457700577286
+    m_Localized: "\u1EEA."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457700577287
+    m_Localized: "V\u1EABn c\xF2n \u1EDF \u0111\xE2y."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457700577288
+    m_Localized: "S\u1EBD c\xF3 nh\u1EEFng \u0111\xEAm h\u1EAFn quay l\u1EA1i. C\u1EADu
+      bi\u1EBFt m\xE0."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457700577289
+    m_Localized: "Nh\u01B0ng gi\u1EDD c\u1EADu bi\u1EBFt c\xE1ch nh\xECn th\u1EB3ng
+      v\xE0o h\u1EAFn r\u1ED3i."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457700577290
+    m_Localized: "Al\xF4? ...Con \u0111\u1EA5y \xE0?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457700577291
+    m_Localized: "Con nghe m\xE1y r\u1ED3i."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457704771584
+    m_Localized: "Con ch\xE0o m\u1EB9."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457704771585
+    m_Localized: "...Con v\u1EC1 nh\xE0 \xEDt h\xF4m \u0111\u01B0\u1EE3c kh\xF4ng
+      m\u1EB9?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457704771586
+    m_Localized: "\u0110\u01B0\u1EE3c ch\u1EE9. \u0110\u01B0\u1EE3c ch\u1EE9 con."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

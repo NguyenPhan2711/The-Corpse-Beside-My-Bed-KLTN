@@ -1,0 +1,12 @@
+status=done seconds=14
+finished=True passed=False
+error: System.Exception: F switches on actual light
+  at DefenseResourcePlayModeChecks.Check (System.Boolean ok, System.String label) [0x0002f] in G:\Unity Project\The Corpse Beside My Bed\Assets\BedroomPrototype\Gameplay\Resources\DefenseResourcePlayModeChecks.cs:14 
+  at DefenseResourcePlayModeChecks+<Run>d__25.MoveNext () [0x004b1] in G:\Unity Project\The Corpse Beside My Bed\Assets\BedroomPrototype\Gameplay\Resources\DefenseResourcePlayModeChecks.cs:38 
+  at DefenseResourcePlayModeChecks+<Start>d__22.MoveNext () [0x00325] in G:\Unity Project\The Corpse Beside My Bed\Assets\BedroomPrototype\Gameplay\Resources\DefenseResourcePlayModeChecks.cs:28 
+checks (5):
+  PASS: saved flashlight defaults match requested values
+  PASS: saved breath defaults match requested values
+  PASS: morning-to-night transition unchanged
+  PASS: new-night event initializes both resources fully
+  FAIL: F switches on actual light

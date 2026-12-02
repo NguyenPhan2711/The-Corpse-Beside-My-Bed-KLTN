@@ -23,38 +23,6 @@ MonoBehaviour:
     m_Key: day1.obj.truth
     m_Metadata:
       m_Items: []
-  - m_Id: 2053838942208
-    m_Key: day1.msg.class.sender
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053838942209
-    m_Key: day1.msg.class.body
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053838942210
-    m_Key: day1.msg.class.reply1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053838942211
-    m_Key: day1.msg.class.reply2
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053838942212
-    m_Key: day1.msg.friend.sender
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053838942213
-    m_Key: day1.msg.friend.body
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053838942214
-    m_Key: day1.msg.friend.reply1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053838942215
-    m_Key: day1.msg.friend.reply2
-    m_Metadata:
-      m_Items: []
   - m_Id: 2053838942216
     m_Key: day1.talk1.line
     m_Metadata:
@@ -99,38 +67,6 @@ MonoBehaviour:
     m_Key: day2.obj.truth
     m_Metadata:
       m_Items: []
-  - m_Id: 2053838942227
-    m_Key: day2.msg.class.sender
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053838942228
-    m_Key: day2.msg.class.body
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053838942229
-    m_Key: day2.msg.class.reply1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053838942230
-    m_Key: day2.msg.class.reply2
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053838942231
-    m_Key: day2.msg.friend.sender
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053838942232
-    m_Key: day2.msg.friend.body
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053838942233
-    m_Key: day2.msg.friend.reply1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053838942234
-    m_Key: day2.msg.friend.reply2
-    m_Metadata:
-      m_Items: []
   - m_Id: 2053838942235
     m_Key: day2.talk1.line
     m_Metadata:
@@ -173,38 +109,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 2053838942245
     m_Key: day3.obj.truth
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053838942246
-    m_Key: day3.msg.class.sender
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053838942247
-    m_Key: day3.msg.class.body
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053843136512
-    m_Key: day3.msg.class.reply1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053843136513
-    m_Key: day3.msg.class.reply2
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053843136514
-    m_Key: day3.msg.friend.sender
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053843136515
-    m_Key: day3.msg.friend.body
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053843136516
-    m_Key: day3.msg.friend.reply1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053843136517
-    m_Key: day3.msg.friend.reply2
     m_Metadata:
       m_Items: []
   - m_Id: 2053843136518
@@ -351,20 +255,12 @@ MonoBehaviour:
     m_Key: chat.d1.vy.s0.c1
     m_Metadata:
       m_Items: []
-  - m_Id: 8352346477637632
-    m_Key: chat.d2.mom.h0
-    m_Metadata:
-      m_Items: []
   - m_Id: 8352346477637633
     m_Key: chat.d2.mom.s0.c0
     m_Metadata:
       m_Items: []
   - m_Id: 8352346477637634
     m_Key: chat.d2.mom.s0.c1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8352346477637635
-    m_Key: chat.d2.khoa.h0
     m_Metadata:
       m_Items: []
   - m_Id: 8352346477637636
@@ -375,10 +271,6 @@ MonoBehaviour:
     m_Key: chat.d2.khoa.s0.c1
     m_Metadata:
       m_Items: []
-  - m_Id: 8352346477637638
-    m_Key: chat.d2.vy.h0
-    m_Metadata:
-      m_Items: []
   - m_Id: 8352346477637639
     m_Key: chat.d2.vy.s0.c0
     m_Metadata:
@@ -387,20 +279,12 @@ MonoBehaviour:
     m_Key: chat.d2.vy.s0.c1
     m_Metadata:
       m_Items: []
-  - m_Id: 8352346477637641
-    m_Key: chat.d3.mom.h0
-    m_Metadata:
-      m_Items: []
   - m_Id: 8352346477637642
     m_Key: chat.d3.mom.s0.c0
     m_Metadata:
       m_Items: []
   - m_Id: 8352346477637643
     m_Key: chat.d3.mom.s0.c1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8352346477637644
-    m_Key: chat.d3.khoa.h0
     m_Metadata:
       m_Items: []
   - m_Id: 8352346477637645
@@ -453,6 +337,406 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 8352346481831945
     m_Key: chat.d3.vy.s0.c1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554337949003776
+    m_Key: chat.d1.khoa.s0.c0.r0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338037084160
+    m_Key: chat.d1.khoa.s0.c0.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338037084161
+    m_Key: chat.d1.khoa.s0.c1.r0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338037084162
+    m_Key: chat.d1.khoa.s0.c1.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338037084163
+    m_Key: chat.d1.khoa.s0.c1.r2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338037084164
+    m_Key: chat.d1.vy.s0.c0.r0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338037084165
+    m_Key: chat.d1.vy.s0.c0.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338037084166
+    m_Key: chat.d1.vy.s0.c1.r0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338037084167
+    m_Key: chat.d1.vy.s0.c1.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278464
+    m_Key: day1.talk4.line
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278465
+    m_Key: day1.talk4.reply1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278466
+    m_Key: day1.talk4.reply2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278467
+    m_Key: day1.talk5.line
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278468
+    m_Key: day1.talk5.reply1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278469
+    m_Key: day1.talk5.reply2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278470
+    m_Key: day1.talk6.line
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278471
+    m_Key: day1.talk6.reply1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278472
+    m_Key: day1.talk6.reply2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278473
+    m_Key: day1.talk7.line
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278474
+    m_Key: day1.talk7.reply1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278475
+    m_Key: day1.talk7.reply2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278476
+    m_Key: chat.d2.mom.hy0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278478
+    m_Key: chat.d2.mom.h1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278479
+    m_Key: chat.d2.mom.h2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278480
+    m_Key: chat.d2.mom.h3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278481
+    m_Key: chat.d2.mom.s0.c0.r0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278482
+    m_Key: chat.d2.mom.s0.c0.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278483
+    m_Key: chat.d2.mom.s0.c0.r2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278484
+    m_Key: chat.d2.mom.s0.c1.r0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278485
+    m_Key: chat.d2.mom.s0.c1.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278486
+    m_Key: chat.d2.mom.s0.c1.r2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278487
+    m_Key: chat.d2.khoa.hy0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278488
+    m_Key: chat.d2.khoa.hy1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278489
+    m_Key: chat.d2.khoa.h1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278490
+    m_Key: chat.d2.khoa.h2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278491
+    m_Key: chat.d2.khoa.h3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278492
+    m_Key: chat.d2.khoa.s0.c0.r0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278493
+    m_Key: chat.d2.khoa.s0.c0.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278494
+    m_Key: chat.d2.khoa.s0.c1.r0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278495
+    m_Key: chat.d2.khoa.s0.c1.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278496
+    m_Key: chat.d2.vy.hy0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278497
+    m_Key: chat.d2.vy.hy1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278498
+    m_Key: chat.d2.vy.h2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278499
+    m_Key: chat.d2.vy.s0.c0.r0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278500
+    m_Key: chat.d2.vy.s0.c0.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278501
+    m_Key: chat.d2.vy.s0.c1.r0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278502
+    m_Key: chat.d2.vy.s0.c1.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278503
+    m_Key: day2.talk4.line
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278504
+    m_Key: day2.talk4.reply1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278505
+    m_Key: day2.talk4.reply2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278506
+    m_Key: day2.talk5.line
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278507
+    m_Key: day2.talk5.reply1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278508
+    m_Key: day2.talk5.reply2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278509
+    m_Key: day2.talk6.line
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278510
+    m_Key: day2.talk6.reply1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278511
+    m_Key: day2.talk6.reply2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278512
+    m_Key: chat.d3.mom.hy0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278513
+    m_Key: chat.d3.mom.hy1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278514
+    m_Key: chat.d3.mom.hy2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278515
+    m_Key: chat.d3.mom.h1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278516
+    m_Key: chat.d3.mom.h2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278517
+    m_Key: chat.d3.mom.h3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278518
+    m_Key: chat.d3.mom.h4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278519
+    m_Key: chat.d3.mom.s0.c0.r0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278520
+    m_Key: chat.d3.mom.s0.c0.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278521
+    m_Key: chat.d3.mom.s0.c0.r2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278522
+    m_Key: chat.d3.mom.s0.c1.r0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278523
+    m_Key: chat.d3.mom.s0.c1.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278524
+    m_Key: chat.d3.mom.s0.c1.r2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278525
+    m_Key: chat.d3.khoa.hy0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278526
+    m_Key: chat.d3.khoa.hy1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278527
+    m_Key: chat.d3.khoa.sys0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278528
+    m_Key: chat.d3.khoa.h1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278529
+    m_Key: chat.d3.khoa.h2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278530
+    m_Key: chat.d3.khoa.h3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278531
+    m_Key: chat.d3.khoa.h4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278532
+    m_Key: chat.d3.khoa.s0.c0.r0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278533
+    m_Key: chat.d3.khoa.s0.c0.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278534
+    m_Key: chat.d3.khoa.s0.c1.r0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278535
+    m_Key: chat.d3.khoa.s0.c1.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278536
+    m_Key: chat.d3.khoa.s0.c1.r2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278537
+    m_Key: chat.d3.vy.h2b
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278538
+    m_Key: chat.d3.vy.s0.c0.r0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278539
+    m_Key: chat.d3.vy.s0.c0.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278540
+    m_Key: chat.d3.vy.s0.c0.r2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278541
+    m_Key: chat.d3.vy.s0.c1.r0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338041278542
+    m_Key: chat.d3.vy.s0.c1.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338049667072
+    m_Key: chat.d3.vy.s0.c1.r2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338049667073
+    m_Key: day3.talk4.line
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338049667074
+    m_Key: day3.talk4.reply1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338049667075
+    m_Key: day3.talk4.reply2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338049667076
+    m_Key: day3.talk5.line
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338049667077
+    m_Key: day3.talk5.reply1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338049667078
+    m_Key: day3.talk5.reply2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338049667079
+    m_Key: day3.talk6.line
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338049667080
+    m_Key: day3.talk6.reply1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338049667081
+    m_Key: day3.talk6.reply2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338049667082
+    m_Key: day3.talk7.line
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338049667083
+    m_Key: day3.talk7.reply1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554338049667084
+    m_Key: day3.talk7.reply2
     m_Metadata:
       m_Items: []
   m_Metadata:

@@ -1,0 +1,15 @@
+status=done seconds=12
+phase at end: state=NightIntroduction day=1 dialogue=truth-night-1 truthDone=True
+finished=True passed=False
+error: System.Exception: F5 shows state, danger, battery and hit feedback
+  at WindowPlayModeChecks.Check (System.Boolean v, System.String label) [0x0002f] in G:\Unity Project\The Corpse Beside My Bed\Assets\BedroomPrototype\Gameplay\Window\Scripts\WindowPlayModeChecks.cs:13 
+  at WindowPlayModeChecks+<Run>d__17.MoveNext () [0x0040a] in G:\Unity Project\The Corpse Beside My Bed\Assets\BedroomPrototype\Gameplay\Window\Scripts\WindowPlayModeChecks.cs:27 
+  at WindowPlayModeChecks+<Start>d__16.MoveNext () [0x00215] in G:\Unity Project\The Corpse Beside My Bed\Assets\BedroomPrototype\Gameplay\Window\Scripts\WindowPlayModeChecks.cs:21 
+checks (7):
+  PASS: window begins closed and monster hidden
+  PASS: window encounter cannot start in morning
+  PASS: F unavailable in morning
+  PASS: existing laptop and Truth morning interactions remain functional
+  PASS: normal bed transition starts night
+  PASS: window debug defaults hidden
+  FAIL: F5 shows state, danger, battery and hit feedback

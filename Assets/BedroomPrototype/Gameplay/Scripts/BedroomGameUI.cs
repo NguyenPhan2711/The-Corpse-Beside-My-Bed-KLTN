@@ -69,6 +69,8 @@ public sealed partial class BedroomGameUI : MonoBehaviour
     {
         if(phases.State!=BedroomPhase.MorningDesk||phases.IsTransitioning||DialogueActive||modalPanel.activeSelf)return;
         int step=tasks.Current.conversationStep;var sequence=ScriptableObject.CreateInstance<DialogueSequence>();sequence.hideFlags=HideFlags.DontSave;sequence.sequenceId="morning-truth-"+tasks.CurrentDay;sequence.blockMovement=true;
+        // The Truth only talks once the day's messages are done; before that the player just thinks it.
+        if(!tasks.IsComplete(tasks.Definition.laptopObjectiveId)){sequence.sequenceId+="-later";sequence.autoAdvanceSeconds=2.5f;sequence.advanceWithInteract=true;sequence.lines=new[]{new DialogueLine{speaker="Thought",text=GameText.UI("prompt.truthLater")}};if(!TryShowDialogue(sequence,null,null,null))Destroy(sequence);return;}
         sequence.lines=step>=tasks.Definition.conversation.Length?new[]{new DialogueLine{speaker="TheTruth",text=GameText.UI("truth.finished")}}:tasks.Definition.conversation.Skip(step).Select(c=>new DialogueLine{speaker="TheTruth",text=c.Line,choices=Enumerable.Range(0,c.ReplyCount).Select(r=>new DialogueChoice{text=c.Reply(r)}).ToArray()}).ToArray();
         if(!TryShowDialogue(sequence,null,null,(line,reply)=>tasks.ReplyToTruth(reply)))Destroy(sequence);
     }

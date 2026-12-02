@@ -1,0 +1,10 @@
+status=done seconds=2
+finished=True passed=False
+error: System.Exception: corpse mandatory pull waits while door owns listening defense
+  at CorpseCoordinationChecks.Check (System.Boolean value, System.String label) [0x0002f] in G:\Unity Project\The Corpse Beside My Bed\Assets\BedroomPrototype\Gameplay\Narrative\Scripts\CorpseCoordinationChecks.cs:13 
+  at CorpseCoordinationChecks+<Run>d__18.MoveNext () [0x002b4] in G:\Unity Project\The Corpse Beside My Bed\Assets\BedroomPrototype\Gameplay\Narrative\Scripts\CorpseCoordinationChecks.cs:22 
+  at CorpseCoordinationChecks+<Start>d__17.MoveNext () [0x00316] in G:\Unity Project\The Corpse Beside My Bed\Assets\BedroomPrototype\Gameplay\Narrative\Scripts\CorpseCoordinationChecks.cs:19 
+checks (3):
+  PASS: existing director genuinely selects Night 3 corpse from its fourth weighted candidate
+  PASS: corpse warning starts before coordinated door encounter
+  FAIL: corpse mandatory pull waits while door owns listening defense

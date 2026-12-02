@@ -1,0 +1,33 @@
+status=done seconds=9
+phase at end: state=NightIntroduction day=1 dialogue=truth-night-1 truthDone=True
+finished=True passed=False
+error: System.Exception: day 1 bed interaction starts night
+  at BedroomFlowPlayModeChecks.Check (System.Boolean condition, System.String label) [0x0002f] in G:\Unity Project\The Corpse Beside My Bed\Assets\BedroomPrototype\Gameplay\Scripts\BedroomFlowPlayModeChecks.cs:55 
+  at BedroomFlowPlayModeChecks+<Run>d__19.MoveNext () [0x008cc] in G:\Unity Project\The Corpse Beside My Bed\Assets\BedroomPrototype\Gameplay\Scripts\BedroomFlowPlayModeChecks.cs:146 
+  at BedroomFlowPlayModeChecks+<Start>d__9.MoveNext () [0x000c6] in G:\Unity Project\The Corpse Beside My Bed\Assets\BedroomPrototype\Gameplay\Scripts\BedroomFlowPlayModeChecks.cs:36 
+checks (25):
+  PASS: starts in morning exploration
+  PASS: bed rejects incomplete objectives
+  PASS: original controller and collision enabled in morning
+  PASS: new Input System W moves existing player
+  PASS: chair raycast gives sit prompt within 2m
+  PASS: E at actual raycast target sits at desk
+  PASS: sitting suspends WASD and capsule motion
+  PASS: same camera reaches morning anchor
+  PASS: sitting does not complete objectives
+  PASS: actual raycast reaches Laptop
+  PASS: laptop chat opens
+  PASS: one actual reply preserves partial laptop progress
+  PASS: can stand before finishing objectives
+  PASS: standing restores saved safe position/controller
+  PASS: standing preserves task progress
+  PASS: day 1 desk available
+  PASS: actual raycast reaches Laptop
+  PASS: day 1 laptop complete but bed still locked
+  PASS: actual raycast reaches TheTruth
+  PASS: day 1 conversation replies unlock bed
+  PASS: objectives never start night automatically
+  PASS: late evening requires turning the ceiling light off
+  PASS: night entry cannot bypass the ceiling-light gate
+  PASS: manual switch interaction permits bed use
+  FAIL: day 1 bed interaction starts night
