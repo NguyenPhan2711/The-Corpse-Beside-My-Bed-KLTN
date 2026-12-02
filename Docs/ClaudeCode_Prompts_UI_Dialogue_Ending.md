@@ -76,12 +76,45 @@ First: git commit "Before ending". Work in small steps.
    d. "[E] Get up" (reuse the opening's get-up). Player can walk. The Truth is on the desk as every morning. When the player looks at / walks near The Truth, play Ending_Truth automatically (or on [E] Talk to The Truth).
    e. After Ending_Truth: the phone on the floor (find the phone prop from Props_Clutter; if it isn't a separate object, place a simple phone box at that spot) starts vibrating: small shake, a buzz sound loop (AudioClip field, may be empty), and its screen shows phone.calling. Objective: objective.answerPhone; prompt: prompt.answerPhone.
    f. On [E]: stop the buzz, cut to black, play Ending_Call over black (text only).
-   g. Hold black 2 s, fade to white, then the END CARD (PS1 style, same palette as the laptop, Be Vietnam Pro): endcard.title large, endcard.line, endcard.support (smaller), then the three credit lines and endcard.thanks. After 4 s show endcard.continue; any key → load the MainMenu scene.
+   g. Hold black 2 s, fade to white, then the END CARD in the pixel UI style from Prompt D (Tiny5 font, no computer-window look; see Docs/UI_Pixel_Mockup.png): endcard.title large, endcard.line, endcard.support (smaller), then the three credit lines and endcard.thanks. After 4 s show endcard.continue; any key → load the MainMenu scene.
    h. No monsters, no night systems, no pause-to-night confirm during the ending (pause menu may still open, with Quit to main menu).
 
 3. Debug: add a way to jump straight to the ending (e.g. an entry in the existing night debug tools or a context menu on EndingController), so I can test it without playing three nights.
 
 Verify in Play mode in English and Vietnamese: the whole ending from the 6:00 screen to the main menu. Screenshots of: the empty bed with glass shards and colored ceiling light, The Truth line "You're still here.", the phone ringing, the end card (VI).
+```
+
+---
+
+## Prompt D — Pixel UI restyle (run after B, before C)
+
+```
+Restyle all the game's UI except the laptop screen. The current dialogue box, pause menu, game over and result screens look like an old computer OS (bevelled grey windows, title bars). That look only belongs on the laptop, because it IS a computer. Everything else should look like a PS1/PS2 horror game: plain, dark, pixelated. Reference picture: Docs/UI_Pixel_Mockup.png. Match it.
+
+First: git commit "Before pixel UI restyle". Work in small steps; don't dump whole scenes.
+
+1. FONT
+- Use Tiny5 (Assets/BedroomPrototype/Fonts/Tiny5/Tiny5-Regular.ttf, OFL license next to it). It has every Vietnamese letter.
+- Make a TextMeshPro font asset from it: Render Mode RASTER_HINTED (or RASTER), Sampling Point Size 16, Padding 2, atlas filter POINT, Atlas Population Mode STATIC, pre-filled with ASCII + all Vietnamese letters with diacritics (upper and lower case, every tone mark) + the punctuation the game uses.
+- Tiny5 is drawn on a pixel grid: it is only crisp at sizes that are multiples of 8 in UI units. Only use 8, 16 or 24.
+- Use it for ALL non-laptop UI: dialogue, thoughts, choices, prompts like "[E] ...", objective list, night clock, pause, game over, 6 AM screen, opening text, and (later) the end card. Keep the laptop's own fonts and look as they are.
+
+2. PIXEL-PERFECT SCALE
+- Lay out the non-laptop UI on a 480x270 reference and scale it by a whole number only: UI scale = max(1, floor(Screen.height / 270)) (so 4x at 1080p). Use a Canvas Scaler in Constant Pixel Size mode with that scale factor, updated when the resolution changes. Lines, boxes and text then stay blocky and sharp.
+
+3. LOOK (from the mockup)
+- Colours: text #E8E2D2, dim/unselected #8C867A, speaker names #D6BE80 (The Truth), #D9A0A0 (Mom), #A9B8C8 (ME), alert red #B0262C. Every text gets a 1 px black drop shadow (down-right).
+- DIALOGUE BOX: bottom of the screen, 8 px from the sides, black at ~80% opacity, a 1 px line in #8C867A at the top and bottom edge, no rounded corners, no bevel, no title bar. Speaker name in its colour above the line. Small blinking down-triangle bottom-right when the line is finished. Text appears letter by letter (keep the current typing speed).
+- INNER THOUGHTS (speaker Thought): no name, centred, light grey, on a lighter strip (black ~65%).
+- CHOICES: listed inside the same box, the selected one in full colour with "> " in front, the others dimmed. Mouse hover and keyboard (W/S or arrows + E/Enter) both move the selection.
+- PAUSE MENU: no window. Darken the whole screen to ~35% brightness, title "PAUSED / TẠM DỪNG" at size 16 on the left, the options under it at size 8 with the same "> " selection. The settings (language) sub-screen uses the same style.
+- GAME OVER: plain black screen. Only gameover.title in red at size 16, centred, then "Try again" and "Main menu" under it with the "> " selection. REMOVE the reason line and the gameover.door / window / underbed / corpse / generic keys (the LoseCause enum can stay for the jumpscare sounds).
+- 6 AM SCREEN: black, the clock at size 24 centred, "NIGHT {0} SURVIVED" at size 8 in dim grey under it, then "> Continue".
+- Prompts ("[E] Sit down", etc.) and the morning objective list use the same font and shadow, no boxes.
+
+4. Remove anything left of the old computer-style UI outside the laptop (bevel sprites, title bars, grey panels). Don't change any game logic.
+
+Verify in Play mode at 1920x1080 and 1280x720, in English and Vietnamese: a Truth line, a choice, a thought line, the pause menu, game over, the 6 AM screen. Check every Vietnamese accent shows (no empty boxes) and the text is crisp, not blurry. Screenshots of each, saved to Development/UIRestyle/. Then run the play-mode check suites and commit: "Pixel UI restyle".
 ```
 
 ---

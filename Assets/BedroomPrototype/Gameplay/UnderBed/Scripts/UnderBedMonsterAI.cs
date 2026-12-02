@@ -22,6 +22,8 @@ public sealed class UnderBedMonsterAI : MonoBehaviour
     public AudioSource scratchingSource, emergingSource, exposedSource, breathingSource, retreatSource, safeCueSource, attackSource;
     [Tooltip("Optional future director implementing IMonsterEncounterCoordinator.")] public MonoBehaviour encounterCoordinator;
     public bool encountersEnabled = true;
+    [Tooltip("Loud 2D sting when this monster attacks (plus a short camera shake). Optional.")] public AudioClip jumpscareSting;
+
     public bool attacksEnabled = true;
     public bool preserveAttackTailOnLoss = true;
     [SerializeField] UnderBedState currentState = UnderBedState.Dormant;
@@ -63,7 +65,7 @@ public sealed class UnderBedMonsterAI : MonoBehaviour
     }
     void OnPhaseChanged(BedroomPhase state) { if (state != BedroomPhase.NightGameplay) StopSession(); }
     void Update()
-    {
+    {if(GamePause.IsPaused)return;
         var config = CurrentConfig;
         if (!NightActive || !encountersEnabled || config == null || !config.encounterEnabled) { if (sessionActive || encounterActive) StopSession(); return; }
         if (!sessionActive) { sessionActive = true; ResetEncounter(); }
@@ -100,7 +102,7 @@ public sealed class UnderBedMonsterAI : MonoBehaviour
                 if (!attacksEnabled) { Finish(UnderBedOutcome.Failed); ReturnDormant(); break; }
                 float t = Mathf.SmoothStep(0, 1, Mathf.Clamp01(stateTime / config.attackDuration));
                 visualRoot.SetPositionAndRotation(Vector3.Lerp(attackStart, attackGoal, t), Quaternion.Slerp(attackRotation, attackGoalRotation, t));
-                if (stateTime >= config.attackDuration) { Finish(UnderBedOutcome.Failed); phases.LoseNight(); }
+                if (stateTime >= config.attackDuration) { Finish(UnderBedOutcome.Failed); phases.LoseNight(LoseCause.UnderBed); }
                 break;
         }
     }
@@ -166,6 +168,7 @@ public sealed class UnderBedMonsterAI : MonoBehaviour
         FailedDefenses++; DefenseFailed?.Invoke(this);
         if (CurrentConfig.logDefenses) Debug.Log("Under-bed defense failed: " + reason);
         if (!attacksEnabled) { Finish(UnderBedOutcome.Failed); ReturnDormant(); return; }
+        phases.PlayJumpscare(jumpscareSting);
         attackStart = visualRoot.position; attackRotation = visualRoot.rotation;
         attackGoalRotation = Quaternion.LookRotation(-phases.view.transform.forward, Vector3.up);
         var headLocal = visualRoot.InverseTransformPoint(head.position);

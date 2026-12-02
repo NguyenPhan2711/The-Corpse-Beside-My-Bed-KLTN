@@ -9,6 +9,8 @@ public sealed class WindowMonsterEncounter : MonoBehaviour
  public Collider faceTarget;
  public AudioSource quietSource,aggressiveSource,latchSource,openingSource,breathingSource,retreatSource;
  public bool encountersEnabled=true,attacksEnabled=true;
+ [Tooltip("Loud 2D sting when this monster attacks (plus a short camera shake). Optional.")] public AudioClip jumpscareSting;
+
  public bool preserveAttackTailOnLoss=true;
  public WindowMonsterState State {get;private set;}public float StateElapsed {get;private set;}public float Exposure {get;private set;}
  public bool SilentEncounter {get;private set;}
@@ -53,7 +55,7 @@ public sealed class WindowMonsterEncounter : MonoBehaviour
   if(next==WindowMonsterState.Attack){breathingSource.volume=Config.attackVolume;breathingSource.priority=Config.attackPriority;Play(breathingSource,Config.attacking);}
  }
  void Update()
- {
+ {if(GamePause.IsPaused)return;
   if(!NightActive){if(phases.State!=BedroomPhase.NightGameplay&&session){session=false;ResetEncounter();}return;}
   if(!encountersEnabled||!Config.encounterEnabled){if(session){session=false;ResetEncounter();}return;}
   if(!session){session=true;ResetEncounter();}
@@ -86,7 +88,7 @@ public sealed class WindowMonsterEncounter : MonoBehaviour
    case WindowMonsterState.Retreat:
     float r=Mathf.Clamp01(StateElapsed/Mathf.Max(.01f,Config.retreatDuration));visual.position=Vector3.Lerp(retreatStart,retreatPosition.position,1-Mathf.Pow(1-r,3));if(r>=1)Finish();break;
    case WindowMonsterState.Attack:
-    float a=Mathf.SmoothStep(0,1,Mathf.Clamp01(StateElapsed/Mathf.Max(.01f,Config.attackDuration)));visual.SetPositionAndRotation(Vector3.Lerp(attackStart,attackGoal,a),attackRotation);if(a>=1){if(attacksEnabled)phases.LoseNight();else Finish();}break;
+    float a=Mathf.SmoothStep(0,1,Mathf.Clamp01(StateElapsed/Mathf.Max(.01f,Config.attackDuration)));visual.SetPositionAndRotation(Vector3.Lerp(attackStart,attackGoal,a),attackRotation);if(a>=1){if(attacksEnabled)phases.LoseNight(LoseCause.Window);else Finish();}break;
   }
  }
  void LateUpdate(){if(!NightActive||!visual.gameObject.activeSelf)return;breathingSource.transform.position=head.position;upperChest.localRotation=chestRest*Quaternion.Euler(35,0,0);if(State==WindowMonsterState.HeadEmerging||State==WindowMonsterState.AttackWarning)head.rotation=Quaternion.Slerp(head.rotation,Quaternion.LookRotation(phases.view.transform.position-head.position,Vector3.up),Time.deltaTime*5);}
@@ -95,7 +97,7 @@ public sealed class WindowMonsterEncounter : MonoBehaviour
  [ContextMenu("Force window encounter (night Play mode)")]void ForceMenu(){ForceStartEncounter();}
  public void ForceRetreat(){if(!NightActive||State==WindowMonsterState.Dormant)return;BeginRetreat();}
  void BeginRetreat(){retreatStart=visual.position;Change(WindowMonsterState.Retreat);}
- void Fail(){FailedDefenses++;if(Config.logResults)Debug.Log("Window defense failed: face not illuminated continuously");attackStart=visual.position;attackRotation=Quaternion.LookRotation(-phases.view.transform.forward,Vector3.up);attackGoal=attackPosition.position-attackRotation*visual.InverseTransformPoint(head.position);phases.SetObservationLock(this,true);Change(WindowMonsterState.Attack);}
+ void Fail(){FailedDefenses++;if(attacksEnabled)phases.PlayJumpscare(jumpscareSting);if(Config.logResults)Debug.Log("Window defense failed: face not illuminated continuously");attackStart=visual.position;attackRotation=Quaternion.LookRotation(-phases.view.transform.forward,Vector3.up);attackGoal=attackPosition.position-attackRotation*visual.InverseTransformPoint(head.position);phases.SetObservationLock(this,true);Change(WindowMonsterState.Attack);}
  void Finish(){Release();Hide();panel.HeadOccupiesOpening=false;Change(WindowMonsterState.Dormant);dormant=director.SampleCooldown(Config.successCooldownRange);FakeOut=false;phases.SetObservationLock(this,false);}
  void Release(){if(director){director.CancelRequest(this);if(leased)director.Release(this);}leased=false;}
  void Hide(){if(visual){visual.gameObject.SetActive(false);visual.SetPositionAndRotation(hiddenPosition.position,hiddenPosition.rotation);}if(faceTarget)faceTarget.enabled=true;}

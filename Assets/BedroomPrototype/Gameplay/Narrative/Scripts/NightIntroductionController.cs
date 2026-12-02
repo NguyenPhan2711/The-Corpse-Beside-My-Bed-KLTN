@@ -9,7 +9,7 @@ public sealed class NightIntroductionController:MonoBehaviour
  [SerializeField]bool[] seen=new bool[3];public bool IsIntroducing=>phases.State==BedroomPhase.NightIntroduction;public bool CanSkip=>IsIntroducing&&seen[Mathf.Clamp(phases.tasks.CurrentDay-1,0,2)];public bool Finishing{get;private set;}
  [System.NonSerialized]public bool debugAutoSkipAllIntroductions;
  void OnEnable(){skipAction.Enable();}void OnDisable(){skipAction.Disable();CancelIntroduction();}void OnDestroy(){skipAction.Dispose();}
- void Update(){if(skipLabel){skipLabel.gameObject.SetActive(CanSkip&&!Finishing);skipLabel.text=GameText.Get(GameText.GameUI,"intro.skip",skipPrompt);}if(CanSkip&&!Finishing&&skipAction.WasPressedThisFrame())SkipIntroduction();}
+ void Update(){if(GamePause.IsPaused)return;if(skipLabel){skipLabel.gameObject.SetActive(CanSkip&&!Finishing);skipLabel.text=GameText.Get(GameText.GameUI,"intro.skip",skipPrompt);}if(CanSkip&&!Finishing&&skipAction.WasPressedThisFrame())SkipIntroduction();}
  public void BeginIntroduction(bool retry=false)
  {
   CancelIntroduction();reveal.ResetForNight(phases.tasks.CurrentDay);Finishing=false;int index=Mathf.Clamp(phases.tasks.CurrentDay-1,0,introductions.Length-1);
@@ -24,7 +24,7 @@ public sealed class NightIntroductionController:MonoBehaviour
  {
   if(!IsIntroducing||Finishing)return;Finishing=true;phases.ui.CancelDialogue();if(phases.tasks.CurrentDay==3)reveal.ApplyCompleted();phases.SetNarrativeFocus(null,0);seen[Mathf.Clamp(phases.tasks.CurrentDay-1,0,2)]=true;StartCoroutine(BeginGameplay());
  }
- IEnumerator BeginGameplay(){yield return new WaitForSecondsRealtime(pauseBeforeGameplay);if(IsIntroducing)phases.BeginNightGameplay();Finishing=false;}
+ IEnumerator BeginGameplay(){yield return GamePause.WaitRealtime(pauseBeforeGameplay);if(IsIntroducing)phases.BeginNightGameplay();Finishing=false;}
  public void CancelIntroduction(){StopAllCoroutines();if(phases&&phases.ui)phases.ui.CancelDialogue();if(phases)phases.SetNarrativeFocus(null,0);Finishing=false;if(skipLabel)skipLabel.gameObject.SetActive(false);}
  public void DebugStartNight(int day){if(Application.isEditor||Debug.isDebugBuild)phases.DebugBeginIntroduction(day);}
  public void DebugForceReveal(){if(Application.isEditor||Debug.isDebugBuild)reveal.ApplyCompleted();}

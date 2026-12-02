@@ -5,6 +5,7 @@ using UnityEngine;
 
 public enum NightPlayerState { InBed, GettingOutOfBed, OutOfBed, ReturningToBed }
 public enum BedroomPhase { MorningExploration, MorningDesk, NightGameplay, NightWon, NightLost, NightIntroduction, MorningOpening }
+public enum LoseCause { Door, Window, UnderBed, Corpse, Other }
 
 public sealed class BedroomPhaseController : MonoBehaviour
 {
@@ -51,6 +52,14 @@ public sealed class BedroomPhaseController : MonoBehaviour
     BedroomPhase state = BedroomPhase.MorningExploration;
     public event Action<BedroomPhase> PhaseChanged;
     public BedroomPhase State { get => state; private set { if (state == value) return; state = value; PhaseChanged?.Invoke(value); } }
+    [Header("Jumpscare")]
+    [Min(0)] public float jumpscareShakeSeconds = .4f;
+    [Tooltip("Camera shake strength at the start of the shake (metres / degrees); it fades out over the shake.")] public float jumpscareShakeDistance = .05f, jumpscareShakeDegrees = 3.5f;
+    public LoseCause LastLoseCause { get; private set; } = LoseCause.Other;
+    public bool EndingActive { get; private set; }
+    // A monster's attack, the black hold after it, or the night result screens: no pause menu then.
+    public bool JumpscareActive => State == BedroomPhase.NightLost || (corpse && corpse.State == CorpseEncounterState.Surrender) || (corpse && corpse.director && ((corpse.director.door && corpse.director.door.State == DoorMonsterState.Attack) || (corpse.director.window && corpse.director.window.State == WindowMonsterState.Attack) || (corpse.director.underBed && corpse.director.underBed.State == UnderBedState.Attack)));
+    float shakeRemaining; Vector3 shakeOffset; Quaternion shakeTilt = Quaternion.identity; Vector3 shakenPosition; Quaternion shakenRotation; AudioSource stingSource;
     readonly HashSet<object> observationLocks = new HashSet<object>();
     public bool IsObservationLocked => observationLocks.Count > 0;
     public void SetObservationLock(object owner, bool locked) { if (locked) observationLocks.Add(owner); else observationLocks.Remove(owner); }
@@ -69,7 +78,7 @@ public sealed class BedroomPhaseController : MonoBehaviour
     }
     void OnDestroy() { if (night != null) night.Won -= OnNightWon; }
     void Update()
-    {
+    {if(GamePause.IsPaused)return;
         if (IsTransitioning || State == BedroomPhase.MorningExploration || NightStanding) return;
         if (State == BedroomPhase.MorningOpening) { UpdateOpeningLook(); return; }
         if (State == BedroomPhase.MorningDesk && interactor.CancelPressed)
@@ -87,6 +96,33 @@ public sealed class BedroomPhaseController : MonoBehaviour
     }
     void LateUpdate()
     {
+        // Undo last frame's shake if nothing has moved the camera since, then pose it, then add this frame's shake.
+        if (view.transform.position == shakenPosition && view.transform.rotation == shakenRotation) view.transform.SetPositionAndRotation(view.transform.position - shakeOffset, view.transform.rotation * Quaternion.Inverse(shakeTilt));
+        shakeOffset = Vector3.zero; shakeTilt = Quaternion.identity;
+        PoseCamera();
+        if (shakeRemaining > 0)
+        {
+            shakeRemaining -= Time.deltaTime; float k = Mathf.Clamp01(shakeRemaining / Mathf.Max(.01f, jumpscareShakeSeconds));
+            shakeOffset = UnityEngine.Random.insideUnitSphere * jumpscareShakeDistance * k;
+            shakeTilt = Quaternion.Euler(UnityEngine.Random.Range(-1f, 1f) * jumpscareShakeDegrees * k, UnityEngine.Random.Range(-1f, 1f) * jumpscareShakeDegrees * k, UnityEngine.Random.Range(-1f, 1f) * jumpscareShakeDegrees * k);
+            view.transform.SetPositionAndRotation(view.transform.position + shakeOffset, view.transform.rotation * shakeTilt);
+        }
+        shakenPosition = view.transform.position; shakenRotation = view.transform.rotation;
+    }
+    // Loud 2D sting plus a short strong camera shake when a monster's attack starts.
+    public void PlayJumpscare(AudioClip sting, bool shake = true)
+    {
+        if (sting)
+        {
+            if (!stingSource) { stingSource = gameObject.AddComponent<AudioSource>(); stingSource.playOnAwake = false; stingSource.spatialBlend = 0; stingSource.priority = 0; }
+            stingSource.PlayOneShot(sting);
+        }
+        if (shake) shakeRemaining = jumpscareShakeSeconds;
+    }
+    // Placeholder hand-over after Night 3; the EndingController replaces this.
+    public void StartEnding() { if (EndingActive) return; EndingActive = true; Debug.Log("[Ending] Night 3 survived - StartEnding() called (EndingController not added yet)."); }
+    void PoseCamera()
+    {
         if (State == BedroomPhase.MorningOpening && !IsTransitioning) { ApplyOpeningCamera(); return; }
         if (IsTransitioning || NightStanding || (State != BedroomPhase.MorningDesk && State != BedroomPhase.NightGameplay && State != BedroomPhase.NightIntroduction)) return;
         var anchor = State == BedroomPhase.MorningDesk ? morningCameraAnchor : nightCameraAnchor;
@@ -94,7 +130,7 @@ public sealed class BedroomPhaseController : MonoBehaviour
         // Ease the same camera in front of the laptop screen while it is open, and back out when it closes.
         if (State == BedroomPhase.MorningDesk && laptopFrameAnchor)
         {
-            laptopFrameBlend = Mathf.MoveTowards(laptopFrameBlend, ui.LaptopFramed ? 1 : 0, Time.unscaledDeltaTime / laptopFrameSeconds);
+            laptopFrameBlend = Mathf.MoveTowards(laptopFrameBlend, ui.LaptopFramed ? 1 : 0, GamePause.UnscaledDeltaTime / laptopFrameSeconds);
             float k = Mathf.SmoothStep(0, 1, laptopFrameBlend);
             position = Vector3.Lerp(position, laptopFrameAnchor.position, k); rotation = Quaternion.Slerp(rotation, laptopFrameAnchor.rotation, k);
         }
@@ -171,7 +207,7 @@ public sealed class BedroomPhaseController : MonoBehaviour
     IEnumerator MoveCamera(Vector3 destination, Quaternion rotation)
     {
         var p = view.transform.position; var q = view.transform.rotation; float time = 0;
-        while (time < cameraTransitionSeconds) { time += Time.unscaledDeltaTime; float t = Mathf.SmoothStep(0, 1, Mathf.Clamp01(time / cameraTransitionSeconds)); view.transform.SetPositionAndRotation(Vector3.Lerp(p, destination, t), Quaternion.Slerp(q, rotation, t)); yield return null; }
+        while (time < cameraTransitionSeconds) { time += GamePause.UnscaledDeltaTime; float t = Mathf.SmoothStep(0, 1, Mathf.Clamp01(time / cameraTransitionSeconds)); view.transform.SetPositionAndRotation(Vector3.Lerp(p, destination, t), Quaternion.Slerp(q, rotation, t)); yield return null; }
         view.transform.SetPositionAndRotation(destination, rotation);
     }
     public bool GoToBed()
@@ -191,13 +227,18 @@ public sealed class BedroomPhaseController : MonoBehaviour
     }
     IEnumerator Fade(float from, float to)
     {
-        float t = 0; while (t < .4f) { t += Time.unscaledDeltaTime; ui.SetFade(Mathf.Lerp(from, to, t / .4f)); yield return null; } ui.SetFade(to);
+        float t = 0; while (t < .4f) { t += GamePause.UnscaledDeltaTime; ui.SetFade(Mathf.Lerp(from, to, t / .4f)); yield return null; } ui.SetFade(to);
     }
-    void OnNightWon() { ResetNightPosture(); State = BedroomPhase.NightWon; ui.ShowNightResult(true); ReleaseCursor(); }
-    public void LoseNight()
+    void OnNightWon() { shakeRemaining = 0; ResetNightPosture(); State = BedroomPhase.NightWon; ui.ShowNightSurvived(tasks.CurrentDay, tasks.CurrentDay >= Mathf.Min(3, tasks.content.days.Length)); }
+    public void LoseNight() => LoseNight(LoseCause.Other);
+    // Called when a monster's attack has played out. The screen cuts to black at once (the corpse has already faded
+    // there), holds in silence, then shows the game over screen for this cause.
+    public void LoseNight(LoseCause cause)
     {
         if (State != BedroomPhase.NightGameplay || IsTransitioning) return;
-        ResetNightPosture(); night.StopNight(); ui.SetFade(0); State = BedroomPhase.NightLost; ui.ShowNightResult(false); ReleaseCursor();
+        LastLoseCause = cause; shakeRemaining = 0;
+        ui.ShowGameOver(cause);
+        ResetNightPosture(); night.StopNight(); ui.SetFade(0); State = BedroomPhase.NightLost;
     }
     public bool LeaveBedAtNight(Transform exit)
     {
@@ -228,7 +269,7 @@ public sealed class BedroomPhaseController : MonoBehaviour
     public void RetryNight()
     {
         if (State != BedroomPhase.NightLost) return;
-        ui.DismissResult(); night.PrepareNight(); State = BedroomPhase.NightIntroduction; ClearHeldDefenses(); if(introductions)introductions.BeginIntroduction(true);else BeginNightGameplay(); CaptureCursor();
+        ui.DismissResult(); ui.SetFade(0); night.PrepareNight(); State = BedroomPhase.NightIntroduction; ClearHeldDefenses(); if(introductions)introductions.BeginIntroduction(true);else BeginNightGameplay(); CaptureCursor();
     }
     public void NextMorning()
     {

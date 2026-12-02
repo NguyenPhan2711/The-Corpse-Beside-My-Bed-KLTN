@@ -6091,6 +6091,7 @@ MonoBehaviour:
   attackSource: {fileID: 2082507071}
   encountersEnabled: 1
   attacksEnabled: 1
+  jumpscareSting: {fileID: 0}
   preserveAttackTailOnLoss: 1
 --- !u!4 &546153262
 Transform:
@@ -9736,6 +9737,7 @@ MonoBehaviour:
   retreatSource: {fileID: 1841991938}
   encountersEnabled: 1
   attacksEnabled: 1
+  jumpscareSting: {fileID: 0}
   preserveAttackTailOnLoss: 1
   logDiagnostics: 0
 --- !u!4 &879510389
@@ -11772,6 +11774,7 @@ MonoBehaviour:
   attackSource: {fileID: 967755233}
   encounterCoordinator: {fileID: 328062913}
   encountersEnabled: 1
+  jumpscareSting: {fileID: 0}
   attacksEnabled: 1
   preserveAttackTailOnLoss: 1
   currentState: 0
@@ -15813,6 +15816,89 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1260595038}
   m_Mesh: {fileID: 4300000, guid: 94e19334024bde348b0f840811d99e15, type: 2}
+--- !u!1 &1272735663
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1272735664}
+  - component: {fileID: 1272735665}
+  m_Layer: 0
+  m_Name: PauseMenu
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1272735664
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1272735663}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1736513953}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1272735665
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1272735663}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6cbd7ba55419dd46af564c6ac9634d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PauseMenu
+  phases: {fileID: 1736513951}
+  style:
+    textFont: {fileID: 11400000, guid: 01e9c47da377ed24994201cc87d12e9b, type: 2}
+    textBoldFont: {fileID: 11400000, guid: f5fb3f2663afbcd4ea83aeabe36b052e, type: 2}
+    labelFont: {fileID: 11400000, guid: 8b1484291578cdb48b9ccd0d5422cd9f, type: 2}
+    panel: {r: 0.7411765, g: 0.72156864, b: 0.65882355, a: 1}
+    paper: {r: 0.9843137, g: 0.972549, b: 0.9254902, a: 1}
+    titleBar: {r: 0.17254902, g: 0.1882353, b: 0.36078432, a: 1}
+    ink: {r: 0.10980392, g: 0.105882354, b: 0.09411765, a: 1}
+    alert: {r: 0.54901963, g: 0.18431373, b: 0.22352941, a: 1}
+    bevelLight: {r: 0.92941177, g: 0.9137255, b: 0.85490197, a: 1}
+    shade: {r: 0.43529412, g: 0.41960785, b: 0.37254903, a: 1}
+    cream: {r: 0.9490196, g: 0.93333334, b: 0.8627451, a: 1}
+  mainMenuScene: MainMenu
+  toggleAction:
+    m_Name: Pause
+    m_Type: 1
+    m_ExpectedControlType: 
+    m_Id: b7b167af-170f-41ab-bfea-d50ece1cce87
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: b82feec5-3d68-4849-a85b-0d843a12e5e2
+      m_Path: <Keyboard>/escape
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Pause
+      m_Flags: 0
+    - m_Name: 
+      m_Id: 2b931146-eebb-483d-87f3-d17c3e9a2b88
+      m_Path: <Keyboard>/p
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Pause
+      m_Flags: 0
+    m_Flags: 0
 --- !u!1001 &1285373832
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17426,6 +17512,8 @@ MonoBehaviour:
   closeButton: {fileID: 74248515}
   fade: {fileID: 185763932}
   laptop: {fileID: 1231234399}
+  nightScreens: {fileID: 1960696029}
+  pauseMenu: {fileID: 1272735665}
 --- !u!224 &1370820817
 RectTransform:
   m_ObjectHideFlags: 0
@@ -22537,6 +22625,9 @@ MonoBehaviour:
   openingLookRight: 95
   openingLookUp: 25
   openingLookDown: 30
+  jumpscareShakeSeconds: 0.4
+  jumpscareShakeDistance: 0.05
+  jumpscareShakeDegrees: 3.5
 --- !u!114 &1736513952
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22575,6 +22666,8 @@ Transform:
   m_Children:
   - {fileID: 1370820817}
   - {fileID: 1659522683}
+  - {fileID: 1960696028}
+  - {fileID: 1272735664}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1736513954
@@ -25244,6 +25337,70 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1950128745}
   m_Mesh: {fileID: 0}
+--- !u!1 &1960696027
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1960696028}
+  - component: {fileID: 1960696029}
+  m_Layer: 0
+  m_Name: NightScreens
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1960696028
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1960696027}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1736513953}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1960696029
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1960696027}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1f82ed49de19fa4a8106d39bf4d6d87, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NightScreens
+  phases: {fileID: 1736513951}
+  style:
+    textFont: {fileID: 11400000, guid: 01e9c47da377ed24994201cc87d12e9b, type: 2}
+    textBoldFont: {fileID: 11400000, guid: f5fb3f2663afbcd4ea83aeabe36b052e, type: 2}
+    labelFont: {fileID: 11400000, guid: 8b1484291578cdb48b9ccd0d5422cd9f, type: 2}
+    panel: {r: 0.7411765, g: 0.72156864, b: 0.65882355, a: 1}
+    paper: {r: 0.9843137, g: 0.972549, b: 0.9254902, a: 1}
+    titleBar: {r: 0.17254902, g: 0.1882353, b: 0.36078432, a: 1}
+    ink: {r: 0.10980392, g: 0.105882354, b: 0.09411765, a: 1}
+    alert: {r: 0.54901963, g: 0.18431373, b: 0.22352941, a: 1}
+    bevelLight: {r: 0.92941177, g: 0.9137255, b: 0.85490197, a: 1}
+    shade: {r: 0.43529412, g: 0.41960785, b: 0.37254903, a: 1}
+    cream: {r: 0.9490196, g: 0.93333334, b: 0.8627451, a: 1}
+  sixAmChime: {fileID: 0}
+  lossBlackHoldSeconds: 1
+  clockFlipSeconds: 1
+  titleDelaySeconds: 0.5
+  titleFadeSeconds: 0.8
+  buttonFadeSeconds: 0.35
+  mainMenuScene: MainMenu
 --- !u!1 &1961990561
 GameObject:
   m_ObjectHideFlags: 0

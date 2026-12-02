@@ -1,4 +1,36 @@
-# Play-mode check results (2026-12-02, "Night 3: only compatible defenses may overlap")
+# Play-mode check results (2026-12-02, after the pause / game over / night survived UI)
+
+All 12 suites were run with `PlayModeCheckRunner.RunAll(...)`, one fresh Play session per suite. **All passed**:
+
+| Suite | Result |
+|---|---|
+| StoryLighting | 37/37 |
+| Door | 29/29 |
+| MonsterAudio | 60/60 |
+| DefenseResource | 52/52 |
+| SilentScheduling | 33/33 |
+| BedroomFlow | 76/76 |
+| UnderBed | 42/42 |
+| NightStateRepair | 103/103 |
+| Window | 48/48 |
+| Narrative | 61/61 |
+| CorpseCoordination | 14/14 (now sets `disableFakeOuts` during the run and restores it and the intro-skip flag afterwards) |
+| DefenseOverlap | 25/25 |
+
+No suite needed changes for the new `LoseNight(LoseCause)` and result screens:
+- the screens' buttons exist from the start but stay invisible and unclickable until revealed;
+- `ui.ActiveButtonRoot` points at them, so the suites' "press the result button" steps still work.
+
+The UI's own Play-mode verification is in `Development/PauseGameOver/`:
+- `verify.txt`: pause, morning and night, EN and VI;
+- `verify_night.txt`: the pause freeze, losing to each monster, and the night survived screens;
+- `Screens/`.
+
+The night sections of `verify.txt` failed because of harness mistakes; `verify_night.txt` reruns them correctly, all passing.
+
+---
+
+# Earlier round ("Night 3: only compatible defenses may overlap")
 
 Each suite ran in a fresh Play session through `Assets/BedroomPrototype/Editor/PlayModeCheckRunner.cs`.
 The runner only starts a suite and records its result. It never touches `debugAutoSkipAllIntroductions`: it refuses to start if the flag is already on, and it records the flag's value afterwards.

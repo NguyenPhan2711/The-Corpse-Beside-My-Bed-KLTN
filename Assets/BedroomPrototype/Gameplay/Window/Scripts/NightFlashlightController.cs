@@ -38,7 +38,7 @@ public sealed class NightFlashlightController : MonoBehaviour
     public void SuspendLight(){toggleAction.Disable();active=false;SwitchedOn=false;IsRecharging=false;if(lamp)lamp.enabled=false;}
     void Deplete(){Charge=0;SwitchedOn=false;DepletedLockout=true;DepletionCount++;if(lamp)lamp.enabled=false;if(feedbackSource&&emptyBatterySound)feedbackSource.PlayOneShot(emptyBatterySound);}
     void Update()
-    {
+    {if(GamePause.IsPaused)return;
         bool running=phases.State==BedroomPhase.NightGameplay&&phases.night.Running;
         bool allowed=running&&phases.CanUseNightDefenses;
         if(requireRelease&&(Keyboard.current==null||!Keyboard.current.fKey.isPressed))requireRelease=false;

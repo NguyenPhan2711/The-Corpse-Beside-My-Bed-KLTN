@@ -28,7 +28,7 @@ public sealed class BlanketController : MonoBehaviour
     void PhaseChanged(BedroomPhase state) { requireRelease = Keyboard.current != null && Keyboard.current.spaceKey.isPressed; if (state != BedroomPhase.NightGameplay) ResetCover(); }
     void PlayerStateChanged(NightPlayerState value) { requireRelease = Keyboard.current != null && Keyboard.current.spaceKey.isPressed; if (value != NightPlayerState.InBed) ResetCover(); }
     void Update()
-    {
+    {if(GamePause.IsPaused)return;
         if (requireRelease && (Keyboard.current == null || !Keyboard.current.spaceKey.isPressed)) requireRelease = false;
         bool active = phases.CanUseNightDefenses;
         if (!active) { if (InputActive || IsCovering) ResetCover(); return; }

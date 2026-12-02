@@ -10,6 +10,8 @@ public sealed class DoorMonsterEncounter : MonoBehaviour
  public Transform hinge, handle, visual, head, distantAnchor, outsideAnchor, doorwayAnchor, attackAnchor;
  public AudioSource distantSource, approachSource, gentleSource, aggressiveSource, handleSource, creakSource, listeningSource, retreatSource, attackSource;
  public bool encountersEnabled=true, attacksEnabled=true;
+ [Tooltip("Loud 2D sting when this monster attacks (plus a short camera shake). Optional.")] public AudioClip jumpscareSting;
+
  public bool preserveAttackTailOnLoss=true;
  public DoorMonsterState State {get;private set;}
  public float StateElapsed {get;private set;}
@@ -54,7 +56,7 @@ public sealed class DoorMonsterEncounter : MonoBehaviour
   }
  }
  void Update()
- {
+ {if(GamePause.IsPaused)return;
   if(!NightActive||!encountersEnabled||!Config.encounterEnabled){if(session||State!=DoorMonsterState.Dormant){session=false;ResetEncounter();}return;}
   if(!session){session=true;ResetEncounter();}
   StateElapsed+=Time.deltaTime;
@@ -79,7 +81,7 @@ public sealed class DoorMonsterEncounter : MonoBehaviour
     // Footsteps walk away without the door opening; counts as a full encounter for pacing and cooldown.
     float f=Mathf.Clamp01(StateElapsed/Mathf.Max(.01f,Config.retreatDuration));retreatSource.transform.position=Vector3.Lerp(outsideAnchor.position,distantAnchor.position,f);retreatSource.volume=Mathf.Lerp(Config.retreatStartVolume,0,f);if(f>=1)FinishCooldown();break;
    case DoorMonsterState.Attack:
-    float t=Mathf.SmoothStep(0,1,Mathf.Clamp01(StateElapsed/Mathf.Max(.01f,Config.attackDuration)));visual.SetPositionAndRotation(Vector3.Lerp(attackStart,attackGoal,t),attackRotation);if(t>=1){if(attacksEnabled)phases.LoseNight();else FinishCooldown();}break;
+    float t=Mathf.SmoothStep(0,1,Mathf.Clamp01(StateElapsed/Mathf.Max(.01f,Config.attackDuration)));visual.SetPositionAndRotation(Vector3.Lerp(attackStart,attackGoal,t),attackRotation);if(t>=1){if(attacksEnabled)phases.LoseNight(LoseCause.Door);else FinishCooldown();}break;
   }
  }
  // Apply after the Animator so the idle clip cannot overwrite the listening pose.
@@ -95,7 +97,7 @@ public sealed class DoorMonsterEncounter : MonoBehaviour
  }
  void SetDoor(float amount){hinge.localRotation=hingeClosed*Quaternion.Euler(0,Config.openingAngle*Mathf.SmoothStep(0,1,amount),0);}
  void FacePlayer(){head.rotation=Quaternion.Slerp(head.rotation,Quaternion.LookRotation(phases.view.transform.position-head.position,Vector3.up)*Quaternion.Euler(Mathf.Sin(Time.time*1.5f)*3,0,0),Time.deltaTime*3);}
- void Fail(){FailedDefenses++;if(Config.logResults)Debug.Log("Door defense failed: breathing or involuntary gasp");attackStart=visual.position;attackRotation=Quaternion.LookRotation(-phases.view.transform.forward,Vector3.up);attackGoal=attackAnchor.position-attackRotation*visual.InverseTransformPoint(head.position);phases.SetObservationLock(this,true);Change(DoorMonsterState.Attack);}
+ void Fail(){FailedDefenses++;if(attacksEnabled)phases.PlayJumpscare(jumpscareSting);if(Config.logResults)Debug.Log("Door defense failed: breathing or involuntary gasp");attackStart=visual.position;attackRotation=Quaternion.LookRotation(-phases.view.transform.forward,Vector3.up);attackGoal=attackAnchor.position-attackRotation*visual.InverseTransformPoint(head.position);phases.SetObservationLock(this,true);Change(DoorMonsterState.Attack);}
  void FinishCooldown(){ResetEncounter();dormant=director.SampleCooldown(Config.cooldown);}
 public bool ForceStartEncounter(){if(!Application.isPlaying||!NightActive||!encountersEnabled||!Config.encounterEnabled||State!=DoorMonsterState.Dormant||!director.TryAcquire(this))return false;leased=true;session=true;FakeOut=director.RollChance(Config.fakeOutChance);Change(DoorMonsterState.Approaching);return true;}
  [ContextMenu("Force encounter (night Play mode)")]void ForceMenu(){ForceStartEncounter();}

@@ -128,7 +128,7 @@ public sealed class BedroomEncounterDirector : MonoBehaviour, IMonsterEncounterC
     }
     void MarkStarted(Object candidate){LastSelected=Kind(candidate);if(!firstStarted){FirstSelected=LastSelected;firstStarted=true;}}
     void Update()
-    {
+    {if(GamePause.IsPaused)return;
         if(!NightActive){session=false;requests.Clear();defenseGrace.Clear();active.Clear();defenders.Clear();concurrentDefenders.Clear();heldDefense.Clear();operationOwner=null;return;}
         EnsureSession();
         if(!automaticScheduling||Time.time<nextOpportunity)return;

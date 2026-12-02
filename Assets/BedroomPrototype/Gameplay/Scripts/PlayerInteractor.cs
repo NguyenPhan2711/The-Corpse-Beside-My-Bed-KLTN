@@ -41,7 +41,7 @@ public sealed class PlayerInteractor : MonoBehaviour
     void OnDisable() { if (runtime != null) runtime.Disable(); }
     void OnDestroy() { if (runtime != null) Destroy(runtime); }
     void Update()
-    {
+    {if(GamePause.IsPaused)return;
         RefreshTarget();
         var dialogue = phases.ui.CurrentDialogue;
         if (interact != null && interact.WasPressedThisFrame() && lastPressFrame != Time.frameCount && phases.ui.DialogueActive && dialogue && dialogue.advanceWithInteract)
@@ -55,10 +55,10 @@ public sealed class PlayerInteractor : MonoBehaviour
             if (logInteractions && (Application.isEditor || Debug.isDebugBuild))
                 Debug.Log("[Interaction] E pressed=True | State=" + phases.PlayerState + " | Phase=" + phases.State + " | Collider=" + (CurrentCollider ? CurrentCollider.name : "None") + " | Target=" + ResolvedTargetName + " | Distance=" + TargetDistance.ToString("F2") + " | Allowed=" + allowed + " | Reason=" + reason);
             if (allowed) { ExecutedInteractions++; target.Interact(this); }
-            else if (phases.State != BedroomPhase.MorningOpening) { feedback = reason; feedbackUntil = Time.unscaledTime + 1.2f; }
+            else if (phases.State != BedroomPhase.MorningOpening) { feedback = reason; feedbackUntil = GamePause.UnscaledTime + 1.2f; }
             RefreshTarget(); // The same press never resolves or executes a second target.
         }
-        if (CurrentTarget == null && Time.unscaledTime < feedbackUntil) CurrentPrompt = feedback;
+        if (CurrentTarget == null && GamePause.UnscaledTime < feedbackUntil) CurrentPrompt = feedback;
     }
     string UnavailableReason(IInteractable target)
     {

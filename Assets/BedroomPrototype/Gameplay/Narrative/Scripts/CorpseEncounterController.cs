@@ -26,7 +26,7 @@ public sealed class CorpseEncounterController:MonoBehaviour
  bool Begin(bool force){if(!encountersEnabled||!BedAvailable||State!=CorpseEncounterState.Dormant||(!force&&RemainingDormant>0)||!director.TryAcquire(this))return false;leased=true;headHome=head.localRotation;armHome=reachingArm.localRotation;requireRelease=Keyboard.current!=null&&Keyboard.current.qKey.isPressed;PullProgress=ResistanceProgress=0;Change(CorpseEncounterState.Beckoning);return true;}
  public bool ForceStartEncounter()=>Application.isPlaying&&Begin(true);public bool StartScheduledEncounter()=>Application.isPlaying&&Begin(false);
  void Update()
- {
+ {if(GamePause.IsPaused)return;
   if(cue){cue.gameObject.SetActive(BedAvailable&&State!=CorpseEncounterState.Dormant&&director.CuesVisible(config.showTextCues));cue.text=State==CorpseEncounterState.Beckoning?GameText.Cue("corpse.beckoning"):State==CorpseEncounterState.Reaching?GameText.Cue("corpse.reaching"):State==CorpseEncounterState.Resisting?GameText.Cue("corpse.resisting"):"";}
   bool held=Keyboard.current!=null&&Keyboard.current.qKey.isPressed;if(!held)requireRelease=false;
   if(!encountersEnabled||!NightActive){if(State!=CorpseEncounterState.Dormant||CameraDrop>0)ResetEncounter();resistAction.Disable();return;}
@@ -48,7 +48,7 @@ public sealed class CorpseEncounterController:MonoBehaviour
     ResistanceProgress=Mathf.Clamp01(ResistanceProgress+Time.deltaTime/Mathf.Max(.1f,config.resistanceSeconds));if(ResistanceProgress>=1){SuccessfulDefenses++;PullProgress=0;Change(CorpseEncounterState.Retreat);}break;
    case CorpseEncounterState.Retreat:if(StateElapsed>=config.retreatSeconds){RestorePose();Change(CorpseEncounterState.Dormant);if(leased)director.Release(this);leased=false;RemainingDormant=director.SampleCooldown(config.cooldown);}break;
    case CorpseEncounterState.Surrender:
-    float fail=Mathf.Clamp01(StateElapsed/Mathf.Max(.1f,config.surrenderSeconds));bodyRoot.position=Vector3.Lerp(surrenderStart,surrenderGoal,Mathf.SmoothStep(0,1,fail));phases.ui.SetFade(fail);if(fail>=1){phases.ui.SetFade(0);phases.LoseNight();}break;
+    float fail=Mathf.Clamp01(StateElapsed/Mathf.Max(.1f,config.surrenderSeconds));bodyRoot.position=Vector3.Lerp(surrenderStart,surrenderGoal,Mathf.SmoothStep(0,1,fail));phases.ui.SetFade(fail);if(fail>=1)phases.LoseNight(LoseCause.Corpse);/* no sting: the slow sink stays black into the game over screen */break;
   }
   float target=State==CorpseEncounterState.Beckoning?config.maximumCameraDrop*.12f*Mathf.Clamp01(StateElapsed/config.beckoningSeconds):State==CorpseEncounterState.Reaching?config.maximumCameraDrop*Mathf.Lerp(.12f,1,PullProgress):State==CorpseEncounterState.Resisting?config.maximumCameraDrop*Mathf.Lerp(resistanceStartPull,0,ResistanceProgress):State==CorpseEncounterState.Surrender?config.maximumCameraDrop:0;
   CameraDrop=Mathf.MoveTowards(CameraDrop,target,config.cameraRecoverySpeed*Time.deltaTime);

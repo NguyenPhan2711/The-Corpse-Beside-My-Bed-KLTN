@@ -370,16 +370,11 @@ Plays after Night 3 is survived. Stage directions in *italics*.
 | pause.no | No | Không |
 | pause.back | Back | Quay lại |
 
-### Game over (shown after the jumpscare; one line per cause)
+### Game over (shown after the jumpscare; no reason line)
 
 | Key | EN | VI |
 |---|---|---|
 | gameover.title | YOU DIDN'T MAKE IT TO 6 AM | CẬU ĐÃ KHÔNG TRỤ ĐƯỢC ĐẾN 6 GIỜ SÁNG |
-| gameover.door | It heard you breathe. | Nó nghe thấy cậu thở rồi. |
-| gameover.window | You didn't keep the light on its face. | Cậu không giữ ánh đèn trên mặt nó. |
-| gameover.underbed | It reached you before the blanket did. | Nó tới chỗ cậu trước cả tấm chăn. |
-| gameover.corpse | You stopped looking at him. | Cậu đã thôi nhìn vào hắn. |
-| gameover.generic | Something reached you before dawn. | Có thứ gì đó đã tới được chỗ cậu trước bình minh. |
 | result.retry | Try again | Thử lại |
 | result.mainMenu | Main menu | Màn hình chính |
 

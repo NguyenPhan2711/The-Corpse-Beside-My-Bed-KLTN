@@ -130,11 +130,11 @@ public sealed class MorningOpeningController:MonoBehaviour,IInteractable
    }
    SetEyelids(1);
   }
-  else{SetEyelids(1);float t=0;while(t<shortFadeInSeconds){t+=Time.unscaledDeltaTime;phases.ui.SetFade(1-Mathf.Clamp01(t/shortFadeInSeconds));yield return null;}phases.ui.SetFade(0);}
-  CurrentStep=Step.Waking;wakingSince=Time.unscaledTime;mouseTravel=0;
+  else{SetEyelids(1);float t=0;while(t<shortFadeInSeconds){t+=GamePause.UnscaledDeltaTime;phases.ui.SetFade(1-Mathf.Clamp01(t/shortFadeInSeconds));yield return null;}phases.ui.SetFade(0);}
+  CurrentStep=Step.Waking;wakingSince=GamePause.UnscaledTime;mouseTravel=0;
  }
- static IEnumerator Wait(float seconds){float t=0;while(t<seconds){t+=Time.unscaledDeltaTime;yield return null;}}
- IEnumerator Eyelids(float from,float to,float seconds){float t=0;while(t<seconds){t+=Time.unscaledDeltaTime;SetEyelids(Mathf.Lerp(from,to,Mathf.SmoothStep(0,1,Mathf.Clamp01(t/seconds))));yield return null;}SetEyelids(to);}
+ static IEnumerator Wait(float seconds){float t=0;while(t<seconds){t+=GamePause.UnscaledDeltaTime;yield return null;}}
+ IEnumerator Eyelids(float from,float to,float seconds){float t=0;while(t<seconds){t+=GamePause.UnscaledDeltaTime;SetEyelids(Mathf.Lerp(from,to,Mathf.SmoothStep(0,1,Mathf.Clamp01(t/seconds))));yield return null;}SetEyelids(to);}
  // 0 = closed (black), 1 = fully open (lids off screen).
  void SetEyelids(float open)
  {
@@ -143,13 +143,13 @@ public sealed class MorningOpeningController:MonoBehaviour,IInteractable
   if(eyelidBottom){eyelidBottom.gameObject.SetActive(visible);eyelidBottom.anchoredPosition=new Vector2(0,-open*eyelidBottom.rect.height);}
  }
  void Update()
- {
+ {if(GamePause.IsPaused)return;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
   if(IsRunning&&skipAction!=null&&skipAction.WasPressedThisFrame())DebugSkipOpening();
 #endif
   UpdateAudio();UpdatePatches();
   if(CurrentStep==Step.Waking&&Cursor.lockState==CursorLockMode.Locked)mouseTravel+=phases.interactor.Look.magnitude;
-  bool hint=CurrentStep==Step.Waking&&!lookedCloser&&mouseTravel<lookHintMouseThreshold&&Time.unscaledTime-wakingSince>=lookHintDelay&&!FacingCorpse;
+  bool hint=CurrentStep==Step.Waking&&!lookedCloser&&mouseTravel<lookHintMouseThreshold&&GamePause.UnscaledTime-wakingSince>=lookHintDelay&&!FacingCorpse;
   if(hintText){hintText.gameObject.SetActive(hint);if(hint)hintText.text=GameText.UI("opening.lookHint");}
   if(messagesActive&&(LaptopDone||phases.IsNightPhase))messagesActive=false;
   bool morning=phases.State==BedroomPhase.MorningExploration||phases.State==BedroomPhase.MorningDesk;
@@ -160,7 +160,7 @@ public sealed class MorningOpeningController:MonoBehaviour,IInteractable
  }
  void UpdateAudio()
  {
-  float rate=Time.unscaledDeltaTime/audioFadeSeconds;
+  float rate=GamePause.UnscaledDeltaTime/audioFadeSeconds;
   bool close=CurrentStep>=Step.PushingIn&&CurrentStep<=Step.EasingBack;
   Fade(fliesSource,fliesOn?(close?fliesCloseVolume:fliesVolume):0,rate);Fade(breathingSource,breathingOn?breathingVolume:0,rate);Fade(ambienceSource,ambienceOn?ambienceVolume:0,rate);
  }
@@ -173,7 +173,7 @@ public sealed class MorningOpeningController:MonoBehaviour,IInteractable
    if(IsRunning&&CurrentStep<Step.GoToDesk)target=patchIntensityOpening;
    else if(keepPatchesOnDay1&&playingDay==1&&phases.tasks.CurrentDay==1)target=patchIntensityRestOfMorning*DaylightFactor;
   }
-  ceilingPatches.intensity=Mathf.MoveTowards(ceilingPatches.intensity,target,Mathf.Max(patchIntensityOpening,patchIntensityRestOfMorning)*Time.unscaledDeltaTime/patchFadeSeconds);
+  ceilingPatches.intensity=Mathf.MoveTowards(ceilingPatches.intensity,target,Mathf.Max(patchIntensityOpening,patchIntensityRestOfMorning)*GamePause.UnscaledDeltaTime/patchFadeSeconds);
   ceilingPatches.enabled=ceilingPatches.intensity>.001f;
  }
  // The patches are sunlight through the glass: they dim with the time-of-day daylight.

@@ -1,13 +1,38 @@
 using System;
+using System.Linq;
 using System.Text;
 using UnityEditor;
 using UnityEngine;
 
 // Editor-only helper: starts one Play-mode check suite and writes its report to Development/Checks/<Suite>.txt.
-// Call from a one-line editor command while in Play mode, e.g. PlayModeCheckRunner.Run("DoorPlayModeChecks").
+// Call from a one-line editor command while in Play mode, e.g. PlayModeCheckRunner.Run("DoorPlayModeChecks"),
+// or queue several with RunAll("A,B,C"): each runs in its own fresh Play session (enter, run, exit, next).
 // It never touches the suites' settings (for example the night-introduction skip flag); it only reads them.
+[InitializeOnLoad]
 public static class PlayModeCheckRunner
 {
+    const string QueueKey = "PlayModeCheckRunner.Queue";
+    static PlayModeCheckRunner() { EditorApplication.playModeStateChanged += OnPlayModeChanged; }
+    public static string RunAll(string commaSeparatedSuites)
+    {
+        SessionState.SetString(QueueKey, commaSeparatedSuites);
+        System.IO.Directory.CreateDirectory(OutputFolder); System.IO.File.Delete(OutputFolder + "RUN_ALL_DONE.txt");
+        if (EditorApplication.isPlaying) EditorApplication.isPlaying = false; else EditorApplication.isPlaying = true;
+        return "queued " + commaSeparatedSuites;
+    }
+    static string[] Queue => SessionState.GetString(QueueKey, "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+    static void OnPlayModeChanged(PlayModeStateChange change)
+    {
+        var queue = Queue; if (queue.Length == 0) return;
+        if (change == PlayModeStateChange.EnteredPlayMode) EditorApplication.delayCall += () => { var result = Run(queue[0].Trim()); if (!result.StartsWith("started")) { Debug.LogWarning("[PlayModeCheckRunner] " + result); Advance(); } };
+        else if (change == PlayModeStateChange.EnteredEditMode) EditorApplication.delayCall += () => EditorApplication.isPlaying = true;
+    }
+    static void Advance()
+    {
+        var rest = Queue.Skip(1).ToArray(); SessionState.SetString(QueueKey, string.Join(",", rest));
+        if (rest.Length == 0) { SessionState.EraseString(QueueKey); System.IO.File.WriteAllText(OutputFolder + "RUN_ALL_DONE.txt", DateTime.Now.ToString("s")); }
+        EditorApplication.isPlaying = false;
+    }
     const string OutputFolder = "Development/Checks/";
     const double TimeoutSeconds = 900;
     static Component suite;
@@ -66,6 +91,7 @@ public static class PlayModeCheckRunner
             }
         }
         System.IO.File.WriteAllText(OutputFolder + suiteName + ".txt", sb.ToString(), new UTF8Encoding(false));
+        var queue = Queue; if (queue.Length > 0 && queue[0].Trim() == suiteName) Advance();
     }
 
     static void Tick() { if (EditorApplication.isPlaying) EditorApplication.QueuePlayerLoopUpdate(); }

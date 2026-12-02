@@ -1,0 +1,62 @@
+--- morning exploration [en]
+PASS morning [en]: pause is available
+PASS morning [en]: Escape pauses (timeScale 0, audio paused, cursor free)
+PASS morning [en]: buttons 'Resume' / 'Settings' / 'Quit to main menu' / 'Quit game'
+PASS morning [en]: Quit to main menu asks to confirm with pause.confirm
+PASS morning [en]: No returns to the pause menu
+PASS morning [en]: Escape resumes and restores the cursor lock (Locked)
+PASS morning [en]: P also pauses
+PASS morning [en]: P resumes
+--- morning exploration [vi]
+PASS morning [vi]: pause is available
+PASS morning [vi]: Escape pauses (timeScale 0, audio paused, cursor free)
+PASS morning [vi]: buttons 'Tiếp tục' / 'Cài đặt' / 'Về màn hình chính' / 'Thoát trò chơi'
+PASS morning [vi]: Quit to main menu asks to confirm with pause.confirm
+PASS morning [vi]: No returns to the pause menu
+PASS morning [vi]: Escape resumes and restores the cursor lock (Locked)
+PASS morning [vi]: P also pauses
+PASS morning [vi]: P resumes
+PASS settings page shows the current language checked ('[x] English', '[ ] Tiếng Việt')
+PASS choosing VI applies immediately ('[x] Tiếng Việt', back = 'Quay lại')
+PASS Escape on Settings goes back; main menu now in VI ('Tiếp tục')
+  screenshot Pause_VI.png
+PASS desk + laptop: Escape closes the laptop, no pause
+PASS desk view: Escape stands up, no pause
+PASS exploration again: P pauses
+PASS dialogue open: no pause
+--- night [en]
+PASS night [en]: pause is available
+PASS night [en]: Escape pauses (timeScale 0, audio paused, cursor free)
+PASS night [en]: buttons 'Resume' / 'Settings' / 'Quit to main menu' / 'Quit game'
+PASS night [en]: Quit to main menu asks to confirm with pause.confirmNight
+PASS night [en]: No returns to the pause menu
+PASS night [en]: Escape resumes and restores the cursor lock (Locked)
+PASS night [en]: P also pauses
+PASS night [en]: P resumes
+--- night [vi]
+PASS night [vi]: pause is available
+PASS night [vi]: Escape pauses (timeScale 0, audio paused, cursor free)
+PASS night [vi]: buttons 'Tiếp tục' / 'Cài đặt' / 'Về màn hình chính' / 'Thoát trò chơi'
+PASS night [vi]: Quit to main menu asks to confirm with pause.confirmNight
+PASS night [vi]: No returns to the pause menu
+PASS night [vi]: Escape resumes and restores the cursor lock (Locked)
+PASS night [vi]: P also pauses
+PASS night [vi]: P resumes
+PASS door test encounter starts
+FAIL 2 s paused while the door listens: night clock 1.83 -> 1.84, door Listening 0.31 -> 0.31 (no attack)
+PASS after resume the night clock runs again (2.50)
+--- lose to door
+FAIL door: encounter starts
+TIMEOUT waiting (phase NightGameplay)
+FAIL door: pause unavailable during the attack
+FAIL door: camera shakes during the attack (max offset 0.000 m)
+FAIL door: LoseNight(Other) cuts straight to a silent black hold
+PASS door: buttons not usable during the hold
+FAIL door: game over shows 'YOU DIDN'T MAKE IT TO 6 AM' and the cause line in red: '-'
+FAIL door: buttons '(none)' / '(none)', audio back, cursor free
+FAIL door: no pause on the game over screen
+  screenshot GameOver_Door.png
+ERR System.IndexOutOfRangeException: Index was outside the bounds of the array.
+  at Unity.AI.Assistant.Agent.Dynamic.Extension.Editor.CommandScript+<Main>d__27.MoveNext () [0x0187c] in <d175392402534344be4d6628d4df1deb>:0 
+  at Unity.AI.Assistant.Agent.Dynamic.Extension.Editor.CommandScript.Step () [0x00126] in <d175392402534344be4d6628d4df1deb>:0 
+RESULT: 10 failed

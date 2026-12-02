@@ -15,7 +15,7 @@ public sealed partial class BedroomGameUI
  public InputAction dialogueAdvance=CreateAdvance();public UnityEngine.Events.UnityEvent<string> dialogueEvent=new UnityEngine.Events.UnityEvent<string>();
  public bool DialogueActive{get;private set;}public bool DialogueBusy{get;private set;}public bool DialogueTyping{get;private set;}public int DialogueLineIndex{get;private set;}=-1;
  public DialogueSequence CurrentDialogue{get;private set;}public bool DialogueAllowsLook=>DialogueActive&&CurrentDialogue&&CurrentDialogue.allowLook&&!DialogueBusy;
- public Transform ActiveButtonRoot=>DialogueActive?dialogueChoiceRoot:LaptopOpen?laptop.ReplyButtonRoot:buttonRoot;
+ public Transform ActiveButtonRoot=>DialogueActive?dialogueChoiceRoot:LaptopOpen?laptop.ReplyButtonRoot:pauseMenu&&pauseMenu.IsOpen?pauseMenu.ButtonRoot:nightScreens&&nightScreens.IsShowing?nightScreens.ButtonRoot:buttonRoot;
  public bool GameplayInputSuppressed=>DialogueActive||Time.frameCount<=releaseInputFrame;
  Func<string,IEnumerator> eventHandler;Action completed;Action<int,int> choiceHandler;bool restoreMovement;CursorLockMode previousCursor;bool previousCursorVisible;BedroomPhase previousPhase;int openedFrame,advancedFrame=-1,releaseInputFrame=-1,characterCount;float revealCount,revealSpeed,nextAdvance,autoAdvanceAt=-1;Coroutine blockingEvent;
  static InputAction CreateAdvance(){var action=new InputAction("Dialogue advance",InputActionType.Button,"<Mouse>/leftButton");action.AddBinding("<Keyboard>/enter");return action;}
@@ -26,17 +26,17 @@ public sealed partial class BedroomGameUI
  void UpdateDialogue()
  {
   if(!DialogueActive)return;
-  if(DialogueTyping){revealCount+=Time.unscaledDeltaTime*revealSpeed;dialogueText.maxVisibleCharacters=Mathf.Min(characterCount,Mathf.FloorToInt(revealCount));if(dialogueText.maxVisibleCharacters>=characterCount){DialogueTyping=false;UpdateContinue();ScheduleAutoAdvance();}}
-  if(autoAdvanceAt>=0&&!DialogueTyping&&!DialogueBusy&&!HasChoices&&!phases.IsObservationLocked&&Time.unscaledTime>=autoAdvanceAt){autoAdvanceAt=-1;advancedFrame=Time.frameCount;nextAdvance=Time.unscaledTime+minimumAdvanceInterval;FinishDialogueLine();return;}
+  if(DialogueTyping){revealCount+=GamePause.UnscaledDeltaTime*revealSpeed;dialogueText.maxVisibleCharacters=Mathf.Min(characterCount,Mathf.FloorToInt(revealCount));if(dialogueText.maxVisibleCharacters>=characterCount){DialogueTyping=false;UpdateContinue();ScheduleAutoAdvance();}}
+  if(autoAdvanceAt>=0&&!DialogueTyping&&!DialogueBusy&&!HasChoices&&!phases.IsObservationLocked&&GamePause.UnscaledTime>=autoAdvanceAt){autoAdvanceAt=-1;advancedFrame=Time.frameCount;nextAdvance=GamePause.UnscaledTime+minimumAdvanceInterval;FinishDialogueLine();return;}
   if(!DialogueBusy&&!phases.IsObservationLocked&&Time.frameCount>openedFrame&&dialogueAdvance.WasPressedThisFrame())AdvanceDialogue();
  }
- void ScheduleAutoAdvance(){autoAdvanceAt=CurrentDialogue&&CurrentDialogue.autoAdvanceSeconds>0&&!HasChoices?Time.unscaledTime+CurrentDialogue.autoAdvanceSeconds:-1;}
+ void ScheduleAutoAdvance(){autoAdvanceAt=CurrentDialogue&&CurrentDialogue.autoAdvanceSeconds>0&&!HasChoices?GamePause.UnscaledTime+CurrentDialogue.autoAdvanceSeconds:-1;}
  void UpdateContinue(){if(dialogueContinue)dialogueContinue.text=DialogueBusy?"":HasChoices?GameText.UI("dialogue.choose"):DialogueTyping?GameText.UI("dialogue.reveal"):GameText.UI("dialogue.continue");}
  bool HasChoices=>CurrentDialogue&&DialogueLineIndex>=0&&DialogueLineIndex<CurrentDialogue.lines.Length&&CurrentDialogue.lines[DialogueLineIndex].choices!=null&&CurrentDialogue.lines[DialogueLineIndex].choices.Length>0;
  public bool TryShowDialogue(DialogueSequence sequence,Action onComplete=null,Func<string,IEnumerator> handler=null,Action<int,int> onChoice=null)
  {
   if(!sequence||DialogueActive||modalPanel.activeSelf||LaptopOpen||!dialoguePanel)return false;
-  CurrentDialogue=sequence;completed=onComplete;eventHandler=handler;choiceHandler=onChoice;DialogueActive=true;DialogueBusy=false;openedFrame=Time.frameCount;nextAdvance=Time.unscaledTime+minimumAdvanceInterval;
+  CurrentDialogue=sequence;completed=onComplete;eventHandler=handler;choiceHandler=onChoice;DialogueActive=true;DialogueBusy=false;openedFrame=Time.frameCount;nextAdvance=GamePause.UnscaledTime+minimumAdvanceInterval;
   previousPhase=phases.State;restoreMovement=sequence.blockMovement&&phases.movement.enabled;previousCursor=Cursor.lockState;previousCursorVisible=Cursor.visible;
   if(restoreMovement)phases.movement.enabled=false;
   if(sequence.allowLook)phases.CaptureCursor();else phases.ReleaseCursor();
@@ -44,8 +44,8 @@ public sealed partial class BedroomGameUI
  }
  public bool AdvanceDialogue()
  {
-  if(!DialogueActive||DialogueBusy||Time.frameCount<=openedFrame||advancedFrame==Time.frameCount||Time.unscaledTime<nextAdvance)return false;
-  advancedFrame=Time.frameCount;nextAdvance=Time.unscaledTime+minimumAdvanceInterval;
+  if(!DialogueActive||DialogueBusy||Time.frameCount<=openedFrame||advancedFrame==Time.frameCount||GamePause.UnscaledTime<nextAdvance)return false;
+  advancedFrame=Time.frameCount;nextAdvance=GamePause.UnscaledTime+minimumAdvanceInterval;
   if(DialogueTyping){dialogueText.maxVisibleCharacters=int.MaxValue;DialogueTyping=false;UpdateContinue();ScheduleAutoAdvance();return true;}
   if(HasChoices)return false;
   FinishDialogueLine();return true;
@@ -71,7 +71,7 @@ public sealed partial class BedroomGameUI
  {
   if(!DialogueActive||DialogueBusy||!HasChoices)return false;var line=CurrentDialogue.lines[DialogueLineIndex];if(index<0||index>=line.choices.Length)return false;
   // Choices may be selected without waiting for typewriter; selecting is an explicit reply, never an accidental advance.
-  advancedFrame=Time.frameCount;nextAdvance=Time.unscaledTime+minimumAdvanceInterval;var choice=line.choices[index];if(!string.IsNullOrEmpty(choice.flagId))tasks.SetStoryFlag(choice.flagId,choice.flagValue);choiceHandler?.Invoke(DialogueLineIndex,index);FinishDialogueLine();return true;
+  advancedFrame=Time.frameCount;nextAdvance=GamePause.UnscaledTime+minimumAdvanceInterval;var choice=line.choices[index];if(!string.IsNullOrEmpty(choice.flagId))tasks.SetStoryFlag(choice.flagId,choice.flagValue);choiceHandler?.Invoke(DialogueLineIndex,index);FinishDialogueLine();return true;
  }
  void FinishDialogueLine(){var line=CurrentDialogue.lines[DialogueLineIndex];if(line.eventAfterLine&&!string.IsNullOrEmpty(line.eventId))RunDialogueEvent(line,NextDialogueLine);else NextDialogueLine();}
  void RunDialogueEvent(DialogueLine line,Action continuation)

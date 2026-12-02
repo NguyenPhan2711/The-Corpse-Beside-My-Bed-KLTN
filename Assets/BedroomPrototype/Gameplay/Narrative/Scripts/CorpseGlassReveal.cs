@@ -29,13 +29,13 @@ public sealed class CorpseGlassReveal:MonoBehaviour
  public void ApplyCompleted(){if(revealFill)revealFill.enabled=false;if(!Ready)BuildFragments();Finished=true;Cracked=true;HideOriginal();foreach(var r in fragments)if(r)r.enabled=false;}
  public IEnumerator Fracture()
  {
-  Cracked=true;float t=0;while(t<fractureSeconds){t+=Time.unscaledDeltaTime;for(int i=0;i<fragments.Length;i++)if(fragments[i].enabled)fragments[i].transform.localPosition=home[i]+new Vector3(Mathf.Sin(t*65+i)*.004f,0,0);yield return null;}
+  Cracked=true;float t=0;while(t<fractureSeconds){t+=GamePause.UnscaledDeltaTime;for(int i=0;i<fragments.Length;i++)if(fragments[i].enabled)fragments[i].transform.localPosition=home[i]+new Vector3(Mathf.Sin(t*65+i)*.004f,0,0);yield return null;}
   int removed=0;for(int i=0;i<fragments.Length&&removed<2;i++)if(fragments[i].enabled){fragments[i].enabled=false;removed++;}
  }
  public IEnumerator Reveal(BedroomPhaseController phases)
  {
-  if(!Ready)BuildFragments();HideOriginal();if(revealFill){revealFill.transform.position=face.position+new Vector3(.15f,.3f,.1f);revealFill.enabled=true;}float t=0;while(t<revealSeconds){t+=Time.unscaledDeltaTime;float p=Mathf.Clamp01(t/Mathf.Max(.1f,revealSeconds));phases.SetNarrativeFocus(face,Mathf.SmoothStep(0,1,p*2));for(int i=0;i<fragments.Length;i++)if(fragments[i].enabled){float fall=Mathf.Clamp01((p-i*.025f)*1.5f);fragments[i].transform.localPosition=home[i]+new Vector3((i%2==0?-.12f:.12f)*fall,-fragmentFall*fall,0);fragments[i].transform.localRotation=homeRotation[i]*Quaternion.Euler(fall*(60+i*5),fall*35,fall*(i%2==0?40:-40));if(fall>=1)fragments[i].enabled=false;}yield return null;}
-  ApplyCompleted();if(revealFill)revealFill.enabled=true;yield return new WaitForSecondsRealtime(observeSeconds);t=0;while(t<.4f){t+=Time.unscaledDeltaTime;phases.SetNarrativeFocus(face,1-Mathf.Clamp01(t/.4f));yield return null;}phases.SetNarrativeFocus(null,0);if(revealFill)revealFill.enabled=false;
+  if(!Ready)BuildFragments();HideOriginal();if(revealFill){revealFill.transform.position=face.position+new Vector3(.15f,.3f,.1f);revealFill.enabled=true;}float t=0;while(t<revealSeconds){t+=GamePause.UnscaledDeltaTime;float p=Mathf.Clamp01(t/Mathf.Max(.1f,revealSeconds));phases.SetNarrativeFocus(face,Mathf.SmoothStep(0,1,p*2));for(int i=0;i<fragments.Length;i++)if(fragments[i].enabled){float fall=Mathf.Clamp01((p-i*.025f)*1.5f);fragments[i].transform.localPosition=home[i]+new Vector3((i%2==0?-.12f:.12f)*fall,-fragmentFall*fall,0);fragments[i].transform.localRotation=homeRotation[i]*Quaternion.Euler(fall*(60+i*5),fall*35,fall*(i%2==0?40:-40));if(fall>=1)fragments[i].enabled=false;}yield return null;}
+  ApplyCompleted();if(revealFill)revealFill.enabled=true;yield return GamePause.WaitRealtime(observeSeconds);t=0;while(t<.4f){t+=GamePause.UnscaledDeltaTime;phases.SetNarrativeFocus(face,1-Mathf.Clamp01(t/.4f));yield return null;}phases.SetNarrativeFocus(null,0);if(revealFill)revealFill.enabled=false;
  }
 }
 

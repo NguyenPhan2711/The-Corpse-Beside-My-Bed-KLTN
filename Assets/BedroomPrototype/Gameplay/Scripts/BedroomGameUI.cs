@@ -15,11 +15,14 @@ public sealed partial class BedroomGameUI : MonoBehaviour
     [Tooltip("Retro messenger on the laptop screen. Leave empty to use the plain text window.")] public LaptopChatUI laptop;
     public bool LaptopOpen => laptop && laptop.IsOpen;
     public bool LaptopFramed => laptop && laptop.IsFramed;
-    public bool ModalOpen => modalPanel.activeSelf || DialogueActive || LaptopOpen;
+    [Tooltip("Game over and night-survived screens.")] public NightScreens nightScreens;
+    public PauseMenu pauseMenu;
+    public bool ScreenOpen => (nightScreens && nightScreens.IsShowing) || (pauseMenu && pauseMenu.IsOpen);
+    public bool ModalOpen => modalPanel.activeSelf || DialogueActive || LaptopOpen || ScreenOpen;
     static readonly string[] ClockKeys = { "clock.0", "clock.1", "clock.2", "clock.3", "clock.4", "clock.5", "clock.6" };
     void Awake() { buttonTemplate.gameObject.SetActive(false); modalPanel.SetActive(false); closeButton.onClick.AddListener(CloseModal); SetFade(0); InitializeDialogue(); }
     void Update()
-    {
+    {if(GamePause.IsPaused)return;
         UpdateDialogue();
         bool desk = phases.State == BedroomPhase.MorningDesk && !phases.IsTransitioning && !(phases.opening && phases.opening.HidesChecklist);
         prompt.text = !ModalOpen && !phases.IsTransitioning ? interactor.CurrentPrompt : "";
@@ -46,7 +49,7 @@ public sealed partial class BedroomGameUI : MonoBehaviour
         if (phases.State == BedroomPhase.NightWon || phases.State == BedroomPhase.NightLost) return;
         modalPanel.SetActive(false); ClearButtons(); if (!phases.IsTransitioning) phases.CaptureCursor();
     }
-    public void DismissResult() { modalPanel.SetActive(false); ClearButtons(); }
+    public void DismissResult() { modalPanel.SetActive(false); ClearButtons(); if (nightScreens) nightScreens.Hide(); }
     public void OpenLaptop()
     {
         if (phases.State != BedroomPhase.MorningDesk || phases.IsTransitioning) return;
@@ -74,14 +77,9 @@ public sealed partial class BedroomGameUI : MonoBehaviour
         sequence.lines=step>=tasks.Definition.conversation.Length?new[]{new DialogueLine{speaker="TheTruth",text=GameText.UI("truth.finished")}}:tasks.Definition.conversation.Skip(step).Select(c=>new DialogueLine{speaker="TheTruth",text=c.Line,choices=Enumerable.Range(0,c.ReplyCount).Select(r=>new DialogueChoice{text=c.Reply(r)}).ToArray()}).ToArray();
         if(!TryShowDialogue(sequence,null,null,(line,reply)=>tasks.ReplyToTruth(reply)))Destroy(sequence);
     }
-    public void ShowNightResult(bool won)
-    {
-        CancelDialogue();
-        bool last = tasks.CurrentDay >= Mathf.Min(3, tasks.content.days.Length);
-        Show(won ? GameText.UI("result.wonTitle") : GameText.UI("result.lostTitle"), won ? (last ? GameText.UI("result.wonLast") : GameText.Format(GameText.GameUI, "result.wonNext", tasks.CurrentDay + 1)) : GameText.UI("result.lostBody"), false);
-        if (!won) AddButton(GameText.UI("result.retry"), () => { DismissResult(); phases.RetryNight(); });
-        else if (!last) AddButton(GameText.UI("result.nextMorning"), phases.NextMorning);
-    }
+    // Night results use the full-screen NightScreens (hard cut / 6:00 clock), not the modal panel.
+    public void ShowGameOver(LoseCause cause) { CancelDialogue(); modalPanel.SetActive(false); ClearButtons(); nightScreens.ShowGameOver(cause); }
+    public void ShowNightSurvived(int night, bool lastNight) { CancelDialogue(); modalPanel.SetActive(false); ClearButtons(); nightScreens.ShowNightSurvived(night, lastNight); }
 }
 
 

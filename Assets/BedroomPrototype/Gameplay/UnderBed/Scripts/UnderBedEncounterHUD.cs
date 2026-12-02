@@ -24,7 +24,7 @@ public sealed class UnderBedEncounterHUD : MonoBehaviour
     void OnDisable() { toggleDebug.Disable(); if (monster != null) monster.phases.SetObservationLock(this, false); }
     void OnDestroy() { toggleDebug.Dispose(); }
     void Update()
-    {
+    {if(GamePause.IsPaused)return;
         bool night = monster.phases.State == BedroomPhase.NightGameplay && !monster.phases.IsTransitioning;
         if (!night) visible = false;
         cue.text = night ? monster.Cue : "";

@@ -20,7 +20,7 @@ checks (48):
   PASS: opening records open state and blocks premature closing
   PASS: head enters through window into bedroom
   PASS: aiming with flashlight off cannot counter
-  PASS: F flashlight detects face by aim and unobstructed raycast (on=True, angle=1.300707, head=(-0.57, 2.06, 2.71), camera=(327.39, 5.72, 358.73), hits=WindowFaceTarget)
+  PASS: F flashlight detects face by aim and unobstructed raycast (on=True, angle=1.307909, head=(-0.57, 2.06, 2.71), camera=(327.39, 5.73, 358.73), hits=WindowFaceTarget)
   PASS: counter requires sustained exposure
   PASS: looking away resets continuous exposure
   PASS: continuous 0.8-second face light repels monster
