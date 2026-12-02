@@ -56,6 +56,8 @@ First: git commit "Before pause/gameover/result UI". Work in small steps; don't 
 - Remove the old "prototype" texts (result.wonLast / result.wonNext) from the screen.
 
 Verify in Play mode with the debug entries: pause at morning and at night in both languages, lose once to each monster (check the cause line), win a night (check 5:59 → 6:00). Make sure the night clock and monsters really stop while paused. Screenshots of: pause menu (VI), game over (door), 6:00 screen.
+
+To save tokens: run only the check suites related to what you changed (run all of them only once at the end), report one summary line per suite, read failure logs only for suites that fail, and take at most 2 screenshots.
 ```
 
 ---
@@ -81,7 +83,7 @@ First: git commit "Before ending". Work in small steps.
 
 3. Debug: add a way to jump straight to the ending (e.g. an entry in the existing night debug tools or a context menu on EndingController), so I can test it without playing three nights.
 
-Verify in Play mode in English and Vietnamese: the whole ending from the 6:00 screen to the main menu. Screenshots of: the empty bed with glass shards and colored ceiling light, The Truth line "You're still here.", the phone ringing, the end card (VI).
+Verify lightly to save usage: play the ending once (English) via the debug jump, and once in Vietnamese only up to the end card. Do NOT run the play-mode check suites; I will run them all once later. Save at most 2 screenshots to disk (end card VI, empty bed) and do not open or read them unless something looks wrong in the logs. Report in under 15 lines.
 ```
 
 ---
@@ -115,6 +117,39 @@ First: git commit "Before pixel UI restyle". Work in small steps; don't dump who
 4. Remove anything left of the old computer-style UI outside the laptop (bevel sprites, title bars, grey panels). Don't change any game logic.
 
 Verify in Play mode at 1920x1080 and 1280x720, in English and Vietnamese: a Truth line, a choice, a thought line, the pause menu, game over, the 6 AM screen. Check every Vietnamese accent shows (no empty boxes) and the text is crisp, not blurry. Screenshots of each, saved to Development/UIRestyle/. Then run the play-mode check suites and commit: "Pixel UI restyle".
+
+To save tokens: run only the check suites related to what you changed (run all of them only once at the end), report one summary line per suite, read failure logs only for suites that fail, and take at most 2 screenshots.
+```
+
+---
+
+## Prompt E — Remove placeholder text and instructions (Hints + Developer mode toggles)
+
+```
+Clean all placeholder, debug and instruction text out of what the player sees, and put it behind two switches so I can still turn it on for testing. New text keys (EN + VI) are in Docs/Dialogue_Final.md under "Settings and controls".
+
+First: git commit "Before text cleanup". Work in small steps. Use the pixel UI style from Prompt D for anything new.
+
+1. DEVELOPER MODE (for testing only)
+- One static switch, e.g. DevMode.Enabled. It can only be on in the Unity Editor or a Development Build; in a normal (release) build it is always off and its key does nothing.
+- Toggle it with F1. When it turns on/off, show a tiny "DEV" tag in a corner so I know.
+- Show ONLY in developer mode: NarrativeDebugHUD, DoorEncounterHUD, WindowEncounterHUD, UnderBedEncounterHUD, any other OnGUI/debug overlay; the door.state.* texts ("Door: Approaching"...); all reason.* messages ("Night gameplay is not active.", "Player is not in bed."...); status.day ("DAY 1 / 3"); intro.skip and the Tab skip itself; laptop.allDone; the existing debug shortcuts (jump to night, jump to ending, night debug entries).
+- The play-mode check suites must still work (they can turn DevMode on in their setup and restore it after).
+
+2. HINTS (a player setting, OFF by default)
+- Add "Hints: On/Off" (settings.hints / settings.on / settings.off) to the Settings screen in both the main menu and the pause menu. Save it with GameSettings (PlayerPrefs) like the language.
+- Show ONLY when Hints is On: every ThreatCues line (door/window/underBed/corpse hints and fake-out lines), opening.lookHint, dialogue.choose / dialogue.reveal / dialogue.continue, checklist.footer, ui.close, the morning objective list (checklist header + objectives, objective.goToDesk, objective.checkMessages, objective.answerPhone).
+- With Hints Off, interaction prompts like "[E] Sit at desk" are replaced by a small change of the centre dot (it grows slightly and brightens) when looking at something you can use. With Hints On, the full prompt text shows as now.
+- ALWAYS show (these are the character's thoughts, not instructions): prompt.notSleepy, prompt.lightFirst, prompt.truthLater, truth.finished, all dialogue, the laptop, the night clock, the result / game over screens.
+
+3. CONTROLS PAGE
+- Add "Controls" (pause.controls) to the pause menu. It lists controls.move ... controls.pause in the pixel style, with Back. This is how a player who turned hints off can still check the keys.
+
+4. PLACEHOLDERS
+- Search the whole project (scenes, prefabs, ScriptableObjects, all localization tables, hard-coded strings in scripts) for anything a player could see that is placeholder or developer wording: [DRAFT], TODO, TBD, PROTOTYPE, "test", "debug", "placeholder", lorem ipsum, default "New Text"/"Button", English text that has no localization key. Fix or remove each one, or move it behind Developer mode. Report the list of what you found and what you did with each.
+- Remove result.lostTitle / result.lostBody / result.wonNext / result.wonLast if Prompt B's new screens no longer use them.
+
+Verify lightly to save usage: with Hints Off and Developer mode off, play the opening and the first minute of Night 1 once and check (by reading the UI state in code/logs, not screenshots) that no instruction or debug text is visible; then toggle Hints On and F1 once each and check they come back. Run only BedroomFlowPlayModeChecks, not all suites. Save at most 1 screenshot to disk and don't open it unless something looks wrong. Commit: "Hide instructions behind Hints, debug behind Developer mode". Report in under 15 lines.
 ```
 
 ---

@@ -387,3 +387,20 @@ Plays after Night 3 is survived. Stage directions in *italics*.
 | result.nextMorning | Continue | Tiếp tục |
 | result.wonNext | *(remove)* | *(remove)* |
 | result.wonLast | *(remove — Night 3 goes straight to the ending)* | *(remove)* |
+
+### Settings and controls
+
+| Key | EN | VI |
+|---|---|---|
+| settings.hints | Hints | Gợi ý |
+| settings.on | On | Bật |
+| settings.off | Off | Tắt |
+| pause.controls | Controls | Điều khiển |
+| controls.move | W A S D — Move | W A S D — Di chuyển |
+| controls.look | Mouse — Look | Chuột — Nhìn |
+| controls.interact | E — Interact | E — Tương tác |
+| controls.breath | R (hold) — Hold your breath | R (giữ) — Nín thở |
+| controls.flashlight | F — Flashlight | F — Đèn pin |
+| controls.blanket | Space (hold) — Hide under the blanket | Space (giữ) — Trùm chăn |
+| controls.resist | Q (hold) — Resist | Q (giữ) — Chống cự |
+| controls.pause | Esc — Pause | Esc — Tạm dừng |
