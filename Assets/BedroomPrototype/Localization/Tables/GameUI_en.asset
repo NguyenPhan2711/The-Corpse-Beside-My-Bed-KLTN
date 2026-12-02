@@ -431,26 +431,6 @@ MonoBehaviour:
     m_Localized: YOU DIDN'T MAKE IT TO 6 AM
     m_Metadata:
       m_Items: []
-  - m_Id: 12554458665267222
-    m_Localized: It heard you breathe.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554458665267223
-    m_Localized: You didn't keep the light on its face.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554458665267224
-    m_Localized: It reached you before the blanket did.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554458665267225
-    m_Localized: You stopped looking at him.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554458665267226
-    m_Localized: Something reached you before dawn.
-    m_Metadata:
-      m_Items: []
   - m_Id: 12554458665267227
     m_Localized: Main menu
     m_Metadata:

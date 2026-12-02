@@ -1,4 +1,36 @@
-# Play-mode check results (2026-12-02, after the pause / game over / night survived UI)
+# Play-mode check results (2026-12-03, after the pixel UI restyle)
+
+All 12 existing suites, plus the new `PixelUiPlayModeChecks`, were run with `PlayModeCheckRunner.RunAll(...)`, one fresh Play session per suite.
+
+| Suite | Result |
+|---|---|
+| StoryLighting | 37/37 |
+| Door | 29/29 |
+| MonsterAudio | 60/60 |
+| DefenseResource | 52/52 |
+| SilentScheduling | 33/33 |
+| BedroomFlow | 76/76 |
+| UnderBed | 42/42 |
+| NightStateRepair | 103/103 |
+| Window | 48/48 |
+| Narrative | 61/61 |
+| CorpseCoordination | 14/14 on rerun. In the batch it failed once at 6/14: the night was lost before "Q successfully counters corpse". That run took 16 s instead of the usual 6–7 s. Three reruns in a row passed; the step uses no UI. |
+| DefenseOverlap | 25/25 |
+| PixelUi (new) | 409/409 checks plus 32 screenshots |
+
+No existing suite needed changes. Dialogue replies, pause options and result options are still real `Button`s under `ui.ActiveButtonRoot`, in the same order.
+
+`PixelUiPlayModeChecks` covers 1920x1080 and 1280x720 (Game view), in EN and VI. For each, it checks:
+- Truth line, reply choice, inner thought, morning objectives, pause menu and its settings page, game over, 6 AM screen;
+- every visible non-laptop text is Tiny5 at 8/16/24 and has a glyph for every character and a drop shadow;
+- the canvases use a whole-number scale (x4 at 1080p, x2 at 720p);
+- the "> " selection moves with W/S/arrows and E.
+
+Its report is in `Development/UIRestyle/verify.txt`, and the screenshots are in `Development/UIRestyle/`.
+
+---
+
+# Earlier round (2026-12-02, after the pause / game over / night survived UI)
 
 All 12 suites were run with `PlayModeCheckRunner.RunAll(...)`, one fresh Play session per suite. **All passed**:
 

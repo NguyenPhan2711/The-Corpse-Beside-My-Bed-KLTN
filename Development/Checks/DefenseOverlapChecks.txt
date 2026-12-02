@@ -16,7 +16,7 @@ checks (25):
   PASS: Night 3 schedule lists window + corpse as incompatible
   PASS: Night 3 window test encounter starts
   PASS: corpse defense waits while window owns its defense
-  PASS: corpse starts only after the window encounter ends plus the quiet gap, with its full reaction time (gap 0.78 s)
+  PASS: corpse starts only after the window encounter ends plus the quiet gap, with its full reaction time (gap 0.51 s)
   PASS: player survives window then corpse one after the other
   PASS: Night 3 schedule lists corpse + under-bed as incompatible
   PASS: Night 3 corpse test encounter starts

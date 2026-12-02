@@ -427,26 +427,6 @@ MonoBehaviour:
     m_Key: gameover.title
     m_Metadata:
       m_Items: []
-  - m_Id: 12554458665267222
-    m_Key: gameover.door
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554458665267223
-    m_Key: gameover.window
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554458665267224
-    m_Key: gameover.underbed
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554458665267225
-    m_Key: gameover.corpse
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554458665267226
-    m_Key: gameover.generic
-    m_Metadata:
-      m_Items: []
   - m_Id: 12554458665267227
     m_Key: result.mainMenu
     m_Metadata:

@@ -5,11 +5,17 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 [Serializable]public sealed class DialogueEventBinding { public string id; public UnityEngine.Events.UnityEvent action=new UnityEngine.Events.UnityEvent(); }
-[Serializable]public sealed class DialogueSpeakerStyle {public string id,displayName;public Color nameColor=new Color(.78f,.75f,.68f),textColor=new Color(.92f,.91f,.86f);[Tooltip("Inner thoughts: italic text, no speaker name.")]public bool italic,hideName;}
+[Serializable]public sealed class DialogueSpeakerStyle {public string id,displayName;public Color nameColor=PixelUi.TextColor,textColor=PixelUi.TextColor;[Tooltip("Inner thoughts: no speaker name, centred text on a lighter strip without rules.")]public bool hideName;}
+// Dialogue box in the PS1/PS2 pixel style (PixelUi): bottom of the screen, black ~80% with a 1 px rule on the top and
+// bottom edges, the speaker name in its colour, text typed letter by letter, a blinking down-triangle once the line is
+// finished, and replies listed inside the box with the "> " selection (PixelMenu).
 public sealed partial class BedroomGameUI
 {
- public GameObject dialoguePanel;public TMP_Text dialogueSpeaker,dialogueText,dialogueContinue;public Transform dialogueChoiceRoot;
- public DialogueSpeakerStyle[] speakers={new DialogueSpeakerStyle{id="TheTruth",displayName="THE TRUTH"},new DialogueSpeakerStyle{id="Protagonist",displayName="PROTAGONIST"},new DialogueSpeakerStyle{id="Narration",displayName="NARRATION"}};
+ public GameObject dialoguePanel;public TMP_Text dialogueSpeaker,dialogueText;public Transform dialogueChoiceRoot;
+ [Tooltip("Blinking down-triangle shown once a line is fully typed.")]public GameObject dialogueContinue;
+ [Tooltip("The box's 1 px top and bottom rules (hidden for inner thoughts).")]public GameObject[] dialogueRules=Array.Empty<GameObject>();
+ public DialogueSpeakerStyle[] speakers={new DialogueSpeakerStyle{id="TheTruth",displayName="THE TRUTH",nameColor=PixelUi.TruthName},new DialogueSpeakerStyle{id="Mom",displayName="MOM",nameColor=PixelUi.MomName},new DialogueSpeakerStyle{id="Protagonist",displayName="ME",nameColor=PixelUi.MeName},new DialogueSpeakerStyle{id="Narration",displayName="NARRATION",nameColor=PixelUi.Dim},new DialogueSpeakerStyle{id="Thought",displayName="",textColor=PixelUi.Thought,hideName=true}};
+ PixelMenu dialogueChoices;
  [Min(0)]public float defaultCharactersPerSecond=35;[Min(.01f)]public float minimumAdvanceInterval=.1f;
  public DialogueEventBinding[] eventBindings=Array.Empty<DialogueEventBinding>();
  public InputAction dialogueAdvance=CreateAdvance();public UnityEngine.Events.UnityEvent<string> dialogueEvent=new UnityEngine.Events.UnityEvent<string>();
@@ -26,12 +32,14 @@ public sealed partial class BedroomGameUI
  void UpdateDialogue()
  {
   if(!DialogueActive)return;
+  UpdateContinue();
   if(DialogueTyping){revealCount+=GamePause.UnscaledDeltaTime*revealSpeed;dialogueText.maxVisibleCharacters=Mathf.Min(characterCount,Mathf.FloorToInt(revealCount));if(dialogueText.maxVisibleCharacters>=characterCount){DialogueTyping=false;UpdateContinue();ScheduleAutoAdvance();}}
   if(autoAdvanceAt>=0&&!DialogueTyping&&!DialogueBusy&&!HasChoices&&!phases.IsObservationLocked&&GamePause.UnscaledTime>=autoAdvanceAt){autoAdvanceAt=-1;advancedFrame=Time.frameCount;nextAdvance=GamePause.UnscaledTime+minimumAdvanceInterval;FinishDialogueLine();return;}
   if(!DialogueBusy&&!phases.IsObservationLocked&&Time.frameCount>openedFrame&&dialogueAdvance.WasPressedThisFrame())AdvanceDialogue();
  }
  void ScheduleAutoAdvance(){autoAdvanceAt=CurrentDialogue&&CurrentDialogue.autoAdvanceSeconds>0&&!HasChoices?GamePause.UnscaledTime+CurrentDialogue.autoAdvanceSeconds:-1;}
- void UpdateContinue(){if(dialogueContinue)dialogueContinue.text=DialogueBusy?"":HasChoices?GameText.UI("dialogue.choose"):DialogueTyping?GameText.UI("dialogue.reveal"):GameText.UI("dialogue.continue");}
+ // The triangle blinks (0.6 s on, 0.4 s off) once the line is finished and there is nothing to choose.
+ void UpdateContinue(){if(!dialogueContinue)return;bool show=DialogueActive&&!DialogueBusy&&!DialogueTyping&&!HasChoices&&Mathf.Repeat(GamePause.UnscaledTime,1f)<.6f;if(dialogueContinue.activeSelf!=show)dialogueContinue.SetActive(show);}
  bool HasChoices=>CurrentDialogue&&DialogueLineIndex>=0&&DialogueLineIndex<CurrentDialogue.lines.Length&&CurrentDialogue.lines[DialogueLineIndex].choices!=null&&CurrentDialogue.lines[DialogueLineIndex].choices.Length>0;
  public bool TryShowDialogue(DialogueSequence sequence,Action onComplete=null,Func<string,IEnumerator> handler=null,Action<int,int> onChoice=null)
  {
@@ -62,11 +70,35 @@ public sealed partial class BedroomGameUI
  void PresentDialogueLine()
  {
   if(!DialogueActive)return;var line=CurrentDialogue.lines[DialogueLineIndex];dialoguePanel.SetActive(true);
-  var style=speakers.FirstOrDefault(s=>s.id==line.speaker);dialogueSpeaker.text=style!=null&&style.hideName?"":GameText.Get(GameText.GameUI,"speaker."+line.speaker,style!=null?style.displayName:line.speaker);dialogueText.fontStyle=style!=null&&style.italic?FontStyles.Italic:FontStyles.Normal;dialogueSpeaker.color=style!=null?style.nameColor:Color.white;dialogueText.color=style!=null?style.textColor:Color.white;
+  var style=speakers.FirstOrDefault(s=>s.id==line.speaker);bool thought=style!=null&&style.hideName;
+  dialogueSpeaker.text=thought?"":GameText.Get(GameText.GameUI,"speaker."+line.speaker,style!=null?style.displayName:line.speaker);dialogueSpeaker.color=style!=null?style.nameColor:PixelUi.TextColor;dialogueText.color=style!=null?style.textColor:PixelUi.TextColor;
+  dialogueText.alignment=thought?TextAlignmentOptions.Top:TextAlignmentOptions.TopLeft;var fill=dialoguePanel.GetComponent<UnityEngine.UI.Image>();if(fill)fill.color=thought?PixelUi.ThoughtFill:PixelUi.BoxFill;foreach(var rule in dialogueRules)if(rule)rule.SetActive(!thought);
   dialogueText.text=line.Text;dialogueText.ForceMeshUpdate();characterCount=dialogueText.textInfo.characterCount;revealCount=0;revealSpeed=line.charactersPerSecond<0?defaultCharactersPerSecond:line.charactersPerSecond;DialogueTyping=revealSpeed>0;dialogueText.maxVisibleCharacters=DialogueTyping?0:int.MaxValue;
-  if(line.choices!=null)for(int i=0;i<line.choices.Length;i++){int index=i;var b=Instantiate(buttonTemplate,dialogueChoiceRoot);b.name="DialogueReply"+i;b.GetComponentInChildren<TMP_Text>(true).text=line.choices[i].Text;b.onClick.RemoveAllListeners();b.onClick.AddListener(()=>SelectDialogueChoice(index));var image=b.GetComponent<UnityEngine.UI.Image>();if(image)image.color=new Color(.16f,.16f,.17f,.98f);b.gameObject.SetActive(true);}
-  var rect=dialoguePanel.GetComponent<RectTransform>();rect.sizeDelta=new Vector2(rect.sizeDelta.x,HasChoices?240+line.choices.Length*42:210);UpdateContinue();autoAdvanceAt=-1;if(!DialogueTyping)ScheduleAutoAdvance();
+  dialogueChoices=null;
+  if(line.choices!=null&&line.choices.Length>0)
+  {
+   var holder=(RectTransform)new GameObject("Choices",typeof(RectTransform)).transform;holder.SetParent(dialogueChoiceRoot,false);holder.anchorMin=new Vector2(0,1);holder.anchorMax=Vector2.one;holder.pivot=new Vector2(0,1);holder.anchoredPosition=Vector2.zero;holder.sizeDelta=Vector2.zero;
+   dialogueChoices=PixelMenu.Create(holder,dialogueText.font,14);
+   for(int i=0;i<line.choices.Length;i++){int index=i;var choice=line.choices[i];dialogueChoices.Add("DialogueReply"+i,()=>choice.Text,()=>SelectDialogueChoice(index));}
+  }
+  LayoutDialogue(thought);UpdateContinue();autoAdvanceAt=-1;if(!DialogueTyping)ScheduleAutoAdvance();
  }
+ // Stacks name, text and replies from the top of the box (8 px side padding) and sizes the box to fit, growing upwards.
+ // Inner thoughts get a plain strip with the text centred and more air above and below.
+ void LayoutDialogue(bool thought)
+ {
+  var box=(RectTransform)dialoguePanel.transform;float y=thought?16:7;
+  dialogueSpeaker.gameObject.SetActive(!thought);
+  if(!thought){DialogueRow(dialogueSpeaker.rectTransform,y,9);y+=14;}
+  float width=box.rect.width-16,textHeight=Mathf.Max(9,Mathf.Ceil(dialogueText.GetPreferredValues(dialogueText.text,width,0).y));
+  DialogueRow(dialogueText.rectTransform,y,textHeight);y+=textHeight;
+  var choiceRoot=(RectTransform)dialogueChoiceRoot;
+  if(dialogueChoices){y+=8;DialogueRow(choiceRoot,y,dialogueChoices.Height);dialogueChoices.Refresh();y+=dialogueChoices.Height-5;}
+  else DialogueRow(choiceRoot,y,0);
+  y+=thought?16:12;
+  box.sizeDelta=new Vector2(box.sizeDelta.x,Mathf.Max(thought?0:56,y));
+ }
+ static void DialogueRow(RectTransform rt,float top,float height){rt.anchorMin=new Vector2(0,1);rt.anchorMax=Vector2.one;rt.pivot=new Vector2(.5f,1);rt.anchoredPosition=new Vector2(0,-top);rt.sizeDelta=new Vector2(-16,height);}
  public bool SelectDialogueChoice(int index)
  {
   if(!DialogueActive||DialogueBusy||!HasChoices)return false;var line=CurrentDialogue.lines[DialogueLineIndex];if(index<0||index>=line.choices.Length)return false;
@@ -82,7 +114,7 @@ public sealed partial class BedroomGameUI
   DialogueBusy=true;DialogueTyping=false;if(line.hideDuringEvent)dialoguePanel.SetActive(false);UpdateContinue();blockingEvent=StartCoroutine(EventThen(routine,continuation));
  }
  IEnumerator EventThen(IEnumerator routine,Action continuation){yield return routine;blockingEvent=null;if(!DialogueActive)yield break;DialogueBusy=false;continuation();}
- void ClearDialogueChoices(){if(!dialogueChoiceRoot)return;foreach(Transform t in dialogueChoiceRoot){t.gameObject.SetActive(false);Destroy(t.gameObject);}}
+ void ClearDialogueChoices(){dialogueChoices=null;if(!dialogueChoiceRoot)return;foreach(Transform t in dialogueChoiceRoot){t.gameObject.SetActive(false);Destroy(t.gameObject);}}
  public void CancelDialogue(){if(DialogueActive)EndDialogue(false);}
  void EndDialogue(bool invokeCompletion)
  {

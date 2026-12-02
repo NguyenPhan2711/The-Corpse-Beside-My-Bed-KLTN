@@ -1,0 +1,442 @@
+PASS: setup: Tiny5 font asset is static with a point-filtered atlas
+PASS: 1920x1080 en: Game view renders at 1920x1080 (got 1920x1080)
+PASS: 1920x1080 en: language switched
+PASS: 1920x1080 en: dialogue opens (TheTruth)
+PASS: 1920x1080 en: TheTruth: text is typed letter by letter (0/46 after one frame)
+PASS: 1920x1080 en: Truth line: name 'THE TRUTH' in #D6BE80
+PASS: 1920x1080 en: Truth line: black 80% box with top and bottom rules
+PASS: 1920x1080 en: Truth line: box 8 px from the sides, at the bottom
+PASS: 1920x1080 en: Truth line: blinking down-triangle appears when the line is finished
+PASS: 1920x1080 en: BedroomHUD scaled x4
+PASS: 1920x1080 en: Night screens canvas scaled x4
+PASS: 1920x1080 en: Pause canvas scaled x4
+PASS: 1920x1080 en: 'DAY 1 / 3' (DayAndNightClock) Tiny5 size 8
+PASS: 1920x1080 en: 'THE TRUTH' (Speaker) Tiny5 size 8
+PASS: 1920x1080 en: 'Go to bed. He's waiting for you. He alwa...' (DialogueText) Tiny5 size 8
+SHOT: Development/UIRestyle/1080p_en_truth.png (1920x1080)
+PASS: 1920x1080 en: dialogue opens (TheTruth)
+PASS: 1920x1080 en: TheTruth: text is typed letter by letter (0/4 after one frame)
+PASS: 1920x1080 en: choice: replies listed inside the box, first selected (2 replies, selected 0)
+PASS: 1920x1080 en: choice: no continue triangle while a reply is pending
+PASS: 1920x1080 en: option 0 shows '> ' in full colour, the others dimmed
+PASS: 1920x1080 en: BedroomHUD scaled x4
+PASS: 1920x1080 en: Night screens canvas scaled x4
+PASS: 1920x1080 en: Pause canvas scaled x4
+PASS: 1920x1080 en: '> I don't deserve their love.' (Label) Tiny5 size 8
+PASS: 1920x1080 en: 'DAY 1 / 3' (DayAndNightClock) Tiny5 size 8
+PASS: 1920x1080 en: '  I don't deserve any of it.' (Label) Tiny5 size 8
+PASS: 1920x1080 en: 'THE TRUTH' (Speaker) Tiny5 size 8
+PASS: 1920x1080 en: 'And?' (DialogueText) Tiny5 size 8
+SHOT: Development/UIRestyle/1080p_en_choice.png (1920x1080)
+PASS: 1920x1080 en: option 1 shows '> ' in full colour, the others dimmed
+PASS: 1920x1080 en: option 0 shows '> ' in full colour, the others dimmed
+PASS: 1920x1080 en: choice: S/arrows move the selection and E picks the second reply
+PASS: 1920x1080 en: dialogue opens (Thought)
+PASS: 1920x1080 en: Thought: text is typed letter by letter (0/33 after one frame)
+PASS: 1920x1080 en: thought: no name, no rules
+PASS: 1920x1080 en: thought: centred light grey text on a lighter strip
+PASS: 1920x1080 en: BedroomHUD scaled x4
+PASS: 1920x1080 en: Night screens canvas scaled x4
+PASS: 1920x1080 en: Pause canvas scaled x4
+PASS: 1920x1080 en: 'DAY 1 / 3' (DayAndNightClock) Tiny5 size 8
+PASS: 1920x1080 en: 'I should check my messages first.' (DialogueText) Tiny5 size 8
+SHOT: Development/UIRestyle/1080p_en_thought.png (1920x1080)
+PASS: 1920x1080 en: sit at the desk
+PASS: 1920x1080 en: objectives: no box behind the list
+PASS: 1920x1080 en: BedroomHUD scaled x4
+PASS: 1920x1080 en: Night screens canvas scaled x4
+PASS: 1920x1080 en: Pause canvas scaled x4
+PASS: 1920x1080 en: '+' (Crosshair) Tiny5 size 8
+PASS: 1920x1080 en: 'DAY 1 / 3' (DayAndNightClock) Tiny5 size 8
+PASS: 1920x1080 en: '[E] Interact with laptop' (InteractionPrompt) Tiny5 size 8
+PASS: 1920x1080 en: 'MORNING 1 [ ] Reply to your messages [ ]...' (Tasks) Tiny5 size 8
+PASS: 1920x1080 en: 'Check your messages' (OpeningObjective) Tiny5 size 8
+SHOT: Development/UIRestyle/1080p_en_objectives.png (1920x1080)
+PASS: 1920x1080 en: stand up
+PASS: 1920x1080 en: pause opens
+PASS: 1920x1080 en: pause: title 'PAUSED' at size 16 on the left
+PASS: 1920x1080 en: pause: four options, first selected
+PASS: 1920x1080 en: pause: no window, only the full-screen darkening
+PASS: 1920x1080 en: option 0 shows '> ' in full colour, the others dimmed
+PASS: 1920x1080 en: BedroomHUD scaled x4
+PASS: 1920x1080 en: Night screens canvas scaled x4
+PASS: 1920x1080 en: Pause canvas scaled x4
+PASS: 1920x1080 en: 'DAY 1 / 3' (DayAndNightClock) Tiny5 size 8
+PASS: 1920x1080 en: '  Settings' (Label) Tiny5 size 8
+PASS: 1920x1080 en: '  Quit to main menu' (Label) Tiny5 size 8
+PASS: 1920x1080 en: 'PAUSED' (Title) Tiny5 size 16
+PASS: 1920x1080 en: '  Quit game' (Label) Tiny5 size 8
+PASS: 1920x1080 en: '> Resume' (Label) Tiny5 size 8
+SHOT: Development/UIRestyle/1080p_en_pause.png (1920x1080)
+PASS: 1920x1080 en: option 1 shows '> ' in full colour, the others dimmed
+PASS: 1920x1080 en: pause: E opens the settings page
+PASS: 1920x1080 en: settings: English, Vietnamese, Back
+PASS: 1920x1080 en: BedroomHUD scaled x4
+PASS: 1920x1080 en: Night screens canvas scaled x4
+PASS: 1920x1080 en: Pause canvas scaled x4
+PASS: 1920x1080 en: '  Back' (Label) Tiny5 size 8
+PASS: 1920x1080 en: 'DAY 1 / 3' (DayAndNightClock) Tiny5 size 8
+PASS: 1920x1080 en: '  [ ] Tiếng Việt' (Label) Tiny5 size 8
+PASS: 1920x1080 en: 'Language' (Language label) Tiny5 size 8
+PASS: 1920x1080 en: 'Settings' (Title) Tiny5 size 16
+PASS: 1920x1080 en: '> [x] English' (Label) Tiny5 size 8
+SHOT: Development/UIRestyle/1080p_en_pause_settings.png (1920x1080)
+PASS: 1920x1080 en: settings: Back returns to the pause menu
+PASS: 1920x1080 en: pause closes
+PASS: 1920x1080 en: game over: only the red title at size 16 (no reason line)
+PASS: 1920x1080 en: game over: Try again, Main menu
+PASS: 1920x1080 en: option 0 shows '> ' in full colour, the others dimmed
+PASS: 1920x1080 en: BedroomHUD scaled x4
+PASS: 1920x1080 en: Night screens canvas scaled x4
+PASS: 1920x1080 en: Pause canvas scaled x4
+PASS: 1920x1080 en: 'DAY 1 / 3' (DayAndNightClock) Tiny5 size 8
+PASS: 1920x1080 en: 'YOU DIDN'T MAKE IT TO 6 AM' (Title) Tiny5 size 16
+PASS: 1920x1080 en: '  Main menu' (Label) Tiny5 size 8
+PASS: 1920x1080 en: '> Try again' (Label) Tiny5 size 8
+PASS: 1920x1080 en: 'Check your messages' (OpeningObjective) Tiny5 size 8
+SHOT: Development/UIRestyle/1080p_en_gameover.png (1920x1080)
+PASS: 1920x1080 en: option 1 shows '> ' in full colour, the others dimmed
+PASS: 1920x1080 en: 6 AM: clock 6:00 at size 24
+PASS: 1920x1080 en: 6 AM: 'NIGHT 2 SURVIVED' at size 8 in dim grey, nothing else
+PASS: 1920x1080 en: 6 AM: > Continue
+PASS: 1920x1080 en: option 0 shows '> ' in full colour, the others dimmed
+PASS: 1920x1080 en: BedroomHUD scaled x4
+PASS: 1920x1080 en: Night screens canvas scaled x4
+PASS: 1920x1080 en: Pause canvas scaled x4
+PASS: 1920x1080 en: 'DAY 1 / 3' (DayAndNightClock) Tiny5 size 8
+PASS: 1920x1080 en: 'NIGHT 2 SURVIVED' (Subtitle) Tiny5 size 8
+PASS: 1920x1080 en: '6:00' (Clock) Tiny5 size 24
+PASS: 1920x1080 en: '> Continue' (Label) Tiny5 size 8
+PASS: 1920x1080 en: 'Check your messages' (OpeningObjective) Tiny5 size 8
+SHOT: Development/UIRestyle/1080p_en_6am.png (1920x1080)
+PASS: 1920x1080 vi: Game view renders at 1920x1080 (got 1920x1080)
+PASS: 1920x1080 vi: language switched
+PASS: 1920x1080 vi: dialogue opens (TheTruth)
+PASS: 1920x1080 vi: TheTruth: text is typed letter by letter (0/50 after one frame)
+PASS: 1920x1080 vi: Truth line: name 'SỰ THẬT' in #D6BE80
+PASS: 1920x1080 vi: Truth line: black 80% box with top and bottom rules
+PASS: 1920x1080 vi: Truth line: box 8 px from the sides, at the bottom
+PASS: 1920x1080 vi: Truth line: blinking down-triangle appears when the line is finished
+PASS: 1920x1080 vi: BedroomHUD scaled x4
+PASS: 1920x1080 vi: Night screens canvas scaled x4
+PASS: 1920x1080 vi: Pause canvas scaled x4
+PASS: 1920x1080 vi: 'NGÀY 1 / 3' (DayAndNightClock) Tiny5 size 8
+PASS: 1920x1080 vi: 'SỰ THẬT' (Speaker) Tiny5 size 8
+PASS: 1920x1080 vi: 'Đi ngủ đi. Hắn đang đợi cậu. Lúc nào hắn...' (DialogueText) Tiny5 size 8
+SHOT: Development/UIRestyle/1080p_vi_truth.png (1920x1080)
+PASS: 1920x1080 vi: dialogue opens (TheTruth)
+PASS: 1920x1080 vi: TheTruth: text is typed letter by letter (0/12 after one frame)
+PASS: 1920x1080 vi: choice: replies listed inside the box, first selected (2 replies, selected 0)
+PASS: 1920x1080 vi: choice: no continue triangle while a reply is pending
+PASS: 1920x1080 vi: option 0 shows '> ' in full colour, the others dimmed
+PASS: 1920x1080 vi: BedroomHUD scaled x4
+PASS: 1920x1080 vi: Night screens canvas scaled x4
+PASS: 1920x1080 vi: Pause canvas scaled x4
+PASS: 1920x1080 vi: 'NGÀY 1 / 3' (DayAndNightClock) Tiny5 size 8
+PASS: 1920x1080 vi: 'SỰ THẬT' (Speaker) Tiny5 size 8
+PASS: 1920x1080 vi: '> Tôi không xứng đáng với tình thương củ...' (Label) Tiny5 size 8
+PASS: 1920x1080 vi: '  Tôi không xứng đáng với bất cứ thứ gì.' (Label) Tiny5 size 8
+PASS: 1920x1080 vi: 'Rồi sao nữa?' (DialogueText) Tiny5 size 8
+SHOT: Development/UIRestyle/1080p_vi_choice.png (1920x1080)
+PASS: 1920x1080 vi: option 1 shows '> ' in full colour, the others dimmed
+PASS: 1920x1080 vi: option 0 shows '> ' in full colour, the others dimmed
+PASS: 1920x1080 vi: choice: S/arrows move the selection and E picks the second reply
+PASS: 1920x1080 vi: dialogue opens (Thought)
+PASS: 1920x1080 vi: Thought: text is typed letter by letter (0/31 after one frame)
+PASS: 1920x1080 vi: thought: no name, no rules
+PASS: 1920x1080 vi: thought: centred light grey text on a lighter strip
+PASS: 1920x1080 vi: BedroomHUD scaled x4
+PASS: 1920x1080 vi: Night screens canvas scaled x4
+PASS: 1920x1080 vi: Pause canvas scaled x4
+PASS: 1920x1080 vi: 'NGÀY 1 / 3' (DayAndNightClock) Tiny5 size 8
+PASS: 1920x1080 vi: 'Mình nên xem tin nhắn trước đã.' (DialogueText) Tiny5 size 8
+SHOT: Development/UIRestyle/1080p_vi_thought.png (1920x1080)
+PASS: 1920x1080 vi: sit at the desk
+PASS: 1920x1080 vi: objectives: no box behind the list
+PASS: 1920x1080 vi: BedroomHUD scaled x4
+PASS: 1920x1080 vi: Night screens canvas scaled x4
+PASS: 1920x1080 vi: Pause canvas scaled x4
+PASS: 1920x1080 vi: '+' (Crosshair) Tiny5 size 8
+PASS: 1920x1080 vi: 'NGÀY 1 / 3' (DayAndNightClock) Tiny5 size 8
+PASS: 1920x1080 vi: '[E] Mở máy tính' (InteractionPrompt) Tiny5 size 8
+PASS: 1920x1080 vi: 'BUỔI SÁNG 1 [ ] Trả lời tin nhắn [ ] Nói...' (Tasks) Tiny5 size 8
+PASS: 1920x1080 vi: 'Xem tin nhắn' (OpeningObjective) Tiny5 size 8
+SHOT: Development/UIRestyle/1080p_vi_objectives.png (1920x1080)
+PASS: 1920x1080 vi: stand up
+PASS: 1920x1080 vi: pause opens
+PASS: 1920x1080 vi: pause: title 'TẠM DỪNG' at size 16 on the left
+PASS: 1920x1080 vi: pause: four options, first selected
+PASS: 1920x1080 vi: pause: no window, only the full-screen darkening
+PASS: 1920x1080 vi: option 0 shows '> ' in full colour, the others dimmed
+PASS: 1920x1080 vi: BedroomHUD scaled x4
+PASS: 1920x1080 vi: Night screens canvas scaled x4
+PASS: 1920x1080 vi: Pause canvas scaled x4
+PASS: 1920x1080 vi: '  Thoát trò chơi' (Label) Tiny5 size 8
+PASS: 1920x1080 vi: 'NGÀY 1 / 3' (DayAndNightClock) Tiny5 size 8
+PASS: 1920x1080 vi: '  Về màn hình chính' (Label) Tiny5 size 8
+PASS: 1920x1080 vi: 'TẠM DỪNG' (Title) Tiny5 size 16
+PASS: 1920x1080 vi: '  Cài đặt' (Label) Tiny5 size 8
+PASS: 1920x1080 vi: '> Tiếp tục' (Label) Tiny5 size 8
+SHOT: Development/UIRestyle/1080p_vi_pause.png (1920x1080)
+PASS: 1920x1080 vi: option 1 shows '> ' in full colour, the others dimmed
+PASS: 1920x1080 vi: pause: E opens the settings page
+PASS: 1920x1080 vi: settings: English, Vietnamese, Back
+PASS: 1920x1080 vi: BedroomHUD scaled x4
+PASS: 1920x1080 vi: Night screens canvas scaled x4
+PASS: 1920x1080 vi: Pause canvas scaled x4
+PASS: 1920x1080 vi: '  Quay lại' (Label) Tiny5 size 8
+PASS: 1920x1080 vi: 'NGÀY 1 / 3' (DayAndNightClock) Tiny5 size 8
+PASS: 1920x1080 vi: '  [x] Tiếng Việt' (Label) Tiny5 size 8
+PASS: 1920x1080 vi: 'Ngôn ngữ' (Language label) Tiny5 size 8
+PASS: 1920x1080 vi: 'Cài đặt' (Title) Tiny5 size 16
+PASS: 1920x1080 vi: '> [ ] English' (Label) Tiny5 size 8
+SHOT: Development/UIRestyle/1080p_vi_pause_settings.png (1920x1080)
+PASS: 1920x1080 vi: settings: Back returns to the pause menu
+PASS: 1920x1080 vi: pause closes
+PASS: 1920x1080 vi: game over: only the red title at size 16 (no reason line)
+PASS: 1920x1080 vi: game over: Try again, Main menu
+PASS: 1920x1080 vi: option 0 shows '> ' in full colour, the others dimmed
+PASS: 1920x1080 vi: BedroomHUD scaled x4
+PASS: 1920x1080 vi: Night screens canvas scaled x4
+PASS: 1920x1080 vi: Pause canvas scaled x4
+PASS: 1920x1080 vi: 'CẬU ĐÃ KHÔNG TRỤ ĐƯỢC ĐẾN 6 GIỜ SÁNG' (Title) Tiny5 size 16
+PASS: 1920x1080 vi: 'NGÀY 1 / 3' (DayAndNightClock) Tiny5 size 8
+PASS: 1920x1080 vi: '  Màn hình chính' (Label) Tiny5 size 8
+PASS: 1920x1080 vi: '> Thử lại' (Label) Tiny5 size 8
+PASS: 1920x1080 vi: 'Xem tin nhắn' (OpeningObjective) Tiny5 size 8
+SHOT: Development/UIRestyle/1080p_vi_gameover.png (1920x1080)
+PASS: 1920x1080 vi: option 1 shows '> ' in full colour, the others dimmed
+PASS: 1920x1080 vi: 6 AM: clock 6:00 at size 24
+PASS: 1920x1080 vi: 6 AM: 'ĐÃ QUA ĐÊM 2' at size 8 in dim grey, nothing else
+PASS: 1920x1080 vi: 6 AM: > Continue
+PASS: 1920x1080 vi: option 0 shows '> ' in full colour, the others dimmed
+PASS: 1920x1080 vi: BedroomHUD scaled x4
+PASS: 1920x1080 vi: Night screens canvas scaled x4
+PASS: 1920x1080 vi: Pause canvas scaled x4
+PASS: 1920x1080 vi: 'NGÀY 1 / 3' (DayAndNightClock) Tiny5 size 8
+PASS: 1920x1080 vi: 'ĐÃ QUA ĐÊM 2' (Subtitle) Tiny5 size 8
+PASS: 1920x1080 vi: '6:00' (Clock) Tiny5 size 24
+PASS: 1920x1080 vi: '> Tiếp tục' (Label) Tiny5 size 8
+PASS: 1920x1080 vi: 'Xem tin nhắn' (OpeningObjective) Tiny5 size 8
+SHOT: Development/UIRestyle/1080p_vi_6am.png (1920x1080)
+PASS: 1280x720 en: Game view renders at 1280x720 (got 1280x720)
+PASS: 1280x720 en: language switched
+PASS: 1280x720 en: dialogue opens (TheTruth)
+PASS: 1280x720 en: TheTruth: text is typed letter by letter (0/46 after one frame)
+PASS: 1280x720 en: Truth line: name 'THE TRUTH' in #D6BE80
+PASS: 1280x720 en: Truth line: black 80% box with top and bottom rules
+PASS: 1280x720 en: Truth line: box 8 px from the sides, at the bottom
+PASS: 1280x720 en: Truth line: blinking down-triangle appears when the line is finished
+PASS: 1280x720 en: BedroomHUD scaled x2
+PASS: 1280x720 en: Night screens canvas scaled x2
+PASS: 1280x720 en: Pause canvas scaled x2
+PASS: 1280x720 en: 'DAY 1 / 3' (DayAndNightClock) Tiny5 size 8
+PASS: 1280x720 en: 'THE TRUTH' (Speaker) Tiny5 size 8
+PASS: 1280x720 en: 'Go to bed. He's waiting for you. He alwa...' (DialogueText) Tiny5 size 8
+SHOT: Development/UIRestyle/720p_en_truth.png (1280x720)
+PASS: 1280x720 en: dialogue opens (TheTruth)
+PASS: 1280x720 en: TheTruth: text is typed letter by letter (0/4 after one frame)
+PASS: 1280x720 en: choice: replies listed inside the box, first selected (2 replies, selected 0)
+PASS: 1280x720 en: choice: no continue triangle while a reply is pending
+PASS: 1280x720 en: option 0 shows '> ' in full colour, the others dimmed
+PASS: 1280x720 en: BedroomHUD scaled x2
+PASS: 1280x720 en: Night screens canvas scaled x2
+PASS: 1280x720 en: Pause canvas scaled x2
+PASS: 1280x720 en: 'DAY 1 / 3' (DayAndNightClock) Tiny5 size 8
+PASS: 1280x720 en: 'THE TRUTH' (Speaker) Tiny5 size 8
+PASS: 1280x720 en: '  I don't deserve any of it.' (Label) Tiny5 size 8
+PASS: 1280x720 en: 'And?' (DialogueText) Tiny5 size 8
+PASS: 1280x720 en: '> I don't deserve their love.' (Label) Tiny5 size 8
+SHOT: Development/UIRestyle/720p_en_choice.png (1280x720)
+PASS: 1280x720 en: option 1 shows '> ' in full colour, the others dimmed
+PASS: 1280x720 en: option 0 shows '> ' in full colour, the others dimmed
+PASS: 1280x720 en: choice: S/arrows move the selection and E picks the second reply
+PASS: 1280x720 en: dialogue opens (Thought)
+PASS: 1280x720 en: Thought: text is typed letter by letter (0/33 after one frame)
+PASS: 1280x720 en: thought: no name, no rules
+PASS: 1280x720 en: thought: centred light grey text on a lighter strip
+PASS: 1280x720 en: BedroomHUD scaled x2
+PASS: 1280x720 en: Night screens canvas scaled x2
+PASS: 1280x720 en: Pause canvas scaled x2
+PASS: 1280x720 en: 'DAY 1 / 3' (DayAndNightClock) Tiny5 size 8
+PASS: 1280x720 en: 'I should check my messages first.' (DialogueText) Tiny5 size 8
+SHOT: Development/UIRestyle/720p_en_thought.png (1280x720)
+PASS: 1280x720 en: sit at the desk
+PASS: 1280x720 en: objectives: no box behind the list
+PASS: 1280x720 en: BedroomHUD scaled x2
+PASS: 1280x720 en: Night screens canvas scaled x2
+PASS: 1280x720 en: Pause canvas scaled x2
+PASS: 1280x720 en: '+' (Crosshair) Tiny5 size 8
+PASS: 1280x720 en: 'DAY 1 / 3' (DayAndNightClock) Tiny5 size 8
+PASS: 1280x720 en: '[E] Interact with laptop' (InteractionPrompt) Tiny5 size 8
+PASS: 1280x720 en: 'MORNING 1 [ ] Reply to your messages [ ]...' (Tasks) Tiny5 size 8
+PASS: 1280x720 en: 'Check your messages' (OpeningObjective) Tiny5 size 8
+SHOT: Development/UIRestyle/720p_en_objectives.png (1280x720)
+PASS: 1280x720 en: stand up
+PASS: 1280x720 en: pause opens
+PASS: 1280x720 en: pause: title 'PAUSED' at size 16 on the left
+PASS: 1280x720 en: pause: four options, first selected
+PASS: 1280x720 en: pause: no window, only the full-screen darkening
+PASS: 1280x720 en: option 0 shows '> ' in full colour, the others dimmed
+PASS: 1280x720 en: BedroomHUD scaled x2
+PASS: 1280x720 en: Night screens canvas scaled x2
+PASS: 1280x720 en: Pause canvas scaled x2
+PASS: 1280x720 en: 'PAUSED' (Title) Tiny5 size 16
+PASS: 1280x720 en: 'DAY 1 / 3' (DayAndNightClock) Tiny5 size 8
+PASS: 1280x720 en: '  Quit game' (Label) Tiny5 size 8
+PASS: 1280x720 en: '> Resume' (Label) Tiny5 size 8
+PASS: 1280x720 en: '  Quit to main menu' (Label) Tiny5 size 8
+PASS: 1280x720 en: '  Settings' (Label) Tiny5 size 8
+SHOT: Development/UIRestyle/720p_en_pause.png (1280x720)
+PASS: 1280x720 en: option 1 shows '> ' in full colour, the others dimmed
+PASS: 1280x720 en: pause: E opens the settings page
+PASS: 1280x720 en: settings: English, Vietnamese, Back
+PASS: 1280x720 en: BedroomHUD scaled x2
+PASS: 1280x720 en: Pause canvas scaled x2
+PASS: 1280x720 en: Night screens canvas scaled x2
+PASS: 1280x720 en: 'Settings' (Title) Tiny5 size 16
+PASS: 1280x720 en: 'Language' (Language label) Tiny5 size 8
+PASS: 1280x720 en: '  Back' (Label) Tiny5 size 8
+PASS: 1280x720 en: '  [ ] Tiếng Việt' (Label) Tiny5 size 8
+PASS: 1280x720 en: 'DAY 1 / 3' (DayAndNightClock) Tiny5 size 8
+PASS: 1280x720 en: '> [x] English' (Label) Tiny5 size 8
+SHOT: Development/UIRestyle/720p_en_pause_settings.png (1280x720)
+PASS: 1280x720 en: settings: Back returns to the pause menu
+PASS: 1280x720 en: pause closes
+PASS: 1280x720 en: game over: only the red title at size 16 (no reason line)
+PASS: 1280x720 en: game over: Try again, Main menu
+PASS: 1280x720 en: option 0 shows '> ' in full colour, the others dimmed
+PASS: 1280x720 en: BedroomHUD scaled x2
+PASS: 1280x720 en: Pause canvas scaled x2
+PASS: 1280x720 en: Night screens canvas scaled x2
+PASS: 1280x720 en: '> Try again' (Label) Tiny5 size 8
+PASS: 1280x720 en: 'DAY 1 / 3' (DayAndNightClock) Tiny5 size 8
+PASS: 1280x720 en: 'YOU DIDN'T MAKE IT TO 6 AM' (Title) Tiny5 size 16
+PASS: 1280x720 en: '  Main menu' (Label) Tiny5 size 8
+PASS: 1280x720 en: 'Check your messages' (OpeningObjective) Tiny5 size 8
+SHOT: Development/UIRestyle/720p_en_gameover.png (1280x720)
+PASS: 1280x720 en: option 1 shows '> ' in full colour, the others dimmed
+PASS: 1280x720 en: 6 AM: clock 6:00 at size 24
+PASS: 1280x720 en: 6 AM: 'NIGHT 2 SURVIVED' at size 8 in dim grey, nothing else
+PASS: 1280x720 en: 6 AM: > Continue
+PASS: 1280x720 en: option 0 shows '> ' in full colour, the others dimmed
+PASS: 1280x720 en: BedroomHUD scaled x2
+PASS: 1280x720 en: Pause canvas scaled x2
+PASS: 1280x720 en: Night screens canvas scaled x2
+PASS: 1280x720 en: '6:00' (Clock) Tiny5 size 24
+PASS: 1280x720 en: 'NIGHT 2 SURVIVED' (Subtitle) Tiny5 size 8
+PASS: 1280x720 en: 'DAY 1 / 3' (DayAndNightClock) Tiny5 size 8
+PASS: 1280x720 en: '> Continue' (Label) Tiny5 size 8
+PASS: 1280x720 en: 'Check your messages' (OpeningObjective) Tiny5 size 8
+SHOT: Development/UIRestyle/720p_en_6am.png (1280x720)
+PASS: 1280x720 vi: Game view renders at 1280x720 (got 1280x720)
+PASS: 1280x720 vi: language switched
+PASS: 1280x720 vi: dialogue opens (TheTruth)
+PASS: 1280x720 vi: TheTruth: text is typed letter by letter (0/50 after one frame)
+PASS: 1280x720 vi: Truth line: name 'SỰ THẬT' in #D6BE80
+PASS: 1280x720 vi: Truth line: black 80% box with top and bottom rules
+PASS: 1280x720 vi: Truth line: box 8 px from the sides, at the bottom
+PASS: 1280x720 vi: Truth line: blinking down-triangle appears when the line is finished
+PASS: 1280x720 vi: BedroomHUD scaled x2
+PASS: 1280x720 vi: Pause canvas scaled x2
+PASS: 1280x720 vi: Night screens canvas scaled x2
+PASS: 1280x720 vi: 'SỰ THẬT' (Speaker) Tiny5 size 8
+PASS: 1280x720 vi: 'NGÀY 1 / 3' (DayAndNightClock) Tiny5 size 8
+PASS: 1280x720 vi: 'Đi ngủ đi. Hắn đang đợi cậu. Lúc nào hắn...' (DialogueText) Tiny5 size 8
+SHOT: Development/UIRestyle/720p_vi_truth.png (1280x720)
+PASS: 1280x720 vi: dialogue opens (TheTruth)
+PASS: 1280x720 vi: TheTruth: text is typed letter by letter (0/12 after one frame)
+PASS: 1280x720 vi: choice: replies listed inside the box, first selected (2 replies, selected 0)
+PASS: 1280x720 vi: choice: no continue triangle while a reply is pending
+PASS: 1280x720 vi: option 0 shows '> ' in full colour, the others dimmed
+PASS: 1280x720 vi: BedroomHUD scaled x2
+PASS: 1280x720 vi: Pause canvas scaled x2
+PASS: 1280x720 vi: Night screens canvas scaled x2
+PASS: 1280x720 vi: 'SỰ THẬT' (Speaker) Tiny5 size 8
+PASS: 1280x720 vi: '  Tôi không xứng đáng với bất cứ thứ gì.' (Label) Tiny5 size 8
+PASS: 1280x720 vi: 'NGÀY 1 / 3' (DayAndNightClock) Tiny5 size 8
+PASS: 1280x720 vi: '> Tôi không xứng đáng với tình thương củ...' (Label) Tiny5 size 8
+PASS: 1280x720 vi: 'Rồi sao nữa?' (DialogueText) Tiny5 size 8
+SHOT: Development/UIRestyle/720p_vi_choice.png (1280x720)
+PASS: 1280x720 vi: option 1 shows '> ' in full colour, the others dimmed
+PASS: 1280x720 vi: option 0 shows '> ' in full colour, the others dimmed
+PASS: 1280x720 vi: choice: S/arrows move the selection and E picks the second reply
+PASS: 1280x720 vi: dialogue opens (Thought)
+PASS: 1280x720 vi: Thought: text is typed letter by letter (0/31 after one frame)
+PASS: 1280x720 vi: thought: no name, no rules
+PASS: 1280x720 vi: thought: centred light grey text on a lighter strip
+PASS: 1280x720 vi: BedroomHUD scaled x2
+PASS: 1280x720 vi: Pause canvas scaled x2
+PASS: 1280x720 vi: Night screens canvas scaled x2
+PASS: 1280x720 vi: 'NGÀY 1 / 3' (DayAndNightClock) Tiny5 size 8
+PASS: 1280x720 vi: 'Mình nên xem tin nhắn trước đã.' (DialogueText) Tiny5 size 8
+SHOT: Development/UIRestyle/720p_vi_thought.png (1280x720)
+PASS: 1280x720 vi: sit at the desk
+PASS: 1280x720 vi: objectives: no box behind the list
+PASS: 1280x720 vi: BedroomHUD scaled x2
+PASS: 1280x720 vi: Pause canvas scaled x2
+PASS: 1280x720 vi: Night screens canvas scaled x2
+PASS: 1280x720 vi: '+' (Crosshair) Tiny5 size 8
+PASS: 1280x720 vi: 'NGÀY 1 / 3' (DayAndNightClock) Tiny5 size 8
+PASS: 1280x720 vi: '[E] Mở máy tính' (InteractionPrompt) Tiny5 size 8
+PASS: 1280x720 vi: 'BUỔI SÁNG 1 [ ] Trả lời tin nhắn [ ] Nói...' (Tasks) Tiny5 size 8
+PASS: 1280x720 vi: 'Xem tin nhắn' (OpeningObjective) Tiny5 size 8
+SHOT: Development/UIRestyle/720p_vi_objectives.png (1280x720)
+PASS: 1280x720 vi: stand up
+PASS: 1280x720 vi: pause opens
+PASS: 1280x720 vi: pause: title 'TẠM DỪNG' at size 16 on the left
+PASS: 1280x720 vi: pause: four options, first selected
+PASS: 1280x720 vi: pause: no window, only the full-screen darkening
+PASS: 1280x720 vi: option 0 shows '> ' in full colour, the others dimmed
+PASS: 1280x720 vi: BedroomHUD scaled x2
+PASS: 1280x720 vi: Pause canvas scaled x2
+PASS: 1280x720 vi: Night screens canvas scaled x2
+PASS: 1280x720 vi: '  Về màn hình chính' (Label) Tiny5 size 8
+PASS: 1280x720 vi: '  Thoát trò chơi' (Label) Tiny5 size 8
+PASS: 1280x720 vi: '  Cài đặt' (Label) Tiny5 size 8
+PASS: 1280x720 vi: 'TẠM DỪNG' (Title) Tiny5 size 16
+PASS: 1280x720 vi: '> Tiếp tục' (Label) Tiny5 size 8
+PASS: 1280x720 vi: 'NGÀY 1 / 3' (DayAndNightClock) Tiny5 size 8
+SHOT: Development/UIRestyle/720p_vi_pause.png (1280x720)
+PASS: 1280x720 vi: option 1 shows '> ' in full colour, the others dimmed
+PASS: 1280x720 vi: pause: E opens the settings page
+PASS: 1280x720 vi: settings: English, Vietnamese, Back
+PASS: 1280x720 vi: BedroomHUD scaled x2
+PASS: 1280x720 vi: Pause canvas scaled x2
+PASS: 1280x720 vi: Night screens canvas scaled x2
+PASS: 1280x720 vi: '  [x] Tiếng Việt' (Label) Tiny5 size 8
+PASS: 1280x720 vi: 'NGÀY 1 / 3' (DayAndNightClock) Tiny5 size 8
+PASS: 1280x720 vi: '  Quay lại' (Label) Tiny5 size 8
+PASS: 1280x720 vi: '> [ ] English' (Label) Tiny5 size 8
+PASS: 1280x720 vi: 'Ngôn ngữ' (Language label) Tiny5 size 8
+PASS: 1280x720 vi: 'Cài đặt' (Title) Tiny5 size 16
+SHOT: Development/UIRestyle/720p_vi_pause_settings.png (1280x720)
+PASS: 1280x720 vi: settings: Back returns to the pause menu
+PASS: 1280x720 vi: pause closes
+PASS: 1280x720 vi: game over: only the red title at size 16 (no reason line)
+PASS: 1280x720 vi: game over: Try again, Main menu
+PASS: 1280x720 vi: option 0 shows '> ' in full colour, the others dimmed
+PASS: 1280x720 vi: BedroomHUD scaled x2
+PASS: 1280x720 vi: Pause canvas scaled x2
+PASS: 1280x720 vi: Night screens canvas scaled x2
+PASS: 1280x720 vi: '> Thử lại' (Label) Tiny5 size 8
+PASS: 1280x720 vi: 'CẬU ĐÃ KHÔNG TRỤ ĐƯỢC ĐẾN 6 GIỜ SÁNG' (Title) Tiny5 size 16
+PASS: 1280x720 vi: 'NGÀY 1 / 3' (DayAndNightClock) Tiny5 size 8
+PASS: 1280x720 vi: '  Màn hình chính' (Label) Tiny5 size 8
+PASS: 1280x720 vi: 'Xem tin nhắn' (OpeningObjective) Tiny5 size 8
+SHOT: Development/UIRestyle/720p_vi_gameover.png (1280x720)
+PASS: 1280x720 vi: option 1 shows '> ' in full colour, the others dimmed
+PASS: 1280x720 vi: 6 AM: clock 6:00 at size 24
+PASS: 1280x720 vi: 6 AM: 'ĐÃ QUA ĐÊM 2' at size 8 in dim grey, nothing else
+PASS: 1280x720 vi: 6 AM: > Continue
+PASS: 1280x720 vi: option 0 shows '> ' in full colour, the others dimmed
+PASS: 1280x720 vi: BedroomHUD scaled x2
+PASS: 1280x720 vi: Pause canvas scaled x2
+PASS: 1280x720 vi: Night screens canvas scaled x2
+PASS: 1280x720 vi: 'ĐÃ QUA ĐÊM 2' (Subtitle) Tiny5 size 8
+PASS: 1280x720 vi: '6:00' (Clock) Tiny5 size 24
+PASS: 1280x720 vi: 'NGÀY 1 / 3' (DayAndNightClock) Tiny5 size 8
+PASS: 1280x720 vi: '> Tiếp tục' (Label) Tiny5 size 8
+PASS: 1280x720 vi: 'Xem tin nhắn' (OpeningObjective) Tiny5 size 8
+SHOT: Development/UIRestyle/720p_vi_6am.png (1280x720)
+ALL PASSED
