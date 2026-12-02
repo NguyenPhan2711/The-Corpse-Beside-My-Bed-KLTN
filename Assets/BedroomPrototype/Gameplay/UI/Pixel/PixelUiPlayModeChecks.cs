@@ -24,7 +24,7 @@ public sealed class PixelUiPlayModeChecks : MonoBehaviour
     static readonly string[] Languages = { "en", "vi" };
 
     BedroomPhaseController p; BedroomGameUI ui; Keyboard keyboard; InputSettings oldInput, testInput; TMP_FontAsset pixelFont;
-    string label; int originalSizeIndex = -1;
+    string label; int originalSizeIndex = -1; bool hintsBefore;
 
     void Check(bool ok, string what) { report.checks.Add((ok ? "PASS: " : "FAIL: ") + label + ": " + what); if (!ok) throw new Exception(label + ": " + what); }
     IEnumerator Press(Key key) { InputSystem.QueueStateEvent(keyboard, new KeyboardState(key)); yield return null; yield return null; InputSystem.QueueStateEvent(keyboard, new KeyboardState()); yield return null; yield return null; }
@@ -49,6 +49,7 @@ public sealed class PixelUiPlayModeChecks : MonoBehaviour
         var pointers = InputSystem.devices.OfType<UnityEngine.InputSystem.Pointer>().Where(d => d.enabled).ToList();
         foreach (var d in pointers) InputSystem.DisableDevice(d);
         string language = GameSettings.CurrentLanguage;
+        hintsBefore = GameSettings.HintsOn; GameSettings.SetHints(true); // objectives, cues and prompts are hints; these checks look at them
         var stack = new Stack<IEnumerator>(); stack.Push(Run());
         while (stack.Count > 0)
         {
@@ -61,7 +62,7 @@ public sealed class PixelUiPlayModeChecks : MonoBehaviour
         }
         if (GamePause.IsPaused && ui.pauseMenu) ui.pauseMenu.Resume();
         ui.CancelDialogue(); ui.DismissResult();
-        GameSettings.SetLanguage(language);
+        GameSettings.SetLanguage(language); GameSettings.SetHints(hintsBefore);
         if (originalSizeIndex >= 0) SelectGameViewSize(originalSizeIndex);
         InputSystem.RemoveDevice(keyboard); foreach (var d in pointers) if (d.added) InputSystem.EnableDevice(d);
         InputSystem.settings = oldInput; Destroy(testInput);
@@ -157,7 +158,7 @@ public sealed class PixelUiPlayModeChecks : MonoBehaviour
         var texts = Visible(ui.pauseMenu.transform);
         var title = texts.First(t => t.text == GameText.UI("pause.title"));
         Check(Mathf.Approximately(title.fontSize, 16) && title.rectTransform.position.x < Screen.width * .2f, "pause: title '" + title.text + "' at size 16 on the left");
-        Check(menu.Count == 4 && menu.Selected == 0, "pause: four options, first selected");
+        Check(menu.Count == 5 && menu.Selected == 0, "pause: five options (resume, settings, controls, main menu, quit), first selected");
         Check(ui.pauseMenu.GetComponentsInChildren<Image>().Where(i => i.color.a > .05f).All(i => i.rectTransform.anchorMin == Vector2.zero && i.rectTransform.anchorMax == Vector2.one), "pause: no window, only the full-screen darkening");
         CheckSelection(menu, 0);
         yield return Inspect(Name(lang) + "_pause");
@@ -165,10 +166,23 @@ public sealed class PixelUiPlayModeChecks : MonoBehaviour
         yield return Press(Key.E);
         Check(ui.pauseMenu.CurrentPage == "Settings", "pause: E opens the settings page");
         menu = ui.pauseMenu.ButtonRoot.GetComponent<PixelMenu>();
-        Check(menu.Count == 3, "settings: English, Vietnamese, Back");
+        Check(menu.Count == 4, "settings: English, Vietnamese, Hints, Back");
+        bool hints = GameSettings.HintsOn;
+        menu[2].onClick.Invoke(); yield return Frames(2);
+        Check(GameSettings.HintsOn == !hints && PlayerPrefs.GetInt(GameSettings.HintsKey) == (hints ? 0 : 1) && ui.pauseMenu.ButtonRoot.GetComponentsInChildren<TMP_Text>().Any(t => t.text.Contains(GameText.UI(hints ? "settings.off" : "settings.on"))), "settings: the Hints row flips Hints and saves it");
         yield return Inspect(Name(lang) + "_pause_settings");
         menu[2].onClick.Invoke(); yield return Frames(2);
+        Check(GameSettings.HintsOn == hints, "settings: Hints flips back");
+        menu[3].onClick.Invoke(); yield return Frames(2);
         Check(ui.pauseMenu.CurrentPage == "Main", "settings: Back returns to the pause menu");
+        menu = ui.pauseMenu.ButtonRoot.GetComponent<PixelMenu>(); menu.Select(2);
+        yield return Press(Key.E);
+        Check(ui.pauseMenu.CurrentPage == "Controls", "pause: Controls opens the controls page");
+        var lines = Visible(ui.pauseMenu.transform).Select(t => t.text).ToList();
+        Check(new[] { "controls.move", "controls.look", "controls.interact", "controls.breath", "controls.flashlight", "controls.blanket", "controls.resist", "controls.pause" }.All(k => lines.Contains(GameText.UI(k))), "controls: all eight control lines are listed");
+        yield return Inspect(Name(lang) + "_pause_controls");
+        ui.pauseMenu.ButtonRoot.GetComponent<PixelMenu>()[0].onClick.Invoke(); yield return Frames(2);
+        Check(ui.pauseMenu.CurrentPage == "Main", "controls: Back returns to the pause menu");
         ui.pauseMenu.Resume(); yield return Frames(2);
         Check(!GamePause.IsPaused, "pause closes");
     }

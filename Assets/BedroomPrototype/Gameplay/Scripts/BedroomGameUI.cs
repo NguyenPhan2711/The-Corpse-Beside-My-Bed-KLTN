@@ -25,18 +25,29 @@ public sealed partial class BedroomGameUI : MonoBehaviour
     {if(GamePause.IsPaused)return;
         UpdateDialogue();
         bool desk = phases.State == BedroomPhase.MorningDesk && !phases.IsTransitioning && !(phases.opening && phases.opening.HidesChecklist);
-        prompt.text = !ModalOpen && !phases.IsTransitioning ? interactor.CurrentPrompt : "";
-        checklistPanel.SetActive(desk && !LaptopOpen);
+        prompt.text = !ModalOpen && !phases.IsTransitioning ? PromptText(interactor.CurrentPromptKind, interactor.CurrentPrompt) : "";
+        checklistPanel.SetActive(desk && !LaptopOpen && GameSettings.HintsOn); // the objective list is a hint
         if (desk) checklist.text = GameText.Format(GameText.GameUI, "checklist.header", tasks.CurrentDay) + "\n" + string.Join("\n", tasks.Definition.objectives.Select(o => (tasks.IsComplete(o.id) ? "[x] " : "[ ] ") + o.Label)) + "\n\n" + GameText.UI("checklist.footer");
         status.text = (phases.State == BedroomPhase.NightIntroduction || phases.State == BedroomPhase.NightGameplay || phases.State == BedroomPhase.NightWon || phases.State == BedroomPhase.NightLost) ? GameText.Format(GameText.GameUI, "status.night", tasks.CurrentDay, GameText.UI(ClockKeys[phases.night.Hour])) : GameText.Format(GameText.GameUI, "status.day", tasks.CurrentDay);
-        status.gameObject.SetActive(!(phases.opening && phases.opening.HidesHud));
+        bool nightClock = phases.State == BedroomPhase.NightIntroduction || phases.State == BedroomPhase.NightGameplay || phases.State == BedroomPhase.NightWon || phases.State == BedroomPhase.NightLost;
+        status.gameObject.SetActive(!(phases.opening && phases.opening.HidesHud) && (nightClock || DevMode.Enabled)); // the night clock is part of the game; the day counter is developer-only
         crosshair.gameObject.SetActive(!ModalOpen && !phases.IsTransitioning && (phases.State == BedroomPhase.MorningExploration || desk || phases.State == BedroomPhase.NightGameplay));
+        // With Hints off, the dot is the only sign that something can be used: it grows (8 -> 16) and brightens.
+        bool usable = crosshair.gameObject.activeSelf && interactor.CurrentTarget != null && interactor.CurrentPromptKind == PromptKind.Action;
+        crosshair.fontSize = usable ? PixelUi.Medium : PixelUi.Small; crosshair.color = new Color(PixelUi.TextColor.r, PixelUi.TextColor.g, PixelUi.TextColor.b, usable ? 1 : .5f);
+    }
+    // What the interaction prompt shows: instructions only with Hints, the character's thoughts always, blocked-action reasons only in developer mode.
+    public static string PromptText(PromptKind kind, string text)
+    {
+        if (string.IsNullOrEmpty(text)) return "";
+        switch (kind) { case PromptKind.Action: return GameSettings.HintsOn ? text : ""; case PromptKind.Thought: return text; case PromptKind.Reason: return DevMode.Enabled ? text : ""; default: return ""; }
     }
     public void SetFade(float alpha) { var c = fade.color; c.a = Mathf.Clamp01(alpha); fade.color = c; fade.raycastTarget = alpha > .01f; }
     void ClearButtons() { foreach (Transform t in buttonRoot) if (t.gameObject != buttonTemplate.gameObject) { t.gameObject.SetActive(false); Destroy(t.gameObject); } }
     void Show(string title, string body, bool canClose = true)
     {
         modalPanel.SetActive(true); modalTitle.text = title; modalBody.text = body; closeButton.gameObject.SetActive(canClose); ClearButtons(); phases.ReleaseCursor();
+        var closeLabel = closeButton.GetComponentInChildren<TMP_Text>(true); if (closeLabel) closeLabel.gameObject.SetActive(GameSettings.HintsOn); // "Close [Escape]" is a hint
     }
     void AddButton(string label, UnityEngine.Events.UnityAction action)
     {
@@ -56,7 +67,7 @@ public sealed partial class BedroomGameUI : MonoBehaviour
         if (laptop) { if (!modalPanel.activeSelf && !DialogueActive) laptop.Open(); return; }
         // Interim text view of the chat threads (replaced by the retro laptop screen).
         var thread = tasks.Definition.chats.FirstOrDefault(t => !tasks.IsChatFinished(t.contactId));
-        if (thread == null) { Show(GameText.UI("laptop.title"), GameText.UI("laptop.allDone")); return; }
+        if (thread == null) { if (DevMode.Enabled) Show(GameText.UI("laptop.title"), GameText.UI("laptop.allDone")); return; } // only reached without the laptop prototype
         tasks.MarkChatOpened(thread.contactId);
         var contact = tasks.content.Contact(thread.contactId);
         var body = string.Join("\n", tasks.Transcript(thread.contactId).Select(l =>

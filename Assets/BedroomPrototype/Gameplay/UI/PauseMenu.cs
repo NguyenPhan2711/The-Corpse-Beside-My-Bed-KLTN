@@ -14,7 +14,7 @@ using UnityEngine.SceneManagement;
 // jumpscare, the night result screens or the ending. Pausing stops scaled time, all audio and every gameplay update.
 public sealed class PauseMenu : MonoBehaviour
 {
-    enum Page { Main, Settings, Confirm }
+    enum Page { Main, Settings, Controls, Confirm }
     public BedroomPhaseController phases;
     [Tooltip("Tiny5 pixel font (PixelFontBuilder).")] public TMP_FontAsset font;
     [Tooltip("Main menu scene as listed in Build Settings.")] public string mainMenuScene = "MainMenu";
@@ -67,6 +67,7 @@ public sealed class PauseMenu : MonoBehaviour
         BuildPage(Page.Main, "pause.title", OptionsTop);
         menu.Add("pause.resume", () => GameText.UI("pause.resume"), Resume);
         menu.Add("pause.settings", () => GameText.UI("pause.settings"), ShowSettings);
+        menu.Add("pause.controls", () => GameText.UI("pause.controls"), ShowControls);
         menu.Add("pause.mainMenu", () => GameText.UI("pause.mainMenu"), () => ShowConfirm(GoToMainMenu));
         menu.Add("pause.quit", () => GameText.UI("pause.quit"), () => ShowConfirm(QuitGame));
     }
@@ -81,6 +82,18 @@ public sealed class PauseMenu : MonoBehaviour
         var vietnamese = menu.Add("lang.vi", () => LanguageLabel("vi", "lang.vi"), null);
         selector.options = new[] { new LanguageSelector.Option { code = "en", button = english }, new LanguageSelector.Option { code = "vi", button = vietnamese } };
         selectorObject.SetActive(true);
+        // One toggle: pressing it flips Hints (saved at once, like the language).
+        var hints = menu.Add("settings.hints", HintsLabel, null);
+        hints.onClick.AddListener(() => { GameSettings.SetHints(!GameSettings.HintsOn); menu.Refresh(); });
+        menu.Add("pause.back", () => GameText.UI("pause.back"), ShowMain);
+    }
+    static string HintsLabel() => GameText.UI("settings.hints") + ": " + GameText.UI(GameSettings.HintsOn ? "settings.on" : "settings.off");
+    // The keys, for a player who turned Hints off. Plain lines, then Back.
+    static readonly string[] ControlKeys = { "controls.move", "controls.look", "controls.interact", "controls.breath", "controls.flashlight", "controls.blanket", "controls.resist", "controls.pause" };
+    void ShowControls()
+    {
+        BuildPage(Page.Controls, "pause.controls", 40 - ControlKeys.Length * 12 - 8); // lines hang from y = 40 (above centre), Back under them
+        for (int i = 0; i < ControlKeys.Length; i++) { string key = ControlKeys[i]; Localized(Label("Control " + i, 40 - i * 12, 300, 10, PixelUi.TextColor, false), () => GameText.UI(key)); }
         menu.Add("pause.back", () => GameText.UI("pause.back"), ShowMain);
     }
     static string LanguageLabel(string code, string key) => (GameSettings.CurrentLanguage == code ? "[x] " : "[ ] ") + GameText.Get(GameText.Settings, key);

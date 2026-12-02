@@ -178,23 +178,6 @@ MonoBehaviour:
     m_Localized: "6 GI\u1EDC S\xC1NG"
     m_Metadata:
       m_Items: []
-  - m_Id: 1771797164054
-    m_Localized: "KH\xD4NG QUA KH\u1ECEI \u0110\xCAM NAY"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1771797164055
-    m_Localized: "C\u1EA3m \u01A1n b\u1EA1n \u0111\xE3 ch\u01A1i."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1771797164056
-    m_Localized: "Bu\u1ED5i s\xE1ng th\u1EE9 {0} \u0111\xE3 t\u1EDBi."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1771797164057
-    m_Localized: "C\xF3 th\u1EE9 g\xEC \u0111\xF3 \u0111\xE3 ch\u1EA1m t\u1EDBi b\u1EA1n
-      tr\u01B0\u1EDBc khi tr\u1EDDi s\xE1ng."
-    m_Metadata:
-      m_Items: []
   - m_Id: 1771797164058
     m_Localized: "Th\u1EED l\u1EA1i"
     m_Metadata:
@@ -452,6 +435,54 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 12554458673655809
     m_Localized: "M\xECnh n\xEAn xem tin nh\u1EAFn tr\u01B0\u1EDBc \u0111\xE3."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715645145088
+    m_Localized: "G\u1EE3i \xFD"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715833888768
+    m_Localized: "B\u1EADt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277376
+    m_Localized: "T\u1EAFt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277377
+    m_Localized: "\u0110i\u1EC1u khi\u1EC3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277378
+    m_Localized: "W A S D \u2014 Di chuy\u1EC3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277379
+    m_Localized: "Chu\u1ED9t \u2014 Nh\xECn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277380
+    m_Localized: "E \u2014 T\u01B0\u01A1ng t\xE1c"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277381
+    m_Localized: "R (gi\u1EEF) \u2014 N\xEDn th\u1EDF"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277382
+    m_Localized: "F \u2014 \u0110\xE8n pin"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277383
+    m_Localized: "Space (gi\u1EEF) \u2014 Tr\xF9m ch\u0103n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277384
+    m_Localized: "Q (gi\u1EEF) \u2014 Ch\u1ED1ng c\u1EF1"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277385
+    m_Localized: "Esc \u2014 T\u1EA1m d\u1EEBng"
     m_Metadata:
       m_Items: []
   references:

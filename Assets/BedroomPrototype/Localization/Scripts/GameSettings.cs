@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.Localization.Settings;
 
@@ -15,4 +16,15 @@ public static class GameSettings
         if(locale==null)return false;
         LocalizationSettings.SelectedLocale=locale;PlayerPrefs.SetString(LanguageKey,code);PlayerPrefs.Save();return true;
     }
+
+    // Hints: instructions, threat cues, objective list and control prompts. Off by default; the player turns them on in Settings.
+    public const string HintsKey="settings.hints";
+    public static event Action<bool> HintsChanged;
+    public static bool HintsOn=>PlayerPrefs.GetInt(HintsKey,0)==1;
+    public static void SetHints(bool on)
+    {
+        if(HintsOn==on)return;
+        PlayerPrefs.SetInt(HintsKey,on?1:0);PlayerPrefs.Save();HintsChanged?.Invoke(on);
+    }
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void ResetStatics(){HintsChanged=null;}
 }

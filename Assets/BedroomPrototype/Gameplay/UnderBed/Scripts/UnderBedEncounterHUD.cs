@@ -10,7 +10,6 @@ public sealed class UnderBedEncounterHUD : MonoBehaviour
     public GameObject debugPanel;
     public UnityEngine.UI.Button forceButton, resetButton, enableButton;
     public bool developmentDebugControls = true;
-    public bool allowDebugInReleaseBuild;
     public InputAction toggleDebug = new InputAction("Toggle under-bed debug", InputActionType.Button, "<Keyboard>/f3");
     bool visible;
     void Awake()
@@ -27,8 +26,9 @@ public sealed class UnderBedEncounterHUD : MonoBehaviour
     {if(GamePause.IsPaused)return;
         bool night = monster.phases.State == BedroomPhase.NightGameplay && !monster.phases.IsTransitioning;
         if (!night) visible = false;
-        cue.text = night ? monster.Cue : "";
-        bool allowed = developmentDebugControls && (Application.isEditor || Debug.isDebugBuild || allowDebugInReleaseBuild);
+        cue.text = night && GameSettings.HintsOn ? monster.Cue : "";
+        bool allowed = developmentDebugControls && DevMode.Enabled;
+        if (!allowed && visible) { visible = false; if (night) monster.phases.CaptureCursor(); }
         if (allowed && night && toggleDebug.WasPressedThisFrame()) { visible = !visible; if (visible) monster.phases.ReleaseCursor(); else monster.phases.CaptureCursor(); }
         debugPanel.SetActive(allowed && night && visible);
         monster.phases.SetObservationLock(this, allowed && night && visible);

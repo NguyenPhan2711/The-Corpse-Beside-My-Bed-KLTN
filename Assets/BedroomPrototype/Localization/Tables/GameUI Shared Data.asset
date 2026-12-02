@@ -171,22 +171,6 @@ MonoBehaviour:
     m_Key: result.wonTitle
     m_Metadata:
       m_Items: []
-  - m_Id: 1771797164054
-    m_Key: result.lostTitle
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1771797164055
-    m_Key: result.wonLast
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1771797164056
-    m_Key: result.wonNext
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1771797164057
-    m_Key: result.lostBody
-    m_Metadata:
-      m_Items: []
   - m_Id: 1771797164058
     m_Key: result.retry
     m_Metadata:
@@ -437,6 +421,54 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 12554458673655809
     m_Key: prompt.truthLater
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715645145088
+    m_Key: settings.hints
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715833888768
+    m_Key: settings.on
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277376
+    m_Key: settings.off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277377
+    m_Key: pause.controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277378
+    m_Key: controls.move
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277379
+    m_Key: controls.look
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277380
+    m_Key: controls.interact
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277381
+    m_Key: controls.breath
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277382
+    m_Key: controls.flashlight
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277383
+    m_Key: controls.blanket
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277384
+    m_Key: controls.resist
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277385
+    m_Key: controls.pause
     m_Metadata:
       m_Items: []
   m_Metadata:

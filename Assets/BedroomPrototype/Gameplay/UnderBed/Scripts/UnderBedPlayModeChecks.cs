@@ -35,6 +35,8 @@ public sealed class UnderBedPlayModeChecks : MonoBehaviour
  NightIntroductionController skipIntro;bool skipIntroWas;
  void SkipIntroductions(){skipIntro=FindAnyObjectByType<NightIntroductionController>();if(skipIntro){skipIntroWas=skipIntro.debugAutoSkipAllIntroductions;skipIntro.debugAutoSkipAllIntroductions=true;}}
  void RestoreIntroductions(){if(skipIntro)skipIntro.debugAutoSkipAllIntroductions=skipIntroWas;skipIntro=null;}
+    // These checks drive the developer overlays (F-keys, debug panels, Tab skip), which exist only in developer mode.
+    bool devBefore;void OnEnable(){devBefore=DevMode.Enabled;DevMode.Enabled=true;}void OnDisable(){DevMode.Enabled=devBefore;}
     IEnumerator Start()
     {var opening=FindAnyObjectByType<MorningOpeningController>();if(opening)opening.DebugSkipOpening();SkipIntroductions();
         ai = FindAnyObjectByType<UnderBedMonsterAI>(); blanket = ai.blanket; phase = ai.phases;
@@ -110,7 +112,7 @@ public sealed class UnderBedPlayModeChecks : MonoBehaviour
     {
         yield return null; ai.CurrentConfig.initialDelay = 60;
         var hud = phase.ui.GetComponent<UnderBedEncounterHUD>();
-        Check(!hud.debugPanel.activeSelf && !hud.allowDebugInReleaseBuild, "development overlay defaults hidden and is excluded from ordinary release gameplay");
+        Check(!hud.debugPanel.activeSelf, "development overlay defaults hidden");
         phase.SitAtDesk(); yield return Wait(() => phase.State == BedroomPhase.MorningDesk && !phase.IsTransitioning);
         phase.ui.OpenLaptop(); while (phase.tasks.PendingStep("mom") != null) phase.tasks.ChooseChatReply("mom", 0);
         var field = typeof(TimeOfDayLightingController).GetField("windowBlock", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);

@@ -27,7 +27,7 @@ public sealed class CorpseEncounterController:MonoBehaviour
  public bool ForceStartEncounter()=>Application.isPlaying&&Begin(true);public bool StartScheduledEncounter()=>Application.isPlaying&&Begin(false);
  void Update()
  {if(GamePause.IsPaused)return;
-  if(cue){cue.gameObject.SetActive(BedAvailable&&State!=CorpseEncounterState.Dormant&&director.CuesVisible(config.showTextCues));cue.text=State==CorpseEncounterState.Beckoning?GameText.Cue("corpse.beckoning"):State==CorpseEncounterState.Reaching?GameText.Cue("corpse.reaching"):State==CorpseEncounterState.Resisting?GameText.Cue("corpse.resisting"):"";}
+  if(cue){cue.gameObject.SetActive(BedAvailable&&State!=CorpseEncounterState.Dormant&&director.CuesVisible(config.showTextCues)&&GameSettings.HintsOn);cue.text=State==CorpseEncounterState.Beckoning?GameText.Cue("corpse.beckoning"):State==CorpseEncounterState.Reaching?GameText.Cue("corpse.reaching"):State==CorpseEncounterState.Resisting?GameText.Cue("corpse.resisting"):"";}
   bool held=Keyboard.current!=null&&Keyboard.current.qKey.isPressed;if(!held)requireRelease=false;
   if(!encountersEnabled||!NightActive){if(State!=CorpseEncounterState.Dormant||CameraDrop>0)ResetEncounter();resistAction.Disable();return;}
   if(!BedAvailable){resistAction.Disable();CameraDrop=0;return;}

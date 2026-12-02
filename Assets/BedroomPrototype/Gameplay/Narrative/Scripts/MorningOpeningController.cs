@@ -145,17 +145,17 @@ public sealed class MorningOpeningController:MonoBehaviour,IInteractable
  void Update()
  {if(GamePause.IsPaused)return;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
-  if(IsRunning&&skipAction!=null&&skipAction.WasPressedThisFrame())DebugSkipOpening();
+  if(IsRunning&&DevMode.Enabled&&skipAction!=null&&skipAction.WasPressedThisFrame())DebugSkipOpening();
 #endif
   UpdateAudio();UpdatePatches();
   if(CurrentStep==Step.Waking&&Cursor.lockState==CursorLockMode.Locked)mouseTravel+=phases.interactor.Look.magnitude;
   bool hint=CurrentStep==Step.Waking&&!lookedCloser&&mouseTravel<lookHintMouseThreshold&&GamePause.UnscaledTime-wakingSince>=lookHintDelay&&!FacingCorpse;
-  if(hintText){hintText.gameObject.SetActive(hint);if(hint)hintText.text=GameText.UI("opening.lookHint");}
+  if(hintText){hint&=GameSettings.HintsOn;hintText.gameObject.SetActive(hint);if(hint)hintText.text=GameText.UI("opening.lookHint");}
   if(messagesActive&&(LaptopDone||phases.IsNightPhase))messagesActive=false;
   bool morning=phases.State==BedroomPhase.MorningExploration||phases.State==BedroomPhase.MorningDesk;
   bool messages=messagesActive&&morning&&!phases.IsTransitioning&&!phases.ui.LaptopOpen&&!phases.ui.DialogueActive;
   bool desk=!messagesActive&&CurrentStep==Step.GoToDesk&&phases.State==BedroomPhase.MorningExploration;
-  if(objectiveText){objectiveText.gameObject.SetActive(messages||desk);if(messages)objectiveText.text=GameText.UI("objective.checkMessages");else if(desk)objectiveText.text=GameText.UI("objective.goToDesk");}
+  if(objectiveText){objectiveText.gameObject.SetActive((messages||desk)&&GameSettings.HintsOn);if(messages)objectiveText.text=GameText.UI("objective.checkMessages");else if(desk)objectiveText.text=GameText.UI("objective.goToDesk");}
   if(phases.ui.laptop)phases.ui.laptop.AttentionCue=messagesActive&&morning&&!phases.ui.LaptopOpen;
  }
  void UpdateAudio()

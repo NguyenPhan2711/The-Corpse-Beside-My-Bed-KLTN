@@ -23,7 +23,9 @@ public sealed class SilentSchedulingPlayModeChecks : MonoBehaviour
  void SkipIntroductions(){skipIntro=FindAnyObjectByType<NightIntroductionController>();if(skipIntro){skipIntroWas=skipIntro.debugAutoSkipAllIntroductions;skipIntro.debugAutoSkipAllIntroductions=true;}}
  void RestoreIntroductions(){if(skipIntro)skipIntro.debugAutoSkipAllIntroductions=skipIntroWas;skipIntro=null;}
  void OnDestroy(){RestoreIntroductions();}
- IEnumerator Start()
+ // These checks drive the developer overlays (F-keys, debug panels, Tab skip), which exist only in developer mode.
+    bool devBefore;void OnEnable(){devBefore=DevMode.Enabled;DevMode.Enabled=true;}void OnDisable(){DevMode.Enabled=devBefore;}
+    IEnumerator Start()
  {var opening=FindAnyObjectByType<MorningOpeningController>();if(opening)opening.DebugSkipOpening();SkipIntroductions();
   p=FindAnyObjectByType<BedroomPhaseController>();director=FindAnyObjectByType<BedroomEncounterDirector>();w=director.window;d=director.door;u=director.underBed;
   SchedulingTestOverride.Configure(director,.2f);director.automaticScheduling=false;director.quietInterval=.05f;director.selectionInterval=.05f;

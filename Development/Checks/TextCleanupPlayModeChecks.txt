@@ -1,0 +1,30 @@
+status=done seconds=51
+phase at end: state=NightGameplay day=1 | intro auto-skip after suite=False
+finished=True passed=True
+checks (26):
+  PASS: forbidden list built from the tables, EN + VI (144 strings)
+  PASS: start with Hints off and Developer mode off
+  PASS: Hints off: action prompt hidden
+  PASS: Hints off: thought prompt shown
+  PASS: Developer mode off: blocked reason hidden
+  PASS: morning: no objective list while Hints are off
+  PASS: sit at the desk
+  PASS: desk: objective list hidden with Hints off
+  PASS: Hints on: the objective list comes back
+  PASS: Hints off again: the objective list is gone
+  PASS: the Truth conversation unlocks the bed
+  PASS: stand up
+  PASS: go to bed
+  PASS: night: the night clock shows ('NIGHT 1   12 AM')
+  PASS: Hints off: the cue 'Something is scratching underneath the bed...' is not shown
+  PASS: Hints on: the cue comes back ('Something is scratching underneath the bed...')
+  INFO: cue lines the monsters produced (all hidden): Something is scratching underneath the bed... / Wait until it stops and faces you. / It stopped. Hold Space now.
+  PASS: Night 1 still running after the first stretch
+  PASS: F1 turns developer mode on and shows the DEV tag
+  PASS: developer mode: blocked reasons are shown again
+  PASS: developer mode: F4 opens the door debug panel
+  PASS: F1 turns developer mode off and the debug text goes away
+  PASS: the tag says DEV OFF for a moment
+  PASS: with developer mode off, F4 does nothing
+  PASS: dialogue and the night clock were visible during the run
+  PASS: no instruction or debug text was visible with Hints and Developer mode off (1616 scans)

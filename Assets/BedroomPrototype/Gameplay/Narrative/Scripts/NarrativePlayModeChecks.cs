@@ -20,7 +20,9 @@ public sealed class NarrativePlayModeChecks:MonoBehaviour
  IEnumerator FinishDialogue(){int safety=0;while(ui.DialogueActive&&safety++<100){if(ui.DialogueBusy){yield return null;continue;}yield return Advance();}yield return Wait(()=>p.State==BedroomPhase.NightGameplay);}
  IEnumerator Picture(string name){yield return new WaitForEndOfFrame();var texture=ScreenCapture.CaptureScreenshotAsTexture();System.IO.File.WriteAllBytes("Temp/BedroomPrototype/Narrative/"+name+".png",texture.EncodeToPNG());Destroy(texture);}
  void Reply(){ui.ActiveButtonRoot.GetComponentsInChildren<UnityEngine.UI.Button>().First(b=>b.gameObject.activeSelf&&b!=ui.buttonTemplate).onClick.Invoke();}
- IEnumerator Start()
+ // These checks drive the developer overlays (F-keys, debug panels, Tab skip), which exist only in developer mode.
+    bool devBefore;void OnEnable(){devBefore=DevMode.Enabled;DevMode.Enabled=true;}void OnDisable(){DevMode.Enabled=devBefore;}
+    IEnumerator Start()
  {var opening=FindAnyObjectByType<MorningOpeningController>();if(opening)opening.DebugSkipOpening();
   p=FindAnyObjectByType<BedroomPhaseController>();ui=p.ui;intro=p.introductions;corpse=p.corpse;director=corpse.director;director.automaticScheduling=false;p.night.nightDurationSeconds=300;oldSpeed=ui.defaultCharactersPerSecond;
   oldInput=InputSystem.settings;testInput=Instantiate(oldInput);testInput.editorInputBehaviorInPlayMode=InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;testInput.backgroundBehavior=InputSettings.BackgroundBehavior.IgnoreFocus;InputSystem.settings=testInput;keyboard=InputSystem.AddDevice<Keyboard>();mouse=InputSystem.AddDevice<Mouse>();

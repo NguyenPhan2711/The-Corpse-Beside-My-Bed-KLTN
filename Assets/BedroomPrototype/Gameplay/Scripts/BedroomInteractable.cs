@@ -12,6 +12,8 @@ public sealed class BedroomInteractable : MonoBehaviour, IInteractable
     public enum Action { SitAtDesk, Laptop, TalkToTruth, GoToBed }
     public Action action;
     public BedroomPhaseController phases;
+    // The bed's "not sleepy yet" / "switch the light off first" lines are the character's thoughts, not instructions.
+    public bool ShowsThought => action == Action.GoToBed && phases.State == BedroomPhase.MorningExploration && !phases.CanStartNight;
     public string GetPrompt(PlayerInteractor actor)
     {
         if (action == Action.SitAtDesk) return phases.State == BedroomPhase.MorningExploration ? GameText.UI("prompt.sitDesk") : "";

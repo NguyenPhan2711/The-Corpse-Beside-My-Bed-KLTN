@@ -743,7 +743,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: THE TRUTH
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5a5a6a686f8a7bc4ca663e7b560bd169, type: 2}
   m_sharedMaterial: {fileID: 3096165364219496991, guid: 5a5a6a686f8a7bc4ca663e7b560bd169, type: 2}
@@ -2833,7 +2833,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: DAY 1 / 3
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5a5a6a686f8a7bc4ca663e7b560bd169, type: 2}
   m_sharedMaterial: {fileID: 3096165364219496991, guid: 5a5a6a686f8a7bc4ca663e7b560bd169, type: 2}
@@ -2842,7 +2842,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294111467
+    rgba: 4292010728
   m_fontColor: {r: 0.9098039, g: 0.8862745, b: 0.8235294, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -4250,7 +4250,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294111467
+    rgba: 4292010728
   m_fontColor: {r: 0.9098039, g: 0.8862745, b: 0.8235294, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -18173,7 +18173,6 @@ MonoBehaviour:
   resetButton: {fileID: 1442671154}
   enableButton: {fileID: 1736380105}
   developmentDebugControls: 1
-  allowDebugInReleaseBuild: 0
   toggleDebug:
     m_Name: Toggle under-bed debug
     m_Type: 1
@@ -23293,6 +23292,7 @@ GameObject:
   - component: {fileID: 1736513954}
   - component: {fileID: 1736513955}
   - component: {fileID: 1736513956}
+  - component: {fileID: 1736513957}
   m_Layer: 0
   m_Name: BedroomGameplay
   m_TagString: Untagged
@@ -23655,6 +23655,37 @@ MonoBehaviour:
   patchFadeSeconds: 2
   keepPatchesOnDay1: 1
   skipOpeningOnStart: 0
+--- !u!114 &1736513957
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1736513949}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1827102072}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DevModeSwitch
+  font: {fileID: 11400000, guid: 5a5a6a686f8a7bc4ca663e7b560bd169, type: 2}
+  toggle:
+    m_Name: Developer mode
+    m_Type: 1
+    m_ExpectedControlType: 
+    m_Id: b1374039-be2a-42f3-8e44-e411e087efb9
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 73d8aa88-a1b9-447e-bbfb-64ac75e65ae7
+      m_Path: <Keyboard>/f1
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Developer mode
+      m_Flags: 0
+    m_Flags: 0
+  offTagSeconds: 1.5
 --- !u!1 &1741598561
 GameObject:
   m_ObjectHideFlags: 0
@@ -23915,7 +23946,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Reply
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5a5a6a686f8a7bc4ca663e7b560bd169, type: 2}
   m_sharedMaterial: {fileID: 3096165364219496991, guid: 5a5a6a686f8a7bc4ca663e7b560bd169, type: 2}
@@ -24452,7 +24483,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Sample conversation
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5a5a6a686f8a7bc4ca663e7b560bd169, type: 2}
   m_sharedMaterial: {fileID: 3096165364219496991, guid: 5a5a6a686f8a7bc4ca663e7b560bd169, type: 2}
@@ -25030,6 +25061,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1820807758}
   m_CullTransparentMesh: 1
+--- !u!115 &1827102072
+MonoScript:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  serializedVersion: 7
+  m_DefaultReferences: {}
+  m_Icon: {fileID: 0}
+  m_Type: 0
+  m_ExecutionOrder: 0
+  m_ClassName: DevModeSwitch
+  m_Namespace: 
+  m_AssemblyName: Assembly-CSharp
 --- !u!1 &1841991937
 GameObject:
   m_ObjectHideFlags: 0
@@ -25698,7 +25744,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Morning objectives
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5a5a6a686f8a7bc4ca663e7b560bd169, type: 2}
   m_sharedMaterial: {fileID: 3096165364219496991, guid: 5a5a6a686f8a7bc4ca663e7b560bd169, type: 2}

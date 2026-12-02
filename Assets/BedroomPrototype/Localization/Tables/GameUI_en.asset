@@ -174,22 +174,6 @@ MonoBehaviour:
     m_Localized: 6 AM
     m_Metadata:
       m_Items: []
-  - m_Id: 1771797164054
-    m_Localized: NIGHT LOST
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1771797164055
-    m_Localized: Thank you for playing.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1771797164056
-    m_Localized: Morning {0} is ready.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1771797164057
-    m_Localized: Something reached you before dawn.
-    m_Metadata:
-      m_Items: []
   - m_Id: 1771797164058
     m_Localized: Try again
     m_Metadata:
@@ -441,6 +425,54 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 12554458673655809
     m_Localized: I should check my messages first.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715645145088
+    m_Localized: Hints
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715833888768
+    m_Localized: On
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277376
+    m_Localized: Off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277377
+    m_Localized: Controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277378
+    m_Localized: "W A S D \u2014 Move"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277379
+    m_Localized: "Mouse \u2014 Look"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277380
+    m_Localized: "E \u2014 Interact"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277381
+    m_Localized: "R (hold) \u2014 Hold your breath"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277382
+    m_Localized: "F \u2014 Flashlight"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277383
+    m_Localized: "Space (hold) \u2014 Hide under the blanket"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277384
+    m_Localized: "Q (hold) \u2014 Resist"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277385
+    m_Localized: "Esc \u2014 Pause"
     m_Metadata:
       m_Items: []
   references:
