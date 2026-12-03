@@ -83,7 +83,7 @@ First: git commit "Before ending". Work in small steps.
 
 3. Debug: add a way to jump straight to the ending (e.g. an entry in the existing night debug tools or a context menu on EndingController), so I can test it without playing three nights.
 
-Verify lightly to save usage: play the ending once (English) via the debug jump, and once in Vietnamese only up to the end card. Do NOT run the play-mode check suites; I will run them all once later. Save at most 2 screenshots to disk (end card VI, empty bed) and do not open or read them unless something looks wrong in the logs. Report in under 15 lines.
+Verify lightly to save usage: play the ending once (English) via the debug jump, and once in Vietnamese only up to the end card. Do NOT run the play-mode check suites; I will run them all once later. Save at most 2 screenshots to disk (end card VI, empty bed) and do not open or read them unless something looks wrong in the logs. Commit: "Ending". Report in under 15 lines.
 ```
 
 ---
