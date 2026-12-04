@@ -26,5 +26,14 @@ public static class GameSettings
         if(HintsOn==on)return;
         PlayerPrefs.SetInt(HintsKey,on?1:0);PlayerPrefs.Save();HintsChanged?.Invoke(on);
     }
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void ResetStatics(){HintsChanged=null;}
+    // Retro filter: low-res rendering plus colour dither on the bedroom view (RetroLook). On by default.
+    public const string RetroKey="settings.retro";
+    public static event Action<bool> RetroChanged;
+    public static bool RetroOn=>PlayerPrefs.GetInt(RetroKey,1)==1;
+    public static void SetRetro(bool on)
+    {
+        if(RetroOn==on)return;
+        PlayerPrefs.SetInt(RetroKey,on?1:0);PlayerPrefs.Save();RetroChanged?.Invoke(on);
+    }
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void ResetStatics(){HintsChanged=null;RetroChanged=null;}
 }

@@ -471,6 +471,10 @@ MonoBehaviour:
     m_Key: controls.pause
     m_Metadata:
       m_Items: []
+  - m_Id: 13239659273379840
+    m_Key: settings.retro
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

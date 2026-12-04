@@ -85,8 +85,11 @@ public sealed class PauseMenu : MonoBehaviour
         // One toggle: pressing it flips Hints (saved at once, like the language).
         var hints = menu.Add("settings.hints", HintsLabel, null);
         hints.onClick.AddListener(() => { GameSettings.SetHints(!GameSettings.HintsOn); menu.Refresh(); });
+        var retro = menu.Add("settings.retro", RetroLabel, null);
+        retro.onClick.AddListener(() => { GameSettings.SetRetro(!GameSettings.RetroOn); menu.Refresh(); });
         menu.Add("pause.back", () => GameText.UI("pause.back"), ShowMain);
     }
+    static string RetroLabel() => GameText.UI("settings.retro") + ": " + GameText.UI(GameSettings.RetroOn ? "settings.on" : "settings.off");
     static string HintsLabel() => GameText.UI("settings.hints") + ": " + GameText.UI(GameSettings.HintsOn ? "settings.on" : "settings.off");
     // The keys, for a player who turned Hints off. Plain lines, then Back.
     const float ControlsTop = 64;

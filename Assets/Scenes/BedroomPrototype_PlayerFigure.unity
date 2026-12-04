@@ -4097,7 +4097,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4292010728
+    rgba: 4293193458
   m_fontColor: {r: 0.9490196, g: 0.93333334, b: 0.89411765, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -23058,6 +23058,7 @@ GameObject:
   - component: {fileID: 1736513956}
   - component: {fileID: 1736513957}
   - component: {fileID: 1736513958}
+  - component: {fileID: 1736513959}
   m_Layer: 0
   m_Name: BedroomGameplay
   m_TagString: Untagged
@@ -23493,6 +23494,21 @@ MonoBehaviour:
   redShare: 0.3
   barSize: {x: 48, y: 6}
   barOffset: 16
+--- !u!114 &1736513959
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1736513949}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa3c74acc3c3f294e991e570ed1e7219, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RetroLook
+  settings: {fileID: 11400000, guid: cf088ff3eb0c9e143a871464e9f9750b, type: 2}
+  view: {fileID: 1394986463}
+  laptop: {fileID: 1231234399}
 --- !u!1 &1741598561
 GameObject:
   m_ObjectHideFlags: 0

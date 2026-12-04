@@ -485,6 +485,10 @@ MonoBehaviour:
     m_Localized: "Esc \u2014 T\u1EA1m d\u1EEBng"
     m_Metadata:
       m_Items: []
+  - m_Id: 13239659273379840
+    m_Localized: "B\u1ED9 l\u1ECDc retro"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
