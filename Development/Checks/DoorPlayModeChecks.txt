@@ -1,4 +1,4 @@
-status=done seconds=16
+status=done seconds=15
 phase at end: state=NightWon day=1 | intro auto-skip after suite=False
 finished=True passed=True
 checks (29):

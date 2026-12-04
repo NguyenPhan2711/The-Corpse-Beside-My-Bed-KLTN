@@ -100,7 +100,7 @@ public sealed class PixelUiPlayModeChecks : MonoBehaviour
         Check(ui.dialogueSpeaker.gameObject.activeInHierarchy && ui.dialogueSpeaker.text == GameText.UI("speaker.TheTruth") && Same(ui.dialogueSpeaker.color, PixelUi.TruthName), "Truth line: name '" + ui.dialogueSpeaker.text + "' in #D6BE80");
         Check(ui.dialogueRules.All(r => r.activeInHierarchy) && Same(ui.dialoguePanel.GetComponent<Image>().color, PixelUi.BoxFill), "Truth line: black 80% box with top and bottom rules");
         var box = (RectTransform)ui.dialoguePanel.transform;
-        Check(Mathf.Approximately(box.offsetMin.x, 8) && Mathf.Approximately(box.offsetMax.x, -8) && Mathf.Approximately(box.anchoredPosition.y, 8), "Truth line: box 8 px from the sides, at the bottom");
+        Check(Mathf.Approximately(box.anchorMax.x - box.anchorMin.x, PixelUi.MaxLineShare) && Mathf.Approximately(box.anchoredPosition.y, 12), "Truth line: box 70% wide, centred at the bottom");
         yield return Wait(() => ui.dialogueContinue.activeSelf, 3);
         Check(true, "Truth line: blinking down-triangle appears when the line is finished");
         yield return Inspect(prefix + "_truth");
@@ -157,7 +157,7 @@ public sealed class PixelUiPlayModeChecks : MonoBehaviour
         var menu = ui.pauseMenu.ButtonRoot.GetComponent<PixelMenu>();
         var texts = Visible(ui.pauseMenu.transform);
         var title = texts.First(t => t.text == GameText.UI("pause.title"));
-        Check(Mathf.Approximately(title.fontSize, 16) && title.rectTransform.position.x < Screen.width * .2f, "pause: title '" + title.text + "' at size 16 on the left");
+        Check(Mathf.Approximately(title.fontSize, 32) && title.rectTransform.position.x < Screen.width * .2f, "pause: title '" + title.text + "' at size 32 on the left");
         Check(menu.Count == 5 && menu.Selected == 0, "pause: five options (resume, settings, controls, main menu, quit), first selected");
         Check(ui.pauseMenu.GetComponentsInChildren<Image>().Where(i => i.color.a > .05f).All(i => i.rectTransform.anchorMin == Vector2.zero && i.rectTransform.anchorMax == Vector2.one), "pause: no window, only the full-screen darkening");
         CheckSelection(menu, 0);
@@ -195,7 +195,7 @@ public sealed class PixelUiPlayModeChecks : MonoBehaviour
         yield return Frames(3);
         var menu = ui.nightScreens.ButtonRoot.GetComponent<PixelMenu>();
         var texts = Visible(ui.nightScreens.transform).Where(t => !t.GetComponentInParent<PixelMenu>()).ToList();
-        Check(texts.Count == 1 && texts[0].text == GameText.UI("gameover.title") && Same(texts[0].color, PixelUi.Alert) && Mathf.Approximately(texts[0].fontSize, 16), "game over: only the red title at size 16 (no reason line)");
+        Check(texts.Count == 1 && texts[0].text == GameText.UI("gameover.title") && Same(texts[0].color, PixelUi.Alert) && Mathf.Approximately(texts[0].fontSize, 24), "game over: only the red title at size 24 (no reason line)");
         Check(menu.Count == 2 && menu[0].name == "Try again" && menu[1].name == "Main menu", "game over: Try again, Main menu");
         CheckSelection(menu, 0);
         yield return Inspect(Name(lang) + "_gameover");
@@ -211,9 +211,9 @@ public sealed class PixelUiPlayModeChecks : MonoBehaviour
         yield return Wait(() => (menu = ui.nightScreens.ButtonRoot.GetComponent<PixelMenu>()) && menu[0].IsInteractable(), 8);
         yield return Frames(2);
         var texts = Visible(ui.nightScreens.transform).Where(t => !t.GetComponentInParent<PixelMenu>()).ToList();
-        Check(ui.nightScreens.ClockText == "6:00" && texts.Any(t => t.text == "6:00" && Mathf.Approximately(t.fontSize, 24)), "6 AM: clock 6:00 at size 24");
+        Check(ui.nightScreens.ClockText == "6:00" && texts.Any(t => t.text == "6:00" && Mathf.Approximately(t.fontSize, 32)), "6 AM: clock 6:00 at size 32");
         string sub = GameText.Format(GameText.GameUI, "result.wonSub", 2);
-        Check(texts.Count == 2 && texts.Any(t => t.text == sub && Same(t.color, PixelUi.Dim) && Mathf.Approximately(t.fontSize, 8)), "6 AM: '" + sub + "' at size 8 in dim grey, nothing else");
+        Check(texts.Count == 2 && texts.Any(t => t.text == sub && Same(t.color, PixelUi.Dim) && Mathf.Approximately(t.fontSize, 16)), "6 AM: '" + sub + "' at size 16 in dim grey, nothing else");
         Check(menu.Count == 1 && menu.Selected == 0, "6 AM: > Continue");
         CheckSelection(menu, 0);
         yield return Inspect(Name(lang) + "_6am");
@@ -233,7 +233,7 @@ public sealed class PixelUiPlayModeChecks : MonoBehaviour
     IEnumerator Inspect(string shot)
     {
         yield return Frames(1);
-        int scale = Mathf.Max(1, Screen.height / 270);
+        int scale = Mathf.Max(1, Screen.height / PixelUi.ReferenceHeight);
         foreach (var canvas in FindObjectsByType<PixelCanvas>())
             if (canvas.isActiveAndEnabled) Check(Mathf.Approximately(canvas.GetComponent<Canvas>().scaleFactor, scale) && canvas.GetComponent<CanvasScaler>().uiScaleMode == CanvasScaler.ScaleMode.ConstantPixelSize, canvas.name + " scaled x" + scale);
         var texts = FindObjectsByType<TMP_Text>().Where(t => t.isActiveAndEnabled && t.canvas && t.canvas.rootCanvas.GetComponent<PixelCanvas>() && !string.IsNullOrEmpty(t.text)).ToList();
@@ -242,7 +242,7 @@ public sealed class PixelUiPlayModeChecks : MonoBehaviour
             string raw = t.richText ? Regex.Replace(t.text, "<[^>]+>", "") : t.text;
             var missing = raw.Where(c => c >= ' ' && !pixelFont.HasCharacter(c)).Distinct().ToArray();
             bool shadow = t.name.EndsWith("(shadow)") || t.GetComponent<PixelShadow>();
-            Check(t.font == pixelFont && (t.fontSize == 8 || t.fontSize == 16 || t.fontSize == 24) && missing.Length == 0 && shadow,
+            Check(t.font == pixelFont && (t.fontSize == 8 || t.fontSize == 16 || t.fontSize == 24 || t.fontSize == 32) && missing.Length == 0 && shadow,
                 "'" + Short(t.text) + "' (" + t.name + ") Tiny5 size " + t.fontSize + (missing.Length > 0 ? " MISSING " + new string(missing) : "") + (shadow ? "" : " no shadow"));
         }
         yield return new WaitForEndOfFrame();

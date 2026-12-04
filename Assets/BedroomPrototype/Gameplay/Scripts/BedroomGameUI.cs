@@ -34,7 +34,7 @@ public sealed partial class BedroomGameUI : MonoBehaviour
         crosshair.gameObject.SetActive(!ModalOpen && !phases.IsTransitioning && (phases.State == BedroomPhase.MorningExploration || desk || phases.State == BedroomPhase.NightGameplay));
         // With Hints off, the dot is the only sign that something can be used: it grows (8 -> 16) and brightens.
         bool usable = crosshair.gameObject.activeSelf && interactor.CurrentTarget != null && interactor.CurrentPromptKind == PromptKind.Action;
-        crosshair.fontSize = usable ? PixelUi.Medium : PixelUi.Small; crosshair.color = new Color(PixelUi.TextColor.r, PixelUi.TextColor.g, PixelUi.TextColor.b, usable ? 1 : .5f);
+        crosshair.fontSize = usable ? PixelUi.Body : PixelUi.Tag; crosshair.color = new Color(PixelUi.TextColor.r, PixelUi.TextColor.g, PixelUi.TextColor.b, usable ? 1 : .5f);
     }
     // What the interaction prompt shows: instructions only with Hints, the character's thoughts always, blocked-action reasons only in developer mode.
     public static string PromptText(PromptKind kind, string text)

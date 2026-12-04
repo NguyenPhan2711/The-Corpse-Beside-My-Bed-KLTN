@@ -1,0 +1,13 @@
+status=done seconds=7
+phase at end: state=NightIntroduction day=1 | intro auto-skip after suite=False
+finished=True passed=True
+checks (9):
+  PASS: run 2 start: Enter Play Mode Options: domain reload off
+  PASS: run 2 start: statics start clean (developer mode off, not paused, time scale 1, audio on)
+  PASS: run 2 start: pixel scale is floor(height / 360)
+  PASS: run 2 start: the game starts in the morning
+  PASS: run 2 flow: sit at the desk
+  PASS: run 2 flow: stand up
+  PASS: run 2 flow: go to bed
+  PASS: run 2 flow: Night 1 begins
+  PASS: run 2 retry: retry restores the night (screen gone, time and audio back)

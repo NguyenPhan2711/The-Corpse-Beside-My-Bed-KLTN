@@ -37,12 +37,12 @@ public sealed class NightScreens : MonoBehaviour
     {
         Begin(); ShownCause = cause; // the cause only picks the jumpscare sound; the screen never names it
         var content = Group(root, "Game over", out var group);
-        var title = PixelUi.Text(PixelUi.Place(content, "Title", new Vector2(.5f, .5f), new Vector2(0, 24), new Vector2(320, 48)), font, PixelUi.Medium, PixelUi.Alert, TextAlignmentOptions.Bottom, true);
+        var title = PixelUi.Text(PixelUi.Place(content, "Title", new Vector2(.5f, .5f), new Vector2(0, 28), new Vector2(440, 64)), font, PixelUi.Title, PixelUi.Alert, TextAlignmentOptions.Bottom, true);
         Localized(title, () => GameText.UI("gameover.title"));
-        CreateMenu(content, -32);
+        CreateMenu(content, -24);
         menu.Add("Try again", () => GameText.UI("result.retry"), () => phases.RetryNight());
         menu.Add("Main menu", () => GameText.UI("result.mainMenu"), GoToMainMenu);
-        menu.rowHeight = 18; menu.Refresh();
+        menu.rowHeight = PixelUi.BodyLine + 4; menu.Refresh();
         group.alpha = 0;
         running = StartCoroutine(GameOverRoutine(group));
     }
@@ -59,15 +59,15 @@ public sealed class NightScreens : MonoBehaviour
     public void ShowNightSurvived(int night, bool lastNight)
     {
         Begin(); ShownCause = LoseCause.Other;
-        clock = PixelUi.Text(PixelUi.Place(root, "Clock", new Vector2(.5f, .5f), new Vector2(0, 32), new Vector2(200, 28)), font, PixelUi.Large, PixelUi.TextColor, TextAlignmentOptions.Bottom);
+        clock = PixelUi.Text(PixelUi.Place(root, "Clock", new Vector2(.5f, .5f), new Vector2(0, 40), new Vector2(240, 40)), font, PixelUi.Huge, PixelUi.TextColor, TextAlignmentOptions.Bottom);
         clock.text = "5:59";
         var titles = Group(root, "Titles", out var titleGroup);
-        var subtitle = PixelUi.Text(PixelUi.Place(titles, "Subtitle", new Vector2(.5f, .5f), new Vector2(0, -8), new Vector2(320, 10)), font, PixelUi.Small, PixelUi.Dim, TextAlignmentOptions.Top);
+        var subtitle = PixelUi.Text(PixelUi.Place(titles, "Subtitle", new Vector2(.5f, .5f), new Vector2(0, -12), new Vector2(440, PixelUi.BodyLineHeight)), font, PixelUi.Body, PixelUi.Dim, TextAlignmentOptions.Top);
         Localized(subtitle, () => GameText.Format(GameText.GameUI, "result.wonSub", night));
         titleGroup.alpha = 0;
         if (!lastNight)
         {
-            CreateMenu(root, -50);
+            CreateMenu(root, -64);
             menu.Add("Continue", () => GameText.UI("result.nextMorning"), () => phases.NextMorning());
         }
         running = StartCoroutine(SurvivedRoutine(titleGroup, lastNight));
@@ -104,7 +104,7 @@ public sealed class NightScreens : MonoBehaviour
     {
         var rt = PixelUi.Place(parent, "Options", new Vector2(.5f, .5f), new Vector2(0, y), new Vector2(160, 0));
         rt.pivot = new Vector2(.5f, 1); rt.anchoredPosition = new Vector2(0, y);
-        menu = PixelMenu.Create(rt, font, 16, fitWidth: true);
+        menu = PixelMenu.Create(rt, font, PixelUi.BodyLine + 4, fitWidth: true);
         menuGroup = rt.gameObject.AddComponent<CanvasGroup>(); menuGroup.alpha = 0; menuGroup.interactable = false; menuGroup.blocksRaycasts = false;
     }
     void Reveal() { menuGroup.alpha = 1; menuGroup.interactable = true; menuGroup.blocksRaycasts = true; menu.Select(0); }

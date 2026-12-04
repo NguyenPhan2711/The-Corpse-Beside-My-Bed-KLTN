@@ -36,26 +36,27 @@ public static class PixelHudSetup
 
         // HUD canvas: constant pixel size, whole-number scale (PixelCanvas keeps it updated at runtime).
         var scaler = hud.GetComponent<CanvasScaler>();
-        scaler.uiScaleMode = CanvasScaler.ScaleMode.ConstantPixelSize; scaler.scaleFactor = 4; scaler.referencePixelsPerUnit = 100;
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ConstantPixelSize; scaler.scaleFactor = 3; scaler.referencePixelsPerUnit = 100;
         hud.GetComponent<Canvas>().pixelPerfect = true;
         if (!hud.GetComponent<PixelCanvas>()) hud.gameObject.AddComponent<PixelCanvas>();
 
         var bottom = new Vector2(.5f, 0); var topLeft = new Vector2(0, 1); var topRight = new Vector2(1, 1);
-        Text(hud, "InteractionPrompt", font, bottom, new Vector2(0, 20), new Vector2(464, 12), TextAlignmentOptions.Bottom, false, 1);
-        Text(hud, "OpeningLookHint", font, bottom, new Vector2(0, 20), new Vector2(464, 12), TextAlignmentOptions.Bottom, false, .75f);
+        // Body text is 16 on a 640x360 reference; lines are kept within 448 units (70% of the screen width).
+        Text(hud, "InteractionPrompt", font, bottom, new Vector2(0, 28), new Vector2(448, 20), TextAlignmentOptions.Bottom, false, 1);
+        Text(hud, "OpeningLookHint", font, bottom, new Vector2(0, 28), new Vector2(448, 20), TextAlignmentOptions.Bottom, false, .75f);
         var checklist = (RectTransform)hud.Find("MorningChecklist");
         Object.DestroyImmediate(checklist.GetComponent<Image>()); // no box behind the objective list
-        Place(checklist, topLeft, new Vector2(8, -8), new Vector2(240, 140));
-        Text(checklist, "Tasks", font, topLeft, Vector2.zero, new Vector2(240, 140), TextAlignmentOptions.TopLeft, true, 1);
-        Text(hud, "DayAndNightClock", font, topRight, new Vector2(-8, -8), new Vector2(240, 10), TextAlignmentOptions.TopRight, false, 1);
-        Text(hud, "OpeningObjective", font, topRight, new Vector2(-8, -22), new Vector2(240, 30), TextAlignmentOptions.TopRight, true, 1);
-        Text(hud, "SeenIntroductionSkip", font, topRight, new Vector2(-8, -22), new Vector2(240, 10), TextAlignmentOptions.TopRight, false, 1, PixelUi.Dim);
-        Text(hud, "Crosshair", font, new Vector2(.5f, .5f), Vector2.zero, new Vector2(8, 8), TextAlignmentOptions.Center, false, 1);
-        Text(hud, "UnderBedCue", font, bottom, new Vector2(0, 36), new Vector2(464, 20), TextAlignmentOptions.Bottom, true, 1);
-        Text(hud, "DoorEncounterCue", font, bottom, new Vector2(0, 60), new Vector2(464, 20), TextAlignmentOptions.Bottom, true, 1);
-        Text(hud, "WindowEncounterCue", font, bottom, new Vector2(0, 84), new Vector2(464, 20), TextAlignmentOptions.Bottom, true, 1);
-        var corpseCue = hud.Find("CorpseDefenseCue").GetComponent<TextMeshProUGUI>(); // keeps its relative anchors
-        Restyle(corpseCue, font, PixelUi.Small, TextAlignmentOptions.Center, true, 1);
+        Place(checklist, topLeft, new Vector2(12, -12), new Vector2(320, 220));
+        Text(checklist, "Tasks", font, topLeft, Vector2.zero, new Vector2(320, 220), TextAlignmentOptions.TopLeft, true, 1);
+        Text(hud, "DayAndNightClock", font, topRight, new Vector2(-12, -12), new Vector2(300, 20), TextAlignmentOptions.TopRight, false, 1);
+        Text(hud, "OpeningObjective", font, topRight, new Vector2(-12, -38), new Vector2(300, 48), TextAlignmentOptions.TopRight, true, 1);
+        Text(hud, "SeenIntroductionSkip", font, topRight, new Vector2(-12, -38), new Vector2(300, 20), TextAlignmentOptions.TopRight, false, 1, PixelUi.Dim);
+        Text(hud, "Crosshair", font, new Vector2(.5f, .5f), Vector2.zero, new Vector2(16, 16), TextAlignmentOptions.Center, false, 1);
+        Text(hud, "UnderBedCue", font, bottom, new Vector2(0, 56), new Vector2(448, 44), TextAlignmentOptions.Bottom, true, 1);
+        Text(hud, "DoorEncounterCue", font, bottom, new Vector2(0, 104), new Vector2(448, 44), TextAlignmentOptions.Bottom, true, 1);
+        Text(hud, "WindowEncounterCue", font, bottom, new Vector2(0, 152), new Vector2(448, 44), TextAlignmentOptions.Bottom, true, 1);
+        var corpseCue = hud.Find("CorpseDefenseCue").GetComponent<TextMeshProUGUI>(); // keeps its relative anchors (15%-85%)
+        Restyle(corpseCue, font, PixelUi.Body, TextAlignmentOptions.Center, true, 1);
 
         SetupModal(hud, font);
         SetupDialogue(ui, font);
@@ -73,29 +74,30 @@ public static class PixelHudSetup
         var box = (RectTransform)ui.dialoguePanel.transform;
         foreach (var c in new Component[] { box.GetComponent<Outline>(), box.GetComponent<VerticalLayoutGroup>(), box.GetComponent<ContentSizeFitter>() }) if (c) Object.DestroyImmediate(c);
         var fill = box.GetComponent<Image>(); fill.sprite = null; fill.type = Image.Type.Simple; fill.color = PixelUi.BoxFill;
-        box.anchorMin = new Vector2(0, 0); box.anchorMax = new Vector2(1, 0); box.pivot = new Vector2(.5f, 0);
-        box.anchoredPosition = new Vector2(0, 8); box.sizeDelta = new Vector2(-16, 56);
+        // 70% of the screen wide, centred, so a line never runs wider than that.
+        box.anchorMin = new Vector2(.5f - PixelUi.MaxLineShare / 2, 0); box.anchorMax = new Vector2(.5f + PixelUi.MaxLineShare / 2, 0); box.pivot = new Vector2(.5f, 0);
+        box.anchoredPosition = new Vector2(0, 12); box.sizeDelta = new Vector2(0, 84);
 
         var top = Rule(box, "RuleTop", 1); var bottom = Rule(box, "RuleBottom", 0);
         top.SetSiblingIndex(0); bottom.SetSiblingIndex(1);
 
-        Restyle(ui.dialogueSpeaker, font, PixelUi.Small, TextAlignmentOptions.TopLeft, false, 1, keepRichText: true);
-        Restyle(ui.dialogueText, font, PixelUi.Small, TextAlignmentOptions.TopLeft, true, 1, keepRichText: true);
+        Restyle(ui.dialogueSpeaker, font, PixelUi.Body, TextAlignmentOptions.TopLeft, false, 1, keepRichText: true);
+        Restyle(ui.dialogueText, font, PixelUi.Body, TextAlignmentOptions.TopLeft, true, 1, keepRichText: true);
         foreach (var t in new[] { ui.dialogueSpeaker.rectTransform, ui.dialogueText.rectTransform, (RectTransform)ui.dialogueChoiceRoot })
-        { t.anchorMin = new Vector2(0, 1); t.anchorMax = Vector2.one; t.pivot = new Vector2(.5f, 1); t.sizeDelta = new Vector2(-16, 9); }
-        ui.dialogueSpeaker.rectTransform.anchoredPosition = new Vector2(0, -7);
-        ui.dialogueText.rectTransform.anchoredPosition = new Vector2(0, -21);
+        { t.anchorMin = new Vector2(0, 1); t.anchorMax = Vector2.one; t.pivot = new Vector2(.5f, 1); t.sizeDelta = new Vector2(-24, PixelUi.BodyLineHeight); }
+        ui.dialogueSpeaker.rectTransform.anchoredPosition = new Vector2(0, -10);
+        ui.dialogueText.rectTransform.anchoredPosition = new Vector2(0, -34);
         var choiceLayout = ui.dialogueChoiceRoot.GetComponent<VerticalLayoutGroup>(); if (choiceLayout) Object.DestroyImmediate(choiceLayout);
 
-        // Blinking down-triangle (5-3-1 px) with a 1 px shadow, bottom-right of the box. Replaces the old text hints.
+        // Blinking down-triangle (10-6-2 units, rows 2 tall) with a 1 px shadow, bottom-right of the box.
         var old = box.Find("ContinueIndicator"); if (old) Object.DestroyImmediate(old.gameObject);
         var mark = box.Find("ContinueMark"); if (mark) Object.DestroyImmediate(mark.gameObject);
-        var markRect = Rect(box, "ContinueMark", new Vector2(1, 0), new Vector2(-8, 6), new Vector2(6, 4));
+        var markRect = Rect(box, "ContinueMark", new Vector2(1, 0), new Vector2(-12, 10), new Vector2(11, 7));
         for (int pass = 0; pass < 2; pass++)
             for (int row = 0; row < 3; row++)
             {
-                int width = 5 - row * 2;
-                var px = Rect(markRect, (pass == 0 ? "Shadow " : "Row ") + row, new Vector2(0, 1), new Vector2(row + pass * 1, -row - pass), new Vector2(width, 1));
+                int width = 10 - row * 4;
+                var px = Rect(markRect, (pass == 0 ? "Shadow " : "Row ") + row, new Vector2(0, 1), new Vector2(row * 2 + pass, -row * 2 - pass), new Vector2(width, 2));
                 var img = px.gameObject.AddComponent<Image>(); img.color = pass == 0 ? Color.black : PixelUi.TextColor; img.raycastTarget = false;
             }
         markRect.gameObject.SetActive(false);
@@ -120,18 +122,18 @@ public static class PixelHudSetup
     static void SetupModal(Transform hud, TMP_FontAsset font)
     {
         var panel = (RectTransform)hud.Find("ModalOverlay/PrototypePanel");
-        panel.sizeDelta = new Vector2(360, 220);
+        panel.sizeDelta = new Vector2(448, 300);
         var img = panel.GetComponent<Image>(); img.sprite = null; img.color = PixelUi.BoxFill;
-        var layout = panel.GetComponent<VerticalLayoutGroup>(); layout.padding = new RectOffset(8, 8, 8, 8); layout.spacing = 4;
-        Pref(panel.Find("Title"), 20); Restyle(panel.Find("Title").GetComponent<TextMeshProUGUI>(), font, PixelUi.Medium, TextAlignmentOptions.TopLeft, false, 1);
-        Pref(panel.Find("Body"), 96); Restyle(panel.Find("Body").GetComponent<TextMeshProUGUI>(), font, PixelUi.Small, TextAlignmentOptions.TopLeft, true, 1);
-        var replies = panel.Find("ReplyButtons"); Pref(replies, 60);
+        var layout = panel.GetComponent<VerticalLayoutGroup>(); layout.padding = new RectOffset(12, 12, 12, 12); layout.spacing = 6;
+        Pref(panel.Find("Title"), 30); Restyle(panel.Find("Title").GetComponent<TextMeshProUGUI>(), font, PixelUi.Title, TextAlignmentOptions.TopLeft, false, 1);
+        Pref(panel.Find("Body"), 150); Restyle(panel.Find("Body").GetComponent<TextMeshProUGUI>(), font, PixelUi.Body, TextAlignmentOptions.TopLeft, true, 1);
+        var replies = panel.Find("ReplyButtons"); Pref(replies, 50);
         var replyLayout = replies.GetComponent<VerticalLayoutGroup>(); if (replyLayout) replyLayout.spacing = 2;
         foreach (var button in new[] { replies.Find("ReplyTemplate"), panel.Find("ClosePanel") })
         {
-            Pref(button, 14); button.GetComponent<Image>().color = Color.clear;
+            Pref(button, PixelUi.BodyLine); button.GetComponent<Image>().color = Color.clear;
             var label = button.Find("Label").GetComponent<TextMeshProUGUI>();
-            Restyle(label, font, PixelUi.Small, TextAlignmentOptions.MidlineLeft, false, 1);
+            Restyle(label, font, PixelUi.Body, TextAlignmentOptions.MidlineLeft, false, 1);
             label.rectTransform.offsetMin = Vector2.zero; label.rectTransform.offsetMax = Vector2.zero;
         }
     }
@@ -160,7 +162,7 @@ public static class PixelHudSetup
     {
         var t = parent.Find(name).GetComponent<TextMeshProUGUI>();
         Place(t.rectTransform, anchor, position, size);
-        Restyle(t, font, PixelUi.Small, align, wrap, alpha, color);
+        Restyle(t, font, PixelUi.Body, align, wrap, alpha, color);
     }
     static void Restyle(TMP_Text t, TMP_FontAsset font, float size, TextAlignmentOptions align, bool wrap, float alpha, Color? color = null, bool keepRichText = true)
     {

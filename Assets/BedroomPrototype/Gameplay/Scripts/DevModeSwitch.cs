@@ -28,7 +28,7 @@ public sealed class DevModeSwitch : MonoBehaviour
         {
             var canvas = PixelUi.CreateCanvas(transform, "Developer mode canvas", 1000);
             canvas.GetComponent<UnityEngine.UI.GraphicRaycaster>().enabled = false;
-            tag = PixelUi.Text(PixelUi.Place(canvas.transform, "DEV tag", new Vector2(1, 0), new Vector2(-2, 1), new Vector2(60, 9)), font, PixelUi.Small, PixelUi.Alert, TextAlignmentOptions.BottomRight);
+            tag = PixelUi.Text(PixelUi.Place(canvas.transform, "DEV tag", new Vector2(1, 0), new Vector2(-2, 1), new Vector2(60, 9)), font, PixelUi.Tag, PixelUi.Alert, TextAlignmentOptions.BottomRight);
         }
         tag.text = on ? "DEV" : "DEV OFF"; offUntil = on ? -1 : Time.unscaledTime + offTagSeconds;
         tag.gameObject.SetActive(true);

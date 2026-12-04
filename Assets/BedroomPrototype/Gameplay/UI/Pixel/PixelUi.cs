@@ -3,18 +3,23 @@ using UnityEngine;
 using UnityEngine.UI;
 
 // Shared look for every non-laptop UI (HUD, dialogue, pause, game over, 6 AM): plain, dark and pixelated, laid out on a
-// 480x270 reference and scaled by a whole number (PixelCanvas). Units below are reference pixels.
-// Text uses the Tiny5 pixel font, which is only crisp at 8, 16 or 24, and always gets a 1 px black drop shadow.
+// 640x360 reference and scaled by a whole number (PixelCanvas). Units below are reference pixels.
+// Text uses the Tiny5 pixel font, which is only crisp at multiples of 8: Body (16) for anything to read, Tag (8) only for
+// tiny labels, Title (24) and Huge (32) for headings and the clock. Every text gets a 1 px black outline and drop shadow.
 public static class PixelUi
 {
-    public const int ReferenceHeight = 270;
-    public const float Small = 8, Medium = 16, Large = 24;
-    public static readonly Color TextColor = Hex(0xE8E2D2), Dim = Hex(0x8C867A), Thought = Hex(0xC4BEB0), Alert = Hex(0xB0262C);
+    public const int ReferenceHeight = 360;
+    public const float Tag = 8, Body = 16, Title = 24, Huge = 32;
+    // One line of body text: 18 units of glyph box plus 6 of air.
+    public const float BodyLineHeight = 18, BodyLine = 24;
+    // Keep lines no wider than this share of the screen.
+    public const float MaxLineShare = .7f;
+    public static readonly Color TextColor = Hex(0xF2EEE4), Dim = Hex(0x8C867A), Thought = Hex(0xC4BEB0), Alert = Hex(0xB0262C);
     public static readonly Color TruthName = Hex(0xD6BE80), MomName = Hex(0xD9A0A0), MeName = Hex(0xA9B8C8);
-    public static readonly Color BoxFill = new Color(0, 0, 0, .8f), ThoughtFill = new Color(0, 0, 0, .65f), PauseDim = new Color(0, 0, 0, .65f);
+    public static readonly Color BoxFill = new Color(0, 0, 0, .85f), ThoughtFill = new Color(0, 0, 0, .65f), PauseDim = new Color(0, 0, 0, .65f);
     public static Color Hex(int rgb) => new Color(((rgb >> 16) & 255) / 255f, ((rgb >> 8) & 255) / 255f, (rgb & 255) / 255f, 1);
 
-    // Whole-number UI scale: 4x at 1080p, 2x at 720p.
+    // Whole-number UI scale: 3x at 1080p, 2x at 720p.
     public static int Scale => Mathf.Max(1, Screen.height / ReferenceHeight);
 
     // TMP line spacing that adds exactly `units` reference pixels between lines at the given size, keeping lines on the grid.
@@ -57,7 +62,7 @@ public static class PixelUi
         if (font) { t.font = font; t.fontSharedMaterial = font.material; }
         t.fontSize = size; t.enableAutoSizing = false; t.color = color; t.alignment = align; t.fontStyle = FontStyles.Normal;
         t.richText = false; t.raycastTarget = false; t.margin = Vector4.zero; t.characterSpacing = 0; t.wordSpacing = 0;
-        t.lineSpacing = LineGap(size, size <= Small ? 3 : 4); t.extraPadding = false;
+        t.lineSpacing = LineGap(size, size <= Tag ? 3 : BodyLine - BodyLineHeight); t.extraPadding = false;
         t.textWrappingMode = wrap ? TextWrappingModes.Normal : TextWrappingModes.NoWrap; t.overflowMode = TextOverflowModes.Overflow;
         if (!t.GetComponent<PixelShadow>()) t.gameObject.AddComponent<PixelShadow>();
     }

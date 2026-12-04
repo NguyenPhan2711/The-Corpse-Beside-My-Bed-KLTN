@@ -23,7 +23,7 @@ public sealed class PauseMenu : MonoBehaviour
     public Transform ButtonRoot => menu ? menu.transform : transform;
     public string CurrentPage => page.ToString();
 
-    const float Left = 32, TitleTop = 72, OptionsTop = 24, RowHeight = 20;
+    const float Left = 48, TitleTop = 112, OptionsTop = 48, RowHeight = PixelUi.BodyLine + 4;
     Canvas canvas; RectTransform root, pageRoot; PixelMenu menu; Page page; Action confirmed; string confirmKey;
     CursorLockMode previousLock; bool previousVisible;
     readonly List<(TMP_Text text, Func<string> value)> localized = new List<(TMP_Text, Func<string>)>();
@@ -73,8 +73,8 @@ public sealed class PauseMenu : MonoBehaviour
     }
     void ShowSettings()
     {
-        BuildPage(Page.Settings, "pause.settings", OptionsTop - 16);
-        Localized(Label("Language label", OptionsTop, 160, 10, PixelUi.Dim, false), () => GameText.Get(GameText.Settings, "language"));
+        BuildPage(Page.Settings, "pause.settings", OptionsTop - PixelUi.BodyLine - 4);
+        Localized(Label("Language label", OptionsTop, 360, PixelUi.BodyLineHeight, PixelUi.Dim, false), () => GameText.Get(GameText.Settings, "language"));
         // The main menu's LanguageSelector does the switching (GameSettings.SetLanguage, applied at once and saved).
         var selectorObject = new GameObject("Language selector"); selectorObject.SetActive(false); selectorObject.transform.SetParent(pageRoot, false);
         var selector = selectorObject.AddComponent<LanguageSelector>();
@@ -89,11 +89,12 @@ public sealed class PauseMenu : MonoBehaviour
     }
     static string HintsLabel() => GameText.UI("settings.hints") + ": " + GameText.UI(GameSettings.HintsOn ? "settings.on" : "settings.off");
     // The keys, for a player who turned Hints off. Plain lines, then Back.
+    const float ControlsTop = 64;
     static readonly string[] ControlKeys = { "controls.move", "controls.look", "controls.interact", "controls.breath", "controls.flashlight", "controls.blanket", "controls.resist", "controls.pause" };
     void ShowControls()
     {
-        BuildPage(Page.Controls, "pause.controls", 40 - ControlKeys.Length * 12 - 8); // lines hang from y = 40 (above centre), Back under them
-        for (int i = 0; i < ControlKeys.Length; i++) { string key = ControlKeys[i]; Localized(Label("Control " + i, 40 - i * 12, 300, 10, PixelUi.TextColor, false), () => GameText.UI(key)); }
+        BuildPage(Page.Controls, "pause.controls", ControlsTop - ControlKeys.Length * PixelUi.BodyLine - 8); // lines hang from ControlsTop (above centre), Back under them
+        for (int i = 0; i < ControlKeys.Length; i++) { string key = ControlKeys[i]; Localized(Label("Control " + i, ControlsTop - i * PixelUi.BodyLine, 440, PixelUi.BodyLineHeight, PixelUi.TextColor, false), () => GameText.UI(key)); }
         menu.Add("pause.back", () => GameText.UI("pause.back"), ShowMain);
     }
     static string LanguageLabel(string code, string key) => (GameSettings.CurrentLanguage == code ? "[x] " : "[ ] ") + GameText.Get(GameText.Settings, key);
@@ -102,8 +103,8 @@ public sealed class PauseMenu : MonoBehaviour
         confirmed = onYes;
         bool night = phases.IsNightPhase || phases.State == BedroomPhase.NightLost || phases.State == BedroomPhase.NightWon;
         confirmKey = night ? "pause.confirmNight" : "pause.confirm";
-        BuildPage(Page.Confirm, "pause.title", OptionsTop - 28);
-        Localized(Label("Message", OptionsTop, 240, 24, PixelUi.Alert, true), () => GameText.UI(confirmKey));
+        BuildPage(Page.Confirm, "pause.title", OptionsTop - 2 * PixelUi.BodyLine - 12);
+        Localized(Label("Message", OptionsTop, 400, 2 * PixelUi.BodyLine, PixelUi.Alert, true), () => GameText.UI(confirmKey));
         menu.Add("pause.no", () => GameText.UI("pause.no"), ShowMain); // "No" first, so Enter never quits by accident
         menu.Add("pause.yes", () => GameText.UI("pause.yes"), () => confirmed?.Invoke());
     }
@@ -113,9 +114,9 @@ public sealed class PauseMenu : MonoBehaviour
     {
         ClearPage(); page = target;
         pageRoot = PixelUi.Stretch(root, "Page " + target);
-        var title = PixelUi.Text(Rect("Title", TitleTop, 320, 20), font, PixelUi.Medium, PixelUi.TextColor, TextAlignmentOptions.TopLeft);
+        var title = PixelUi.Text(Rect("Title", TitleTop, 440, 40), font, PixelUi.Huge, PixelUi.TextColor, TextAlignmentOptions.TopLeft);
         Localized(title, () => GameText.UI(titleKey));
-        menu = PixelMenu.Create(Rect("Options", optionsTop, 200, 0), font, RowHeight);
+        menu = PixelMenu.Create(Rect("Options", optionsTop, 360, 0), font, RowHeight);
         menu.worksWhilePaused = true;
     }
     // Rects hang from the left edge, measured from the vertical centre so the menu stays centred at any aspect.
@@ -125,7 +126,7 @@ public sealed class PauseMenu : MonoBehaviour
         rt.pivot = new Vector2(0, 1); rt.anchoredPosition = new Vector2(Left, top); return rt;
     }
     TMP_Text Label(string name, float top, float width, float height, Color color, bool wrap)
-        => PixelUi.Text(Rect(name, top, width, height), font, PixelUi.Small, color, TextAlignmentOptions.TopLeft, wrap);
+        => PixelUi.Text(Rect(name, top, width, height), font, PixelUi.Body, color, TextAlignmentOptions.TopLeft, wrap);
     void ClearPage() { if (pageRoot) { pageRoot.gameObject.SetActive(false); Destroy(pageRoot.gameObject); } pageRoot = null; menu = null; localized.Clear(); }
     void Localized(TMP_Text text, Func<string> value) { text.text = value(); localized.Add((text, value)); }
     void Relocalize(Locale _) { foreach (var (text, value) in localized) if (text) text.text = value(); if (menu) menu.Refresh(); }

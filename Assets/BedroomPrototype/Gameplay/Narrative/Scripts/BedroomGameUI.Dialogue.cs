@@ -78,7 +78,7 @@ public sealed partial class BedroomGameUI
   if(line.choices!=null&&line.choices.Length>0)
   {
    var holder=(RectTransform)new GameObject("Choices",typeof(RectTransform)).transform;holder.SetParent(dialogueChoiceRoot,false);holder.anchorMin=new Vector2(0,1);holder.anchorMax=Vector2.one;holder.pivot=new Vector2(0,1);holder.anchoredPosition=Vector2.zero;holder.sizeDelta=Vector2.zero;
-   dialogueChoices=PixelMenu.Create(holder,dialogueText.font,14);
+   dialogueChoices=PixelMenu.Create(holder,dialogueText.font,PixelUi.BodyLine);
    for(int i=0;i<line.choices.Length;i++){int index=i;var choice=line.choices[i];dialogueChoices.Add("DialogueReply"+i,()=>choice.Text,()=>SelectDialogueChoice(index));}
   }
   LayoutDialogue(thought);UpdateContinue();autoAdvanceAt=-1;if(!DialogueTyping)ScheduleAutoAdvance();
@@ -87,18 +87,20 @@ public sealed partial class BedroomGameUI
  // Inner thoughts get a plain strip with the text centred and more air above and below.
  void LayoutDialogue(bool thought)
  {
-  var box=(RectTransform)dialoguePanel.transform;float y=thought?16:7;
+  // Body text is 16 (an 18-unit line box); the box keeps 12 units of padding on every side.
+  var box=(RectTransform)dialoguePanel.transform;float y=thought?18:10,line=PixelUi.BodyLineHeight;
   dialogueSpeaker.gameObject.SetActive(!thought);
-  if(!thought){DialogueRow(dialogueSpeaker.rectTransform,y,9);y+=14;}
-  float width=box.rect.width-16,textHeight=Mathf.Max(9,Mathf.Ceil(dialogueText.GetPreferredValues(dialogueText.text,width,0).y));
+  if(!thought){DialogueRow(dialogueSpeaker.rectTransform,y,line);y+=line+6;}
+  float width=box.rect.width-DialoguePadding*2,textHeight=Mathf.Max(line,Mathf.Ceil(dialogueText.GetPreferredValues(dialogueText.text,width,0).y));
   DialogueRow(dialogueText.rectTransform,y,textHeight);y+=textHeight;
   var choiceRoot=(RectTransform)dialogueChoiceRoot;
-  if(dialogueChoices){y+=8;DialogueRow(choiceRoot,y,dialogueChoices.Height);dialogueChoices.Refresh();y+=dialogueChoices.Height-5;}
+  if(dialogueChoices){y+=10;DialogueRow(choiceRoot,y,dialogueChoices.Height);dialogueChoices.Refresh();y+=dialogueChoices.Height-(PixelUi.BodyLine-line);}
   else DialogueRow(choiceRoot,y,0);
-  y+=thought?16:12;
-  box.sizeDelta=new Vector2(box.sizeDelta.x,Mathf.Max(thought?0:56,y));
+  y+=thought?18:14;
+  box.sizeDelta=new Vector2(box.sizeDelta.x,Mathf.Max(thought?0:84,y));
  }
- static void DialogueRow(RectTransform rt,float top,float height){rt.anchorMin=new Vector2(0,1);rt.anchorMax=Vector2.one;rt.pivot=new Vector2(.5f,1);rt.anchoredPosition=new Vector2(0,-top);rt.sizeDelta=new Vector2(-16,height);}
+ const float DialoguePadding=12;
+ static void DialogueRow(RectTransform rt,float top,float height){rt.anchorMin=new Vector2(0,1);rt.anchorMax=Vector2.one;rt.pivot=new Vector2(.5f,1);rt.anchoredPosition=new Vector2(0,-top);rt.sizeDelta=new Vector2(-DialoguePadding*2,height);}
  public bool SelectDialogueChoice(int index)
  {
   if(!DialogueActive||DialogueBusy||!HasChoices)return false;var line=CurrentDialogue.lines[DialogueLineIndex];if(index<0||index>=line.choices.Length)return false;

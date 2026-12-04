@@ -21,7 +21,7 @@ public sealed class PixelMenu : MonoBehaviour
     const string Caret = "> ", NoCaret = "  ";
     [Tooltip("Keep handling keys while the game is paused (the pause menu itself).")] public bool worksWhilePaused;
     [Tooltip("Size the menu to its widest option, so a centred menu stays centred as a block.")] public bool fitWidth;
-    public float rowHeight = 16, fontSize = PixelUi.Small;
+    public float rowHeight = PixelUi.BodyLine, fontSize = PixelUi.Body;
     public Color selectedColor = PixelUi.TextColor, idleColor = PixelUi.Dim;
     public TMP_FontAsset font;
     public int Selected { get; private set; }
@@ -79,7 +79,7 @@ public sealed class PixelMenu : MonoBehaviour
             o.label.text = (on ? Caret : NoCaret) + text;
             o.label.color = on ? selectedColor : idleColor;
             float h = rowHeight;
-            if (!fitWidth && width > 0) h = Mathf.Max(rowHeight, Mathf.Ceil(o.label.GetPreferredValues(Caret + text, width, 0).y) + (rowHeight - 9));
+            if (!fitWidth && width > 0) h = Mathf.Max(rowHeight, Mathf.Ceil(o.label.GetPreferredValues(Caret + text, width, 0).y) + (rowHeight - PixelUi.BodyLineHeight));
             o.rect.anchoredPosition = new Vector2(0, -y); o.rect.sizeDelta = new Vector2(0, h);
             y += h;
         }
