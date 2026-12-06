@@ -1,9 +1,9 @@
-status=done seconds=47
+status=done seconds=49
 phase at end: state=NightWon day=3 | intro auto-skip after suite=False
 finished=True passed=True
 checks (61):
   PASS: editable assets contain all supplied night dialogue
-  PASS: corpse and player share the same underlying identity mesh
+  PASS: the corpse is the player: all its skinned meshes use the visible player model's skeleton (same bones, same hierarchy)
   PASS: no narrative voice AudioSources were introduced (3 opening ambience + 3 laptop sources allowed)
   PASS: existing glass geometry builds reusable fragments
   PASS: existing UI opens a reusable protagonist/narration sequence
@@ -49,7 +49,7 @@ checks (61):
   PASS: early release loses partial resistance instead of allowing a tapping reset exploit
   PASS: sustained 1.75-second facing-Q resistance succeeds
   PASS: successful resistance restores camera without modifying its normal anchor
-  PASS: corpse success samples a randomized cooldown inside its config range (12-20 s, sampled 18.4 s)
+  PASS: corpse success samples a randomized cooldown inside its config range (12-20 s, sampled 18.3 s)
   PASS: corpse can begin another encounter for standing-state validation
   PASS: corpse warning safely permits getting out to close the window
   PASS: out-of-bed corpse progression and Q are safely paused

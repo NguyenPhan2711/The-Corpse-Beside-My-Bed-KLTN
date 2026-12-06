@@ -18,7 +18,26 @@ public sealed class CorpseGlassReveal:MonoBehaviour
  bool MaskMode=>sourceGlass==null||sourceGlass.Length==0;
  Vector3[] home;Quaternion[] homeRotation;Vector3[] homeScale;Material[][] intactMaterials;MaterialPropertyBlock block;readonly List<Mesh> meshes=new List<Mesh>();
  static readonly int BaseColorId=Shader.PropertyToID("_BaseColor");
- public bool SharedFacialIdentity=>corpseIdentity&&playerIdentity&&corpseIdentity.sharedMesh==playerIdentity.sharedMesh;
+ // The corpse is the player: its body and glass have their own meshes, but every one of them hangs on the player's skeleton.
+ public bool SharedSkeleton
+ {
+  get
+  {
+   if(!corpseIdentity||!playerIdentity)return false;var corpseMeshes=GetComponentsInChildren<SkinnedMeshRenderer>(true);
+   if(System.Array.IndexOf(corpseMeshes,corpseIdentity)<0)return false;foreach(var mesh in corpseMeshes)if(!SameSkeleton(mesh,playerIdentity))return false;return true;
+  }
+ }
+ // Same bone names, each under the same parent bone. The object holding the root bone may be named differently.
+ public static bool SameSkeleton(SkinnedMeshRenderer a,SkinnedMeshRenderer b)
+ {
+  var first=BoneParents(a);var second=BoneParents(b);if(first==null||second==null||first.Count!=second.Count)return false;
+  foreach(var bone in first)if(!second.TryGetValue(bone.Key,out var parent)||parent!=bone.Value)return false;return true;
+ }
+ static Dictionary<string,string> BoneParents(SkinnedMeshRenderer mesh)
+ {
+  var bones=mesh.bones;if(bones.Length==0)return null;var known=new HashSet<Transform>(bones);var parents=new Dictionary<string,string>();
+  foreach(var bone in bones){if(!bone||parents.ContainsKey(bone.name))return null;parents.Add(bone.name,known.Contains(bone.parent)?bone.parent.name:"");}return parents;
+ }
  MorningTaskManager tasks;int shownDay;
  void OnEnable(){var phases=GetComponent<CorpseEncounterController>().phases;tasks=phases?phases.tasks:null;if(!tasks)return;tasks.Changed+=DayMayHaveChanged;ApplyDayStage(tasks.CurrentDay);}
  void OnDisable(){if(tasks)tasks.Changed-=DayMayHaveChanged;}
