@@ -4,6 +4,8 @@ using UnityEngine;
 // The glass over the corpse's face and how it breaks (Night 3: glass.fracture, then glass.reveal).
 // Face-mask mode (sourceGlass empty, the CorpseGlass model): the fragments are the ready-made face mask pieces. Fracture
 // swaps them to a cracked material; the reveal lets each piece fall a little and fade out, uncovering the grey face.
+// Body glass: falls off day by day, always read from MorningTaskManager.CurrentDay, so starting, retrying or jumping to a
+// day shows the right stage. Day 1 all glass; from the Day 2 morning day1Glass is gone; from the Day 3 morning day2Glass too.
 // Legacy mode (sourceGlass set): the old whole-body shell is baked and sliced into the fragments at start.
 public sealed class CorpseGlassReveal:MonoBehaviour
 {
@@ -11,12 +13,19 @@ public sealed class CorpseGlassReveal:MonoBehaviour
  [Min(.1f)]public float fractureSeconds=.6f,revealSeconds=1.8f,observeSeconds=.8f;public int night2RemovedPieces=3,night3RemovedPieces=6;public float fragmentFall=.5f;
  [Header("Face mask mode")][Tooltip("Mask material once glass.fracture has cracked it.")]public Material crackedMaterial;[Tooltip("Transparent copy of the cracked material, used while the pieces fade out.")]public Material fadeMaterial;
  [Tooltip("How far (m) the pieces drop and slide off the face during the reveal.")]public float maskFall=.12f;[Tooltip("Mask pieces lost at the end of the fracture (legacy mode always loses 2).")]public int piecesLostOnFracture;
+ [Header("Body glass by day")][Tooltip("Glass worn on Day 1 only (forearms, hands, lower legs, feet).")]public Renderer[] day1Glass=new Renderer[0];[Tooltip("Glass worn on Days 1 and 2 (torso, thighs, upper arms, neck, head).")]public Renderer[] day2Glass=new Renderer[0];
  public bool Finished{get;private set;}public bool Cracked{get;private set;}public bool Ready{get;private set;}
  bool MaskMode=>sourceGlass==null||sourceGlass.Length==0;
  Vector3[] home;Quaternion[] homeRotation;Vector3[] homeScale;Material[][] intactMaterials;MaterialPropertyBlock block;readonly List<Mesh> meshes=new List<Mesh>();
  static readonly int BaseColorId=Shader.PropertyToID("_BaseColor");
  public bool SharedFacialIdentity=>corpseIdentity&&playerIdentity&&corpseIdentity.sharedMesh==playerIdentity.sharedMesh;
- IEnumerator Start(){yield return null;yield return null;BuildFragments();ResetForNight(GetComponent<CorpseEncounterController>().phases.tasks.CurrentDay);}
+ MorningTaskManager tasks;int shownDay;
+ void OnEnable(){var phases=GetComponent<CorpseEncounterController>().phases;tasks=phases?phases.tasks:null;if(!tasks)return;tasks.Changed+=DayMayHaveChanged;ApplyDayStage(tasks.CurrentDay);}
+ void OnDisable(){if(tasks)tasks.Changed-=DayMayHaveChanged;}
+ // Changed also fires for replies and objectives; only a new day touches the glass (it changes while the screen is black).
+ void DayMayHaveChanged(){if(tasks.CurrentDay!=shownDay)ResetForNight(tasks.CurrentDay);}
+ void ApplyDayStage(int day){shownDay=day;foreach(var r in day1Glass)if(r)r.enabled=day<2;foreach(var r in day2Glass)if(r)r.enabled=day<3;}
+ IEnumerator Start(){yield return null;yield return null;BuildFragments();ResetForNight(tasks.CurrentDay);}
  void OnDestroy(){foreach(var mesh in meshes)if(mesh)Destroy(mesh);}
  public void BuildFragments()
  {
@@ -42,7 +51,7 @@ public sealed class CorpseGlassReveal:MonoBehaviour
  }
  public void ResetForNight(int night)
  {
-  if(revealFill)revealFill.enabled=false;if(!Ready)BuildFragments();Finished=false;Cracked=false;if(!Ready)return;HideOriginal();int removed=night>=3?night3RemovedPieces:night==2?night2RemovedPieces:0;
+  ApplyDayStage(night);if(revealFill)revealFill.enabled=false;if(!Ready)BuildFragments();Finished=false;Cracked=false;if(!Ready)return;HideOriginal();int removed=night>=3?night3RemovedPieces:night==2?night2RemovedPieces:0;
   for(int i=0;i<fragments.Length;i++){RestoreFragment(i);fragments[i].enabled=i>=removed;}
  }
  public void ApplyCompleted(){if(revealFill)revealFill.enabled=false;if(!Ready)BuildFragments();Finished=true;Cracked=true;HideOriginal();foreach(var r in fragments)if(r)r.enabled=false;}
