@@ -62,28 +62,32 @@ To save tokens: run only the check suites related to what you changed (run all o
 
 ---
 
-## Prompt C — The ending
+## Prompt C — The ending (updated Dec 7)
 
 ```
-Build the fixed ending that plays after Night 3 is survived. The full text and stage directions are in Docs/Dialogue_Final.md, section "ENDING" and "End card". Dialogue keys ending.line00–16 are already in the Dialogue table, end card keys endcard.* in GameUI.
+Build the fixed ending that plays after Night 3 is survived. The full text and stage directions are in Docs/Dialogue_Final.md, sections "ENDING" and "End card". Dialogue keys ending.line00–16 are in the Dialogue table, end card keys endcard.* in GameUI. Always read the lines from the localization tables (never hard-code text), because I may still cut or edit lines.
 
-First: git commit "Before ending". Work in small steps.
+First: commit everything that is still uncommitted (Truth materials, Corpse_GlassRot, art files) as "Before ending". Work in small steps.
 
-1. Create a DialogueSequence asset Assets/BedroomPrototype/Gameplay/Narrative/Dialogue/Ending.asset with lines 00–16 (speakers: Thought, TheTruth, Protagonist, Mom; add speaker.Mom to GameUI if missing). Split it into three DialogueSequences if that is simpler: Ending_Wake (00–05), Ending_Truth (06–11), Ending_Call (12–16).
+1. Create DialogueSequence assets in Assets/BedroomPrototype/Gameplay/Narrative/Dialogue/: Ending_Wake (00–05), Ending_Truth (06–11), Ending_Call (12–16). Speakers: Thought, TheTruth, Protagonist, Mom (add speaker.Mom to GameUI if missing). If a key is missing from the table, skip that line and list it in the report.
 
 2. Create EndingController (Gameplay/Narrative/Scripts) that BedroomPhaseController.StartEnding() calls after the Night 3 "6:00" screen:
-   a. Black screen. Switch the room to MORNING lighting (use TimeOfDayLightingController), turn the ceiling light off, open the curtains gap / window light as in the morning.
-   b. Hide the corpse completely. Spawn a few small colored-glass shards (simple low-poly flat pieces, same jewel colors as the stained glass: deep red, cobalt blue, amber, emerald, violet; slightly emissive) on the sheet where it lay. Turn on the stained-glass ceiling light cookie from the opening (Narrative/Opening/StainedGlassCeilingCookie.png) so colored spots fall on the ceiling.
-   c. Slow fade in to the lying-down camera looking right at the empty half of the bed, like the opening sequence (reuse MorningOpeningController's camera setup if possible). Play Ending_Wake.
-   d. "[E] Get up" (reuse the opening's get-up). Player can walk. The Truth is on the desk as every morning. When the player looks at / walks near The Truth, play Ending_Truth automatically (or on [E] Talk to The Truth).
-   e. After Ending_Truth: the phone on the floor (find the phone prop from Props_Clutter; if it isn't a separate object, place a simple phone box at that spot) starts vibrating: small shake, a buzz sound loop (AudioClip field, may be empty), and its screen shows phone.calling. Objective: objective.answerPhone; prompt: prompt.answerPhone.
+   a. Black screen. Switch the room to MORNING lighting (TimeOfDayLightingController), ceiling light off, window/curtain light as in the morning.
+   b. The corpse is gone: hide the whole corpse root (CorpseSkin, Glass_Day1, Glass_Day2, FaceGlass_00..11). CorpseGlassReveal must not turn any part back on during the ending (give it an "ending active" state or disable it). Spawn 6–10 small flat low-poly glass shards on the sheet where the corpse lay. Use the corpse's own glass look: material Corpse_Glass (Corpse_GlassPalette.png), with each shard's UVs on a different colour cell (not the lead row), so they match the glass that was on the body. Turn on the stained-glass ceiling cookie from the opening (Narrative/Opening/StainedGlassCeilingCookie.png) so coloured spots fall on the ceiling.
+   c. Slow fade in to the lying-down camera looking at the empty half of the bed, like the opening (reuse MorningOpeningController's camera setup). Play Ending_Wake.
+   d. "[E] Get up" (reuse the opening's get-up). Player can walk. The Truth sits on the desk as every morning. When the player looks at / walks near The Truth, play Ending_Truth (or on [E] Talk).
+   e. After Ending_Truth: the phone on the floor (phone prop from Props_Clutter; if it isn't a separate object, place a simple phone box at that spot) starts vibrating: small shake, buzz loop (AudioClip field, may be empty), screen shows phone.calling. The shake and buzz always happen. The objective text (objective.answerPhone) and prompt (prompt.answerPhone) follow the Hints setting like every other instruction: hidden when Hints is off.
    f. On [E]: stop the buzz, cut to black, play Ending_Call over black (text only).
-   g. Hold black 2 s, fade to white, then the END CARD in the pixel UI style from Prompt D (Tiny5 font, no computer-window look; see Docs/UI_Pixel_Mockup.png): endcard.title large, endcard.line, endcard.support (smaller), then the three credit lines and endcard.thanks. After 4 s show endcard.continue; any key → load the MainMenu scene.
-   h. No monsters, no night systems, no pause-to-night confirm during the ending (pause menu may still open, with Quit to main menu).
+   g. Hold black 2 s, fade to white, then the END CARD in the pixel UI style (Tiny5, see Docs/UI_Pixel_Mockup.png): endcard.title large, endcard.line, endcard.support (smaller), then the credit lines and endcard.thanks. After 4 s show endcard.continue; any key → MainMenu scene.
+   h. No monsters, no night systems during the ending. The pause menu may still open (Quit to main menu works).
 
-3. Debug: add a way to jump straight to the ending (e.g. an entry in the existing night debug tools or a context menu on EndingController), so I can test it without playing three nights.
+3. Debug: add "Jump to ending" to the existing Developer mode (F1, Editor/dev builds only), so I can test without playing three nights.
 
-Verify lightly to save usage: play the ending once (English) via the debug jump, and once in Vietnamese only up to the end card. Do NOT run the play-mode check suites; I will run them all once later. Save at most 2 screenshots to disk (end card VI, empty bed) and do not open or read them unless something looks wrong in the logs. Commit: "Ending". Report in under 15 lines.
+Verify lightly to save usage:
+- Play the ending once in English via the debug jump, and once in Vietnamese up to the end card. Also play once from Night 3 "6:00" to the main menu to check the hand-off from the night.
+- Run NarrativePlayModeChecks only (no other suites).
+- Save 4 screenshots to Development/Ending/ (empty bed with shards, The Truth talk, ringing phone, end card VI), retro filter ON. I will use them in my thesis. Don't open them unless something looks wrong in the logs.
+Commit: "Ending". Report in under 15 lines.
 ```
 
 ---
