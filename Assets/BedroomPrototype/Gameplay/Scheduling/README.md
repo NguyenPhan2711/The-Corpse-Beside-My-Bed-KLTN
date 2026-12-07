@@ -1,5 +1,17 @@
 # Shared scheduling and silent open-window encounters
 
+## Night length and pacing (current)
+
+Each night lasts 5 real minutes, 50 seconds per in-game hour. The length is `nightSeconds` in NightSchedule1/2/3; nothing in the scene or code sets it. The clock starts after the night introduction, so the Night 3 fracture takes nothing from the 5 minutes.
+
+- `initialDelay`: quiet before the first threat.
+- `opportunityInterval`: from one start to the next chance for another. With overlapping warnings (Nights 2 and 3) it decides how soon a second cue can join.
+- `recoveryInterval`: quiet after the last active threat has ended, divided by the hourly ramp (x1 at 12 AM to x1.3 from 5 AM). This is the main control for the number of encounters.
+- `useShuffleBag` is on for every night: each threat appears once before any repeats, so a short night never misses one (on Night 3, the corpse).
+
+`NightPacingChecks` plays all three nights with a fixed seed and reports the encounters. The notes below describe earlier stages; where numbers differ, the config assets are right.
+
+
 The active BedroomPrototype_PlayerFigure scene is edited in place. No new scene, camera, player or director is created.
 
 Diagnosis before changes: the old director used UnityEngine.Random.value correctly, but selected only among requests made after independent initial timers. Under-bed requested at15/12/10s, door25/23/21s and window30/28/26s on Nights1/2/3. Under-bed was therefore the sole initial candidate. No seed reset, list-priority rule or intentional tutorial was found. Existing random cooldowns and weighted sampling could not correct that fixed opening eligibility.

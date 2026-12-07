@@ -72,6 +72,8 @@ public sealed class BedroomEncounterDirector : MonoBehaviour, IMonsterEncounterC
     [ContextMenu("Restart automatic scheduling (debug)")]
     public void RestartAutomaticScheduling(){if(!Application.isPlaying)return;session=false;EnsureSession();LogDecision("explicit debug scheduler restart",null,null);}
     public float SampleCooldown(Vector2 range){EnsureSession();float min=Mathf.Max(0,range.x),max=Mathf.Max(min,range.y);return min+(float)random.NextDouble()*(max-min);}
+    // Quiet after everything has ended; its own range, so cues can overlap closely and still leave time to recover.
+    float Recovery(){var r=CurrentSchedule?CurrentSchedule.recoveryInterval:Vector2.zero;return r.y<=0?Interval():(Mathf.Max(0,r.x)+(float)random.NextDouble()*Mathf.Max(0,r.y-Mathf.Max(0,r.x)))/HourMultiplier;}
     float Interval(){var c=CurrentSchedule;float min=c?Mathf.Max(.05f,c.opportunityInterval.x):8,max=c?Mathf.Max(min,c.opportunityInterval.y):14;return (min+(float)random.NextDouble()*(max-min))/HourMultiplier;}
     BedroomEncounterKind Kind(Object candidate)=>candidate==underBed?BedroomEncounterKind.UnderBed:candidate==door?BedroomEncounterKind.Door:candidate==window?BedroomEncounterKind.Window:candidate==corpse?BedroomEncounterKind.Corpse:BedroomEncounterKind.None;
     public float Cooldown(Object candidate)=>candidate==underBed?Mathf.Max(0,underBed.RemainingDormant):candidate==door?Mathf.Max(0,door.RemainingDormant):candidate==window?Mathf.Max(0,window.RemainingDormant):candidate==corpse?Mathf.Max(0,corpse.RemainingDormant):0;
@@ -203,7 +205,7 @@ public sealed class BedroomEncounterDirector : MonoBehaviour, IMonsterEncounterC
     {
         CancelRequest(candidate);defenseGrace.Remove(candidate);if(operationOwner==candidate)operationOwner=null;RemoveDefender(candidate);
         if(!active.Remove(candidate))return;availableAt=Time.time+quietInterval;
-        if(session&&active.Count==0)nextOpportunity=Time.time+Interval();
+        if(session&&active.Count==0)nextOpportunity=Time.time+Recovery();
     }
     public bool TryStartEncounter(UnderBedMonsterAI encounter)=>RequestScheduled(encounter);
     public void EncounterEnded(UnderBedMonsterAI encounter,UnderBedOutcome outcome)=>Release(encounter);

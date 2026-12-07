@@ -7367,7 +7367,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4280950804
   m_fontColor: {r: 0.078431375, g: 0.1254902, b: 0.16470589, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -7380,7 +7380,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -23604,7 +23604,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d96d23276bf5a894794e94f92a881120, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PrototypeNightManager
-  nightDurationSeconds: 420
+  director: {fileID: 328062913}
 --- !u!114 &1736513951
 MonoBehaviour:
   m_ObjectHideFlags: 0

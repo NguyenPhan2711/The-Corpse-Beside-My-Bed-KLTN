@@ -9,8 +9,13 @@ public struct DefensePair
 [CreateAssetMenu(menuName="Bedroom/Night encounter schedule")]
 public sealed class NightEncounterSchedule : ScriptableObject
 {
+    [Tooltip("Real seconds from 12 AM to 6 AM (300 = 50 s per in-game hour). The clock starts when the night introduction is over.")]
+    [Min(1)] public float nightSeconds = 300;
     [Min(0)] public float initialDelay = 18;
+    [Tooltip("Seconds from one threat's start to the next chance for another. On nights with overlapping warnings this decides how soon a second cue can join the first.")]
     public Vector2 opportunityInterval = new Vector2(8,14);
+    [Tooltip("Quiet seconds after the last active threat has ended before the next one can start (divided by the hourly ramp). 0,0 uses opportunityInterval.")]
+    public Vector2 recoveryInterval;
     [Min(0)] public float underBedWeight=1, doorWeight=1, windowWeight=1;
     [Min(0)] public float corpseWeight;
     [Tooltip("Only honored on Night 1. None gives a genuinely random opening.")]

@@ -33,7 +33,7 @@ public sealed class DefenseOverlapChecks : MonoBehaviour
         p = FindAnyObjectByType<BedroomPhaseController>(); d = p.corpse.director; c = p.corpse; door = d.door; win = d.window; under = d.underBed; flash = win.flashlight;
         skipIntro = p.introductions; skipIntroWas = skipIntro.debugAutoSkipAllIntroductions; skipIntro.debugAutoSkipAllIntroductions = true;
         oldSchedules = d.nightSchedules; d.nightSchedules = oldSchedules.Select(Instantiate).ToArray();
-        foreach (var s in d.nightSchedules) { s.initialDelay = .05f; s.opportunityInterval = new Vector2(.1f, .1f); s.forceFirstEncounter = BedroomEncounterKind.None; s.useShuffleBag = false; }
+        foreach (var s in d.nightSchedules) { s.initialDelay = .05f; s.opportunityInterval = new Vector2(.1f, .1f); s.recoveryInterval = Vector2.zero; s.forceFirstEncounter = BedroomEncounterKind.None; s.useShuffleBag = false; }
         oldQuiet = d.quietInterval; d.quietInterval = QuietGap; oldNoFakeOuts = d.disableFakeOuts; d.disableFakeOuts = true; oldAutomatic = d.automaticScheduling; d.automaticScheduling = false;
         oldDoor = door.nightConfigs; door.nightConfigs = oldDoor.Select(Instantiate).ToArray();
         foreach (var x in door.nightConfigs) { x.footstepsDuration = x.approachSilence = x.gentleDuration = x.aggressiveDuration = x.silenceAfterBanging = x.handleDuration = x.openingDuration = .1f; x.cooldown = Vector2.zero; }

@@ -3,7 +3,12 @@ using UnityEngine;
 
 public sealed class PrototypeNightManager : MonoBehaviour
 {
-    [Min(1)] public float nightDurationSeconds = 420f;
+    [Tooltip("Its current night's schedule sets the length of the night (nightSeconds).")] public BedroomEncounterDirector director;
+    float testSeconds;
+    // Length of the current night. Setting it overrides the config for this Play session only (checks and debugging);
+    // setting the config's own value again ends the override.
+    public float nightDurationSeconds { get => testSeconds > 0 ? testSeconds : ConfiguredSeconds; set => testSeconds = Mathf.Approximately(value, ConfiguredSeconds) ? 0 : value; }
+    float ConfiguredSeconds => director.CurrentSchedule.nightSeconds;
     public float Elapsed { get; private set; }
     public bool Running { get; private set; }
     public event Action Won;
