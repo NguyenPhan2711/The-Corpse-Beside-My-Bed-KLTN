@@ -25,13 +25,14 @@ public sealed partial class BedroomGameUI : MonoBehaviour
     {if(GamePause.IsPaused)return;
         UpdateDialogue();
         bool desk = phases.State == BedroomPhase.MorningDesk && !phases.IsTransitioning && !(phases.opening && phases.opening.HidesChecklist);
-        prompt.text = !ModalOpen && !phases.IsTransitioning ? PromptText(interactor.CurrentPromptKind, interactor.CurrentPrompt) : "";
+        bool hidden = phases.EndingActive && phases.ending && phases.ending.HidesHud; // the ending's black and white screens
+        prompt.text = !hidden && !ModalOpen && !phases.IsTransitioning ? PromptText(interactor.CurrentPromptKind, interactor.CurrentPrompt) : "";
         checklistPanel.SetActive(desk && !LaptopOpen && GameSettings.HintsOn); // the objective list is a hint
         if (desk) checklist.text = GameText.Format(GameText.GameUI, "checklist.header", tasks.CurrentDay) + "\n" + string.Join("\n", tasks.Definition.objectives.Select(o => (tasks.IsComplete(o.id) ? "[x] " : "[ ] ") + o.Label)) + "\n\n" + GameText.UI("checklist.footer");
         status.text = (phases.State == BedroomPhase.NightIntroduction || phases.State == BedroomPhase.NightGameplay || phases.State == BedroomPhase.NightWon || phases.State == BedroomPhase.NightLost) ? GameText.Format(GameText.GameUI, "status.night", tasks.CurrentDay, GameText.UI(ClockKeys[phases.night.Hour])) : GameText.Format(GameText.GameUI, "status.day", tasks.CurrentDay);
         bool nightClock = phases.State == BedroomPhase.NightIntroduction || phases.State == BedroomPhase.NightGameplay || phases.State == BedroomPhase.NightWon || phases.State == BedroomPhase.NightLost;
-        status.gameObject.SetActive(!(phases.opening && phases.opening.HidesHud) && (nightClock || DevMode.Enabled)); // the night clock is part of the game; the day counter is developer-only
-        crosshair.gameObject.SetActive(!ModalOpen && !phases.IsTransitioning && (phases.State == BedroomPhase.MorningExploration || desk || phases.State == BedroomPhase.NightGameplay));
+        status.gameObject.SetActive(!hidden && !(phases.opening && phases.opening.HidesHud) && (nightClock || DevMode.Enabled)); // the night clock is part of the game; the day counter is developer-only
+        crosshair.gameObject.SetActive(!hidden && !ModalOpen && !phases.IsTransitioning && (phases.State == BedroomPhase.MorningExploration || desk || phases.State == BedroomPhase.NightGameplay));
         // With Hints off, the dot is the only sign that something can be used: it grows (8 -> 16) and brightens.
         bool usable = crosshair.gameObject.activeSelf && interactor.CurrentTarget != null && interactor.CurrentPromptKind == PromptKind.Action;
         crosshair.fontSize = usable ? PixelUi.Body : PixelUi.Tag; crosshair.color = new Color(PixelUi.TextColor.r, PixelUi.TextColor.g, PixelUi.TextColor.b, usable ? 1 : .5f);

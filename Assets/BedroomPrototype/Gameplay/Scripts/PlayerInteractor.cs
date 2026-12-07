@@ -89,7 +89,8 @@ public sealed class PlayerInteractor : MonoBehaviour
         if (phases.ui.ModalOpen || phases.ui.GameplayInputSuppressed) { BlockedReason = "Close the current dialogue first."; return; }
         if (phases.State == BedroomPhase.MorningOpening)
         {
-            if (phases.opening != null && phases.opening.CanInteract(this)) Resolve(phases.opening);
+            if (phases.EndingActive) { if (phases.ending && phases.ending.CanInteract(this)) Resolve(phases.ending); }
+            else if (phases.opening != null && phases.opening.CanInteract(this)) Resolve(phases.opening);
             return;
         }
         bool night = phases.State == BedroomPhase.NightGameplay;

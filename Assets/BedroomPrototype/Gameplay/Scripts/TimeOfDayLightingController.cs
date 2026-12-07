@@ -112,7 +112,7 @@ public sealed class TimeOfDayLightingController : MonoBehaviour
     }
     public void ReevaluateMilestones()
     {
-        if (!initialized) return;
+        if (!initialized || holdMorning) return;
         if (observedDay != tasks.CurrentDay) ResetDay(false);
         if (IsNight) return;
         var applicable = milestones.Where(m => m != null && !string.IsNullOrEmpty(m.id) && (m.day == 0 || m.day == tasks.CurrentDay)).GroupBy(m => m.id).Select(g => g.First()).ToArray();
@@ -127,9 +127,18 @@ public sealed class TimeOfDayLightingController : MonoBehaviour
         BlendTo(next == StoryTimeOfDay.Afternoon ? afternoon : next == StoryTimeOfDay.Evening ? evening : lateEvening, false);
         StageChanged?.Invoke(next);
     }
+    // The ending's morning: morning light at once, lamp off, and the finished tasks no longer move the day on.
+    bool holdMorning;
+    public void HoldMorning()
+    {
+        holdMorning = true; IsNight = false; currentStage = StoryTimeOfDay.Morning; ceilingSwitch.SetLight(false);
+        BlendTo(morning, true); StageChanged?.Invoke(currentStage);
+    }
+    // Debug only: the next task change starts its day from the morning again.
+    public void ReleaseMorning() { if (!holdMorning) return; holdMorning = false; observedDay = 0; }
     public void EnterNight()
     {
-        IsNight = true; BlendTo(night, false);
+        holdMorning = false; IsNight = true; BlendTo(night, false);
     }
     LightingProfile Capture()
     {

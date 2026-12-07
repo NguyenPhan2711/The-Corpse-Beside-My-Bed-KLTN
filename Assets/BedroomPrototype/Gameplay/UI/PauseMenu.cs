@@ -11,7 +11,7 @@ using UnityEngine.SceneManagement;
 // Pause menu in the PS1/PS2 pixel style (PixelUi): no window, the whole screen darkened, the title on the left and the
 // options under it with the "> " selection. Escape or P opens it, but only when nothing else uses Escape:
 // the desk view, the laptop, a dialogue or any modal keep their existing Escape behaviour. Not available during a
-// jumpscare, the night result screens or the ending. Pausing stops scaled time, all audio and every gameplay update.
+// jumpscare, the night result screens or the end card. Pausing stops scaled time, all audio and every gameplay update.
 public sealed class PauseMenu : MonoBehaviour
 {
     enum Page { Main, Settings, Controls, Confirm }
@@ -36,7 +36,7 @@ public sealed class PauseMenu : MonoBehaviour
 
     // Pause is offered only where Escape has no other job.
     public bool CanOpen => !IsOpen && phases && phases.State != BedroomPhase.MorningDesk && phases.State != BedroomPhase.NightWon && phases.State != BedroomPhase.NightLost
-        && !phases.ui.ModalOpen && !phases.JumpscareActive && !phases.EndingActive;
+        && !phases.ui.ModalOpen && !phases.JumpscareActive && !(phases.EndingActive && (!phases.ending || phases.ending.BlocksPause));
 
     void Update()
     {

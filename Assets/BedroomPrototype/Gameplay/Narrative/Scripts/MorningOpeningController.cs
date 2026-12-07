@@ -155,7 +155,8 @@ public sealed class MorningOpeningController:MonoBehaviour,IInteractable
   bool morning=phases.State==BedroomPhase.MorningExploration||phases.State==BedroomPhase.MorningDesk;
   bool messages=messagesActive&&morning&&!phases.IsTransitioning&&!phases.ui.LaptopOpen&&!phases.ui.DialogueActive;
   bool desk=!messagesActive&&CurrentStep==Step.GoToDesk&&phases.State==BedroomPhase.MorningExploration;
-  if(objectiveText){objectiveText.gameObject.SetActive((messages||desk)&&GameSettings.HintsOn);if(messages)objectiveText.text=GameText.UI("objective.checkMessages");else if(desk)objectiveText.text=GameText.UI("objective.goToDesk");}
+  string endingObjective=phases.EndingActive&&phases.ending&&!phases.ui.ModalOpen?phases.ending.ObjectiveKey:null;
+  if(objectiveText){objectiveText.gameObject.SetActive((messages||desk||endingObjective!=null)&&GameSettings.HintsOn);if(endingObjective!=null)objectiveText.text=GameText.UI(endingObjective);else if(messages)objectiveText.text=GameText.UI("objective.checkMessages");else if(desk)objectiveText.text=GameText.UI("objective.goToDesk");}
   if(phases.ui.laptop)phases.ui.laptop.AttentionCue=messagesActive&&morning&&!phases.ui.LaptopOpen;
  }
  void UpdateAudio()
@@ -180,6 +181,7 @@ public sealed class MorningOpeningController:MonoBehaviour,IInteractable
  float DaylightFactor{get{var lighting=phases.timeOfDayLighting;return lighting&&lighting.windowDaylight&&lighting.morning.daylightIntensity>0?Mathf.Clamp01(lighting.windowDaylight.intensity/lighting.morning.daylightIntensity):1;}}
  void OnPhaseChanged(BedroomPhase state)
  {
+  if(phases.EndingActive)return;// the last morning belongs to EndingController
   if(phases.IsNightPhase){fliesOn=breathingOn=ambienceOn=patchesOn=messagesActive=false;if(IsRunning)Cancel();}
   else if(state==BedroomPhase.MorningDesk&&CurrentStep==Step.GoToDesk)StartCoroutine(DeskHook());
   else if(state==BedroomPhase.MorningExploration&&!IsRunning)
@@ -236,6 +238,11 @@ public sealed class MorningOpeningController:MonoBehaviour,IInteractable
   OpeningTruthIntroduction.Invoke();
   if(openingTruthDialogue){bool done=false;if(phases.ui.TryShowDialogue(openingTruthDialogue,()=>done=true))while(!done&&phases.ui.DialogueActive)yield return null;}
   CurrentStep=Step.Finished;
+ }
+ // The ending reuses the pillow camera and the get-up, but none of the opening's thoughts, objectives, flies or light.
+ public void PrepareEnding()
+ {
+  Cancel();StopAllCoroutines();fliesOn=breathingOn=patchesOn=messagesActive=false;ambienceOn=true;Loop(ambienceSource,morningAmbienceClip);
  }
  // Stops the opening where it is (used when a night is forced from the debug panel).
  public void Cancel()
