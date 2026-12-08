@@ -14,6 +14,8 @@ public sealed class BedroomInteractable : MonoBehaviour, IInteractable
     public BedroomPhaseController phases;
     // The bed's "not sleepy yet" / "switch the light off first" lines are the character's thoughts, not instructions.
     public bool ShowsThought => !phases.EndingActive && action == Action.GoToBed && phases.State == BedroomPhase.MorningExploration && !phases.CanStartNight;
+    // Before the Day 2 drawing is whole The Truth just sits there (on Day 1 the player thinks of the messages first).
+    bool TruthAnswers => phases.tasks.TruthUnlocked || System.Array.Exists(phases.tasks.Definition.objectives, o => o.id == phases.tasks.Definition.laptopObjectiveId);
     // In the ending the desk, laptop and bed are just furniture; The Truth can be talked to once, standing.
     bool EndingTalk => action == Action.TalkToTruth && phases.ending && phases.ending.WaitingForTruth;
     public string GetPrompt(PlayerInteractor actor)
@@ -21,7 +23,7 @@ public sealed class BedroomInteractable : MonoBehaviour, IInteractable
         if (phases.EndingActive) return EndingTalk ? GameText.UI("prompt.truth") : "";
         if (action == Action.SitAtDesk) return phases.State == BedroomPhase.MorningExploration ? GameText.UI("prompt.sitDesk") : "";
         if (action == Action.Laptop) return phases.State == BedroomPhase.MorningDesk ? GameText.UI("prompt.laptop") : "";
-        if (action == Action.TalkToTruth) return phases.State == BedroomPhase.MorningDesk ? GameText.UI("prompt.truth") : "";
+        if (action == Action.TalkToTruth) return phases.State == BedroomPhase.MorningDesk && TruthAnswers ? GameText.UI("prompt.truth") : "";
         if (action == Action.GoToBed && phases.State == BedroomPhase.NightGameplay && phases.NightStanding) return phases.nightExcursion.ReturnBlockedReason.Length == 0 ? GameText.UI("prompt.returnBed") : phases.nightExcursion.ReturnBlockedReason;
         if (phases.State != BedroomPhase.MorningExploration) return "";
         if (!phases.tasks.BedUnlocked) return GameText.UI("prompt.notSleepy");

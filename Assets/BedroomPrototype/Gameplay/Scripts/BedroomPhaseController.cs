@@ -48,6 +48,7 @@ public sealed class BedroomPhaseController : MonoBehaviour
     [Header("Morning opening")]
     public MorningOpeningController opening;
     public EndingController ending;
+    [Tooltip("Day 2 morning activity.")] public TornDrawingPuzzle tornDrawing;
     [Tooltip("Head on the pillow, looking along the bed.")] public Transform openingCameraAnchor;
     [Tooltip("Mouse-look limits around the opening anchor, in degrees. Right turns toward the corpse.")] [Range(0, 180)] public float openingLookLeft = 15, openingLookRight = 95, openingLookUp = 25, openingLookDown = 30;
     BedroomPhase state = BedroomPhase.MorningExploration;
@@ -125,6 +126,16 @@ public sealed class BedroomPhaseController : MonoBehaviour
     {
         if (EndingActive) return; EndingActive = true;
         if (ending) ending.Begin(ui.nightScreens && ui.nightScreens.IsShowing); else Debug.LogWarning("[Ending] No EndingController assigned.");
+    }
+    // Developer shortcut: a fresh morning of this day, standing next to the bed.
+    public void DebugBeginMorning(int day)
+    {
+        if (!(Application.isEditor || Debug.isDebugBuild)) return;
+        CancelEnding(); if (opening) opening.Cancel(); if (introductions) introductions.CancelIntroduction(); StopAllCoroutines(); nightTravel = null; IsTransitioning = false; shakeRemaining = 0;
+        night.StopNight(); ui.CancelDialogue(); if (ui.LaptopOpen) ui.laptop.Close(); ui.DismissResult(); ClearHeldDefenses(); SetPlayerState(NightPlayerState.InBed);
+        tasks.DebugResetDay(day); tasks.DebugSetDay(day); timeOfDayLighting.RestartDay();
+        RestoreStandingAt(opening.standPoint.position, opening.standPoint.rotation); standingPosition = opening.standPoint.position; standingRotation = opening.standPoint.rotation;
+        State = BedroomPhase.MorningExploration; ui.SetFade(0);
     }
     void CancelEnding() { if (ending) ending.Cancel(); EndingActive = false; }
     // Developer shortcut: straight to the ending from anywhere, as if Night 3 had just been survived.
@@ -310,6 +321,12 @@ public sealed class BedroomPhaseController : MonoBehaviour
     {
         IsTransitioning = false; SuspendMovement(); SetBody(true); yaw = pitch = 0;
         State = BedroomPhase.MorningOpening; view.transform.SetPositionAndRotation(openingCameraAnchor.position, openingCameraAnchor.rotation); CaptureCursor();
+    }
+    // Turns the head toward a point while sitting at the desk (within the look limits).
+    public void AimDeskCamera(Vector3 point)
+    {
+        if (State != BedroomPhase.MorningDesk) return; var local = morningCameraAnchor.InverseTransformPoint(point);
+        yaw = Mathf.Clamp(Mathf.Atan2(local.x, local.z) * Mathf.Rad2Deg, -deskYawLimit, deskYawLimit); pitch = Mathf.Clamp(-Mathf.Atan2(local.y, new Vector2(local.x, local.z).magnitude) * Mathf.Rad2Deg, -deskPitchLimit, deskPitchLimit);
     }
     // Turns the head on the pillow toward a point (within the look limits). The ending starts this way.
     public void AimOpeningCamera(Vector3 point)

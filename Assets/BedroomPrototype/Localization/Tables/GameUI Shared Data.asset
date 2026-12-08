@@ -475,6 +475,30 @@ MonoBehaviour:
     m_Key: settings.retro
     m_Metadata:
       m_Items: []
+  - m_Id: 14908786122108928
+    m_Key: objective.findPieces
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14908786168246272
+    m_Key: objective.assemble
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14908786168246273
+    m_Key: prompt.pickUpPiece
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14908786168246274
+    m_Key: prompt.assemble
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14908786168246275
+    m_Key: puzzle.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14908786168246276
+    m_Key: chat.none
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

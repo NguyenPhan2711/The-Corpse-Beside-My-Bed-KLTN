@@ -46,6 +46,8 @@ public sealed class MorningTaskManager : MonoBehaviour
         get { var p = progress.Find(x => x.day == currentDay); if (p == null) { p = new DayProgress { day = currentDay }; progress.Add(p); } return p; }
     }
     public bool BedUnlocked => Definition.objectives.Where(o => o.required).All(o => IsComplete(o.id));
+    // The Truth talks once everything else the day requires is done (Day 1: the messages, Day 2: the drawing).
+    public bool TruthUnlocked => Definition.objectives.Where(o => o.required && o.id != Definition.truthObjectiveId).All(o => IsComplete(o.id));
     public bool IsComplete(string id) => Current.completedObjectives.Contains(id);
     public void CompleteObjective(string id)
     {
@@ -69,9 +71,7 @@ public sealed class MorningTaskManager : MonoBehaviour
         var thread = Definition.Chat(contactId); if (thread == null || IsChatFinished(contactId)) return null;
         int step = Chat(contactId).picks.Count; return step < thread.steps.Length ? thread.steps[step] : null;
     }
-    public int UnreadCount(string contactId) { var t = Definition.Chat(contactId); return t == null || Chat(contactId).opened ? 0 : t.history.Count(l => l.kind == MorningContent.ChatLineKind.Incoming && l.unread && IsLineVisible(l)); }
-    // Conditional history lines (e.g. "what you answered yesterday") show only when their story value matches.
-    public bool IsLineVisible(MorningContent.ChatLine line) => line != null && (!line.HasCondition || GetStoryValue(line.storyValueId) == line.storyValue);
+    public int UnreadCount(string contactId) { var t = Definition.Chat(contactId); return t == null || Chat(contactId).opened ? 0 : t.history.Count(l => l.kind == MorningContent.ChatLineKind.Incoming && l.unread); }
     public void MarkChatOpened(string contactId) { var c = Chat(contactId); if (c.opened) return; c.opened = true; Changed?.Invoke(); }
     public bool ChooseChatReply(string contactId, int choice)
     {
@@ -103,7 +103,7 @@ public sealed class MorningTaskManager : MonoBehaviour
     public List<MorningContent.ChatLine> Transcript(string contactId)
     {
         var thread = Definition.Chat(contactId); var lines = new List<MorningContent.ChatLine>(); if (thread == null) return lines;
-        lines.AddRange(thread.history.Where(IsLineVisible)); var picks = Chat(contactId).picks;
+        lines.AddRange(thread.history); var picks = Chat(contactId).picks;
         for (int i = 0; i < picks.Count && i < thread.steps.Length; i++)
         {
             var choice = thread.steps[i].choices[picks[i]];
@@ -114,6 +114,9 @@ public sealed class MorningTaskManager : MonoBehaviour
     }
     // Development/check helper: answers every remaining step with the first reply.
     public void DebugFinishAllChats() { foreach (var t in Definition.chats) while (PendingStep(t.contactId) != null) ChooseChatReply(t.contactId, 0); }
+    // Development/check helper: everything the day requires before The Truth talks (chats on Day 1, the drawing on Day 2).
+    public void DebugFinishMorningTasks() { DebugFinishAllChats(); foreach (var o in Definition.objectives) if (o.required && o.id != Definition.truthObjectiveId) CompleteObjective(o.id); }
+    public void DebugResetDay(int day) { if (Application.isEditor || Debug.isDebugBuild) progress.RemoveAll(p => p.day == day); }
 
     public bool ReplyToTruth(int reply)
     {

@@ -479,6 +479,30 @@ MonoBehaviour:
     m_Localized: Retro filter
     m_Metadata:
       m_Items: []
+  - m_Id: 14908786122108928
+    m_Localized: Find the torn pieces ({0}/6)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14908786168246272
+    m_Localized: Put the drawing back together
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14908786168246273
+    m_Localized: '[E] Pick up'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14908786168246274
+    m_Localized: '[E] Put the pieces together'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14908786168246275
+    m_Localized: "Drag a piece into place \xB7 Right-click to rotate"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14908786168246276
+    m_Localized: No new messages
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

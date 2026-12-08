@@ -55,7 +55,7 @@ public sealed class NightStateRepairChecks : MonoBehaviour
     {
         yield return null;
         Check(FindObjectsByType<PlayerInteractor>().Length == 1 && p.interactor.InteractionInputEnabled, "one centralized E handler remains enabled");
-        p.SitAtDesk(); yield return Wait(() => p.State == BedroomPhase.MorningDesk && !p.IsTransitioning); p.ui.OpenLaptop(); p.tasks.DebugFinishAllChats();yield return null; p.ui.CloseModal(); p.ui.OpenTruth(); for (int i = 0; i < p.tasks.Definition.conversation.Length; i++) { Reply(); yield return null; } p.ui.CloseModal();
+        p.SitAtDesk(); yield return Wait(() => p.State == BedroomPhase.MorningDesk && !p.IsTransitioning); p.ui.OpenLaptop(); p.tasks.DebugFinishMorningTasks();yield return null; p.ui.CloseModal(); p.ui.OpenTruth(); for (int i = 0; i < p.tasks.Definition.conversation.Length; i++) { Reply(); yield return null; } p.ui.CloseModal();
         Check(p.tasks.BedUnlocked, "morning laptop and Truth interactions remain intact"); p.StandUp(); yield return Wait(() => p.State == BedroomPhase.MorningExploration && !p.IsTransitioning); p.ceilingSwitch.SetLight(false); Check(p.GoToBed(), "morning-to-night bed transition still works"); yield return Wait(() => p.CanUseNightDefenses); yield return null;
         Check(p.PlayerState == NightPlayerState.InBed && !p.movement.enabled, "InBed uses stationary night camera");
         yield return Keys(UnityEngine.InputSystem.Key.F); yield return Keys(); Check(flash.IsEmitting, "F works in bed");

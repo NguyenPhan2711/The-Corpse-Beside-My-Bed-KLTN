@@ -67,7 +67,8 @@ public sealed class MorningOpeningController:MonoBehaviour,IInteractable
  public bool FacingCorpse=>lookCloserFocus&&phases.view&&Vector3.Angle(phases.view.transform.forward,lookCloserFocus.position-phases.view.transform.position)<=lookCloserAngle;
  DaySettings settings;float wakingSince,mouseTravel;bool lookedCloser,fliesOn,breathingOn,ambienceOn,patchesOn,messagesActive;int playingDay,wakeThoughtDay=-1;
  public bool MessagesObjectiveActive=>messagesActive;
- bool LaptopDone=>phases.tasks.IsComplete(phases.tasks.Definition.laptopObjectiveId);
+ // Also true on days without messages (2 and 3).
+ bool LaptopDone=>phases.tasks.IsComplete(phases.tasks.Definition.laptopObjectiveId)||!Array.Exists(phases.tasks.Definition.objectives,o=>o.id==phases.tasks.Definition.laptopObjectiveId);
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
  InputAction skipAction;
 #endif
@@ -156,7 +157,8 @@ public sealed class MorningOpeningController:MonoBehaviour,IInteractable
   bool messages=messagesActive&&morning&&!phases.IsTransitioning&&!phases.ui.LaptopOpen&&!phases.ui.DialogueActive;
   bool desk=!messagesActive&&CurrentStep==Step.GoToDesk&&phases.State==BedroomPhase.MorningExploration;
   string endingObjective=phases.EndingActive&&phases.ending&&!phases.ui.ModalOpen?phases.ending.ObjectiveKey:null;
-  if(objectiveText){objectiveText.gameObject.SetActive((messages||desk||endingObjective!=null)&&GameSettings.HintsOn);if(endingObjective!=null)objectiveText.text=GameText.UI(endingObjective);else if(messages)objectiveText.text=GameText.UI("objective.checkMessages");else if(desk)objectiveText.text=GameText.UI("objective.goToDesk");}
+  string puzzleObjective=phases.tornDrawing&&!phases.IsTransitioning&&!phases.ui.ModalOpen?phases.tornDrawing.ObjectiveText:null;
+  if(objectiveText){objectiveText.gameObject.SetActive((messages||desk||endingObjective!=null||puzzleObjective!=null)&&GameSettings.HintsOn);if(endingObjective!=null)objectiveText.text=GameText.UI(endingObjective);else if(puzzleObjective!=null)objectiveText.text=puzzleObjective;else if(messages)objectiveText.text=GameText.UI("objective.checkMessages");else if(desk)objectiveText.text=GameText.UI("objective.goToDesk");}
   if(phases.ui.laptop)phases.ui.laptop.AttentionCue=messagesActive&&morning&&!phases.ui.LaptopOpen;
  }
  void UpdateAudio()
@@ -191,7 +193,8 @@ public sealed class MorningOpeningController:MonoBehaviour,IInteractable
    if(s!=null&&!s.enabled&&wakeThoughtDay!=day)StartCoroutine(MorningStartThought(day,s));
   }
  }
- bool OffersLookCloser=>CurrentStep==Step.Waking&&!lookedCloser&&FacingCorpse;
+ // Looking closer only leads to the day's thoughts; a day without them just offers Get up.
+ bool OffersLookCloser=>(settings.requireLookCloser||settings.thoughts)&&CurrentStep==Step.Waking&&!lookedCloser&&FacingCorpse;
  bool OffersGetUp=>CurrentStep==Step.ReadyToGetUp||(CurrentStep==Step.Waking&&!settings.requireLookCloser);
  public string GetPrompt(PlayerInteractor actor)=>OffersLookCloser?GameText.UI("prompt.lookCloser"):OffersGetUp?GameText.UI("prompt.getUp"):"";
  public bool CanInteract(PlayerInteractor actor)=>phases.State==BedroomPhase.MorningOpening&&!phases.IsTransitioning&&!phases.ui.ModalOpen&&(OffersLookCloser||OffersGetUp);

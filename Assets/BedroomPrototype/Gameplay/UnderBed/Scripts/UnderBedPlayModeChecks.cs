@@ -118,7 +118,7 @@ public sealed class UnderBedPlayModeChecks : MonoBehaviour
         var field = typeof(TimeOfDayLightingController).GetField("windowBlock", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
         field.SetValue(phase.timeOfDayLighting, null); yield return null; yield return null;
         Check(field.GetValue(phase.timeOfDayLighting) != null, "lighting recreates a nonserialized material block during an active blend");
-        phase.tasks.DebugFinishAllChats();yield return null; phase.ui.CloseModal(); phase.ui.OpenTruth();
+        phase.tasks.DebugFinishMorningTasks();yield return null; phase.ui.CloseModal(); phase.ui.OpenTruth();
         for (int i = 0; i < phase.tasks.Definition.conversation.Length; i++) { Reply(); yield return null; }
         phase.ui.CloseModal(); phase.StandUp(); yield return Wait(() => phase.State == BedroomPhase.MorningExploration && !phase.IsTransitioning);
         phase.ceilingSwitch.Interact(phase.interactor); phase.GoToBed(); yield return Wait(() => phase.State == BedroomPhase.NightGameplay && !phase.IsTransitioning);
@@ -160,7 +160,7 @@ public sealed class UnderBedPlayModeChecks : MonoBehaviour
         Check(originals.Length == 3 && originals.Distinct().Count() == 3 && originals.All(c => c.reactionWindow > 0 && c.requiredHidingDuration > 0 && c.cooldownRange.x >= 0 && c.cooldownRange.x <= c.cooldownRange.y && c.fakeOutChance >= 0 && c.fakeOutChance <= 1), "three separate night configs hold valid timings (cooldown min <= max, chances 0-1)");
         Check(NightsGetHarder(c => c.reactionWindow) && NightsGetHarder(c => c.cooldownRange.x) && NightsGetHarder(c => c.cooldownRange.y) && NightsGetHarder(c => -c.fakeOutChance), "Night 1 is the most forgiving: reaction windows and cooldowns N1 >= N2 >= N3, fake-out chance N1 <= N2 <= N3");
         phase.SitAtDesk(); yield return Wait(() => phase.State == BedroomPhase.MorningDesk && !phase.IsTransitioning);
-        phase.ui.OpenLaptop(); phase.tasks.DebugFinishAllChats();yield return null; phase.ui.CloseModal();
+        phase.ui.OpenLaptop(); phase.tasks.DebugFinishMorningTasks();yield return null; phase.ui.CloseModal();
         phase.ui.OpenTruth(); for (int i = 0; i < phase.tasks.Definition.conversation.Length; i++) { Reply(); yield return null; } phase.ui.CloseModal();
         phase.StandUp(); yield return Wait(() => phase.State == BedroomPhase.MorningExploration && !phase.IsTransitioning);
         phase.ceilingSwitch.Interact(phase.interactor); Check(phase.GoToBed(), "existing completed morning and light switch enter the bed transition");
@@ -233,7 +233,7 @@ public sealed class UnderBedPlayModeChecks : MonoBehaviour
         yield return Wait(() => phase.State == BedroomPhase.NightWon);
         Check(phase.State == BedroomPhase.NightWon && phase.night.Clock == "6 AM", "existing night clock can win while monster is emerging");
         Check(ai.State == UnderBedState.Dormant && AllHidden && !blanket.InputActive && !phase.IsObservationLocked, "night win stops AI, clears blanket and camera locks");
-        phase.NextMorning(); yield return Wait(() => phase.State == BedroomPhase.MorningExploration && !phase.IsTransitioning);
+        phase.NextMorning(); yield return Wait(() => phase.State == BedroomPhase.MorningOpening || phase.State == BedroomPhase.MorningExploration); if (phase.opening.IsRunning) phase.opening.DebugSkipOpening(); yield return Wait(() => phase.State == BedroomPhase.MorningExploration && !phase.IsTransitioning);
         Check(phase.tasks.CurrentDay == 2 && phase.movement.enabled && phase.capsule.enabled && !blanket.InputActive && AllHidden, "next morning restores original movement with no hostile activity");
         Check(GameObject.Find("TheTruth").transform.position == truthPosition && GameObject.Find("StainedGlassFigurePlaceholder").transform.position == corpsePosition, "narrative characters were never moved or used as attackers");
         Check(FindObjectsByType<Camera>().Count(c => c.isActiveAndEnabled) == 1 && FindObjectsByType<AudioListener>().Count(a => a.isActiveAndEnabled) == 1, "all encounter paths retain one camera and AudioListener");

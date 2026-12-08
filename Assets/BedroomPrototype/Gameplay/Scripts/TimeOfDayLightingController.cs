@@ -56,8 +56,9 @@ public sealed class TimeOfDayLightingController : MonoBehaviour
     public LightingProfile night = new LightingProfile { daylightColor = new Color(.40f, .52f, .82f), daylightIntensity = .08f, lightRotation = new Vector3(25, 180, 0), ambient = new Color(.04f, .05f, .085f), windowColor = new Color(.025f, .035f, .075f), windowEmission = new Color(.01f, .016f, .04f), exteriorSky = new Color(.035f, .05f, .1f), hallwayColor = new Color(.02f, .022f, .03f), hallwayLightIntensity = .025f, reflectionIntensity = .1f };
     public StoryMilestone[] milestones =
     {
-        new StoryMilestone { id = "chat-mom", kind = MilestoneKind.LaptopReply, messageOrObjectiveId = "mom" },
-        new StoryMilestone { id = "chat-khoa", kind = MilestoneKind.LaptopReply, messageOrObjectiveId = "khoa" },
+        new StoryMilestone { id = "chat-mom", day = 1, kind = MilestoneKind.LaptopReply, messageOrObjectiveId = "mom" },
+        new StoryMilestone { id = "chat-khoa", day = 1, kind = MilestoneKind.LaptopReply, messageOrObjectiveId = "khoa" },
+        new StoryMilestone { id = "drawing", day = 2, kind = MilestoneKind.ObjectiveComplete, messageOrObjectiveId = "puzzle", weight = 2 },
         new StoryMilestone { id = "truth-1", kind = MilestoneKind.TruthReplyCount, replyCount = 1 },
         new StoryMilestone { id = "truth-2", kind = MilestoneKind.TruthReplyCount, replyCount = 2 },
         new StoryMilestone { id = "truth-3", kind = MilestoneKind.TruthReplyCount, replyCount = 3 }
@@ -136,6 +137,8 @@ public sealed class TimeOfDayLightingController : MonoBehaviour
     }
     // Debug only: the next task change starts its day from the morning again.
     public void ReleaseMorning() { if (!holdMorning) return; holdMorning = false; observedDay = 0; }
+    // Debug only: the current day from its first light.
+    public void RestartDay() { holdMorning = false; ResetDay(true); ReevaluateMilestones(); }
     public void EnterNight()
     {
         holdMorning = false; IsNight = true; BlendTo(night, false);

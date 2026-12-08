@@ -141,8 +141,8 @@ public sealed class BedroomFlowPlayModeChecks : MonoBehaviour
             Use("Chair"); yield return Wait(() => phase.State == BedroomPhase.MorningDesk && !phase.IsTransitioning);
             Check(phase.State == BedroomPhase.MorningDesk, "day " + day + " desk available");
             RayUse("Laptop", GameObject.Find("Laptop lit screen").transform.position); yield return null;
-            phase.tasks.DebugFinishAllChats(); yield return null;
-            Check(phase.tasks.IsComplete("laptop") && !phase.tasks.BedUnlocked, "day " + day + " laptop complete but bed still locked");
+            phase.tasks.DebugFinishMorningTasks(); yield return null;
+            Check(phase.tasks.TruthUnlocked && !phase.tasks.BedUnlocked, "day " + day + " morning tasks complete but bed still locked");
             phase.ui.CloseModal(); RayUse("TheTruth", GameObject.Find("TruthInteractionVolume").transform.position); yield return null;
             for (int i = 0; i < phase.tasks.Definition.conversation.Length; i++) { ReplyButton(); yield return null; }
             Check(phase.tasks.IsComplete("truth") && phase.tasks.BedUnlocked, "day " + day + " conversation replies unlock bed");
@@ -177,7 +177,7 @@ public sealed class BedroomFlowPlayModeChecks : MonoBehaviour
             Check(phase.State == BedroomPhase.NightWon && phase.night.Clock == "6 AM", "day " + day + " prototype clock reaches 6 AM/victory");
             if (day < 3)
             {
-                int previousChoices = phase.tasks.Choices.Count; ReplyButton();
+                int previousChoices = phase.tasks.Choices.Count; ReplyButton(); yield return Wait(() => phase.State == BedroomPhase.MorningOpening || phase.State == BedroomPhase.MorningExploration); if (phase.opening.IsRunning) phase.opening.DebugSkipOpening();
                 yield return Wait(() => phase.State == BedroomPhase.MorningExploration && !phase.IsTransitioning);
                 Check(phase.tasks.CurrentDay == day + 1 && !phase.tasks.BedUnlocked && phase.tasks.Current.completedObjectives.Count == 0, "next morning resets only new-day objectives");
                 Check(phase.tasks.Choices.Count == previousChoices, "dialogue history persists across days");

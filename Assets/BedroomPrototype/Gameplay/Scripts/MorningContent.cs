@@ -42,11 +42,8 @@ public sealed class MorningContent : ScriptableObject
         [HideInInspector, TextArea] public string text; public LocalizedString localizedText = new LocalizedString();
         [Tooltip("Clock time shown with the line (e.g. 06:12). Leave empty for none.")] public string time;
         [Tooltip("Incoming lines the player has not read yet (counted in the unread box until the chat is opened).")] public bool unread;
-        [Tooltip("Optional condition: show this history line only when this story value id (e.g. D1_MOM)...")] public string storyValueId;
-        [Tooltip("...currently has this value (e.g. replied_ok). Leave the id empty to always show the line.")] public string storyValue;
         [Tooltip("Replies only: seconds before this line arrives after the previous message (0 = the normal delay). The typing indicator shows for the last moments.")]
         [Min(0)] public float typingDelay;
-        public bool HasCondition => !string.IsNullOrEmpty(storyValueId);
         public string Text => GameText.Resolve(localizedText, text);
     }
     [Serializable] public class ChatChoice
@@ -74,7 +71,7 @@ public sealed class MorningContent : ScriptableObject
     {
         public string title;
         public Objective[] objectives;
-        [Tooltip("Chats on the laptop, in list order.")] public ChatThread[] chats = Array.Empty<ChatThread>();
+        [Tooltip("Chats on the laptop, in list order. None: the laptop shows \"No new messages\" (chat.none).")] public ChatThread[] chats = Array.Empty<ChatThread>();
         [Tooltip("Clock shown on the laptop taskbar.")] public string laptopClock = "06:47";
         [Range(0, 100)] public int laptopBattery = 23;
         [Tooltip("Shows the battery in red.")] public bool laptopBatteryLow;

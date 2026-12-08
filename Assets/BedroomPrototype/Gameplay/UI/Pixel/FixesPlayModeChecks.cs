@@ -85,7 +85,7 @@ public sealed class FixesPlayModeChecks : MonoBehaviour
         label = "run " + run + " flow";
         Check(p.SitAtDesk(), "sit at the desk");
         yield return Wait(() => p.State == BedroomPhase.MorningDesk && !p.IsTransitioning, 15, "desk");
-        ui.OpenLaptop(); yield return Frames(3); p.tasks.DebugFinishAllChats(); yield return null; ui.CloseModal(); ui.OpenTruth();
+        ui.OpenLaptop(); yield return Frames(3); p.tasks.DebugFinishMorningTasks(); yield return null; ui.CloseModal(); ui.OpenTruth();
         for (int i = 0; i < p.tasks.Definition.conversation.Length; i++) { Reply(); yield return null; yield return null; }
         yield return Frames(3); ui.CloseModal();
         Check(p.StandUp(), "stand up");

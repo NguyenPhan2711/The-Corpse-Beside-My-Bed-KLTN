@@ -70,18 +70,6 @@ MonoBehaviour:
     m_Localized: Finish the conversation with The Truth
     m_Metadata:
       m_Items: []
-  - m_Id: 2053838942235
-    m_Localized: You survived. Don't look so disappointed.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053838942236
-    m_Localized: I'm not.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053838942237
-    m_Localized: What was that last night?
-    m_Metadata:
-      m_Items: []
   - m_Id: 2053838942238
     m_Localized: Everything that came for you last night, you already knew. You've
       been holding your breath around people for months.
@@ -96,16 +84,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2053838942241
-    m_Localized: "Your mother asked about T\u1EBFt. Khoa asked about the reunion.
-      Vy is coming at six."
+    m_Localized: Nobody wrote today. You noticed.
     m_Metadata:
       m_Items: []
   - m_Id: 2053838942242
-    m_Localized: I didn't ask them to.
+    m_Localized: I wasn't waiting.
     m_Metadata:
       m_Items: []
   - m_Id: 2053838942243
-    m_Localized: Why do they keep trying?
+    m_Localized: Why would they keep trying?
     m_Metadata:
       m_Items: []
   - m_Id: 2053838942244
@@ -141,8 +128,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2053843136524
-    m_Localized: Your mother dreamt about you. She heard you laugh in her sleep.
-      When did you last laugh awake?
+    m_Localized: In that drawing, everyone was smiling. When did you last laugh?
     m_Metadata:
       m_Items: []
   - m_Id: 2053843136525
@@ -150,7 +136,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2053843136526
-    m_Localized: Leave her out of this.
+    m_Localized: Don't bring that up.
     m_Metadata:
       m_Items: []
   - m_Id: 8352346385362944
@@ -261,88 +247,12 @@ MonoBehaviour:
     m_Localized: lol
     m_Metadata:
       m_Items: []
-  - m_Id: 8352346477637633
-    m_Localized: I'll try to come home.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8352346477637634
-    m_Localized: I don't think I can this year.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8352346477637636
-    m_Localized: I'll think about it.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8352346477637637
-    m_Localized: Probably not.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8352346477637639
-    m_Localized: maybe another day.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8352346477637640
-    m_Localized: I'm okay. really.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8352346477637642
-    m_Localized: I'll call you tonight, Mom.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8352346477637643
-    m_Localized: I'm sorry, Mom.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8352346477637645
-    m_Localized: Thanks, man. I won't.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8352346477637646
-    m_Localized: I'm fine.
-    m_Metadata:
-      m_Items: []
   - m_Id: 8352346477637647
     m_Localized: MONDAY
     m_Metadata:
       m_Items: []
-  - m_Id: 8352346481831936
-    m_Localized: are u alive
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8352346481831937
-    m_Localized: yeah. just tired.
-    m_Metadata:
-      m_Items: []
   - m_Id: 8352346481831938
     m_Localized: TUESDAY
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8352346481831939
-    m_Localized: i can stop by after class if u want company
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8352346481831940
-    m_Localized: knocked twice. nobody answered
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8352346481831941
-    m_Localized: ok i left soup outside your door
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8352346481831942
-    m_Localized: eat it pls
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8352346481831943
-    m_Localized: not asking for a reply. just eat
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8352346481831944
-    m_Localized: thank you.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8352346481831945
-    m_Localized: please stop coming.
     m_Metadata:
       m_Items: []
   - m_Id: 12554337949003776
@@ -429,110 +339,6 @@ MonoBehaviour:
     m_Localized: Leave me alone.
     m_Metadata:
       m_Items: []
-  - m_Id: 12554338041278476
-    m_Localized: Ok.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278478
-    m_Localized: Your father asked about you at dinner.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278479
-    m_Localized: "He wants to know if you're coming home for T\u1EBFt."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278480
-    m_Localized: I told him you're busy with school.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278481
-    m_Localized: Really?
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278482
-    m_Localized: "I'll make th\u1ECBt kho tr\u1EE9ng. Your favorite."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278483
-    m_Localized: Don't tell your father yet. I want to see his face.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278484
-    m_Localized: Oh.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278485
-    m_Localized: Okay. School comes first.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278486
-    m_Localized: "We'll still save you some b\xE1nh ch\u01B0ng."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278487
-    m_Localized: Still here.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278488
-    m_Localized: Busy lately, sorry.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278489
-    m_Localized: class reunion is in january
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278490
-    m_Localized: everyone keeps asking about you
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278491
-    m_Localized: i told them you're alive. that's all i know lol
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278492
-    m_Localized: that's more than you said last year
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278493
-    m_Localized: i'll save you a seat
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278494
-    m_Localized: yeah. figured
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278495
-    m_Localized: it's not the same without you though
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278496
-    m_Localized: yeah. just tired.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278497
-    m_Localized: lol
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278498
-    m_Localized: i'll bring snacks. or not. no pressure
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278499
-    m_Localized: i'll pass by around 6 anyway
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278500
-    m_Localized: you don't have to open the door. i just want to know you're there
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278501
-    m_Localized: u said that yesterday too
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278502
-    m_Localized: i'll pass by around 6. you don't have to open the door
-    m_Metadata:
-      m_Items: []
   - m_Id: 12554338041278503
     m_Localized: Look at all these doors people keep holding open for you. And you,
       standing very still, hoping their arms get tired.
@@ -547,7 +353,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12554338041278506
-    m_Localized: If she knocks tonight, you'll hold your breath. Just like you practiced.
+    m_Localized: If someone knocks tonight, you'll hold your breath. Just like you
+      practiced.
     m_Metadata:
       m_Items: []
   - m_Id: 12554338041278507
@@ -568,134 +375,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 12554338041278511
     m_Localized: I'm tired.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278512
-    m_Localized: I'll try to come home.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278513
-    m_Localized: Your father smiled all evening after I told him.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278514
-    m_Localized: I don't think I can this year.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278515
-    m_Localized: I dreamt about you last night.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278516
-    m_Localized: You were small. You were laughing at something on TV.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278517
-    m_Localized: I woke up and couldn't remember the last time I heard you laugh.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278518
-    m_Localized: Call me when you wake up. Please.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278519
-    m_Localized: Okay.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278520
-    m_Localized: I'll wait.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278521
-    m_Localized: I love you, sweetheart.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278522
-    m_Localized: Sorry for what?
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278523
-    m_Localized: You don't have to be sorry.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278524
-    m_Localized: Just come home sometime.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278525
-    m_Localized: I'll think about it.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278526
-    m_Localized: Probably not.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278527
-    m_Localized: KHOA SENT A PHOTO
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278528
-    m_Localized: remember this? you drew our homeroom teacher as a frog on the board
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278529
-    m_Localized: we cleaned the classroom for a week lol
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278530
-    m_Localized: whatever's going on with you, you don't have to tell me
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278531
-    m_Localized: just don't disappear completely ok
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278532
-    m_Localized: ok. holding you to that
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278533
-    m_Localized: reunion's on the 18th btw
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278534
-    m_Localized: ok
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278535
-    m_Localized: you always say that
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278536
-    m_Localized: i'm still here though
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278537
-    m_Localized: lol
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278538
-    m_Localized: '!!!'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278539
-    m_Localized: it was just instant porridge with extra steps
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278540
-    m_Localized: leave the bowl outside, i'll get it friday
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278541
-    m_Localized: ok.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338041278542
-    m_Localized: i won't knock anymore.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12554338049667072
-    m_Localized: but if you ever want me to, just say so. i'll come.
     m_Metadata:
       m_Items: []
   - m_Id: 12554338049667073
@@ -747,6 +426,91 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 12554338049667084
     m_Localized: Okay.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14908784423415808
+    m_Localized: A scrap of paper. Crayon.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14908784519884800
+    m_Localized: There's more of it somewhere.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14908784519884801
+    m_Localized: Under the bed. I don't like reaching under there.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14908784519884802
+    m_Localized: I threw this away. When?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14908784519884803
+    m_Localized: But I kept this one.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14908784519884804
+    m_Localized: Behind the laptop. Out of sight.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14908784519884805
+    m_Localized: By the window.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14908784519884806
+    m_Localized: That's all of it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14908784519884807
+    m_Localized: It's a drawing. Mine. I must have been seven.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14908784519884808
+    m_Localized: Mom. Me. Khoa, missing a front tooth.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14908784519884809
+    m_Localized: And a little box with legs. I wrote "my friend" under it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14908784519884810
+    m_Localized: Everyone's smiling. Even the sun.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14908784519884811
+    m_Localized: You remember me now.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14908784519884812
+    m_Localized: You're... from this?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14908784519884813
+    m_Localized: I tore it up.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14908784519884814
+    m_Localized: You drew me the year you stopped being afraid of the dark. You told
+      me everything back then.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14908784519884815
+    m_Localized: I was a kid.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14908784519884816
+    m_Localized: ...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14908784519884817
+    m_Localized: Then you tore it up, the year you stopped telling anyone anything.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14908784519884818
+    m_Localized: I'm sorry.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14908784519884819
+    m_Localized: It's just a drawing.
     m_Metadata:
       m_Items: []
   references:

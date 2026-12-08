@@ -403,7 +403,7 @@ public sealed class LaptopChatUI : MonoBehaviour
         Clear(logContent); typingDots.Clear();
         if (SelectedContact == null)
         {
-            Text(logContent, "Select", 0, 0, logSize.x, logSize.y, GameText.UI("laptop.selectChat"), labelFont, labelMaterial, 30, shade, TextAlignmentOptions.Center);
+            Text(logContent, "Select", 0, 0, logSize.x, logSize.y, GameText.UI(day.chats.Length == 0 ? "chat.none" : "laptop.selectChat"), labelFont, labelMaterial, 30, shade, TextAlignmentOptions.Center);
             return;
         }
         var lines = VisibleLines(SelectedContact);

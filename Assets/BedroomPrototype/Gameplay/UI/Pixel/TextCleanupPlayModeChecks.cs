@@ -94,7 +94,7 @@ public sealed class TextCleanupPlayModeChecks : MonoBehaviour
         Check(!ui.checklistPanel.activeSelf, "Hints off again: the objective list is gone");
 
         ui.OpenLaptop(); yield return Frames(5);
-        p.tasks.DebugFinishAllChats(); yield return null; ui.CloseModal(); ui.OpenTruth();
+        p.tasks.DebugFinishMorningTasks(); yield return null; ui.CloseModal(); ui.OpenTruth();
         for (int i = 0; i < p.tasks.Definition.conversation.Length; i++) { Reply(); yield return null; yield return null; }
         yield return Frames(5); ui.CloseModal();
         Check(p.tasks.BedUnlocked, "the Truth conversation unlocks the bed");
