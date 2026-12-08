@@ -56,3 +56,6 @@ MonoBehaviour:
   silentEmergingDuration: 2.5
   silentReactionWindow: 2.5
   showSilentAttackDebugCue: 0
+  waitingDepth: 0.35
+  waitingBrightness: 0.2
+  waitingLeanInSeconds: 0.5

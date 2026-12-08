@@ -56,7 +56,8 @@ public sealed class NightFlashlightController : MonoBehaviour
         if(running&&batteryEnabled)
         {
             // Switched-on drain continues under the blanket; covering cannot recharge an enabled torch.
-            if(SwitchedOn){Charge=Mathf.Max(0,Charge-drainPerSecond*Time.deltaTime);if(Charge<=0)Deplete();}
+            // Exception: pointed at a window monster whose face is not fully in yet (often waiting for another threat to finish).
+            if(SwitchedOn){if(!OnUnreadyFace){Charge=Mathf.Max(0,Charge-drainPerSecond*Time.deltaTime);if(Charge<=0)Deplete();}}
             else if(Charge<maximumCharge){float recharge=RechargePerSecond;Charge=Mathf.Min(maximumCharge,Charge+recharge*Time.deltaTime);IsRecharging=recharge>0;}
             if(DepletedLockout&&Charge>=maximumCharge*minimumReactivationFraction)DepletedLockout=false;
         }
@@ -65,6 +66,16 @@ public sealed class NightFlashlightController : MonoBehaviour
         float flicker=lowBatteryFlicker&&ChargeFraction<lowBatteryFraction?1-flickerDepth*(.5f+.5f*Mathf.Sin(Time.time*47)*Mathf.Sin(Time.time*29)):1;
         lamp.intensity=intensity*flicker;
         lamp.enabled=allowed&&SwitchedOn&&Charge>0&&!DepletedLockout&&!blanket.IsCovering;
+    }
+    // The light cone is on the window monster before light can repel it. Costs nothing, also if the blanket comes up meanwhile.
+    public bool OnUnreadyFace
+    {
+        get
+        {
+            var window=director?director.window:null;if(!SwitchedOn||!window||!window.FaceNotReady||!window.faceTarget)return false;
+            Vector3 delta=window.faceTarget.bounds.center-phases.view.transform.position;
+            return delta.magnitude<=range&&Vector3.Angle(phases.view.transform.forward,delta)<=spotAngle*.5f;
+        }
     }
     public bool Illuminates(Collider face)
     {

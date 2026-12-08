@@ -22,6 +22,10 @@ public sealed class WindowEncounterConfig : ScriptableObject
  [Min(.1f)] public float silentApproachDuration=1.2f;
  [Min(.1f)] public float silentEmergingDuration=2.5f, silentReactionWindow=2.5f;
  public bool showSilentAttackDebugCue=false;
+ [Header("Waiting its turn (another threat is being defended)")]
+ [Range(0,1),Tooltip("How far in the face waits: 0 = outside the window, 1 = fully in.")] public float waitingDepth=.35f;
+ [Range(0,1),Tooltip("Brightness of the waiting monster (its shine goes too); it returns to normal as it leans in.")] public float waitingBrightness=.2f;
+ [Min(.05f),Tooltip("Seconds to lean in from the waiting pose. The reaction timer starts once the face is fully in.")] public float waitingLeanInSeconds=.5f;
  public float DangerWeight(float openSeconds)=>openSeconds<firstDangerThreshold?earlyOpenMultiplier:openSeconds<secondDangerThreshold?middleOpenMultiplier:maximumOpenMultiplier;
 }
 

@@ -43,3 +43,5 @@ Runtime scripts: `NightFlashlightController`, `HoldBreathController`, `Prototype
 An Editor-only `DefenseResourcePlayModeChecks` harness was added. The existing `NightStateRepairChecks` expectation was updated to measure passive recharge while standing instead of requiring frozen charge. Scheduling, silent-window attacks, open-window danger, E interactions, character poses, bedroom layout and Space blanket logic are preserved.
 
 Machine-readable results and the final saved-scene audit are in `Validation/`. See `Validation/ValidationNotes.md` for executed checks and remaining manual tests.
+
+Exception: the torch costs nothing while it points at the window monster before its face is fully in (`OnUnreadyFace`), and that light does not count as repelling it. Drain and repel timing start together with the window's reaction timer. If another threat has to be defended first, the monster waits further back, dark and without shine (`waitingDepth`, `waitingBrightness`, `waitingLeanInSeconds` in WindowNight1/2/3), then leans in.

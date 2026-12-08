@@ -9,6 +9,7 @@ using UnityEngine.InputSystem.LowLevel;
 // Plays Nights 1-3 from 12 AM to 6 AM with the saved configs and a fixed seed, defending with real key and mouse input at
 // a higher time scale, and counts the encounters. Checks the configured length (5 minutes), the encounter count per night,
 // the gaps between threats, that every threat can be survived, and that the Night 3 introduction does not use night time.
+// Then the torch case: on Night 3 the window has to wait for an under-bed attack while the player already lights the face.
 public sealed class NightPacingChecks : MonoBehaviour
 {
     [Serializable] public class Result { public bool finished, passed; public string error; public List<string> checks = new List<string>(); }
@@ -17,6 +18,7 @@ public sealed class NightPacingChecks : MonoBehaviour
     [Tooltip("Only record the counts (for trying other schedules).")] public bool measureOnly;
     public float speed = 5;
     [Tooltip("Skip to this night (for a closer look at one night).")] [Range(1, 3)] public int firstNight = 1;
+    [Tooltip("Skip the full nights and only play the early-torch case.")] public bool torchCaseOnly;
     // Encounters per night (the corpse is counted separately on Night 3), and the shortest fair gaps in seconds.
     static readonly Vector2Int[] Expected = { new Vector2Int(4, 5), new Vector2Int(5, 9), new Vector2Int(6, 10) };
     static readonly float[] MinimumQuiet = { 40, 40, 20 }; const float MinimumBetweenStarts = 4.5f / 1.3f;
@@ -57,7 +59,8 @@ public sealed class NightPacingChecks : MonoBehaviour
     IEnumerator Run()
     {
         yield return null; yield return null;
-        foreach (int seed in seeds) for (int night = firstNight; night <= 3; night++) yield return Night(night, seed);
+        if (!torchCaseOnly) foreach (int seed in seeds) for (int night = firstNight; night <= 3; night++) yield return Night(night, seed);
+        yield return EarlyTorch(true); yield return EarlyTorch(false);
     }
 
     IEnumerator Night(int night, int seed)
@@ -95,9 +98,48 @@ public sealed class NightPacingChecks : MonoBehaviour
         Check(shortest >= MinimumQuiet[night - 1] && closest >= MinimumBetweenStarts, "Night " + night + ": at least " + MinimumQuiet[night - 1] + " s to recover once everything is quiet, and never two starts at once");
     }
 
+    // Under-bed attack first, the window 4 s later (the sequence that used to empty the battery), saved Night 3 timings.
+    // The player puts the torch on the face as soon as it shows and keeps it there, also under the blanket.
+    IEnumerator EarlyTorch(bool openWindow)
+    {
+        string name = openWindow ? "open window" : "closed window"; var saved = d.nightSchedules; bool auto = d.automaticScheduling, noFakes = d.disableFakeOuts, skip = p.introductions.debugAutoSkipAllIntroductions;
+        var night3 = Instantiate(saved[2]); night3.underBedWeight = night3.doorWeight = night3.corpseWeight = 0; night3.windowWeight = 1; night3.initialDelay = 0; night3.useShuffleBag = false;
+        try
+        {
+            Time.timeScale = 1; d.automaticScheduling = false; d.disableFakeOuts = true; p.introductions.debugAutoSkipAllIntroductions = true;
+            p.introductions.DebugStartNight(3); yield return Wait(() => p.CanUseNightDefenses && c.reveal.Finished); yield return new WaitForSeconds(d.quietInterval + .5f); // past the quiet gap of whatever ended before
+            d.nightSchedules = new[] { saved[0], saved[1], night3 }; flash.ResetLight(); win.panel.SetOpenAmount(openWindow ? 1 : 0); int repelled = win.SuccessfulDefenses, hidden = under.SuccessfulDefenses;
+            Check(under.ForceStartEncounter(), "Night 3 " + name + ": under-bed attack starts"); yield return new WaitForSeconds(openWindow ? 4.2f : 1);
+            d.automaticScheduling = true; d.RestartAutomaticScheduling(); yield return Wait(() => win.State != WindowMonsterState.Dormant, 3); d.automaticScheduling = false;
+            float shone = 0, waited = 0, chargeBefore = -1, chargeAfter = -1, deepest = 0, readyDepth = -1, brightness = 1, readyBrightness = -1; bool counted = false, fullTime = false; bedSince = -1; lightKey = false; float end = Time.time + 40; var block = new MaterialPropertyBlock(); var skin = win.visual.GetComponentInChildren<Renderer>(true); int colour = Shader.PropertyToID("_BaseColor");
+            float Depth() => Vector3.Distance(win.approachPosition.position, win.visual.position) / Vector3.Distance(win.approachPosition.position, win.headPosition.position);
+            float Brightness() { skin.GetPropertyBlock(block, 0); return block.isEmpty ? 1 : block.GetColor(colour).maxColorComponent / Mathf.Max(.001f, skin.sharedMaterial.GetColor(colour).maxColorComponent); }
+            while (p.State == BedroomPhase.NightGameplay && win.State != WindowMonsterState.Retreat && Time.time < end)
+            {
+                bool face = win.State == WindowMonsterState.HeadEmerging || win.State == WindowMonsterState.AttackWarning; var keys = new List<Key>();
+                if (Reacted(under.State == UnderBedState.FullyExposed || under.State == UnderBedState.PlayerHiding || under.State == UnderBedState.Retreat, ref bedSince)) keys.Add(Key.Space);
+                if (face) Aim(win.faceTarget.bounds.center); lightKey = face && !flash.SwitchedOn && !lightKey && !flash.DepletedLockout; if (lightKey) keys.Add(Key.F);
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(keys.ToArray()));
+                if (win.State == WindowMonsterState.HeadEmerging)
+                {
+                    counted |= win.Exposure > 0;
+                    if (flash.SwitchedOn && flash.OnUnreadyFace) { if (chargeBefore < 0) chargeBefore = flash.Charge; chargeAfter = flash.Charge; shone += Time.deltaTime; }
+                    if (win.IsWaiting) waited += Time.deltaTime; if (d.IsDefenseHeld(win) && waited > win.Config.waitingLeanInSeconds + .1f) { deepest = Mathf.Max(deepest, Depth()); brightness = Brightness(); }
+                }
+                else if (win.State == WindowMonsterState.AttackWarning && readyDepth < 0) { readyDepth = Depth(); readyBrightness = Brightness(); fullTime = win.RemainingReaction >= win.ReactionWindow - .15f; }
+                yield return new WaitForEndOfFrame();
+            }
+            string result = "waited " + waited.ToString("F1") + " s, face lit for " + shone.ToString("F1") + " s before it was ready, charge " + chargeBefore.ToString("F0") + " -> " + chargeAfter.ToString("F0"); Debug.Log("[Pacing] early torch, " + name + ": " + result + ", depth " + deepest.ToString("F2") + " -> " + readyDepth.ToString("F2") + ", brightness " + brightness.ToString("F2") + " -> " + readyBrightness.ToString("F2") + " | " + p.State + " " + win.State);
+            Check(p.State == BedroomPhase.NightGameplay && win.SuccessfulDefenses == repelled + 1 && under.SuccessfulDefenses == hidden + 1, "Night 3 " + name + ": torch on early and kept on, under-bed and window both survived (" + result + ")");
+            Check(waited > 3 && shone > 3 && chargeBefore - chargeAfter < 2 && !counted, "Night 3 " + name + ": light on the waiting face costs no battery and does not count as repelling");
+            Check(deepest > 0 && deepest < .75f && brightness < .5f && readyDepth > .98f && readyBrightness > .98f && fullTime, "Night 3 " + name + ": the waiting face is further back and dimmer, then fully in and bright with its full reaction time");
+        }
+        finally { d.nightSchedules = saved; d.automaticScheduling = auto; d.disableFakeOuts = noFakes; p.introductions.debugAutoSkipAllIntroductions = skip; Destroy(night3); InputSystem.QueueStateEvent(keyboard, new KeyboardState()); lightKey = false; }
+    }
+
     // One frame of a player who answers each threat a human moment after it needs an answer. (The door is heard opening
     // for 2 s, so the breath is held as it starts listening. The torch is saved until the face is fully in: while another
-    // defense holds the window back, the head can wait ~9 s, light does not count yet, and a full charge lasts 8 s.)
+    // defense holds the window back, light does not count yet. EarlyTorch covers the player who does not wait.)
     const float ReactionSeconds = .4f; float bedSince = -1, pullSince = -1, faceSince = -1;
     static bool Reacted(bool needed, ref float since) { if (!needed) { since = -1; return false; } if (since < 0) since = Time.time; return Time.time - since >= ReactionSeconds; }
     void Defend()

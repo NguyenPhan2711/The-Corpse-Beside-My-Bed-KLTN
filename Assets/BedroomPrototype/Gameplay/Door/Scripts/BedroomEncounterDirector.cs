@@ -182,6 +182,15 @@ public sealed class BedroomEncounterDirector : MonoBehaviour, IMonsterEncounterC
         if(defenders.Count>0)concurrentDefenders.Add(candidate);
         defenders.Add(candidate);return true;
     }
+    // Whether TryBeginDefense would make this threat wait right now. Reserves nothing.
+    public bool DefenseMustWait(Object candidate)
+    {
+        if(defenders.Contains(candidate))return false;
+        if(operationOwner||phases.IsTransitioning||(candidate!=underBed&&blanket.IsCovering))return true;
+        bool concurrent=CurrentSchedule&&CurrentSchedule.allowConcurrentDefense;
+        if(!concurrent)return defenders.Count>0;
+        return defenders.Count>=CurrentSchedule.maximumWarningConcurrency||defenders.Any(d=>d&&!CurrentSchedule.DefensesCompatible(Kind(d),Kind(candidate)))||(heldDefense.TryGetValue(candidate,out float readyAt)&&(readyAt==float.MaxValue||Time.time<readyAt));
+    }
     readonly Dictionary<Object,float> heldDefense=new Dictionary<Object,float>();
     public bool IsDefenseHeld(Object candidate)=>heldDefense.ContainsKey(candidate);
     bool CompatibleDefenseClear(Object candidate)
