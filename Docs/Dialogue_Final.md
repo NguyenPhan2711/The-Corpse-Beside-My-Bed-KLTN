@@ -2,6 +2,8 @@
 
 Import guide for Claude Code. Keys follow the existing naming in the Localization tables.
 
+**Laptop chats exist on Day 1 only.** Day 2 and Day 3 have no chats (the laptop shows `chat.none`); their mornings use the activities in Docs/Dialogue_Puzzles.md. All `chat.d2.*` and `chat.d3.*` keys and `day2.talk1.*` were removed.
+
 - **Morning table**: laptop chats (`chat.*`) and The Truth morning talks (`dayN.talkM.*`).
 - **Dialogue table**: the ending (`ending.*`).
 - **GameUI table**: pause menu, game over, result screens, ending card (`pause.*`, `gameover.*`, `result.*`, `endcard.*`, `speaker.*`, `prompt.*`).
@@ -71,101 +73,20 @@ Unlocks after the laptop objective is complete. Each talk = one Truth line + two
 
 ## DAY 2 — Tuesday
 
-### Mom (D2_MOM) — left on read: typing then stops
-
-History:
-
-| Key | Kind | Time | If | EN | VI |
-|---|---|---|---|---|---|
-| chat.date.yesterday | Date | | | YESTERDAY *(exists)* | HÔM QUA *(exists)* |
-| chat.d1.mom.h5 | In | 07:02 | | How are you doing? *(reuse)* | Dạo này con thế nào? *(reuse)* |
-| chat.d2.mom.hy0 | Out | 07:40 | D1_MOM = replied_ok | Ok. | Vâng. |
-| chat.date.today | Date | | | TODAY *(exists)* | HÔM NAY *(exists)* |
-| chat.d2.mom.h1 | In | 06:15 | | Your father asked about you at dinner. | Tối qua bố hỏi về con lúc ăn cơm. |
-| chat.d2.mom.h2 | In | 06:15 | | He wants to know if you're coming home for Tết. | Bố hỏi Tết này con có về không. |
-| chat.d2.mom.h3 | In | 06:16 | | I told him you're busy with school. | Mẹ bảo con bận học. |
-
-Step 0:
+### The Truth — Morning 2 (talk2–6; plays after the torn-drawing puzzle and d2.truth1–3, see Dialogue_Puzzles.md)
 
 | Key | EN | VI |
 |---|---|---|
-| chat.d2.mom.s0.c0 → `will_try` | I'll try to come home. | Con sẽ cố về ạ. |
-| chat.d2.mom.s0.c0.r0 | Really? | Thật hả con? |
-| chat.d2.mom.s0.c0.r1 | I'll make thịt kho trứng. Your favorite. | Mẹ sẽ kho thịt trứng. Món con thích nhất. |
-| chat.d2.mom.s0.c0.r2 | Don't tell your father yet. I want to see his face. | Đừng nói với bố vội. Mẹ muốn xem mặt bố lúc đó. |
-| chat.d2.mom.s0.c1 → `cant_come` | I don't think I can this year. | Năm nay chắc con không về được ạ. |
-| chat.d2.mom.s0.c1.r0 | Oh. | Thế à. |
-| chat.d2.mom.s0.c1.r1 | Okay. School comes first. | Ừ. Việc học là trên hết. |
-| chat.d2.mom.s0.c1.r2 | We'll still save you some bánh chưng. | Bố mẹ vẫn để phần bánh chưng cho con. |
-
-### Khoa (D2_KHOA) — left on read: nothing
-
-History:
-
-| Key | Kind | Time | If | EN | VI |
-|---|---|---|---|---|---|
-| chat.date.yesterday | Date | | | YESTERDAY | HÔM QUA |
-| chat.d1.khoa.h2 | In | 21:10 | | you still look exactly the same. are you okay? *(reuse)* | mày vẫn y hệt hồi đó. mày ổn không? *(reuse)* |
-| chat.d2.khoa.hy0 | Out | 21:30 | D1_KHOA = replied_still_here | Still here. | Vẫn còn đây. |
-| chat.d2.khoa.hy1 | Out | 21:30 | D1_KHOA = replied_busy | Busy lately, sorry. | Dạo này bận, xin lỗi nhé. |
-| chat.date.today | Date | | | TODAY | HÔM NAY |
-| chat.d2.khoa.h1 | In | 08:05 | | class reunion is in january | tháng 1 lớp mình họp lớp đấy |
-| chat.d2.khoa.h2 | In | 08:05 | | everyone keeps asking about you | đứa nào cũng hỏi thăm mày |
-| chat.d2.khoa.h3 | In | 08:06 | | i told them you're alive. that's all i know lol | tao bảo mày vẫn còn sống. tao chỉ biết có thế lol |
-
-Step 0:
-
-| Key | EN | VI |
-|---|---|---|
-| chat.d2.khoa.s0.c0 → `will_think` | I'll think about it. | Để tao suy nghĩ. |
-| chat.d2.khoa.s0.c0.r0 | that's more than you said last year | thế còn hơn năm ngoái mày nói rồi |
-| chat.d2.khoa.s0.c0.r1 | i'll save you a seat | tao giữ cho mày một chỗ |
-| chat.d2.khoa.s0.c1 → `probably_not` | Probably not. | Chắc không đi đâu. |
-| chat.d2.khoa.s0.c1.r0 | yeah. figured | ừ. tao đoán thế |
-| chat.d2.khoa.s0.c1.r1 | it's not the same without you though | nhưng thiếu mày chán lắm |
-
-### Vy (D2_VY) — left on read: nothing
-
-History:
-
-| Key | Kind | Time | If | EN | VI |
-|---|---|---|---|---|---|
-| chat.date.monday | Date | | | MONDAY *(exists)* | THỨ HAI *(exists)* |
-| chat.d3.vy.h1 | In | 22:41 | | are u alive *(reuse)* | còn sống không đấy *(reuse)* |
-| chat.d2.vy.hy0 | Out | 22:58 | D1_VY = replied_tired | yeah. just tired. | ừ. chỉ hơi mệt. |
-| chat.d2.vy.hy1 | Out | 22:58 | D1_VY = replied_lol | lol | lol |
-| chat.date.today | Date | | | TODAY | HÔM NAY |
-| chat.d3.vy.h4 | In | 11:20 | | i can stop by after class if u want company *(reuse, same text as Day 3 history)* | tan học tớ ghé qua nếu cậu muốn có người bầu bạn *(reuse)* |
-| chat.d2.vy.h2 | In | 11:20 | | i'll bring snacks. or not. no pressure | tớ mang đồ ăn vặt. hoặc không. không ép đâu |
-
-Step 0:
-
-| Key | EN | VI |
-|---|---|---|
-| chat.d2.vy.s0.c0 → `another_day` | maybe another day. | để hôm khác nhé. |
-| chat.d2.vy.s0.c0.r0 | i'll pass by around 6 anyway | 6 giờ tớ vẫn ghé qua |
-| chat.d2.vy.s0.c0.r1 | you don't have to open the door. i just want to know you're there | cậu không cần mở cửa đâu. tớ chỉ muốn biết cậu còn ở đó |
-| chat.d2.vy.s0.c1 → `im_okay` | I'm okay. really. | tớ ổn mà. thật đấy. |
-| chat.d2.vy.s0.c1.r0 | u said that yesterday too | hôm qua cậu cũng nói thế |
-| chat.d2.vy.s0.c1.r1 | i'll pass by around 6. you don't have to open the door | 6 giờ tớ ghé. cậu không cần mở cửa đâu |
-
-### The Truth — Morning 2 (replace day2.talk1–3 with talk1–6)
-
-| Key | EN | VI |
-|---|---|---|
-| day2.talk1.line | You survived. Don't look so disappointed. | Cậu sống sót rồi. Đừng làm mặt thất vọng thế. |
-| day2.talk1.reply1 | I'm not. | Tôi đâu có. |
-| day2.talk1.reply2 | What was that last night? | Đêm qua là cái gì vậy? |
 | day2.talk2.line | Everything that came for you last night, you already knew. You've been holding your breath around people for months. | Tất cả những thứ tìm đến cậu đêm qua, cậu đều biết cả. Mấy tháng nay cậu đã nín thở mỗi khi ở gần người khác rồi. |
 | day2.talk2.reply1 | That's not the same. | Đó đâu phải cùng một chuyện. |
 | day2.talk2.reply2 | ...I know. | ...Tôi biết. |
-| day2.talk3.line | Your mother asked about Tết. Khoa asked about the reunion. Vy is coming at six. | Mẹ cậu hỏi chuyện Tết. Khoa hỏi chuyện họp lớp. Còn Vy, sáu giờ sẽ ghé qua. |
-| day2.talk3.reply1 | I didn't ask them to. | Tôi đâu có nhờ họ. |
-| day2.talk3.reply2 | Why do they keep trying? | Sao họ cứ cố mãi thế? |
+| day2.talk3.line | Nobody wrote today. You noticed. | Hôm nay chẳng ai nhắn. Cậu để ý rồi đấy. |
+| day2.talk3.reply1 | I wasn't waiting. | Tôi đâu có chờ. |
+| day2.talk3.reply2 | Why would they keep trying? | Sao họ phải cố mãi chứ? |
 | day2.talk4.line | Look at all these doors people keep holding open for you. And you, standing very still, hoping their arms get tired. | Nhìn xem, bao nhiêu cánh cửa người ta cứ giữ mở cho cậu. Còn cậu thì đứng im thật im, mong họ mỏi tay. |
 | day2.talk4.reply1 | Maybe they should. | Có lẽ họ nên mỏi thật. |
 | day2.talk4.reply2 | I'm scared of what they'll see. | Tôi sợ họ thấy tôi thế này. |
-| day2.talk5.line | If she knocks tonight, you'll hold your breath. Just like you practiced. | Nếu tối nay cô ấy gõ cửa, cậu sẽ nín thở. Đúng như cậu đã tập. |
+| day2.talk5.line | If someone knocks tonight, you'll hold your breath. Just like you practiced. | Nếu tối nay có ai gõ cửa, cậu sẽ nín thở. Đúng như cậu đã tập. |
 | day2.talk5.reply1 | Stop. | Thôi đi. |
 | day2.talk5.reply2 | ... | ... |
 | day2.talk6.line | Things get louder once you start listening. Tonight will be worse. | Một khi đã bắt đầu lắng nghe, mọi thứ sẽ ồn ào hơn. Đêm nay sẽ tệ hơn. |
@@ -176,89 +97,7 @@ Step 0:
 
 ## DAY 3 — Wednesday
 
-### Mom (D3_MOM) — left on read: typing then stops
-
-History:
-
-| Key | Kind | Time | If | EN | VI |
-|---|---|---|---|---|---|
-| chat.date.yesterday | Date | | | YESTERDAY | HÔM QUA |
-| chat.d2.mom.h2 | In | 06:15 | | He wants to know if you're coming home for Tết. *(reuse)* | Bố hỏi Tết này con có về không. *(reuse)* |
-| chat.d3.mom.hy0 | Out | 06:50 | D2_MOM = will_try | I'll try to come home. | Con sẽ cố về ạ. |
-| chat.d3.mom.hy1 | In | 20:12 | D2_MOM = will_try | Your father smiled all evening after I told him. | Mẹ kể xong, bố cười suốt cả buổi tối. |
-| chat.d3.mom.hy2 | Out | 06:50 | D2_MOM = cant_come | I don't think I can this year. | Năm nay chắc con không về được ạ. |
-| chat.system.missedCall | Sys | 21:30 | | MISSED CALL *(exists)* | CUỘC GỌI NHỠ *(exists)* |
-| chat.date.today | Date | | | TODAY | HÔM NAY |
-| chat.d3.mom.h1 | In | 05:48 | | I dreamt about you last night. | Đêm qua mẹ mơ thấy con. |
-| chat.d3.mom.h2 | In | 05:48 | | You were small. You were laughing at something on TV. | Con còn bé tí. Con đang cười vì cái gì đó trên ti vi. |
-| chat.d3.mom.h3 | In | 05:49 | | I woke up and couldn't remember the last time I heard you laugh. | Mẹ tỉnh dậy mà không nhớ lần cuối nghe con cười là khi nào. |
-| chat.d3.mom.h4 | In | 05:50 | | Call me when you wake up. Please. | Con dậy thì gọi cho mẹ nhé. Mẹ xin con. |
-
-Step 0:
-
-| Key | EN | VI |
-|---|---|---|
-| chat.d3.mom.s0.c0 → `will_call` | I'll call you tonight, Mom. | Tối nay con gọi mẹ ạ. |
-| chat.d3.mom.s0.c0.r0 | Okay. | Ừ. |
-| chat.d3.mom.s0.c0.r1 | I'll wait. | Mẹ đợi. |
-| chat.d3.mom.s0.c0.r2 | I love you, sweetheart. | Mẹ thương con. |
-| chat.d3.mom.s0.c1 → `sorry` | I'm sorry, Mom. | Con xin lỗi mẹ. |
-| chat.d3.mom.s0.c1.r0 | Sorry for what? | Xin lỗi chuyện gì? |
-| chat.d3.mom.s0.c1.r1 | You don't have to be sorry. | Con không cần xin lỗi. |
-| chat.d3.mom.s0.c1.r2 | Just come home sometime. | Lúc nào rảnh thì về nhà nhé con. |
-
-### Khoa (D3_KHOA) — left on read: nothing
-
-History:
-
-| Key | Kind | Time | If | EN | VI |
-|---|---|---|---|---|---|
-| chat.date.yesterday | Date | | | YESTERDAY | HÔM QUA |
-| chat.d2.khoa.h1 | In | 08:05 | | class reunion is in january *(reuse)* | tháng 1 lớp mình họp lớp đấy *(reuse)* |
-| chat.d3.khoa.hy0 | Out | 08:30 | D2_KHOA = will_think | I'll think about it. | Để tao suy nghĩ. |
-| chat.d3.khoa.hy1 | Out | 08:30 | D2_KHOA = probably_not | Probably not. | Chắc không đi đâu. |
-| chat.date.today | Date | | | TODAY | HÔM NAY |
-| chat.d3.khoa.sys0 | Sys | 09:12 | | KHOA SENT A PHOTO | KHOA ĐÃ GỬI MỘT ẢNH |
-| chat.d3.khoa.h1 | In | 09:12 | | remember this? you drew our homeroom teacher as a frog on the board | nhớ cái này không? mày vẽ cô chủ nhiệm thành con ếch trên bảng |
-| chat.d3.khoa.h2 | In | 09:13 | | we cleaned the classroom for a week lol | hai đứa bị phạt trực nhật cả tuần lol |
-| chat.d3.khoa.h3 | In | 09:15 | | whatever's going on with you, you don't have to tell me | có chuyện gì thì mày không cần kể đâu |
-| chat.d3.khoa.h4 | In | 09:15 | | just don't disappear completely ok | chỉ đừng biến mất luôn là được |
-
-Step 0:
-
-| Key | EN | VI |
-|---|---|---|
-| chat.d3.khoa.s0.c0 → `wont_disappear` | Thanks, man. I won't. | Cảm ơn mày. Tao sẽ không biến mất đâu. |
-| chat.d3.khoa.s0.c0.r0 | ok. holding you to that | ok. tao nhớ đấy |
-| chat.d3.khoa.s0.c0.r1 | reunion's on the 18th btw | họp lớp ngày 18 nha |
-| chat.d3.khoa.s0.c1 → `im_fine` | I'm fine. | Tao ổn. |
-| chat.d3.khoa.s0.c1.r0 | ok | ừ |
-| chat.d3.khoa.s0.c1.r1 | you always say that | lúc nào mày cũng nói thế |
-| chat.d3.khoa.s0.c1.r2 | i'm still here though | nhưng tao vẫn ở đây |
-
-### Vy (D3_VY) — history already written; make h2 conditional, add the replies
-
-| Key | Kind | If | EN | VI |
-|---|---|---|---|---|
-| chat.d3.vy.h2 | Out | D1_VY = replied_tired | yeah. just tired. *(exists)* | ừ. chỉ hơi mệt. *(exists)* |
-| chat.d3.vy.h2b | Out | D1_VY = replied_lol | lol | lol |
-
-Step 0 replies (choices already exist):
-
-| Key | EN | VI |
-|---|---|---|
-| chat.d3.vy.s0.c0 → `replied_thanks` | thank you. *(exists)* | cảm ơn. *(exists)* |
-| chat.d3.vy.s0.c0.r0 | !!! | !!! |
-| chat.d3.vy.s0.c0.r1 | it was just instant porridge with extra steps | chỉ là cháo gói nấu thêm tí thôi |
-| chat.d3.vy.s0.c0.r2 | leave the bowl outside, i'll get it friday | để cái tô ngoài cửa nha, thứ sáu tớ qua lấy |
-| chat.d3.vy.s0.c1 → `replied_stop` | please stop coming. *(exists)* | đừng đến nữa. *(exists)* |
-| chat.d3.vy.s0.c1.r0 | ok. | ok. |
-| chat.d3.vy.s0.c1.r1 | i won't knock anymore. | tớ sẽ không gõ cửa nữa. |
-| chat.d3.vy.s0.c1.r2 | but if you ever want me to, just say so. i'll come. | nhưng nếu có lúc nào cậu muốn, cứ nói. tớ sẽ đến. |
-
-Typing delay before `chat.d3.vy.s0.c1.r0`: about 6 seconds (longer than normal).
-
-### The Truth — Morning 3 (replace day3.talk1–3 with talk1–7)
+### The Truth — Morning 3 (talk1–7; the face-glass activity follows, see Dialogue_Puzzles.md)
 
 | Key | EN | VI |
 |---|---|---|
@@ -268,9 +107,9 @@ Typing delay before `chat.d3.vy.s0.c1.r0`: about 6 seconds (longer than normal).
 | day3.talk2.line | He's heavier now, isn't he? He takes up more of the bed every night. | Hắn nặng hơn rồi, phải không? Mỗi đêm hắn lại chiếm thêm một chút giường. |
 | day3.talk2.reply1 | He's always been there. | Hắn lúc nào chẳng ở đó. |
 | day3.talk2.reply2 | I don't want to talk about him. | Tôi không muốn nói về hắn. |
-| day3.talk3.line | Your mother dreamt about you. She heard you laugh in her sleep. When did you last laugh awake? | Mẹ cậu mơ thấy cậu. Trong mơ bà nghe thấy cậu cười. Lần cuối cậu cười lúc tỉnh là khi nào? |
+| day3.talk3.line | In that drawing, everyone was smiling. When did you last laugh? | Trong bức tranh đó, ai cũng cười. Lần cuối cậu cười là khi nào? |
 | day3.talk3.reply1 | I don't remember. | Tôi không nhớ. |
-| day3.talk3.reply2 | Leave her out of this. | Đừng lôi mẹ tôi vào. |
+| day3.talk3.reply2 | Don't bring that up. | Đừng nhắc chuyện đó. |
 | day3.talk4.line | You keep telling yourself you're protecting them by disappearing. That they'd be lighter without you. That's his voice, not yours. | Cậu cứ tự nhủ rằng biến mất là đang bảo vệ họ. Rằng không có cậu, họ sẽ nhẹ nhõm hơn. Đó là giọng của hắn, không phải của cậu. |
 | day3.talk4.reply1 | How do you know the difference? | Làm sao cậu phân biệt được? |
 | day3.talk4.reply2 | Maybe he's right. | Biết đâu hắn nói đúng. |
