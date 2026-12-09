@@ -527,6 +527,22 @@ MonoBehaviour:
     m_Localized: Hold [R] to breathe
     m_Metadata:
       m_Items: []
+  - m_Id: 15135709490262016
+    m_Localized: Hold [Tab] to skip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15135709548982272
+    m_Localized: Story scenes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15135709548982273
+    m_Localized: Play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15135709548982274
+    m_Localized: Skip
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

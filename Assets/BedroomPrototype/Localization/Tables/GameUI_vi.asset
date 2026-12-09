@@ -539,6 +539,22 @@ MonoBehaviour:
     m_Localized: "Gi\u1EEF [R] \u0111\u1EC3 h\xEDt th\u1EDF"
     m_Metadata:
       m_Items: []
+  - m_Id: 15135709490262016
+    m_Localized: "Gi\u1EEF [Tab] \u0111\u1EC3 b\u1ECF qua"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15135709548982272
+    m_Localized: "C\u1EA3nh truy\u1EC7n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15135709548982273
+    m_Localized: Xem
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15135709548982274
+    m_Localized: "B\u1ECF qua"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

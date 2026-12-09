@@ -114,7 +114,9 @@ public sealed class MorningTaskManager : MonoBehaviour
         return lines;
     }
     // Development/check helper: answers every remaining step with the first reply.
-    public void DebugFinishAllChats() { foreach (var t in Definition.chats) while (PendingStep(t.contactId) != null) ChooseChatReply(t.contactId, 0); }
+    public void DebugFinishAllChats() => FinishChatsWithFirstReply();
+    // Skipping the laptop: every remaining message gets its first reply, so story values come out as if picked.
+    public void FinishChatsWithFirstReply() { foreach (var t in Definition.chats) { MarkChatOpened(t.contactId); while (PendingStep(t.contactId) != null && ChooseChatReply(t.contactId, 0)) { } } }
     // Development/check helper: everything the day requires before The Truth talks (chats on Day 1, the drawing on Day 2).
     public void DebugFinishMorningTasks() { DebugFinishAllChats(); foreach (var o in Definition.objectives.TakeWhile(o => o.id != Definition.truthObjectiveId)) if (o.required) CompleteObjective(o.id); }
     public void DebugResetDay(int day) { if (Application.isEditor || Debug.isDebugBuild) progress.RemoveAll(p => p.day == day); }

@@ -85,6 +85,8 @@ public sealed class PauseMenu : MonoBehaviour
         // One toggle: pressing it flips Hints (saved at once, like the language).
         var hints = menu.Add("settings.hints", HintsLabel, null);
         hints.onClick.AddListener(() => { GameSettings.SetHints(!GameSettings.HintsOn); menu.Refresh(); });
+        var story = menu.Add("settings.storyScenes", GameSettings.StoryScenesLabel, null);
+        story.onClick.AddListener(() => { GameSettings.SetSkipStoryScenes(!GameSettings.SkipStoryScenes); menu.Refresh(); });
         var retro = menu.Add("settings.retro", RetroLabel, null);
         retro.onClick.AddListener(() => { GameSettings.SetRetro(!GameSettings.RetroOn); menu.Refresh(); });
         menu.AddStepper("settings.brightness", () => GameSettings.BrightnessLabel(), GameSettings.StepBrightness);

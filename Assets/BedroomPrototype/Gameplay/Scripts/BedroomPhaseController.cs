@@ -388,6 +388,11 @@ public sealed class BedroomPhaseController : MonoBehaviour
     public void DebugEndOpening(Transform stand)
     {
         if(!(Application.isEditor||Debug.isDebugBuild))return;
+        EndOpening(stand);
+    }
+    // Ends the opening at once (skip): standing at the stand point, no fade, movement on.
+    public void EndOpening(Transform stand)
+    {
         StopAllCoroutines(); IsTransitioning = false; ui.SetFade(0);
         if (State == BedroomPhase.MorningOpening) { RestoreStandingAt(stand.position, stand.rotation); standingPosition = stand.position; standingRotation = stand.rotation; State = BedroomPhase.MorningExploration; }
         else if (State == BedroomPhase.MorningExploration) { Physics.SyncTransforms(); capsule.enabled = true; movement.enabled = true; CaptureCursor(); }

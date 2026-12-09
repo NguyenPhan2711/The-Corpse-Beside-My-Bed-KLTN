@@ -1,11 +1,26 @@
-status=done seconds=44
+status=done seconds=53
 phase at end: state=NightWon day=3 | intro auto-skip after suite=False
 finished=True passed=True
-checks (59):
+checks (75):
   PASS: editable assets contain all supplied night dialogue
   PASS: the corpse is the player: all its skinned meshes use the visible player model's skeleton (same bones, same hierarchy)
   PASS: no narrative voice AudioSources were introduced (3 opening ambience + 3 laptop + 2 face-glass sources allowed)
   PASS: existing glass geometry builds reusable fragments
+  PASS: story skip is in the scene (hold 0.8 s)
+  PASS: the Day 1 opening starts again for the skip checks
+  PASS: opening: the Hold [Tab] prompt shows (with Hints)
+  PASS: opening: a quick Tab tap does not skip
+  PASS: opening: the bar fills while Tab is held
+  PASS: opening: releasing early resets the bar
+  PASS: (a) skipping the opening ends like DebugSkipOpening: standing at the stand point, no fade, can walk, Check your messages objective on
+  PASS: the Day 1 opening starts again with Story scenes: Skip
+  PASS: a thought opens with Story scenes: Skip
+  PASS: (d) Story scenes: Skip reaches the Day 1 morning (standing, objective on) by itself and no dialogue box is ever shown
+  PASS: a dialogue with replies and an event opens
+  PASS: dialogue: the Hold [Tab] prompt is offered
+  PASS: (b) skipping a dialogue takes every first reply (flag + handler), runs its event to the end state and calls completed once
+  PASS: laptop: the chat can be skipped while messages are left
+  PASS: (c) skipping the laptop answers every message with its first reply (D1_MOM=replied_ok, D1_KHOA=replied_still_here, D1_VY=replied_tired) and closes it
   PASS: existing UI opens a reusable protagonist/narration sequence
   PASS: blocking dialogue owns movement and E interaction mode
   PASS: a second dialogue cannot open over the first
@@ -24,10 +39,11 @@ checks (59):
   PASS: Night 1 introduction pauses clock and director at 12 AM
   PASS: held defenses cannot consume resources or act during introduction
   PASS: no encounter can start or attack during an introduction
-  PASS: first unseen introduction has no normal skip prompt
+  PASS: the first introduction can be skipped too (Hold [Tab])
   PASS: night gameplay starts only after manual dialogue completion and pause
   PASS: corpse is completely passive on Night 1
-  PASS: retry reuses the same introduction and exposes seen-only skip
+  PASS: retry reuses the same introduction
+  PASS: a quick Tab tap does not skip the introduction
   PASS: retry/skip does not duplicate dialogue management
   PASS: Night 2 uses its shorter editable introduction
   PASS: corpse remains passive throughout Night 2
@@ -47,7 +63,7 @@ checks (59):
   PASS: early release loses partial resistance instead of allowing a tapping reset exploit
   PASS: sustained 1.75-second facing-Q resistance succeeds
   PASS: successful resistance restores camera without modifying its normal anchor
-  PASS: corpse success samples a randomized cooldown inside its config range (12-20 s, sampled 13.5 s)
+  PASS: corpse success samples a randomized cooldown inside its config range (12-20 s, sampled 17.5 s)
   PASS: corpse can begin another encounter for standing-state validation
   PASS: corpse warning safely permits getting out to close the window
   PASS: out-of-bed corpse progression and Q are safely paused

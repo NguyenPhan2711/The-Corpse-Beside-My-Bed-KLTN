@@ -21154,6 +21154,7 @@ GameObject:
   - component: {fileID: 1370820823}
   - component: {fileID: 1370820824}
   - component: {fileID: 1370820825}
+  - component: {fileID: 1370820826}
   m_Layer: 0
   m_Name: BedroomHUD
   m_TagString: Untagged
@@ -21516,6 +21517,38 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00805e07edb98684a9cf19945bc69210, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PixelCanvas
+--- !u!114 &1370820826
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1370820815}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e6eec04d26b3be4591109259abfd0c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StorySkip
+  phases: {fileID: 1736513951}
+  font: {fileID: 11400000, guid: 5a5a6a686f8a7bc4ca663e7b560bd169, type: 2}
+  holdSeconds: 0.8
+  hold:
+    m_Name: Hold to skip
+    m_Type: 1
+    m_ExpectedControlType: 
+    m_Id: 062a92c4-fdb8-4d7e-9dcd-d554ea68028b
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 769721fe-faa6-466a-b2d4-43ed63f8d8fd
+      m_Path: <Keyboard>/tab
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Hold to skip
+      m_Flags: 0
+    m_Flags: 0
 --- !u!1 &1375110863
 GameObject:
   m_ObjectHideFlags: 0
@@ -27714,25 +27747,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 577555b7d18973741b0b236e537b7924, type: 2}
   pauseBeforeGameplay: 0.5
   skipSeenAutomaticallyOnRetry: 0
-  skipPrompt: Tab - Skip introduction (already seen)
   skipLabel: {fileID: 1617310715}
-  skipAction:
-    m_Name: Skip seen introduction
-    m_Type: 1
-    m_ExpectedControlType: 
-    m_Id: 57671e35-b342-49e9-b439-51e33e963adf
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings:
-    - m_Name: 
-      m_Id: f41f5d86-11ba-4496-b91a-cdb4009760cf
-      m_Path: <Keyboard>/tab
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Skip seen introduction
-      m_Flags: 0
-    m_Flags: 0
   seen: 000000
 --- !u!114 &1736513956
 MonoBehaviour:

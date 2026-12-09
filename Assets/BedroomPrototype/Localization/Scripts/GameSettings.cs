@@ -47,5 +47,15 @@ public static class GameSettings
     }
     public static void StepBrightness(int steps)=>SetBrightness(Brightness+steps*BrightnessStep);
     public static string BrightnessLabel(bool arrows=true)=>GameText.Get(GameText.Settings,"brightness")+": "+(arrows?"< ":"")+Mathf.RoundToInt(Brightness*100)+(arrows?"% >":"%");
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void ResetStatics(){HintsChanged=null;RetroChanged=null;BrightnessChanged=null;}
+    // Story scenes: Play (default) or Skip. Skip passes the opening, every dialogue and the Day 1 laptop chat on its own (StorySkip).
+    public const string StoryScenesKey="settings.storyScenes";
+    public static event Action<bool> StoryScenesChanged;
+    public static bool SkipStoryScenes=>PlayerPrefs.GetInt(StoryScenesKey,0)==1;
+    public static void SetSkipStoryScenes(bool skip)
+    {
+        if(SkipStoryScenes==skip)return;
+        PlayerPrefs.SetInt(StoryScenesKey,skip?1:0);PlayerPrefs.Save();StoryScenesChanged?.Invoke(skip);
+    }
+    public static string StoryScenesLabel()=>GameText.UI("settings.storyScenes")+": "+GameText.UI(SkipStoryScenes?"settings.skip":"settings.play");
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void ResetStatics(){HintsChanged=null;RetroChanged=null;BrightnessChanged=null;StoryScenesChanged=null;}
 }

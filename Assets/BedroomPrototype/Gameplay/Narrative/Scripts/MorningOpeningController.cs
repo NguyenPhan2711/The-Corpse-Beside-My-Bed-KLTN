@@ -3,9 +3,6 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-using UnityEngine.InputSystem;
-#endif
 // Morning opening: wake in bed beside the glass corpse, look closer, get up, think "I should check my messages",
 // then the Check your messages objective (with a laptop cue) stays up until the laptop chats are done.
 // Days without the opening play the same thought and objective when the morning starts.
@@ -58,10 +55,12 @@ public sealed class MorningOpeningController:MonoBehaviour,IInteractable
  [Min(.01f)]public float patchFadeSeconds=2;
  [Tooltip("Day 1 keeps the patches after the opening; they follow the daylight and go out at night.")]public bool keepPatchesOnDay1=true;
  [Header("Development (Editor and development builds only)")]
- [Tooltip("Start the game past the opening. F7 skips it while it plays.")]public bool skipOpeningOnStart;
+ [Tooltip("Start the game past the opening. F7 (StorySkip) skips it while it plays.")]public bool skipOpeningOnStart;
  public Step CurrentStep{get;private set;}
  public bool IsRunning=>CurrentStep!=Step.Inactive&&CurrentStep!=Step.Finished;
  public bool HidesChecklist=>IsRunning;
+ // From the black screen until the wake thought is over: what Hold [Tab] skips (StorySkip).
+ public bool Skippable=>IsRunning&&CurrentStep<Step.GoToDesk;
  public bool HidesHud=>CurrentStep==Step.Intro;
  public bool LookEnabled=>CurrentStep>=Step.Waking&&CurrentStep<=Step.ReadyToGetUp;
  public bool FacingCorpse=>lookCloserFocus&&phases.view&&Vector3.Angle(phases.view.transform.forward,lookCloserFocus.position-phases.view.transform.position)<=lookCloserAngle;
@@ -69,35 +68,17 @@ public sealed class MorningOpeningController:MonoBehaviour,IInteractable
  public bool MessagesObjectiveActive=>messagesActive;
  // Also true on days without messages (2 and 3).
  bool LaptopDone=>phases.tasks.IsComplete(phases.tasks.Definition.laptopObjectiveId)||!Array.Exists(phases.tasks.Definition.objectives,o=>o.id==phases.tasks.Definition.laptopObjectiveId);
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
- InputAction skipAction;
-#endif
  void Awake()
  {
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-  skipAction=new InputAction("Skip opening",InputActionType.Button,"<Keyboard>/f7");
-#endif
   SetEyelids(1);if(hintText)hintText.gameObject.SetActive(false);if(objectiveText)objectiveText.gameObject.SetActive(false);if(ceilingPatches){ceilingPatches.intensity=0;ceilingPatches.enabled=false;}
  }
  void OnEnable()
  {
   if(phases)phases.PhaseChanged+=OnPhaseChanged;
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-  skipAction?.Enable();
-#endif
  }
  void OnDisable()
  {
   if(phases)phases.PhaseChanged-=OnPhaseChanged;
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-  skipAction?.Disable();
-#endif
- }
- void OnDestroy()
- {
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-  skipAction?.Dispose();
-#endif
  }
  void Start()
  {
@@ -145,9 +126,6 @@ public sealed class MorningOpeningController:MonoBehaviour,IInteractable
  }
  void Update()
  {if(GamePause.IsPaused)return;
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-  if(IsRunning&&DevMode.Enabled&&skipAction!=null&&skipAction.WasPressedThisFrame())DebugSkipOpening();
-#endif
   UpdateAudio();UpdatePatches();
   if(CurrentStep==Step.Waking&&Cursor.lockState==CursorLockMode.Locked)mouseTravel+=phases.interactor.Look.magnitude;
   bool hint=CurrentStep==Step.Waking&&!lookedCloser&&mouseTravel<lookHintMouseThreshold&&GamePause.UnscaledTime-wakingSince>=lookHintDelay&&!FacingCorpse;
@@ -253,12 +231,25 @@ public sealed class MorningOpeningController:MonoBehaviour,IInteractable
   if(!IsRunning)return;StopAllCoroutines();if(phases.ui.DialogueActive)phases.ui.CancelDialogue();
   SetEyelids(1);breathingOn=false;CurrentStep=Step.Finished;wakeThoughtDay=playingDay;
  }
+ // Hold [Tab] / Story scenes: Skip. A thought on screen is skipped first (its replies and events count), then the player
+ // stands at the stand point with the objective up and the room sound at its normal level.
+ public bool SkipOpening()
+ {
+  if(!Skippable)return false;
+  if(phases.ui.DialogueActive)phases.ui.SkipDialogue();
+  JumpToEnd();return true;
+ }
+ void JumpToEnd()
+ {
+  Cancel();
+  phases.EndOpening(standPoint);
+  messagesActive=settings!=null&&settings.messagesObjective&&!LaptopDone;// skip the thought, keep the objective
+  if(fliesSource&&fliesSource.isPlaying)fliesSource.volume=fliesOn?fliesVolume:0;if(ambienceSource&&ambienceSource.isPlaying)ambienceSource.volume=ambienceOn?ambienceVolume:0;
+ }
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
  public void DebugSkipOpening()
  {
-  if(!IsRunning)return;Cancel();
-  phases.DebugEndOpening(standPoint);
-  messagesActive=settings!=null&&settings.messagesObjective&&!LaptopDone;// skip the thought, keep the objective
+  if(!IsRunning)return;JumpToEnd();
   Debug.Log("[Opening] Skipped (development only).");
  }
 #endif

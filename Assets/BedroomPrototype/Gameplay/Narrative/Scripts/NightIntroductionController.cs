@@ -1,20 +1,20 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.InputSystem;
 public sealed class NightIntroductionController:MonoBehaviour
 {
  public BedroomPhaseController phases;public CorpseGlassReveal reveal;public DialogueSequence[] introductions;
- [Min(0)]public float pauseBeforeGameplay=.5f;public bool skipSeenAutomaticallyOnRetry;public string skipPrompt="Tab - Skip introduction (already seen)";
- public TMPro.TMP_Text skipLabel;public InputAction skipAction=new InputAction("Skip seen introduction",InputActionType.Button,"<Keyboard>/tab");
- [SerializeField]bool[] seen=new bool[3];public bool IsIntroducing=>phases.State==BedroomPhase.NightIntroduction;public bool CanSkip=>IsIntroducing&&seen[Mathf.Clamp(phases.tasks.CurrentDay-1,0,2)];public bool Finishing{get;private set;}
+ [Min(0)]public float pauseBeforeGameplay=.5f;public bool skipSeenAutomaticallyOnRetry;
+ [Tooltip("Old 'already seen' skip line. Unused: Hold [Tab] (StorySkip) skips any introduction now.")]public TMPro.TMP_Text skipLabel;
+ [SerializeField]bool[] seen=new bool[3];public bool IsIntroducing=>phases.State==BedroomPhase.NightIntroduction;public bool Seen=>seen[Mathf.Clamp(phases.tasks.CurrentDay-1,0,2)];
+ // Any introduction can be skipped (Hold [Tab] finishes its dialogue, whose completion starts the night).
+ public bool CanSkip=>IsIntroducing&&!Finishing;public bool Finishing{get;private set;}
  [System.NonSerialized]public bool debugAutoSkipAllIntroductions;
- void OnEnable(){skipAction.Enable();}void OnDisable(){skipAction.Disable();CancelIntroduction();}void OnDestroy(){skipAction.Dispose();}
- void Update(){if(GamePause.IsPaused)return;bool skipAllowed=CanSkip&&!Finishing&&DevMode.Enabled;if(skipLabel){skipLabel.gameObject.SetActive(skipAllowed);skipLabel.text=GameText.Get(GameText.GameUI,"intro.skip",skipPrompt);}if(skipAllowed&&skipAction.WasPressedThisFrame())SkipIntroduction();}
+ void OnEnable(){if(skipLabel)skipLabel.gameObject.SetActive(false);}void OnDisable(){CancelIntroduction();}
  public void BeginIntroduction(bool retry=false)
  {
   CancelIntroduction();reveal.ResetForNight(phases.tasks.CurrentDay);Finishing=false;int index=Mathf.Clamp(phases.tasks.CurrentDay-1,0,introductions.Length-1);
   if(debugAutoSkipAllIntroductions&&(Application.isEditor||Debug.isDebugBuild)){if(phases.tasks.CurrentDay==3)reveal.ApplyCompleted();seen[Mathf.Clamp(phases.tasks.CurrentDay-1,0,2)]=true;phases.BeginNightGameplay();return;}
-  if(retry&&skipSeenAutomaticallyOnRetry&&CanSkip){FinishIntroduction();return;}
+  if(retry&&skipSeenAutomaticallyOnRetry&&Seen){FinishIntroduction();return;}
   if(!phases.ui.TryShowDialogue(introductions[index],FinishIntroduction))Debug.LogError("Night introduction could not open: another modal or dialogue owns input.");
  }
  public void SkipIntroduction(){if(!CanSkip)return;FinishIntroduction();}

@@ -23,7 +23,7 @@ public sealed partial class BedroomGameUI
  public DialogueSequence CurrentDialogue{get;private set;}public bool DialogueAllowsLook=>DialogueActive&&CurrentDialogue&&CurrentDialogue.allowLook&&!DialogueBusy;
  public Transform ActiveButtonRoot=>DialogueActive?dialogueChoiceRoot:LaptopOpen?laptop.ReplyButtonRoot:pauseMenu&&pauseMenu.IsOpen?pauseMenu.ButtonRoot:nightScreens&&nightScreens.IsShowing?nightScreens.ButtonRoot:buttonRoot;
  public bool GameplayInputSuppressed=>DialogueActive||Time.frameCount<=releaseInputFrame;
- Func<string,IEnumerator> eventHandler;Action completed;Action<int,int> choiceHandler;bool restoreMovement;CursorLockMode previousCursor;bool previousCursorVisible;BedroomPhase previousPhase;int openedFrame,advancedFrame=-1,releaseInputFrame=-1,characterCount;float revealCount,revealSpeed,nextAdvance,autoAdvanceAt=-1;Coroutine blockingEvent;
+ Func<string,IEnumerator> eventHandler;Action completed;Action<int,int> choiceHandler;bool restoreMovement;CursorLockMode previousCursor;bool previousCursorVisible;BedroomPhase previousPhase;int openedFrame,advancedFrame=-1,releaseInputFrame=-1,characterCount;float revealCount,revealSpeed,nextAdvance,autoAdvanceAt=-1;Coroutine blockingEvent;IEnumerator blockingRoutine;Action blockingContinuation;bool skipping;
  static InputAction CreateAdvance(){var action=new InputAction("Dialogue advance",InputActionType.Button,"<Mouse>/leftButton");action.AddBinding("<Keyboard>/enter");return action;}
  void InitializeDialogue(){if(dialoguePanel)dialoguePanel.SetActive(false);}
  void OnEnable(){dialogueAdvance.Enable();}
@@ -69,7 +69,9 @@ public sealed partial class BedroomGameUI
  }
  void PresentDialogueLine()
  {
-  if(!DialogueActive)return;var line=CurrentDialogue.lines[DialogueLineIndex];dialoguePanel.SetActive(true);
+  if(!DialogueActive)return;var line=CurrentDialogue.lines[DialogueLineIndex];
+  if(skipping){if(line.choices!=null&&line.choices.Length>0)TakeChoice(line,0);FinishDialogueLine();return;}
+  dialoguePanel.SetActive(!GameSettings.SkipStoryScenes); // with Story scenes: Skip, StorySkip ends it next frame; the box never shows
   var style=speakers.FirstOrDefault(s=>s.id==line.speaker);bool thought=style!=null&&style.hideName;
   dialogueSpeaker.text=thought?"":GameText.Get(GameText.GameUI,"speaker."+line.speaker,style!=null?style.displayName:line.speaker);dialogueSpeaker.color=style!=null?style.nameColor:PixelUi.TextColor;dialogueText.color=style!=null?style.textColor:PixelUi.TextColor;
   dialogueText.alignment=thought?TextAlignmentOptions.Top:TextAlignmentOptions.TopLeft;var fill=dialoguePanel.GetComponent<UnityEngine.UI.Image>();if(fill)fill.color=thought?PixelUi.ThoughtFill:PixelUi.BoxFill;foreach(var rule in dialogueRules)if(rule)rule.SetActive(!thought);
@@ -105,26 +107,50 @@ public sealed partial class BedroomGameUI
  {
   if(!DialogueActive||DialogueBusy||!HasChoices)return false;var line=CurrentDialogue.lines[DialogueLineIndex];if(index<0||index>=line.choices.Length)return false;
   // Choices may be selected without waiting for typewriter; selecting is an explicit reply, never an accidental advance.
-  advancedFrame=Time.frameCount;nextAdvance=GamePause.UnscaledTime+minimumAdvanceInterval;var choice=line.choices[index];if(!string.IsNullOrEmpty(choice.flagId))tasks.SetStoryFlag(choice.flagId,choice.flagValue);choiceHandler?.Invoke(DialogueLineIndex,index);FinishDialogueLine();return true;
+  advancedFrame=Time.frameCount;nextAdvance=GamePause.UnscaledTime+minimumAdvanceInterval;TakeChoice(line,index);FinishDialogueLine();return true;
  }
+ void TakeChoice(DialogueLine line,int index){var choice=line.choices[index];if(!string.IsNullOrEmpty(choice.flagId))tasks.SetStoryFlag(choice.flagId,choice.flagValue);choiceHandler?.Invoke(DialogueLineIndex,index);}
  void FinishDialogueLine(){var line=CurrentDialogue.lines[DialogueLineIndex];if(line.eventAfterLine&&!string.IsNullOrEmpty(line.eventId))RunDialogueEvent(line,NextDialogueLine);else NextDialogueLine();}
  void RunDialogueEvent(DialogueLine line,Action continuation)
  {
   foreach(var binding in eventBindings)if(binding.id==line.eventId)binding.action.Invoke();dialogueEvent.Invoke(line.eventId);var routine=eventHandler?.Invoke(line.eventId);
   if(routine==null){continuation();return;}
+  if(skipping){Drain(routine);continuation();return;} // the effect still happens, its animation is jumped to the end
   if(!line.pauseForAnimation){StartCoroutine(routine);continuation();return;}
-  DialogueBusy=true;DialogueTyping=false;if(line.hideDuringEvent)dialoguePanel.SetActive(false);UpdateContinue();blockingEvent=StartCoroutine(EventThen(routine,continuation));
+  DialogueBusy=true;DialogueTyping=false;if(line.hideDuringEvent)dialoguePanel.SetActive(false);UpdateContinue();blockingRoutine=routine;blockingContinuation=continuation;blockingEvent=StartCoroutine(EventThen(routine,continuation));
  }
- IEnumerator EventThen(IEnumerator routine,Action continuation){yield return routine;blockingEvent=null;if(!DialogueActive)yield break;DialogueBusy=false;continuation();}
+ IEnumerator EventThen(IEnumerator routine,Action continuation){yield return routine;blockingEvent=null;blockingRoutine=null;blockingContinuation=null;if(!DialogueActive)yield break;DialogueBusy=false;continuation();}
  void ClearDialogueChoices(){dialogueChoices=null;if(!dialogueChoiceRoot)return;foreach(Transform t in dialogueChoiceRoot){t.gameObject.SetActive(false);Destroy(t.gameObject);}}
  public void CancelDialogue(){if(DialogueActive)EndDialogue(false);}
  void EndDialogue(bool invokeCompletion)
  {
-  if(!DialogueActive)return;StopAllCoroutines();blockingEvent=null;var callback=completed;completed=null;eventHandler=null;choiceHandler=null;DialogueActive=DialogueBusy=DialogueTyping=false;autoAdvanceAt=-1;if(dialoguePanel)dialoguePanel.SetActive(false);ClearDialogueChoices();releaseInputFrame=Time.frameCount+1;
+  if(!DialogueActive)return;StopAllCoroutines();blockingEvent=null;blockingRoutine=null;blockingContinuation=null;skipping=false;var callback=completed;completed=null;eventHandler=null;choiceHandler=null;DialogueActive=DialogueBusy=DialogueTyping=false;autoAdvanceAt=-1;if(dialoguePanel)dialoguePanel.SetActive(false);ClearDialogueChoices();releaseInputFrame=Time.frameCount+1;
   if(restoreMovement&&phases.State==previousPhase&&!phases.IsTransitioning)phases.movement.enabled=true;restoreMovement=false;
   Cursor.lockState=previousCursor;Cursor.visible=previousCursorVisible;var previousDialogue=CurrentDialogue;CurrentDialogue=null;DialogueLineIndex=-1;if(previousDialogue&&(previousDialogue.hideFlags&HideFlags.DontSave)!=0)Destroy(previousDialogue);if(invokeCompletion)callback?.Invoke();
  }
  public bool OpenNarrative(DialogueSequence sequence)=>TryShowDialogue(sequence);
+ // Finishes the open sequence at once (Hold [Tab], or Story scenes: Skip): every reply line takes its first reply (flag and
+ // choiceHandler as normal), every event still runs with its animation jumped to the end, then `completed` is called once.
+ public bool SkipDialogue()
+ {
+  if(!DialogueActive)return false;skipping=true;
+  try
+  {
+   if(blockingEvent!=null){StopCoroutine(blockingEvent);blockingEvent=null;DialogueBusy=false;var routine=blockingRoutine;var next=blockingContinuation;blockingRoutine=null;blockingContinuation=null;if(routine!=null)Drain(routine);next?.Invoke();}
+   else if(DialogueLineIndex>=0&&DialogueLineIndex<CurrentDialogue.lines.Length)PresentDialogueLine();
+   else NextDialogueLine();
+  }
+  finally{skipping=false;}
+  return true;
+ }
+ // Runs an event's animation to its last frame in one go (nested routines included; waits are passed over).
+ static void Drain(IEnumerator routine)
+ {
+  var stack=new System.Collections.Generic.Stack<IEnumerator>();stack.Push(routine);int guard=0;
+  try{while(stack.Count>0&&guard++<100000){var top=stack.Peek();if(!top.MoveNext()){stack.Pop();continue;}if(top.Current is IEnumerator inner)stack.Push(inner);}}
+  catch(Exception e){Debug.LogException(e);}
+  if(stack.Count>0)Debug.LogWarning("[Dialogue] A skipped event animation did not finish within its step limit.");
+ }
 }
 
 

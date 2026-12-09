@@ -523,6 +523,22 @@ MonoBehaviour:
     m_Key: prompt.calm
     m_Metadata:
       m_Items: []
+  - m_Id: 15135709490262016
+    m_Key: skip.hold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15135709548982272
+    m_Key: settings.storyScenes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15135709548982273
+    m_Key: settings.play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15135709548982274
+    m_Key: settings.skip
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
