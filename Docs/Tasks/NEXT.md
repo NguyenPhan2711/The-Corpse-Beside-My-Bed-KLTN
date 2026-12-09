@@ -1,0 +1,132 @@
+# Task queue for Claude Code
+
+Type `next` in Claude Code to do the first task that isn't marked [x]. One task per `next`.
+Claude (chat) adds new tasks at the bottom. Reports go to Docs/Tasks/REPORT.md.
+
+---
+
+## [x] T1 — Corpse thumbs + denser cracks, commit pending art
+Skip if: a commit named "Corpse: thumbs + denser cracks; commit pending art" already exists.
+
+CorpseGlass.fbx (thumbs now lie flat) and Corpse_GlassPalette_Cracked.png (denser cracks, same GUID) were updated outside Unity. Let them re-import, then take 2 screenshots from the bed camera, retro filter ON: Day 3 morning (thumbs) and a face-glass piece falling (cracks). Save to Development/Corpse/.
+Commit everything still uncommitted (The Truth materials, Corpse_GlassRot, art files).
+Commit: "Corpse: thumbs + denser cracks; commit pending art"
+Done by Nguyên on 2026-12-08 (hash not recorded).
+
+## [x] T2 — Torch: no drain while the window threat is waiting
+Skip if: a commit named "Torch: no drain while window threat is waiting" already exists.
+
+While the window monster is waiting its turn (blocked behind another threat), shining the torch at it does NOT drain the battery and does not count as repelling it. Normal drain and repel timing start only when the face is fully in the window (its real defend phase). Show the waiting face a little further back / dimmer so the player can read "not yet".
+Add a case to NightPacingChecks: Night 3, under-bed attack overlapping the window, player lights the window early and keeps it on, the player must survive.
+Run NightPacingChecks and DefenseOverlapChecks only.
+Commit: "Torch: no drain while window threat is waiting"
+Done by Nguyên on 2026-12-08 (hash not recorded).
+
+## [x] T3 — Night lighting: readable monsters
+Skip if: a commit named "Night lighting: readable monsters" already exists.
+
+The monsters are too hard to see (teacher feedback). Keep the room dark, but make each threat readable from the bed camera while it is present. Lights only come on with the monster and fade out when it leaves.
+1. Door (Ears): when the door opens, the hallway light behind it is brighter and warm, so the monster shows as a clear silhouette in the door gap, plus a faint warm rim light on its head and ears.
+2. Window (Eyes): a cold moonlight behind the window backlights the monster; its eyes get a small emission so the face reads even before the torch. The torch beam is a bit stronger and wider.
+3. Under the bed (Mouth): a low, cold point light at the bed edge fades in as it crawls out, enough to show the head and mouth; slight emission on the teeth.
+4. Corpse (Night 3): check it is readable while holding Q; don't change it if it already is.
+5. Global: check night ambient and post-processing (exposure/tonemapping, retro filter) are not crushing everything to black; raise the night ambient slightly if needed. Add a Brightness slider to Settings (saved, default = current look), with EN/VI text in the Settings table.
+Verify: one screenshot per monster at its most visible moment from the bed camera, retro ON, before and after, in Development/Lighting/. No full check suites.
+Commit: "Night lighting: readable monsters"
+Done by Claude Code on 2026-12-09, commit d77e48a.
+
+## [x] T4 — Day 2: torn drawing puzzle (+ remove Day 2/3 chats)
+Skip if: a commit named "Day 2: torn drawing puzzle" already exists. Puzzles/Scripts/TornDrawing*.cs already exist on disk – if they are from an earlier partial run, finish and fix them instead of starting again.
+Do prompt **P1** in Docs/ClaudeCode_Prompts_Puzzles.md exactly (including step 0, the chat cleanup).
+Commit: "Day 2: torn drawing puzzle"
+Skipped: commit ff069a1 "Day 2: torn drawing puzzle" already exists (done 2026-12-09, P1 including step 0).
+
+## [ ] T5 — Day 3: pry the face glass
+Skip if: a commit named "Day 3: pry the face glass" already exists.
+Note: the ending (T6) is already in. After the face glass comes off in Day 3, check that Night 3 and the ending still work with the face already bare (CorpseGlassReveal must not try to remove face glass again; the ending still hides the whole corpse root). Run NarrativePlayModeChecks.
+Do prompt **P2** in Docs/ClaudeCode_Prompts_Puzzles.md exactly.
+Commit: "Day 3: pry the face glass"
+
+## [x] T6 — The ending
+Do **Prompt C** in Docs/ClaudeCode_Prompts_UI_Dialogue_Ending.md exactly. Note: since T5, the corpse face is already bare from Day 3 onward.
+Commit: "Ending"
+Done by Nguyên on 2026-12-08, BEFORE T4/T5 (Prompt C was run first). T5 must keep the ending working (see the note in T5).
+
+## [ ] T7 — Skip the intro and all dialogue
+Skip if: a commit named "Skip: intro and dialogue" already exists.
+
+Nguyên wants to skip the whole intro and every dialogue: for demos to the teacher, for replays, and for testing. Make it a normal player feature, not Dev-only.
+
+1. **Hold [Tab] to skip.** Whenever the Day 1 opening (MorningOpeningController), any DialogueSequence (thoughts, The Truth's talks, night introductions, ending talks) or the Day 1 laptop chat is running, show a small pixel prompt in the bottom-right corner: "Hold [Tab] to skip" / "Giữ [Tab] để bỏ qua" (GameUI table). Fill a thin bar under it over 0.8 s while Tab is held; releasing early resets it. Escape still pauses. A quick tap does nothing, so nobody skips by accident.
+   - Opening: jump to the end state exactly like DebugSkipOpening does now (player standing, objective shown, ambience at its normal level), without needing Dev mode.
+   - Dialogue: finish the whole sequence at once. Every line with a choice takes its **first** choice (set its flag, call choiceHandler as normal). Every eventId still runs its effect, but jump to the end state instead of playing the animation (glass.fracture / glass.reveal: corpse ends in the same state as after watching). Then call `completed` as usual.
+   - Laptop chat (Day 1): send the first reply option for every remaining message instantly. Story values (e.g. D1_MOM) must come out as if the player had picked them. Close the laptop.
+   - Night introduction: replace the "already seen" Tab rule. Skipping is now always allowed, and the night starts straight after.
+   - Ending: skipping a talk only skips its lines. The phone call, fade to white and end card still play, and the end card can't be skipped.
+2. **Settings → "Story scenes: Play / Skip"** (GameUI/Settings tables EN+VI, saved like Hints, default Play). When set to Skip, everything in step 1 is skipped automatically. The player still sees the 6 AM screen, the night start and the end card.
+3. Keep F7 (Dev) working. It can just call the new skip.
+4. Tests: add to NarrativePlayModeChecks: (a) skip the opening → same state as DebugSkipOpening; (b) skip a dialogue with choices → first-choice flags are set, completed is called once; (c) skip the Day 1 laptop chat → story values set, laptop closed; (d) Story scenes = Skip → Day 1 morning reaches "Go to the desk" with no dialogue panel shown. Run NarrativePlayModeChecks and PixelUiPlayModeChecks only.
+5. One screenshot of the skip prompt half-filled during the opening, retro ON, saved to Development/Skip/.
+Commit: "Skip: intro and dialogue"
+
+## [ ] T8 — Audio: ambience + SFX pass
+Skip if: a commit named "Audio: ambience + SFX pass" already exists.
+
+44 new WAVs are in Assets/BedroomPrototype/Audios/{Ambience,Player,Story,UI}/. CREDITS_Audio.md next to them says what each one is for. Don't edit the WAV files or the existing monster audio assignments.
+
+1. **Import settings:** all are mono. Loops longer than 10 s: Load Type Streaming. Everything else: Compressed In Memory, Vorbis quality 70. Set "Loop" only on the files named *_Loop on the AudioSource, not the importer.
+2. **Mixer:** if there's no AudioMixer, create Audio/MainMixer with groups Ambience, SFX, UI, under Master. Route the new sources to them, and the existing monster sources to SFX. When any monster warning cue starts, duck Ambience by 6 dB for 3 s (a snapshot or a simple script).
+3. **Ambience (new BedroomAmbience component, settings per day/phase in the Inspector):**
+   - **Night (all):**
+     - Amb_RoomTone_Night_Loop, 2D, 0.35.
+     - Amb_Wind_Outside_Loop, 3D at the window, 0.2.
+     - Amb_ClockTick_Loop, 3D at the wall clock (or the desk if there is no clock), 0.12.
+   - **Night 1–2:** Amb_Crickets_Night_Loop, 3D at the window, 0.12.
+   - **Night 3:** Amb_Rain_Window_Loop at the window, 0.3, instead of crickets. Amb_Thunder_Far at a random 40–90 s, 0.4.
+   - **Random house creaks at night:** Amb_FloorCreak_01 / Amb_DoorCreak_Far from the hallway, 0.25, every 45–120 s.
+     - Never within 20 s of any monster cue, and never while a door threat is active, so the player never mistakes them for the Ears monster.
+   - **Mornings:**
+     - Amb_RoomTone_Day_Loop, 2D, 0.3.
+     - MorningOpeningController.morningAmbienceClip = Amb_Morning_Outside_Loop.
+     - Amb_ClockTick_Loop as at night.
+   - **Crossfades:** 2 s between morning and night.
+4. **Player:**
+   - **HoldBreathController / BreathFeedback:**
+     - Breath_In when holding starts.
+     - Heartbeat_Calm_Loop while holding, switching to Heartbeat_Fast_Loop under 30 % breath.
+     - Breath_Out on release.
+     - Breath_Gasp when breath runs out.
+     - Use the existing player breathing/gasp sources and hooks the monster-audio README lists as missing.
+   - **BlanketController:** Blanket_Rustle_Up / Blanket_Rustle_Down.
+   - **NightFlashlightController:** Torch_On / Torch_Off. Torch_Empty when pressed with no battery (the README's "depleted-flashlight sound").
+5. **Story:**
+   - **LaptopChatUI:**
+     - Laptop_Message_In for each incoming message.
+     - Laptop_Typing_Loop while the player's reply "types".
+     - Laptop_Message_Send on send.
+   - **Mornings:** Alarm_Clock_Morning when each morning's eyes open (Day 1: after the black screen, quietly, 0.5).
+   - **6 AM:** Chime_6AM on the 6 AM survived screen.
+   - **Attacks:** Jumpscare_Sting on every attack / game-over screen. Assign it as the attack clip in the door, window and under-bed configs where attack is empty, volume 0.8.
+   - **Day 2 puzzle (if T4 is in):**
+     - Paper_PickUp when a piece is picked up.
+     - Paper_Place when it's put down.
+     - Puzzle_Snap when it locks in.
+     - Truth_Reveal_Sting when the drawing is complete.
+   - **Day 3 pry (if T5 is in):**
+     - Glass_Pry_Strain looped with fades while prying.
+     - Glass_Crack at 50 %.
+     - Glass_Pop when a piece comes free.
+     - Glass_Tink_01/02 as pieces land.
+     - Truth_Reveal_Sting when the face is bare.
+   - **CorpseGlassReveal:** Glass_Shatter_Small when glass falls during the night intros.
+   - **Ending:**
+     - EndingController.exhaleClip = Breath_Out.
+     - EndingPhone ringing = Phone_Buzz, looped.
+     - Ending_Drone_Loop under the talk with The Truth at 0.15, fading out at the call.
+6. **UI:** pixel menu buttons get UI_Hover / UI_Click, Back buttons UI_Back, toggles UI_Toggle, pause open/close UI_Pause_Open / UI_Pause_Close.
+7. **Credits:** several sounds are CC-BY and need credit. If the main menu has a Credits page, add the lines from the "Credit lines" section of CREDITS_Audio.md. If it doesn't, add a "Credits" button to the main menu with a scrolling pixel page: game by Phan Trung Nguyên, advisor ThS. Nguyễn Minh Đức, Duy Tân University, then the audio lines, then the 3D/font credits from the thesis refs (MB-Lab, Sketchfab base model, Tiny5). EN/VI headings.
+8. **Verify:**
+   - Add an Editor check that lists any WAV in Audios/{Ambience,Player,Story,UI} that is referenced nowhere, and save it to Development/Audio/Unused.txt. Glass_Tink_02 and Amb_DoorCreak_Far may stay unused.
+   - Run MonsterAudioPlayModeChecks and NightPacingChecks only. You can't listen, so list in the report what Nguyên should check by ear: Breath_In vs Breath_Out (the in/out guess was made from the spectrum), the overall mix, and whether the house creaks sound like a monster.
+
+Commit: "Audio: ambience + SFX pass"
