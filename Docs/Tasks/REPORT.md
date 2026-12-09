@@ -1,5 +1,19 @@
 # Reports from Claude Code (newest first)
 
+## 2026-12-10 — T11 Export the room for Blender — b2fa5a2
+- New: Tools > Bedroom Prototype > Export Room For Blender. It plays Night 1 (RoomExportProbe) and writes Art/Environment/BedroomExport/:
+  - Bedroom_Static.obj/.mtl: 116 objects, 25.5k vertices, door and window closed, corpse in its Night 1 pose.
+  - Bedroom_Refs.obj/.mtl: Ears listening, Eyes staring, Mouth exposed, each baked in game in the same frame as its screenshot.
+  - Bedroom_Anchors.json and ReadMe.txt.
+- Coordinates: Blender = (-x, -z, y), winding reversed. Checked: the REFs land in the doorway, the window and the floor spot; the winding agrees with the normals on more than 99 % of sampled faces. Nothing was skipped.
+- JSON contents:
+  - the bed camera (FOV 70, 16:9); the blanket camera is the same pose, because the blanket is an overlay
+  - the exact camera of each screenshot
+  - door/window/under-bed anchors; the door swing is 95° with the handle moving out into the hallway
+  - window faceTarget bounds in the stare pose; model instances (FBX scale 1); moonlight and torch
+- Screenshots: Development/Export/ (empty room at the bed camera at rest, plus one per monster aimed at it), retro off, hints off, 1080p.
+- No gameplay or scene changes. Not committed: CREDITS_Audio.md and Breath_In/Out.wav changed outside this task.
+
 ## 2026-12-10 — T10 Monsters: real models + animations — d75f928
 - Import: Ears/Eyes/Mouth FBX with a Generic rig and compression off; clips named without the rig prefix (only Listen, Stare and Exposed loop). URP/Lit materials use the v2 base colors, with emission on EyeBall and Teeth. Textures moved to Characters/Monsters/Textures; the .fbm folders are gone. Menus: Tools > Monsters: Import Models / Place In Scene. Placeholder prefabs are still on disk but out of the scene.
 - MonsterAnimation plays the clips (0.06 s fade, stretched to state durations). Removed the code poses: door head turn (the root yaws in Listening instead), window chest/head, under-bed squash/head.

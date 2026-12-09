@@ -260,3 +260,87 @@ Keep the placeholder prefabs on disk but out of the scene.
 - In the report, list what Nguyên should check in play mode: timing feel of each clip in the game, and whether the moonlight shows the Mouth well enough.
 
 Commit: "Monsters: real models + animations"
+
+## [x] T11 — Export the room for Blender (b2fa5a2)
+Skip if: a commit named "Export room for Blender" already exists.
+
+Claude chat will re-animate the window and under-bed monsters inside the real room, so it needs the room geometry, the camera and every monster anchor in Blender. This task writes files only. No gameplay changes.
+
+Add **Tools > Bedroom Prototype > Export Room For Blender**. It writes to `Art/Environment/BedroomExport/`, outside Assets:
+
+1. **`Bedroom_Static.obj` + `.mtl`**
+   - Contents: every visible MeshRenderer of the night bedroom: room, bed, headboard, blanket, pillow, corpse (night pose; bake skinned meshes with BakeMesh), window frame and window panel (closed), door and door trim (closed), curtains, desk, chair, props, and the hallway.
+   - Leave out: monsters, the player body, UI, particles and lights.
+   - Write one OBJ object (`o`) per GameObject, named by its hierarchy path. Materials: `Kd` = base color, plus `map_Kd` = absolute path of the base texture if it has one.
+   - **Write the vertices already in Blender coordinates:** `bx = -ux, by = -uz, bz = uy` (metres). This mirrors one axis, so also **reverse every triangle's winding**. Normals use the same mapping.
+2. **`Bedroom_Refs.obj`:** each placed monster baked at its main pose, as reference objects (same coordinate rule, same winding rule), so Claude can check the conversion lines up:
+   - `REF_Ears_Listening` (in the doorway)
+   - `REF_Eyes_Stare` (at headPosition)
+   - `REF_Mouth_Exposed` (at exposedPosition)
+   - Use BakeMesh of the real models in those states, or the bind pose at that anchor if a state is hard to reach in edit mode.
+3. **`Bedroom_Anchors.json`.** For each Transform below, write:
+   - name and hierarchy path
+   - Unity position, rotation (quaternion xyzw) and lossyScale
+   - converted Blender position, forward (Unity +Z) and up (Unity +Y), using the same mapping as above
+
+   The Transforms:
+   - **Bed camera:** the camera the player sees through while lying in bed. Also write FOV (vertical), near and far clip, and the game's render aspect. Do the same for the camera pose while hiding under the blanket, if it differs.
+   - **DoorMonsterEncounter:** hinge, handle, visual, head, distantAnchor, outsideAnchor, doorwayAnchor, attackAnchor. Also the door's opening angle and the sign of its swing.
+   - **WindowMonsterEncounter:** visual, head, upperChest (if still used), hiddenPosition, approachPosition, headPosition, attackPosition, retreatPosition, the window panel hinge, openingAngle, and the faceTarget collider's bounds.
+   - **UnderBedMonsterAI:** visualRoot, head, hiddenPosition, emergingPosition, exposedPosition, attackPosition.
+   - **Each monster model instance under its visual root:** local position, rotation and scale. The FBX scale factor too.
+   - **Lights:** the moonlight and torch transforms.
+4. **`ReadMe.txt`:** the coordinate rule and the Unity version. List anything you had to skip.
+5. Screenshots from the bed camera, retro OFF, in Development/Export/: one empty room, plus one per monster at the state above. Claude will match these against Blender renders.
+
+Commit: "Export room for Blender"
+
+## [ ] T12 — Snappier door + window, short breath, light intensity slider
+Skip if: a commit named "Snappy door/window, breath, light slider" already exists.
+
+Nguyên's notes after playing T10.
+
+**1. Door: opens INWARD now, and hard.** Decided (the question from the T10 report): the door swings into the bedroom, which matches Ears pushing forward.
+- If the inward swing hits furniture or hides the monster from the bed camera, swap the hinge side.
+- Keep Ears in the doorway.
+
+Motion, all with hard ease-outs, no SmoothStep:
+- **Handle:** turns in 0.12 s with a small wiggle.
+- **Crack:** the door jolts open about 8° and stops dead, timed with Ears_DoorOpen frame 13 (the hand grabs the edge).
+- **Hold:** it stays there with a slight tremble.
+- **Bang:** at Ears_DoorOpen frame 29 (1.2 s into the 2.5 s opening), it is thrown to full open in about 0.18 s (expo-out). It overshoots about 6° past the stop and bounces back twice, decaying over about 0.35 s.
+- **Retreat / closing:** it slams shut in about 0.15 s, rebounds about 2°, then settles.
+- **Sound:**
+  - the existing creak on the crack
+  - a heavy thud on the bang and on the slam: the single loudest hit cut from AgressiveKnocking.mp3 and pitched down about 0.8, as a new clip Story/Door_Bang.wav
+  - Add Door_Bang to CREDITS_Audio.md with the same source as the knocking.
+- The listening and attack timings must not change.
+
+**2. Window: same feel.**
+- **Opening by the monster:** after the latch rattle, the panel is thrown open in about 0.2 s, overshoots and bounces off its stop. Time the throw with Eyes_Emerge so it lands just before the hands appear.
+- **Closing by the player:** a hard slam (about 0.15 s), a small rebound, then a latch click (UI_Toggle at 0.5 volume, or the existing latch sound if there is one).
+- Remove the SmoothStep in BedroomWindowPanel.SetOpenAmount for these motions. Keep the knocking rattle as it is.
+
+**3. Hold breath sound.**
+- Breath_In.wav (0.62 s) and Breath_Out.wav (0.71 s) were replaced with short versions (same names and GUIDs). Let them re-import.
+- **In code, no overlap:**
+  - BreathFeedback plays inhale/exhale on ONE dedicated AudioSource, not PlayOneShot.
+  - Starting either sound stops the other with a 0.04 s fade.
+  - If R is pressed again within 0.15 s of the last breath sound, play nothing.
+  - The gasp may still interrupt.
+- Test by spamming R: never more than one breath sound at a time.
+
+**4. Settings → "Light intensity" slider.** This is separate from Brightness, which is a camera exposure.
+- Range 50–200 %, default 100 % (= today's look), saved like Brightness, in the pause menu and the main menu.
+- It is a global multiplier on every scene light (moonlight, torch, hallway/rim lights, morning sun and lamps) and on ambient intensity.
+- Apply it on top of the values the scripts set every frame (NightThreatLights, TimeOfDayLightingController, NightFlashlightController…). Don't scale once at start, or fades will undo it.
+- The torch detection cone/range stays the same (gameplay must not change).
+- Keys (GameUI EN/VI): settings.lightIntensity = "Light intensity" / "Cường độ ánh sáng".
+- Check that the rows still fit (PixelUiPlayModeChecks).
+
+**Verify**
+- GIFs or frame strips of the door open/close and window open/close from the bed camera, retro ON, in Development/Feel/.
+- Screenshots at Light intensity 50 % and 200 % on Night 1.
+- Run DoorPlayModeChecks, WindowPlayModeChecks, PixelUiPlayModeChecks and MonsterAudioPlayModeChecks only.
+
+Commit: "Snappy door/window, breath, light slider"
