@@ -1,14 +1,15 @@
-status=done seconds=53
+status=done seconds=60
 phase at end: state=NightWon day=3 | intro auto-skip after suite=False
 finished=True passed=True
-checks (75):
+checks (81):
   PASS: editable assets contain all supplied night dialogue
   PASS: the corpse is the player: all its skinned meshes use the visible player model's skeleton (same bones, same hierarchy)
-  PASS: no narrative voice AudioSources were introduced (3 opening ambience + 3 laptop + 2 face-glass sources allowed)
+  PASS: no narrative voice AudioSources were introduced (3 opening ambience + 3 laptop + 3 face-glass + 8 room ambience sources allowed)
   PASS: existing glass geometry builds reusable fragments
   PASS: story skip is in the scene (hold 0.8 s)
   PASS: the Day 1 opening starts again for the skip checks
-  PASS: opening: the Hold [Tab] prompt shows (with Hints)
+  PASS: opening: the Hold [Tab] prompt starts faded out
+  PASS: (e) Hints off: the Hold [Tab] prompt text is visible during the Day 1 opening (70 % after a 0.5 s fade-in)
   PASS: opening: a quick Tab tap does not skip
   PASS: opening: the bar fills while Tab is held
   PASS: opening: releasing early resets the bar
@@ -43,7 +44,9 @@ checks (75):
   PASS: night gameplay starts only after manual dialogue completion and pause
   PASS: corpse is completely passive on Night 1
   PASS: retry reuses the same introduction
+  PASS: (f) Night 1 lost, Try again: the Hold [Tab] prompt shows during the night introduction
   PASS: a quick Tab tap does not skip the introduction
+  PASS: (f) holding Tab after Try again starts the Night 1 clock
   PASS: retry/skip does not duplicate dialogue management
   PASS: Night 2 uses its shorter editable introduction
   PASS: corpse remains passive throughout Night 2
@@ -54,7 +57,10 @@ checks (75):
   PASS: corpse becomes eligible only after Night 3 intro with its configured initial delay (20 s)
   PASS: existing randomized director includes corpse weight and honors initial delay
   PASS: Night 3 retry keeps the face bare without destroying objects
+  PASS: (g) Night 3 lost, Try again: the Hold [Tab] prompt shows during the night introduction
+  PASS: (g) holding Tab after Try again starts the Night 3 clock
   PASS: skipped Night 3 intro applies completed reveal before gameplay
+  PASS: (h) Story scenes: Skip, Try again: the Night 3 clock starts with no introduction text or prompt shown
   PASS: Night 3 corpse encounter can be force-started in bed
   PASS: corpse begins with a recognizable Beckoning warning
   PASS: holding Q before encounter start does not grant protection
@@ -63,7 +69,7 @@ checks (75):
   PASS: early release loses partial resistance instead of allowing a tapping reset exploit
   PASS: sustained 1.75-second facing-Q resistance succeeds
   PASS: successful resistance restores camera without modifying its normal anchor
-  PASS: corpse success samples a randomized cooldown inside its config range (12-20 s, sampled 17.5 s)
+  PASS: corpse success samples a randomized cooldown inside its config range (12-20 s, sampled 14.8 s)
   PASS: corpse can begin another encounter for standing-state validation
   PASS: corpse warning safely permits getting out to close the window
   PASS: out-of-bed corpse progression and Q are safely paused
