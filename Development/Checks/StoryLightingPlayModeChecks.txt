@@ -1,8 +1,10 @@
-status=done seconds=8
+status=done seconds=9
 phase at end: state=MorningDesk day=2 | intro auto-skip after suite=False
 finished=True passed=True
-checks (37):
+checks (42):
   PASS: day starts with daylight and ceiling off
+  PASS: window moonlight is off in the morning
+  PASS: one soft-shadowed moonlight spot replaces the under-bed light
   PASS: dynamic sources are realtime
   PASS: incomplete narrative gives natural thought and blocks bed
   PASS: physical switch is raycastable within interaction range
@@ -33,9 +35,12 @@ checks (37):
   PASS: explicit E at bed starts existing night and clock
   PASS: night remains stationary with lamp off
   PASS: night uses existing head anchor and camera
+  PASS: moonlight is fully on at night, with or without a monster
+  PASS: moonlight stays on after the night is won
   PASS: next day resets narrative lighting and initial lamp state
+  PASS: moonlight fades out for the next morning
   PASS: previous choices survive but new-day objectives reset
-  PASS: conversation-first attempt earns no progress before the chats
-  PASS: re-subscribed controller counts the chat milestones once
-  PASS: Morning 2 has six Truth talks
-  PASS: laptop-then-conversation order reaches the same late-evening gate
+  PASS: conversation-first attempt earns no progress before the drawing
+  PASS: re-subscribed controller counts the drawing milestone once
+  PASS: Morning 2 has eight Truth talks (three about the drawing, then talk2-6)
+  PASS: drawing-then-conversation order reaches the same late-evening gate

@@ -15,9 +15,9 @@ All sounds in `Assets/BedroomPrototype/Audios/{Ambience,Player,Story,UI}` were a
 | `Ambience/Amb_RoomTone_Day_Loop.wav` | 60.0 s | ✓ | Synthesised (numpy) | Phan Trung Nguyên / generated | CC0 (own work) | – | Daytime room air, no hum. Base layer for mornings, loop. |
 | `Ambience/Amb_Rain_Window_Loop.wav` | 19.0 s | ✓ | ESC-50 3-157149-A-10.wav + ESC-50 1-50060-A-10.wav + ESC-50 4-181286-A-10.wav + ESC-50 1-26222-A-10.wav + ESC-50 5-198321-A-10.wav | klangfabrik, vibe_crc, asbestos bill, Walter_Odington, schafferdavid | CC0 | http://www.freesound.org/people/klangfabrik/sounds/157149/ / http://www.freesound.org/people/vibe_crc/sounds/50060/ / http://www.freesound.org/people/asbestos%20bill/sounds/181286/ / http://www.freesound.org/people/Walter_Odington/sounds/26222/ / http://www.freesound.org/people/schafferdavid/sounds/198321/ | Rain outside the window (lowpassed so it sounds behind glass). Night 3 / optional, 3D at window, loop. |
 | `Ambience/Amb_Wind_Outside_Loop.wav` | 51.83 s | ✓ | Red Eclipse sounds/ambience/windy.ogg | Quinton "quin" Reeves, Alex "blackshoe" Anguix (Red Eclipse) | CC-BY-SA 4.0 | https://github.com/redeclipse/sounds | Wind outside, 3D at window, loop. Changed: filtered, loop crossfade. |
-| `Ambience/Amb_Crickets_Night_Loop.wav` | 12.0 s | ✓ | ESC-50 3-155766-A-13.wav | kslagerman | CC0 | http://www.freesound.org/people/kslagerman/sounds/155766/ | Crickets outside, Night 1-2, 3D at window, very quiet, loop. |
+| `Ambience/Amb_Electronic_Night_Loop.wav` | 61.0 s | ✓ | Synthesised (numpy) | Phan Trung Nguyên / generated | CC0 (own work) | – | Quiet electronic night bed (replaces the crickets, 2026-12-09; v2 much softer): low 50 Hz hum, dark slow-beating drone, one faint low tonal swell per minute. All nights, loop. |
 | `Ambience/Amb_ClockTick_Loop.wav` | 9.5 s | ✓ | ESC-50 1-42139-A-38.wav | fauxpress | CC0 | http://www.freesound.org/people/fauxpress/sounds/42139/ | Wall clock ticking, 3D on the wall clock, loop. 4 ticks, loop cut on tick onsets |
-| `Ambience/Amb_Morning_Outside_Loop.wav` | 32.88 s | ✓ | Red Eclipse forest1.ogg + distant_cars.ogg (both from Freesound) | dobroide (Freesound 34580/7292/8043); fresco & WIM (Freesound 34522/34523/26173) | CC-BY | https://github.com/redeclipse/sounds/blob/master/ambience/readme.txt | Birds + far traffic through the window, mornings only, loop. Changed: mixed, filtered, looped. |
+| `Ambience/Amb_Morning_Outside_Loop.wav` | 66.26 s | ✓ | Red Eclipse distant_cars.ogg (from Freesound) + synthesised breeze | fresco & WIM (Freesound 34522/34523/26173) | CC-BY | https://github.com/redeclipse/sounds/blob/master/ambience/readme.txt | Far traffic + soft breeze through the window, mornings only, loop. Birds removed 2026-12-09. |
 | `Ambience/Amb_FloorCreak_01.wav` | 3.99 s |  | ESC-50 clip 3-101381-B-33.wav ← Freesound “Creaking Floorboard.wav” | Benboncan | CC-BY | http://www.freesound.org/people/Benboncan/sounds/101381/ | Random house-settling creak, play rarely at random 3D points (hallway). |
 | `Ambience/Amb_DoorCreak_Far.wav` | 2.13 s |  | ESC-50 clip 4-107120-A-33.wav ← Freesound “CrDr_005.wav” | tec studios | CC0 | http://www.freesound.org/people/tec%20studios/sounds/107120/ | Distant door creak, muffled. Random scare ambience, NOT the monster door. |
 | `Ambience/Amb_Thunder_Far.wav` | 5.0 s |  | ESC-50 clip 4-161519-A-19.wav ← Freesound “20120720Thunder.wav” | daveincamas | CC0 | http://www.freesound.org/people/daveincamas/sounds/161519/ | Far thunder for Night 3 with the rain loop. |
@@ -26,11 +26,11 @@ All sounds in `Assets/BedroomPrototype/Audios/{Ambience,Player,Story,UI}` were a
 | `Player/Breath_In.wav` | 3.15 s |  | ESC-50 clip 2-54961-A-23.wav ← Freesound “Breath Human Sci.wav” | cidchili | CC0 | http://www.freesound.org/people/cidchili/sounds/54961/ | Long breath (guessed INHALE from its brighter spectrum – check by ear). Start of hold-breath. 2D. |
 | `Player/Breath_Out.wav` | 2.63 s |  | ESC-50 clip 2-54962-A-23.wav ← Freesound “Breath human Sci2.wav” | cidchili | CC0 | http://www.freesound.org/people/cidchili/sounds/54962/ | Long breath (guessed EXHALE, darker spectrum – check by ear). Releasing the held breath. 2D. |
 | `Player/Breath_Gasp.wav` | 0.75 s |  | ESC-50 clip 2-54961-A-23.wav ← Freesound “Breath Human Sci.wav” | cidchili | CC0 | http://www.freesound.org/people/cidchili/sounds/54961/ | Sharp short gasp made from the inhale (sped up 1.6x, pitched up). Breath ran out / startled. 2D. Check by ear. |
-| `Player/Torch_On.wav` | 0.62 s |  | Kenney “Interface Sounds” 1.0 | Kenney (kenney.nl) | CC0 | https://kenney.nl/assets/interface-sounds | Torch button on. 2D. |
-| `Player/Torch_Off.wav` | 0.5 s |  | Kenney “Interface Sounds” 1.0 | Kenney (kenney.nl) | CC0 | https://kenney.nl/assets/interface-sounds | Torch button off. 2D. |
-| `Player/Torch_Empty.wav` | 0.39 s |  | Kenney “Interface Sounds” 1.0 | Kenney (kenney.nl) | CC0 | https://kenney.nl/assets/interface-sounds | Dead battery: two dull clicks, no light. 2D. (pitched down, lowpassed) |
-| `Player/Blanket_Rustle_Up.wav` | 0.9 s |  | Synthesised (numpy) | Phan Trung Nguyên / generated | CC0 (own work) | – | Pulling the blanket over the head (under-bed counter). 2D. |
-| `Player/Blanket_Rustle_Down.wav` | 0.7 s |  | Synthesised (numpy) | Phan Trung Nguyên / generated | CC0 (own work) | – | Lowering the blanket. 2D. |
+| `Player/Torch_On.wav` | 0.22 s |  | ESC-50 4-195305-A-31.wav ← Freesound “Computer Mouse Clicks” | YOH | CC0 | http://www.freesound.org/people/YOH/sounds/195305/ | Flashlight clicky switch: press + release (real click recording, thickened with a lower copy). 2D. Updated 2026-12-09. |
+| `Player/Torch_Off.wav` | 0.2 s |  | ESC-50 4-195305-A-31.wav ← Freesound “Computer Mouse Clicks” | YOH | CC0 | http://www.freesound.org/people/YOH/sounds/195305/ | Flashlight click off: same switch, a little lower. 2D. Updated 2026-12-09. |
+| `Player/Torch_Empty.wav` | 0.34 s |  | ESC-50 4-195305-A-31.wav ← Freesound “Computer Mouse Clicks” | YOH | CC0 | http://www.freesound.org/people/YOH/sounds/195305/ | Dead battery: two dull clicks, no light (pitched down, lowpassed). 2D. Updated 2026-12-09. |
+| `Player/Blanket_Rustle_Up.wav` | 1.15 s |  | Synthesised (numpy) | Phan Trung Nguyên / generated | CC0 (own work) | – | Pulling the blanket over the head: soft cotton-on-cotton rub, ~8 dB quieter than before. 2D. Updated 2026-12-09. |
+| `Player/Blanket_Rustle_Down.wav` | 0.85 s |  | Synthesised (numpy) | Phan Trung Nguyên / generated | CC0 (own work) | – | Lowering the blanket: shorter, softer fabric rub. 2D. Updated 2026-12-09. |
 | `Story/Paper_PickUp.wav` | 0.55 s |  | Synthesised (numpy) | Phan Trung Nguyên / generated | CC0 (own work) | – | Picking up a torn drawing piece (Day 2). 3D at the piece or 2D. |
 | `Story/Paper_Place.wav` | 0.27 s |  | Synthesised (numpy) | Phan Trung Nguyên / generated | CC0 (own work) | – | Laying a piece on the desk / snapping into place. 2D. |
 | `Story/Puzzle_Snap.wav` | 0.2 s |  | Kenney “Interface Sounds” 1.0 | Kenney (kenney.nl) | CC0 | https://kenney.nl/assets/interface-sounds | Piece snaps into its correct slot (soft). 2D. |
@@ -64,15 +64,15 @@ All sounds in `Assets/BedroomPrototype/Audios/{Ambience,Player,Story,UI}` were a
 - “medium heavey rain.wav” by Walter_Odington (freesound.org) – CC0 – via ESC-50
 - “rain.wav” by schafferdavid (freesound.org) – CC0 – via ESC-50
 - Red Eclipse sounds/ambience/windy.ogg – Quinton "quin" Reeves, Alex "blackshoe" Anguix (Red Eclipse) – CC-BY-SA 4.0
-- “Crickets and Other Insects” by kslagerman (freesound.org) – CC0 – via ESC-50
 - “Old Scots Clock - Ticking.wav” by fauxpress (freesound.org) – CC0 – via ESC-50
-- Red Eclipse forest1.ogg + distant_cars.ogg (both from Freesound) – dobroide (Freesound 34580/7292/8043); fresco & WIM (Freesound 34522/34523/26173) – CC-BY
+- Red Eclipse distant_cars.ogg (from Freesound) – fresco & WIM (Freesound 34522/34523/26173) – CC-BY
 - “Creaking Floorboard.wav” by Benboncan (freesound.org) – CC-BY – via ESC-50
 - “CrDr_005.wav” by tec studios (freesound.org) – CC0 – via ESC-50
 - “20120720Thunder.wav” by daveincamas (freesound.org) – CC0 – via ESC-50
 - “Breath Human Sci.wav” by cidchili (freesound.org) – CC0 – via ESC-50
 - “Breath human Sci2.wav” by cidchili (freesound.org) – CC0 – via ESC-50
 - Interface sounds by Kenney (kenney.nl) – CC0
+- “Computer Mouse Clicks” by YOH (freesound.org) – CC0 – via ESC-50
 - “creaking door.wav” by Bratok999 (freesound.org) – CC0 – via ESC-50
 - “Breaking Glass #3.wav” by Agaxly (freesound.org) – CC0 – via ESC-50
 - “Breaking Glass #1.wav” by Agaxly (freesound.org) – CC0 – via ESC-50

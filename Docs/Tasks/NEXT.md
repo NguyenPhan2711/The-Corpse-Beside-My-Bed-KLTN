@@ -150,3 +150,112 @@ Skip if: a commit named "Audio: ambience + SFX pass" already exists.
 
 Commit: "Audio: ambience + SFX pass"
 Done: commit 988278a (2026-12-09).
+
+## [ ] T9 — Night: window moonlight + electronic ambience
+Skip if: a commit named "Night: window moonlight + electronic ambience" already exists.
+
+Nguyên's notes after playing (2026-12-09). The audio files are already done (Claude chat). This task is wiring and lighting.
+
+1. **Replaced WAVs (same names, same GUIDs, nothing to rewire):** Player/Torch_On, Torch_Off, Torch_Empty (now real mechanical clicks), Player/Blanket_Rustle_Up, Blanket_Rustle_Down (softer fabric rub, ~8 dB quieter), Ambience/Amb_Morning_Outside_Loop (no birds now, far traffic + breeze). Let them re-import. Keep the T8 import settings (Morning_Outside is > 10 s, so Streaming).
+2. **Night ambience: electronic instead of crickets.**
+   - New file: Audios/Ambience/Amb_Electronic_Night_Loop.wav (61 s, mono). Import as Streaming.
+   - In BedroomAmbience, replace the crickets layer with it: name "Electronic", 2D, volume 0.15, on Night 1, 2 AND 3 (Night 3 keeps the rain on top).
+   - Delete Amb_Crickets_Night_Loop.wav (+ .meta) and anything that still points at it.
+   - Credits page: make the audio lines match the "Credit lines" section of CREDITS_Audio.md (already updated: crickets and forest1 lines removed, "Computer Mouse Clicks" by YOH added).
+   - Re-run the unused-WAV check (Development/Audio/Unused.txt).
+3. **Lighting: one light outside the window instead of the under-bed light.**
+   - Remove the under-bed bed-edge light: the `bedEdge` glow in NightThreatLights, its Light object, and the bedHead / bedLightHeight / bedLightTowardPlayer fields. Keep the teeth emission.
+   - Add ONE permanent night light outside the window, cold blue-white moonlight (about #9DB4FF). Use a Spot light, or reuse the existing windowMoon light object.
+     - Aim it down through the window so it falls as a window-shaped patch on the floor beside the bed. That patch must cover the spot where the under-bed monster crawls out on the player's side.
+     - It also lights the window monster's face from behind or the side.
+     - If the bed blocks the patch, move or aim the light until the Mouth's head and mouth are lit when FullyExposed.
+     - Soft shadows on, so the window frame casts its shape. A window-frame cookie is a nice extra if easy.
+   - It is on for every night phase (intro, gameplay, won, lost) and off in mornings, crossfading with the 2 s ambience crossfade. It does NOT fade with any monster, so remove the windowMoon on/off logic.
+   - Brightness: the empty room must stay dark and moody, with just a dim cold patch. Start low and raise it only until the Mouth reads in the patch.
+   - Don't touch the door hallway light, the door rim light or the corpse face light.
+   - Update Gameplay/Lighting.md to match.
+4. **Verify:**
+   - Screenshots from the bed camera, retro ON, before and after, in Development/Lighting/Moonlight/:
+     - Night 1 empty room
+     - window monster in the window
+     - under-bed monster FullyExposed
+     - door monster in the door (should be unchanged)
+   - Fix any checks that referenced bedEdge or windowMoon. Run StoryLightingPlayModeChecks, UnderBedPlayModeChecks, WindowPlayModeChecks and MonsterAudioPlayModeChecks only.
+   - You can't listen, so list in the report what Nguyên should check by ear: the electronic layer level at 0.15 (it should be barely there, a low hum under the room tone), torch clicks, blanket rub.
+Commit: "Night: window moonlight + electronic ambience"
+
+## [ ] T10 — Monsters: real models + animations
+Skip if: a commit named "Monsters: real models + animations" already exists. Do T9 first (the window moonlight is what lights the under-bed monster now).
+
+The three placeholder monsters (DoorMonsterVisual, WindowMonsterVisual, UnderBedMonsterVisual) get replaced by the real rigged models. Claude chat already exported them from Blender. Nguyên approved every animation from preview GIFs in Art/Monsters/AnimPreview/Final/ (same names as the clips below).
+
+**Files (already in the project):**
+- Assets/BedroomPrototype/Characters/Monsters/Monster_Ears.fbx (door), Monster_Eyes.fbx (window), Monster_Mouth.fbx (under the bed).
+- Textures sit in the Monster_*.fbm folders next to them. Move them into Characters/Monsters/Textures/ with AssetDatabase.MoveAsset, then delete the empty .fbm folders.
+- Source files are Art/Monsters/Monster_*.blend. Don't edit them.
+
+The FBX files were exported in metres with the character facing +Z. Takes are named "Ears_Rig|Ears_Listen" etc. Every clip is 24 fps, keyed on every frame, and pose-to-pose on purpose (holds, then 2–3-frame snaps).
+
+**1. Import**
+- Rig: **Generic** (not Humanoid, so the snaps and finger curls stay exact). Avatar: Create From This Model, root = the rig's root bone.
+- Animation compression: **Off**. Keyframe reduction smooths the snaps away.
+- Rename the clips to drop the "X_Rig|" prefix.
+- Loop Time ON only for Ears_Listen, Eyes_Stare and Mouth_Exposed. All the others play once and hold their last frame.
+- Materials: one per material slot: EarsBodySkin, EarSkin, EyesBodySkin, EyeBall, EyeLid, MouthSkin, MouthCavity, Teeth.
+  - Use the same shader and settings as the current placeholder monster materials, so they match the PS1/retro look. Base color from the *_BaseColor_v2 textures. Ignore the roughness/specular maps and set a low smoothness instead.
+  - Keep the T3 emission: a small glow on EyeBall, and on Teeth.
+
+**2. Clips → encounter states.** Add one small reusable component (e.g. MonsterAnimation) with an Animator. It cross-fades to a named clip in 0.06 s and can stretch a clip to a given duration with animator.speed. Each encounter script calls it on state change:
+
+| Monster | State | Clip (frames @24) | Length |
+|---|---|---|---|
+| Door / Ears | DoorOpening | Ears_DoorOpen (60 f) | stretch to handleDuration + openingDuration (2.5 s now) |
+| | Listening | Ears_Listen (96 f loop) | normal |
+| | Retreat | keep Ears_Listen playing | |
+| | Attack | Ears_Attack (18 f) | stretch to attackDuration (0.7) |
+| Window / Eyes | HeadEmerging (incl. the waiting/lean-in pose) | Eyes_Emerge (48 f) | stretch to that state's duration |
+| | AttackWarning | Eyes_Stare (72 f loop) | normal |
+| | Retreat (repelled by the torch) | Eyes_Flinch (36 f) | stretch to retreatDuration (1.5) |
+| | Attack | Eyes_Attack (15 f) | stretch to attackDuration (0.6) |
+| Under bed / Mouth | Emerging | Mouth_Emerge (120 f) | stretch to emergingDuration of the current night's config |
+| | FullyExposed, PlayerHiding | Mouth_Exposed (72 f loop) | normal |
+| | Retreat | Mouth_Retreat (48 f) | stretch to retreatDuration |
+| | Attack | Mouth_Attack (24 f, lunge + chomp) | see below |
+
+The monster is hidden in all other states, as now.
+
+**3. Remove the old code poses that fight the clips**
+- **DoorMonsterEncounter.FacePlayer:** stop rotating the head bone. Instead turn the whole visual root (yaw only) toward the bed camera, so the head motion in the clips plays as authored.
+- **WindowMonsterEncounter.LateUpdate:** remove the upperChest +35° override and any head-bone override. The clips have the lean.
+- **UnderBedMonsterAI:**
+  - Remove the localScale squash in AnimateEmergence, AnimateRetreat and HideVisual. Scale stays 1.
+  - Remove the head-turn override in LateUpdate.
+  - Keep the position slide (hidden → emerging → exposed). Mouth_Emerge animates in place, so the slide is what brings it out from under the bed.
+- **`head` references** (audio positions, the window torch faceTarget collider, the corpse lights etc.) must point at the new models' head bones. The faceTarget must still sit on the Eyes face so the torch check works.
+
+**4. Under-bed chomp**
+- Mouth_Attack moves the body itself: the pelvis lunges about 1 m forward and 0.6 m up toward the player. So during Attack, do NOT also lerp visualRoot toward attackPosition.
+- Instead, at attack start, snap the root's yaw to face the bed camera and offset it so that at frame 11 (the bite, 0.46 s) the mouth is about 0.4 m in front of the camera, filling the screen.
+- Set UnderBedNight1–3 attackDuration to **0.75 s** and call LoseNight at the end. The player sees the open jaws, the bite and the head shake (frames 11–17), and the lose screen cuts in as it starts to rip back.
+- Jumpscare_Sting still plays at Fail as now.
+
+**5. Placement and scale.** Match each new model to where its placeholder stood. Same anchors, about the same height, unless the real model obviously needs different numbers:
+- Ears' hand on the door edge during Ears_DoorOpen.
+- Eyes gripping the window frame and looking in.
+- Mouth crawling out at the bed edge.
+
+Keep the placeholder prefabs on disk but out of the scene.
+
+**6. Verify**
+- Screenshots from the bed camera, retro ON, in Development/Monsters/:
+  - door: opening and listening
+  - window: emerging and staring
+  - window: waiting dimmed (T2)
+  - under bed: emerging and exposed
+  - under bed: chomp at frame 11
+  - one attack per monster
+- Make the screenshot list cover anything that looks wrong: a T-pose, wrong facing, clipping through the door/window/bed, floating, or a clip snapping back to frame 1 at the end.
+- Run DoorPlayModeChecks, WindowPlayModeChecks, UnderBedPlayModeChecks and NightPacingChecks only. Fix any check that relied on the scale squash or the head overrides.
+- In the report, list what Nguyên should check in play mode: timing feel of each clip in the game, and whether the moonlight shows the Mouth well enough.
+
+Commit: "Monsters: real models + animations"

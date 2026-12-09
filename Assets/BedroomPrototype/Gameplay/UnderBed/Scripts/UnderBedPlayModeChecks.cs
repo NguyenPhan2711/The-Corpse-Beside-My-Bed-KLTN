@@ -236,7 +236,9 @@ public sealed class UnderBedPlayModeChecks : MonoBehaviour
         phase.NextMorning(); yield return Wait(() => phase.State == BedroomPhase.MorningOpening || phase.State == BedroomPhase.MorningExploration); if (phase.opening.IsRunning) phase.opening.DebugSkipOpening(); yield return Wait(() => phase.State == BedroomPhase.MorningExploration && !phase.IsTransitioning);
         Check(phase.tasks.CurrentDay == 2 && phase.movement.enabled && phase.capsule.enabled && !blanket.InputActive && AllHidden, "next morning restores original movement with no hostile activity");
         Check(GameObject.Find("TheTruth").transform.position == truthPosition && GameObject.Find("StainedGlassFigurePlaceholder").transform.position == corpsePosition, "narrative characters were never moved or used as attackers");
-        Check(FindObjectsByType<Camera>().Count(c => c.isActiveAndEnabled) == 1 && FindObjectsByType<AudioListener>().Count(a => a.isActiveAndEnabled) == 1, "all encounter paths retain one camera and AudioListener");
+        // The laptop's UI camera renders only into the laptop screen texture, so only cameras drawing to the display count.
+        var liveCameras = FindObjectsByType<Camera>().Where(c => c.isActiveAndEnabled && !c.targetTexture).Select(c => c.name).ToArray(); var liveListeners = FindObjectsByType<AudioListener>().Where(a => a.isActiveAndEnabled).Select(a => a.name).ToArray();
+        Check(liveCameras.Length == 1 && liveListeners.Length == 1, "all encounter paths retain one camera and AudioListener" + (liveCameras.Length == 1 && liveListeners.Length == 1 ? "" : " (cameras: " + string.Join(", ", liveCameras) + "; listeners: " + string.Join(", ", liveListeners) + ")"));
     }
 }
 #endif

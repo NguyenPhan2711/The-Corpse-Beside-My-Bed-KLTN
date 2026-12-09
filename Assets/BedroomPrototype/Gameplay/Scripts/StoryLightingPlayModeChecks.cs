@@ -82,6 +82,9 @@ public sealed class StoryLightingPlayModeChecks : MonoBehaviour
         yield return null;
         var bed = GameObject.Find("Bed").GetComponent<BedroomInteractable>();
         Check(lighting.CurrentStage == StoryTimeOfDay.Morning && !phase.ceilingSwitch.IsOn, "day starts with daylight and ceiling off");
+        var threatLights = phase.GetComponent<NightThreatLights>(); var moon = threatLights.moonlight.light;
+        Check(moon && !moon.enabled && threatLights.MoonAmount == 0, "window moonlight is off in the morning");
+        Check(!GameObject.Find("Under bed: low light at the bed edge") && moon.type == LightType.Spot && moon.shadows == LightShadows.Soft, "one soft-shadowed moonlight spot replaces the under-bed light");
         Check(lighting.windowDaylight.lightmapBakeType == LightmapBakeType.Realtime && phase.ceilingSwitch.ceilingLight.lightmapBakeType == LightmapBakeType.Realtime, "dynamic sources are realtime");
         Check(bed.GetPrompt(phase.interactor) == "I'm not sleepy yet." && !phase.GoToBed(), "incomplete narrative gives natural thought and blocks bed");
         AimSwitch(); Check(phase.interactor.CurrentPrompt == "[E] Turn on light", "physical switch is raycastable within interaction range");
@@ -137,10 +140,13 @@ public sealed class StoryLightingPlayModeChecks : MonoBehaviour
         Check(phase.State == BedroomPhase.NightGameplay && phase.night.Running && lighting.IsNight, "explicit E at bed starts existing night and clock");
         Check(!phase.movement.enabled && !phase.capsule.enabled && !phase.ceilingSwitch.IsOn, "night remains stationary with lamp off");
         Check(Vector3.Distance(phase.view.transform.position, phase.nightCameraAnchor.position) < .01f, "night uses existing head anchor and camera");
+        yield return Wait(() => threatLights.MoonAmount >= 1, 4);
+        Check(moon.enabled && Mathf.Approximately(moon.intensity, threatLights.moonlight.intensity), "moonlight is fully on at night, with or without a monster");
         yield return Picture("StoryNight");
-        yield return Wait(() => phase.State == BedroomPhase.NightWon); phase.NextMorning(); yield return Wait(() => phase.State == BedroomPhase.MorningOpening || phase.State == BedroomPhase.MorningExploration); if (phase.opening.IsRunning) phase.opening.DebugSkipOpening();
+        yield return Wait(() => phase.State == BedroomPhase.NightWon); Check(moon.enabled && threatLights.MoonAmount >= 1, "moonlight stays on after the night is won"); phase.NextMorning(); yield return Wait(() => phase.State == BedroomPhase.MorningOpening || phase.State == BedroomPhase.MorningExploration); if (phase.opening.IsRunning) phase.opening.DebugSkipOpening();
         yield return Wait(() => phase.State == BedroomPhase.MorningExploration && !phase.IsTransitioning);
         Check(phase.tasks.CurrentDay == 2 && lighting.CurrentStage == StoryTimeOfDay.Morning && lighting.MilestoneCount == 0 && !phase.ceilingSwitch.IsOn, "next day resets narrative lighting and initial lamp state");
+        yield return Wait(() => threatLights.MoonAmount <= 0, 4); Check(!moon.enabled, "moonlight fades out for the next morning");
         Check(phase.tasks.Choices.Count == day1Choices && !phase.tasks.BedUnlocked, "previous choices survive but new-day objectives reset");
         phase.SitAtDesk(); yield return Wait(() => phase.State == BedroomPhase.MorningDesk && !phase.IsTransitioning);
         lighting.enabled = false; lighting.enabled = true; lighting.enabled = false; lighting.enabled = true;

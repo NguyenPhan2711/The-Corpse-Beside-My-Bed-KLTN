@@ -49,15 +49,15 @@ public static class AudioPassSetup
         "\"medium heavey rain.wav\" by Walter_Odington (freesound.org) - CC0 - via ESC-50",
         "\"rain.wav\" by schafferdavid (freesound.org) - CC0 - via ESC-50",
         "Red Eclipse sounds/ambience/windy.ogg - Quinton \"quin\" Reeves, Alex \"blackshoe\" Anguix (Red Eclipse) - CC-BY-SA 4.0",
-        "\"Crickets and Other Insects\" by kslagerman (freesound.org) - CC0 - via ESC-50",
         "\"Old Scots Clock - Ticking.wav\" by fauxpress (freesound.org) - CC0 - via ESC-50",
-        "Red Eclipse forest1.ogg + distant_cars.ogg (both from Freesound) - dobroide (Freesound 34580/7292/8043); fresco & WIM (Freesound 34522/34523/26173) - CC-BY",
+        "Red Eclipse distant_cars.ogg (from Freesound) - fresco & WIM (Freesound 34522/34523/26173) - CC-BY",
         "\"Creaking Floorboard.wav\" by Benboncan (freesound.org) - CC-BY - via ESC-50",
         "\"CrDr_005.wav\" by tec studios (freesound.org) - CC0 - via ESC-50",
         "\"20120720Thunder.wav\" by daveincamas (freesound.org) - CC0 - via ESC-50",
         "\"Breath Human Sci.wav\" by cidchili (freesound.org) - CC0 - via ESC-50",
         "\"Breath human Sci2.wav\" by cidchili (freesound.org) - CC0 - via ESC-50",
         "Interface sounds by Kenney (kenney.nl) - CC0",
+        "\"Computer Mouse Clicks\" by YOH (freesound.org) - CC0 - via ESC-50",
         "\"creaking door.wav\" by Bratok999 (freesound.org) - CC0 - via ESC-50",
         "\"Breaking Glass #3.wav\" by Agaxly (freesound.org) - CC0 - via ESC-50",
         "\"Breaking Glass #1.wav\" by Agaxly (freesound.org) - CC0 - via ESC-50",
@@ -212,7 +212,8 @@ public static class AudioPassSetup
         ambience.phases = phases;
         Vector3 window = new Vector3(-.55f, 1.7f, 2.95f), clock = new Vector3(1.6f, .9f, 2.55f), hallway = new Vector3(.15f, 1.2f, -4.6f);
         var roomNight = Source(root, "Room tone night", Vector3.zero, 0); var roomDay = Source(root, "Room tone day", Vector3.zero, 0);
-        var wind = Source(root, "Window wind", window, 1); var crickets = Source(root, "Window crickets", window, 1); var rain = Source(root, "Window rain", window, 1);
+        var wind = Source(root, "Window wind", window, 1); var electronic = Source(root, "Electronic night", Vector3.zero, 0); var rain = Source(root, "Window rain", window, 1);
+        var oldCrickets = root.Find("Window crickets"); if (oldCrickets) Object.DestroyImmediate(oldCrickets.gameObject); // replaced by the electronic layer (T9)
         var tick = Source(root, "Desk clock tick", clock, 1); tick.minDistance = .6f; tick.maxDistance = 6;
         var thunder = Source(root, "Thunder", window, .5f); var creaks = Source(root, "Hallway creaks", hallway, 1);
         BedroomAmbience.Layer L(string n, AudioSource s, string clip, float v, bool m, bool n1, bool n2, bool n3) => new BedroomAmbience.Layer { name = n, source = s, clip = Clip(clip), volume = v, morning = m, night1 = n1, night2 = n2, night3 = n3 };
@@ -221,7 +222,7 @@ public static class AudioPassSetup
             L("RoomTone_Night", roomNight, "Amb_RoomTone_Night_Loop", .35f, false, true, true, true),
             L("RoomTone_Day", roomDay, "Amb_RoomTone_Day_Loop", .3f, true, false, false, false),
             L("Wind", wind, "Amb_Wind_Outside_Loop", .2f, false, true, true, true),
-            L("Crickets", crickets, "Amb_Crickets_Night_Loop", .12f, false, true, true, false),
+            L("Electronic", electronic, "Amb_Electronic_Night_Loop", .15f, false, true, true, true),
             L("Rain", rain, "Amb_Rain_Window_Loop", .3f, false, false, false, true),
             L("ClockTick", tick, "Amb_ClockTick_Loop", .12f, true, true, true, true),
         };
@@ -231,7 +232,20 @@ public static class AudioPassSetup
             new BedroomAmbience.RandomSound { name = "Creak", source = creaks, clips = new[] { Clip("Amb_FloorCreak_01"), Clip("Amb_DoorCreak_Far") }, volume = .25f, interval = new Vector2(45, 120), night1 = true, night2 = true, night3 = true, avoidThreats = true },
         };
         Dirty(ambience);
-        return new List<AudioSource> { roomNight, roomDay, wind, crickets, rain, tick, thunder, creaks };
+        return new List<AudioSource> { roomNight, roomDay, wind, electronic, rain, tick, thunder, creaks };
+    }
+
+    // T9: the electronic night layer instead of the crickets, and the credit lines to match. Only the ambience rig, its routing
+    // and the credits text change; the rest of the audio pass is left as it is.
+    [MenuItem("Tools/Bedroom Prototype/Audio: Electronic Night")]
+    public static string ElectronicNight()
+    {
+        var log = ImportSettings(); var settings = EnsureSettings(EnsureMixer()); AddKeys(GameText.GameUI, Keys);
+        var phases = Find<BedroomPhaseController>(); var scene = phases.gameObject.scene; var rigSources = BuildAmbience(phases);
+        foreach (var s in rigSources) { s.outputAudioMixerGroup = settings.ambience; Dirty(s); }
+        var feedback = Find<BreathFeedback>(); feedback.roomSounds = feedback.roomSounds.Where(s => s).Concat(rigSources).Distinct().ToArray(); Dirty(feedback);
+        EditorSceneManager.MarkSceneDirty(scene); EditorSceneManager.SaveScene(scene); AssetDatabase.SaveAssets();
+        return log + "; ambience layers: " + string.Join(", ", phases.GetComponentInChildren<BedroomAmbience>(true).layers.Select(l => l.name + " " + l.volume));
     }
 
     // Main menu: a Credits button between Settings and Quit, and a scrolling page made from a copy of the settings panel.
