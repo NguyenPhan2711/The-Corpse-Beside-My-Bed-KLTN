@@ -68,14 +68,13 @@ public static class MonsterSceneSetup
         Anchor(window.headPosition, EyesHead, 180); Anchor(window.approachPosition, EyesHead + EyesBack, 180);
         Anchor(window.hiddenPosition, EyesHidden, 180); Anchor(window.retreatPosition, EyesHidden, 180); CameraAnchor(window.attackPosition, phases);
         // The torch target sits on the eyes: placed in the staring pose at the head anchor, then carried by the head bone.
-        window.visual.SetPositionAndRotation(window.headPosition.position, window.headPosition.rotation);
+        var pin = window.clipAnchor ? window.clipAnchor : window.headPosition; window.visual.SetPositionAndRotation(pin.position, pin.rotation);
         Clip("Eyes", "Eyes_Stare").SampleAnimation(model, 0);
         var eyes = model.GetComponentsInChildren<MeshRenderer>(true).Where(r => r.name.StartsWith("Eye_")).ToArray();
         var center = eyes.Aggregate(Vector3.zero, (s, r) => s + r.bounds.center) / eyes.Length;
         float radius = Mathf.Max(.13f, eyes.Max(r => Vector3.Distance(center, r.bounds.center)) + .03f);
         face.SetParent(window.head, true); face.position = center; face.localScale = Vector3.one; face.rotation = window.head.rotation;
         var sphere = window.faceTarget as SphereCollider; if (sphere) { sphere.center = Vector3.zero; sphere.radius = radius / Mathf.Max(.0001f, face.lossyScale.x); }
-        window.visual.SetPositionAndRotation(window.hiddenPosition.position, window.hiddenPosition.rotation);
         EditorUtility.SetDirty(window); EditorUtility.SetDirty(face);
         return "window: Eyes, face target " + center.ToString("F2") + " r " + radius.ToString("F2");
     }
@@ -90,17 +89,10 @@ public static class MonsterSceneSetup
         var skin = model.GetComponentInChildren<SkinnedMeshRenderer>(true);
         ai.handRenderers = new Renderer[] { skin }; ai.headRenderers = new Renderer[0]; ai.bodyRenderers = new Renderer[0]; ai.legRenderers = new Renderer[0];
         Anchor(ai.hiddenPosition, MouthHidden.at, MouthHidden.yaw); Anchor(ai.emergingPosition, MouthEmerging.at, MouthEmerging.yaw); Anchor(ai.exposedPosition, MouthExposed.at, MouthExposed.yaw);
-        // Where the mouth is at the bite frame: the middle of the teeth, in the root's space.
-        root.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
-        Clip("Mouth", "Mouth_Attack").SampleAnimation(model, ai.biteSeconds);
-        var mesh = new Mesh(); skin.BakeMesh(mesh, true); int teeth = System.Array.FindIndex(skin.sharedMaterials, m => m && m.name == "Teeth"); if (teeth < 0) teeth = skin.sharedMesh.subMeshCount - 1;
-        var verts = mesh.vertices; var idx = mesh.GetIndices(teeth).Distinct().ToArray();
-        var mouth = idx.Aggregate(Vector3.zero, (s, i) => s + skin.transform.TransformPoint(verts[i])) / idx.Length; Object.DestroyImmediate(mesh);
-        ai.biteMouthOffset = root.InverseTransformPoint(mouth);
         Clip("Mouth", "Mouth_Exposed").SampleAnimation(model, 0);
         root.SetPositionAndRotation(ai.hiddenPosition.position, ai.hiddenPosition.rotation); skin.enabled = false;
         EditorUtility.SetDirty(ai);
-        return "under bed: Mouth, bite mouth offset " + ai.biteMouthOffset.ToString("F2") + ", attack " + UnderBedAttackSeconds + " s";
+        return "under bed: Mouth, attack " + UnderBedAttackSeconds + " s";
     }
 
     static AnimationClip Clip(string monster, string name) => AssetDatabase.LoadAllAssetsAtPath(MonsterModelSetup.ModelPath(monster)).OfType<AnimationClip>().First(c => c.name == name);

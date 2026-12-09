@@ -49,7 +49,7 @@ All sounds in `Assets/BedroomPrototype/Audios/{Ambience,Player,Story,UI}` were a
 | `Story/Jumpscare_Sting.wav` | 1.8 s |  | Synthesised (numpy) | Phan Trung Nguyên / generated | CC0 (own work) | – | Loud attack / game-over sting: screech + noise burst + sub boom. 2D. Play with the attack screen. LOUD – keep volume ≤ 0.8. |
 | `Story/Ending_Drone_Loop.wav` | 37.0 s | ✓ | Synthesised (numpy) | Phan Trung Nguyên / generated | CC0 (own work) | – | Low uneasy drone under the ending / The Truth reveal. 2D, loop. |
 | `Story/Truth_Reveal_Sting.wav` | 3.5 s |  | Synthesised (numpy) | Phan Trung Nguyên / generated | CC0 (own work) | – | Soft diminished chord – drawing completed (Day 2) / face revealed (Day 3). 2D. |
-| `Story/Door_Bang.wav` | 0.23 s |  | Cut from `MainDoorMonster/AgressiveKnocking.mp3` (the project's door-monster knocking) | Same as AgressiveKnocking.mp3 | Same as AgressiveKnocking.mp3 | – | The single loudest hit of the aggressive knocking, pitched down to 0.8 (2026-12-10). Heavy thud when the monster throws the door open and when it slams it shut. 3D on the door. |
+| `Story/Door_Bang.wav` | 0.55 s |  | ESC-50 2-133889-A-30 ← Freesound “Large wood door Knocking” + ESC-50 2-118624-A-30 ← Freesound “Door Open and Close - Close Mic” | aroth4; E-Audio | CC0 | http://www.freesound.org/people/aroth4/sounds/133889/ ; http://www.freesound.org/people/E-Audio/sounds/118624/ | Heavy door bang: one big wood knock pitched down 0.8 + a real door-slam transient (2026-12-10, replaces the cut from AgressiveKnocking.mp3, whose licence is unknown). Door thrown open / slammed shut. 3D at the door. |
 | `UI/UI_Click.wav` | 0.11 s |  | Kenney “Interface Sounds” 1.0 | Kenney (kenney.nl) | CC0 | https://kenney.nl/assets/interface-sounds | Menu sound (click_001.wav). 2D. |
 | `UI/UI_Hover.wav` | 0.06 s |  | Kenney “Interface Sounds” 1.0 | Kenney (kenney.nl) | CC0 | https://kenney.nl/assets/interface-sounds | Menu sound (select_001.wav). 2D. |
 | `UI/UI_Back.wav` | 0.09 s |  | Kenney “Interface Sounds” 1.0 | Kenney (kenney.nl) | CC0 | https://kenney.nl/assets/interface-sounds | Menu sound (back_002.wav). 2D. |
@@ -74,6 +74,8 @@ All sounds in `Assets/BedroomPrototype/Audios/{Ambience,Player,Story,UI}` were a
 - “Breath human Sci2.wav” by cidchili (freesound.org) – CC0 – via ESC-50
 - Interface sounds by Kenney (kenney.nl) – CC0
 - “Computer Mouse Clicks” by YOH (freesound.org) – CC0 – via ESC-50
+- “Large wood door Knocking” by aroth4 (freesound.org) – CC0 – via ESC-50
+- “Door Open and Close - Close Mic” by E-Audio (freesound.org) – CC0 – via ESC-50
 - “creaking door.wav” by Bratok999 (freesound.org) – CC0 – via ESC-50
 - “Breaking Glass #3.wav” by Agaxly (freesound.org) – CC0 – via ESC-50
 - “Breaking Glass #1.wav” by Agaxly (freesound.org) – CC0 – via ESC-50

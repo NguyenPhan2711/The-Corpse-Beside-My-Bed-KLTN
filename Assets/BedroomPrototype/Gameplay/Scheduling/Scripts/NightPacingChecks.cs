@@ -112,7 +112,8 @@ public sealed class NightPacingChecks : MonoBehaviour
             Check(under.ForceStartEncounter(), "Night 3 " + name + ": under-bed attack starts"); yield return new WaitForSeconds(openWindow ? 4.2f : 1);
             d.automaticScheduling = true; d.RestartAutomaticScheduling(); yield return Wait(() => win.State != WindowMonsterState.Dormant, 3); d.automaticScheduling = false;
             float shone = 0, waited = 0, chargeBefore = -1, chargeAfter = -1, deepest = 0, readyDepth = -1, brightness = 1, readyBrightness = -1; bool counted = false, fullTime = false; bedSince = -1; lightKey = false; float end = Time.time + 40; var block = new MaterialPropertyBlock(); var skin = win.visual.GetComponentInChildren<Renderer>(true); int colour = Shader.PropertyToID("_BaseColor");
-            float Depth() => Vector3.Distance(win.approachPosition.position, win.visual.position) / Vector3.Distance(win.approachPosition.position, win.headPosition.position);
+            // The root no longer moves (T13): how far back the face is = the head bone's distance from the bed camera.
+            float Depth() => Vector3.Distance(win.head.position, p.view.transform.position);
             float Brightness() { skin.GetPropertyBlock(block, 0); return block.isEmpty ? 1 : block.GetColor(colour).maxColorComponent / Mathf.Max(.001f, skin.sharedMaterial.GetColor(colour).maxColorComponent); }
             while (p.State == BedroomPhase.NightGameplay && win.State != WindowMonsterState.Retreat && Time.time < end)
             {
@@ -129,10 +130,10 @@ public sealed class NightPacingChecks : MonoBehaviour
                 else if (win.State == WindowMonsterState.AttackWarning && readyDepth < 0) { readyDepth = Depth(); readyBrightness = Brightness(); fullTime = win.RemainingReaction >= win.ReactionWindow - .15f; }
                 yield return new WaitForEndOfFrame();
             }
-            string result = "waited " + waited.ToString("F1") + " s, face lit for " + shone.ToString("F1") + " s before it was ready, charge " + chargeBefore.ToString("F0") + " -> " + chargeAfter.ToString("F0"); Debug.Log("[Pacing] early torch, " + name + ": " + result + ", depth " + deepest.ToString("F2") + " -> " + readyDepth.ToString("F2") + ", brightness " + brightness.ToString("F2") + " -> " + readyBrightness.ToString("F2") + " | " + p.State + " " + win.State);
+            string result = "waited " + waited.ToString("F1") + " s, face lit for " + shone.ToString("F1") + " s before it was ready, charge " + chargeBefore.ToString("F0") + " -> " + chargeAfter.ToString("F0"); Debug.Log("[Pacing] early torch, " + name + ": " + result + ", head-to-camera " + deepest.ToString("F2") + " m -> " + readyDepth.ToString("F2") + " m" + ", brightness " + brightness.ToString("F2") + " -> " + readyBrightness.ToString("F2") + " | " + p.State + " " + win.State);
             Check(p.State == BedroomPhase.NightGameplay && win.SuccessfulDefenses == repelled + 1 && under.SuccessfulDefenses == hidden + 1, "Night 3 " + name + ": torch on early and kept on, under-bed and window both survived (" + result + ")");
             Check(waited > 3 && shone > 3 && chargeBefore - chargeAfter < 2 && !counted, "Night 3 " + name + ": light on the waiting face costs no battery and does not count as repelling");
-            Check(deepest > 0 && deepest < .75f && brightness < .5f && readyDepth > .98f && readyBrightness > .98f && fullTime, "Night 3 " + name + ": the waiting face is further back and dimmer, then fully in and bright with its full reaction time");
+            Check(readyDepth > 0 && deepest > readyDepth + .1f && brightness < .5f && readyBrightness > .98f && fullTime, "Night 3 " + name + ": the waiting face is further back and dimmer, then fully in and bright with its full reaction time");
         }
         finally { d.nightSchedules = saved; d.automaticScheduling = auto; d.disableFakeOuts = noFakes; p.introductions.debugAutoSkipAllIntroductions = skip; Destroy(night3); InputSystem.QueueStateEvent(keyboard, new KeyboardState()); lightKey = false; }
     }

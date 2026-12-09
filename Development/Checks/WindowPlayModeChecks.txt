@@ -17,12 +17,12 @@ checks (50):
   PASS: night force starts window knocking
   PASS: knocking precedes opening
   PASS: the panel holds shut while the latch rattles
-  PASS: the panel is thrown open hard (0.07 s to the stop)
+  PASS: the panel is thrown open hard (0.08 s to the stop)
   PASS: it overshoots its stop (101 deg) and bounces back to rest
   PASS: opening records open state and blocks premature closing
   PASS: head enters through window into bedroom
   PASS: aiming with flashlight off cannot counter
-  PASS: F flashlight detects face by aim and unobstructed raycast (on=True, angle=2.884255, head=(-0.79, 1.75, 1.92), camera=(321.06, 0.00, 0.00), hits=WindowFaceTarget,Back wall above window)
+  PASS: F flashlight detects face by aim and unobstructed raycast (on=True, angle=2.87249, head=(-0.24, 1.35, 2.06), camera=(340.82, 22.92, 355.31), hits=Headboard,WindowFaceTarget)
   PASS: counter requires sustained exposure
   PASS: looking away resets continuous exposure
   PASS: continuous 0.8-second face light repels monster (state Retreat, exposure 0.00, lit True)

@@ -97,13 +97,28 @@ public sealed class UnderBedPlayModeChecks : MonoBehaviour
         }
         Destroy(mesh); return visible;
     }
+    // Since T13 the Mouth grips the mattress edge with both hands: fingers may curl into the soft mattress a little
+    // (GripDepth), the rest of the body must not sink into the bed (BodyDepth). Depth = how far a vertex is inside a
+    // visible bed collider's bounds; each vertex counts for the bone that moves it most.
+    const float GripDepth = .06f, BodyDepth = .02f;
+    float deepestInBed; string deepestBone = "";
+    static bool HandBone(string bone) { bone = bone.ToLowerInvariant(); return new[] { "hand", "thumb", "index", "middle", "ring", "pinky", "finger" }.Any(bone.Contains); }
     bool ExposedClearOfBed()
     {
-        var colliders = GameObject.Find("Bed").GetComponentsInChildren<Collider>(); bool clear = true;
+        // Only colliders of visible bed parts (placeholder boxes with their renderer off are not what the player sees).
+        var colliders = GameObject.Find("Bed").GetComponentsInChildren<Collider>().Where(c => !c.TryGetComponent<Renderer>(out var r) || r.enabled).ToArray(); deepestInBed = 0; deepestBone = ""; bool clear = true;
         foreach (var r in ai.handRenderers.Concat(ai.headRenderers).Concat(ai.bodyRenderers).Concat(ai.legRenderers).OfType<SkinnedMeshRenderer>())
         {
-            var mesh = new Mesh(); r.BakeMesh(mesh); var points = mesh.vertices;
-            foreach (int index in mesh.triangles.Distinct()) if (colliders.Any(c => c.bounds.Contains(r.transform.TransformPoint(points[index])))) { clear = false; break; }
+            var mesh = new Mesh(); r.BakeMesh(mesh); var points = mesh.vertices; var weights = r.sharedMesh.boneWeights;
+            for (int i = 0; i < points.Length; i++)
+            {
+                var p = r.transform.TransformPoint(points[i]); float depth = 0;
+                foreach (var c in colliders) { var b = c.bounds; if (!b.Contains(p)) continue; var inside = Vector3.Min(p - b.min, b.max - p); depth = Mathf.Max(depth, Mathf.Min(inside.x, Mathf.Min(inside.y, inside.z))); }
+                if (depth <= 0) continue;
+                string bone = i < weights.Length && weights[i].boneIndex0 < r.bones.Length ? r.bones[weights[i].boneIndex0].name : "?";
+                if (depth > deepestInBed) { deepestInBed = depth; deepestBone = bone; }
+                if (depth > (HandBone(bone) ? GripDepth : BodyDepth)) clear = false;
+            }
             Destroy(mesh);
         }
         return clear;
@@ -172,12 +187,13 @@ public sealed class UnderBedPlayModeChecks : MonoBehaviour
         yield return PressSpace(true);
         yield return Wait(() => ai.State == UnderBedState.Emerging); Check(ai.State == UnderBedState.Emerging, "scratching warning leads to emergence");
         yield return new WaitForSeconds(.13f); Check(ai.handRenderers.Any(r => r.enabled) && ai.bodyRenderers.All(r => !r.enabled), "a hand becomes visible before the torso");
-        yield return Wait(() => ai.StateElapsed >= ai.CurrentConfig.emergingDuration * .30f);
+        // Mouth_Emerge (T13) crawls out low beside the bed; from the pillow it first shows over the mattress at about 45 %.
+        yield return Wait(() => ai.StateElapsed >= ai.CurrentConfig.emergingDuration * .50f);
         // Early coverage intentionally blocks the room; check geometric visibility from the fixed camera origin.
-        Check(HandVisible(), "emerging hand has an unobstructed viewport ray past the mattress lip");
+        Check(HandVisible(), "emerging monster has an unobstructed viewport ray past the mattress lip by half of Emerging");
         yield return Wait(() => ai.State == UnderBedState.FullyExposed);
         Check(ai.State == UnderBedState.FullyExposed && ai.headRenderers.All(r => r.enabled) && ai.bodyRenderers.All(r => r.enabled), "head and torso are fully revealed at bedside");
-        Check(ExposedClearOfBed(), "exposed monster mesh clears mattress/frame/pillow colliders");
+        Check(ExposedClearOfBed(), "exposed monster grips the bed without sinking into it: fingers at most " + GripDepth * 100 + " cm, body " + BodyDepth * 100 + " cm into mattress/frame/pillow (deepest " + (deepestInBed * 100).ToString("F1") + " cm, " + deepestBone + ")");
         Check(successes == 0 && ai.State != UnderBedState.PlayerHiding, "holding Space during emergence does not count as a counter");
         Check(blanket.IsCovered && phase.IsObservationLocked, "early blanket still obscures vision and locks observation");
         yield return PressSpace(false); yield return Wait(() => !blanket.IsCovering);

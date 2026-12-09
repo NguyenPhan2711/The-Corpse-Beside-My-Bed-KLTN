@@ -81,7 +81,7 @@ public sealed class MonsterShotsProbe : MonoBehaviour
         // Window: emerging, staring, attack (torch off).
         yield return Night(win); yield return Seconds(1);
         yield return Wait(() => win.State == WindowMonsterState.HeadEmerging && win.StateElapsed >= .9f, 60);
-        Aim(win.headPosition.position + Vector3.up * 1.2f); yield return null;
+        Aim(win.head.position); yield return null;
         yield return Shot("window_emerging", win.State == WindowMonsterState.HeadEmerging, win.anim, win.visual, win.head, "window " + win.State + " " + win.StateElapsed.ToString("F2") + " s");
         yield return Wait(() => win.State == WindowMonsterState.AttackWarning, 10); yield return Seconds(.4f);
         Aim(win.faceTarget.bounds.center); yield return null;
@@ -93,14 +93,14 @@ public sealed class MonsterShotsProbe : MonoBehaviour
         yield return Night(bed); yield return Seconds(.5f);
         bed.ForceStartEncounter();
         yield return Wait(() => bed.State == UnderBedState.Emerging && bed.StateElapsed >= bed.CurrentConfig.emergingDuration * .85f, 30);
-        Aim(bed.exposedPosition.position + Vector3.up * .3f); yield return null;
+        Aim(bed.head.position); yield return null;
         yield return Shot("underbed_emerging", bed.State == UnderBedState.Emerging, bed.anim, bed.visualRoot, bed.head, "under bed " + bed.State + " " + bed.StateElapsed.ToString("F2") + " s");
         yield return Wait(() => bed.State == UnderBedState.FullyExposed, 30); yield return Seconds(.3f);
         Aim(bed.head.position); yield return null;
         yield return Shot("underbed_exposed", bed.State == UnderBedState.FullyExposed, bed.anim, bed.visualRoot, bed.head, "under bed " + bed.State);
         yield return Wait(() => bed.State == UnderBedState.Attack, 30); float bite = Time.time + bed.biteSeconds;
         while (Time.time < bite && bed.State == UnderBedState.Attack) yield return null;
-        yield return Shot("underbed_chomp_frame11", bed.State == UnderBedState.Attack, bed.anim, bed.visualRoot, bed.head, "under bed " + bed.State + " " + bed.StateElapsed.ToString("F2") + " s, mouth target " + bed.BiteTarget.ToString("F2"));
+        yield return Shot("underbed_chomp_frame11", bed.State == UnderBedState.Attack, bed.anim, bed.visualRoot, bed.head, "under bed " + bed.State + " " + bed.StateElapsed.ToString("F2") + " s, mouth-to-camera " + Vector3.Distance(bed.head.position, phase.view.transform.position).ToString("F2") + " m");
 
         // Window waiting (dimmed) behind the under-bed defense, as NightPacingChecks.EarlyTorch sets it up: Night 3, window open.
         foreach (var c in bed.nightConfigs) c.reactionWindow = 60;

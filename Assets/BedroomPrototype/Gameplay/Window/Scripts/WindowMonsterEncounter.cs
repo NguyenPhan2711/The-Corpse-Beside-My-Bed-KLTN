@@ -6,7 +6,8 @@ public sealed class WindowMonsterEncounter : MonoBehaviour
  public BedroomPhaseController phases;public BedroomEncounterDirector director;public BedroomWindowPanel panel;public NightFlashlightController flashlight;
  public WindowEncounterConfig[] nightConfigs;
  public Transform visual,head,hiddenPosition,approachPosition,headPosition,attackPosition,retreatPosition;
- [Tooltip("Plays the Eyes clips: Emerge while the head comes in (held on its first frame before), Stare, Flinch when the torch repels it, Attack.")] public MonsterAnimation anim;
+ [Tooltip("The Eyes clips are authored relative to this anchor (outside, under the window, facing the room). The visual sits exactly here in every state; the clips do all the climbing, leaning, recoiling and pouncing.")] public Transform clipAnchor;
+ [Tooltip("Plays the Eyes clips: Emerge (held on its first frame before), LeanIn, Stare, Flinch when the torch repels it, Attack.")] public MonsterAnimation anim;
  public Collider faceTarget;
  public AudioSource quietSource,aggressiveSource,latchSource,openingSource,breathingSource,retreatSource;
  public bool encountersEnabled=true,attacksEnabled=true;
@@ -33,7 +34,10 @@ public sealed class WindowMonsterEncounter : MonoBehaviour
  public bool FlashlightDetectionEnabled=>phases.CanUseNightDefenses&&State==WindowMonsterState.AttackWarning;
 
  float waitBlend;Renderer[] visualRenderers;MaterialPropertyBlock dimBlock;static readonly int BaseColorId=Shader.PropertyToID("_BaseColor"),EmissionColorId=Shader.PropertyToID("_EmissionColor"),SmoothnessId=Shader.PropertyToID("_Smoothness");
- float dormant,nextKnock,warningScale=1;int knockCount;bool session,leased,thrown;Vector3 retreatStart,attackStart,attackGoal;Quaternion attackRotation;
+ float dormant,nextKnock,warningScale=1,leanStart=-1;int knockCount;bool session,leased,thrown;
+ float LeanSeconds=>Mathf.Max(.05f,Config.waitingLeanInSeconds);
+ // The root never moves: every state keeps the visual on the clip anchor.
+ void Pin(){var a=clipAnchor?clipAnchor:headPosition;if(visual&&a)visual.SetPositionAndRotation(a.position,a.rotation);}
  void Awake(){Hide();}
  float EmergeDuration=>SilentEncounter?Mathf.Max(Config.minimumEmerging,Config.silentEmergingDuration):Mathf.Max(Config.minimumEmerging,Config.emergingDuration*warningScale);
  void OnEnable(){if(phases){phases.PhaseChanged+=PhaseChanged;phases.NightPlayerStateChanged+=PlayerStateChanged;}if(panel)panel.Closed+=OnClosed;}
@@ -55,14 +59,14 @@ public sealed class WindowMonsterEncounter : MonoBehaviour
  {
   StopAudio(State==WindowMonsterState.Opening&&next==WindowMonsterState.HeadEmerging&&!SilentEncounter?openingSource:null);
   if(next!=WindowMonsterState.HeadEmerging)SetWaitBlend(0);
-  State=next;LogDiagnostic("state changed");StateElapsed=0;nextKnock=0;knockCount=0;Exposure=0;
+  State=next;LogDiagnostic("state changed");StateElapsed=0;nextKnock=0;knockCount=0;Exposure=0;leanStart=-1;
   if(next==WindowMonsterState.Opening){thrown=false;if(!SilentEncounter&&!panel.IsWindowOpen)Play(latchSource,Config.latchRattle);} // the opening sound goes with the throw
   if(next==WindowMonsterState.AttackWarning&&!SilentEncounter){ListeningSoundCalls++;breathingSource.volume=Config.monsterBreathingVolume;breathingSource.priority=Config.breathingPriority;Play(breathingSource,Config.monsterBreathing,true);}
   if(next==WindowMonsterState.Retreat)Play(retreatSource,Config.retreating);
   if(anim)switch(next)
   {
    case WindowMonsterState.SilentApproaching:case WindowMonsterState.Opening:anim.Pose("Eyes_Emerge",0);break;
-   case WindowMonsterState.HeadEmerging:anim.Play("Eyes_Emerge",EmergeDuration,true);break; // includes the dimmed wait: it holds the last frame
+   case WindowMonsterState.HeadEmerging:anim.Play("Eyes_Emerge",EmergeDuration,true);break; // includes the dimmed wait: it holds the last frame (peeking); Eyes_LeanIn follows
    case WindowMonsterState.AttackWarning:anim.Play("Eyes_Stare");break;
    case WindowMonsterState.Retreat:anim.Play("Eyes_Flinch",Config.retreatDuration,true);break;
    case WindowMonsterState.Attack:anim.Play("Eyes_Attack",Config.attackDuration,true);break;
@@ -82,8 +86,7 @@ public sealed class WindowMonsterEncounter : MonoBehaviour
   {
    case WindowMonsterState.Dormant:if(!CanSpawn){director.CancelRequest(this);break;}dormant-=Time.deltaTime;break;
    case WindowMonsterState.SilentApproaching:
-    float silent=Mathf.Clamp01(StateElapsed/Mathf.Max(.1f,Config.silentApproachDuration));
-    visual.SetPositionAndRotation(Vector3.Lerp(hiddenPosition.position,approachPosition.position,Mathf.SmoothStep(0,1,silent)),approachPosition.rotation);
+    float silent=Mathf.Clamp01(StateElapsed/Mathf.Max(.1f,Config.silentApproachDuration));Pin();
     if(silent>=1){panel.HeadOccupiesOpening=true;Change(WindowMonsterState.HeadEmerging);}break;
    case WindowMonsterState.Knocking:
     float length=Mathf.Max(Config.minimumKnocking,Config.knockingDuration*warningScale);float k=Mathf.Clamp01(StateElapsed/Mathf.Max(.01f,length));panel.Rattle(StateElapsed,k);
@@ -93,29 +96,32 @@ public sealed class WindowMonsterEncounter : MonoBehaviour
     // The tapping stops and nothing opens; still a full encounter for pacing and cooldown.
     if(StateElapsed>=Config.fakeOutSilence)Finish();break;
    case WindowMonsterState.Opening:
-    visual.gameObject.SetActive(true);visual.SetPositionAndRotation(approachPosition.position,approachPosition.rotation);
+    Pin(); // hidden until the panel is fully open
     // The latch keeps rattling, then the panel is thrown open so it lands at the end of Opening, just before the hands come over the sill.
     if(!panel.IsWindowOpen&&!thrown)
     {
      if(StateElapsed<Mathf.Max(0,Config.openingDuration-panel.throwSeconds))panel.Rattle(StateElapsed,1);
      else{thrown=true;panel.Throw();if(!SilentEncounter){OpeningSoundCalls++;Play(openingSource,Config.opening);}}
     }
-    if(panel.IsWindowOpen){panel.HeadOccupiesOpening=true;Change(WindowMonsterState.HeadEmerging);}break;
+    if(panel.IsWindowOpen){panel.HeadOccupiesOpening=true;visual.gameObject.SetActive(true);Change(WindowMonsterState.HeadEmerging);}break;
    case WindowMonsterState.HeadEmerging:
-    float e=Mathf.Clamp01(StateElapsed/EmergeDuration);
-    // Its turn is reserved as soon as it is free; the reaction timer starts after the lean in.
-    bool turn=e>=1&&director.TryBeginDefense(this);SetWaitBlend(Mathf.MoveTowards(waitBlend,!turn&&director.DefenseMustWait(this)?1:0,Time.deltaTime/Mathf.Max(.05f,Config.waitingLeanInSeconds)));
-    float depth=Mathf.Min(Mathf.SmoothStep(0,1,e),Mathf.Lerp(1,Config.waitingDepth,Mathf.SmoothStep(0,1,waitBlend)));
-    visual.SetPositionAndRotation(Vector3.Lerp(approachPosition.position,headPosition.position,depth),Quaternion.Slerp(approachPosition.rotation,headPosition.rotation,Mathf.Min(e,depth)));
-    if(turn&&waitBlend<=0)Change(WindowMonsterState.AttackWarning);break;
+    Pin();float e=Mathf.Clamp01(StateElapsed/EmergeDuration);
+    // Emerge ends peeking over the sill (held, dimmed, while it waits its turn). Once its turn is reserved it plays
+    // Eyes_LeanIn (always, waited or not) onto the ledge; the reaction timer starts when that ends.
+    if(leanStart<0)
+    {
+     bool turn=e>=1&&director.TryBeginDefense(this);SetWaitBlend(Mathf.MoveTowards(waitBlend,!turn&&director.DefenseMustWait(this)?1:0,Time.deltaTime/LeanSeconds));
+     if(turn&&waitBlend<=0){leanStart=StateElapsed;if(anim)anim.Play("Eyes_LeanIn",LeanSeconds,true);}
+    }
+    else if(StateElapsed-leanStart>=LeanSeconds)Change(WindowMonsterState.AttackWarning);break;
    case WindowMonsterState.AttackWarning:
     Exposure=flashlight.Illuminates(faceTarget)?Exposure+Time.deltaTime:Config.resetExposureOnMiss?0:Mathf.Max(0,Exposure-Config.exposureDecayPerSecond*Time.deltaTime);
     if(Exposure>=Config.requiredExposure){SuccessfulDefenses++;if(Config.logResults)Debug.Log("Window defense succeeded; window remains open");BeginRetreat();}
     else if(StateElapsed>=ReactionWindow)Fail();break;
    case WindowMonsterState.Retreat:
-    float r=Mathf.Clamp01(StateElapsed/Mathf.Max(.01f,Config.retreatDuration));visual.position=Vector3.Lerp(retreatStart,retreatPosition.position,1-Mathf.Pow(1-r,3));if(r>=1)Finish();break;
+    Pin();if(StateElapsed>=Config.retreatDuration)Finish();break; // Eyes_Flinch recoils and drops it out of sight
    case WindowMonsterState.Attack:
-    float a=Mathf.SmoothStep(0,1,Mathf.Clamp01(StateElapsed/Mathf.Max(.01f,Config.attackDuration)));visual.SetPositionAndRotation(Vector3.Lerp(attackStart,attackGoal,a),attackRotation);if(a>=1){if(attacksEnabled)phases.LoseNight(LoseCause.Window);else Finish();}break;
+    Pin();if(StateElapsed>=Config.attackDuration){if(attacksEnabled)phases.LoseNight(LoseCause.Window);else Finish();}break; // Eyes_Attack pounces at the camera
   }
  }
  void SetWaitBlend(float value)
@@ -136,15 +142,15 @@ public sealed class WindowMonsterEncounter : MonoBehaviour
  void Dim(Material m,int id,float brightness){if(!m.HasProperty(id))return;var c=m.GetColor(id);dimBlock.SetColor(id,new Color(c.r*brightness,c.g*brightness,c.b*brightness,c.a));}
  // The lean and the head turn are in the Eyes clips; nothing overrides the bones here.
  void LateUpdate(){if(!NightActive||!visual.gameObject.activeSelf)return;breathingSource.transform.position=head.position;}
- bool TryBegin(bool forced){if(!Application.isPlaying||!CanSpawn||!encountersEnabled||!Config.encounterEnabled||State!=WindowMonsterState.Dormant||panel.IsAnimating)return false;bool allowed=forced?director.TryAcquire(this):director.RequestScheduled(this,DangerMultiplier);if(!allowed)return false;leased=true;session=true;warningScale=1-Mathf.Clamp01((DangerMultiplier-1)/Mathf.Max(.01f,Config.maximumOpenMultiplier-1))*.25f;SilentEncounter=panel.IsWindowOpen;FakeOut=!SilentEncounter&&director.RollChance(Config.fakeOutChance);StopAudio();if(SilentEncounter){visual.gameObject.SetActive(true);visual.SetPositionAndRotation(hiddenPosition.position,hiddenPosition.rotation);Change(WindowMonsterState.SilentApproaching);}else Change(WindowMonsterState.Knocking);return true;}
+ bool TryBegin(bool forced){if(!Application.isPlaying||!CanSpawn||!encountersEnabled||!Config.encounterEnabled||State!=WindowMonsterState.Dormant||panel.IsAnimating)return false;bool allowed=forced?director.TryAcquire(this):director.RequestScheduled(this,DangerMultiplier);if(!allowed)return false;leased=true;session=true;warningScale=1-Mathf.Clamp01((DangerMultiplier-1)/Mathf.Max(.01f,Config.maximumOpenMultiplier-1))*.25f;SilentEncounter=panel.IsWindowOpen;FakeOut=!SilentEncounter&&director.RollChance(Config.fakeOutChance);StopAudio();if(SilentEncounter){visual.gameObject.SetActive(true);Pin();Change(WindowMonsterState.SilentApproaching);}/* Emerge frame 1 is below the sill, out of sight */else Change(WindowMonsterState.Knocking);return true;}
  public bool ForceStartEncounter()=>TryBegin(true);
  [ContextMenu("Force window encounter (night Play mode)")]void ForceMenu(){ForceStartEncounter();}
  public void ForceRetreat(){if(!NightActive||State==WindowMonsterState.Dormant)return;BeginRetreat();}
- void BeginRetreat(){retreatStart=visual.position;Change(WindowMonsterState.Retreat);}
- void Fail(){FailedDefenses++;if(attacksEnabled)phases.PlayJumpscare(jumpscareSting);if(Config.logResults)Debug.Log("Window defense failed: face not illuminated continuously");attackStart=visual.position;attackRotation=Quaternion.LookRotation(-phases.view.transform.forward,Vector3.up);attackGoal=attackPosition.position-attackRotation*visual.InverseTransformPoint(head.position);phases.SetObservationLock(this,true);Change(WindowMonsterState.Attack);}
+ void BeginRetreat(){Change(WindowMonsterState.Retreat);}
+ void Fail(){FailedDefenses++;if(attacksEnabled)phases.PlayJumpscare(jumpscareSting);if(Config.logResults)Debug.Log("Window defense failed: face not illuminated continuously");phases.SetObservationLock(this,true);Change(WindowMonsterState.Attack);}
  void Finish(){Release();Hide();panel.HeadOccupiesOpening=false;Change(WindowMonsterState.Dormant);dormant=director.SampleCooldown(Config.successCooldownRange);FakeOut=false;phases.SetObservationLock(this,false);}
  void Release(){if(director){director.CancelRequest(this);if(leased)director.Release(this);}leased=false;}
- void Hide(){if(visual){visual.gameObject.SetActive(false);visual.SetPositionAndRotation(hiddenPosition.position,hiddenPosition.rotation);}if(faceTarget)faceTarget.enabled=true;}
+ void Hide(){if(visual){visual.gameObject.SetActive(false);Pin();}if(faceTarget)faceTarget.enabled=true;}
  public void ResetEncounter(){Release();StopAudio();SetWaitBlend(0);State=WindowMonsterState.Dormant;StateElapsed=Exposure=0;dormant=0;SilentEncounter=FakeOut=false;Hide();if(anim)anim.Stop();if(panel){panel.HeadOccupiesOpening=false;panel.ResetLatch();}if(phases)phases.SetObservationLock(this,false);}
  public void SetEncountersEnabled(bool value){encountersEnabled=value;if(!value)ResetEncounter();}
  public string Cue=>!NightActive||!director.CuesVisible(Config.textCues)||(SilentEncounter&&State!=WindowMonsterState.Dormant&&!Config.showSilentAttackDebugCue)?"":State==WindowMonsterState.FakeOut?GameText.Cue("window.fakeOut"):State==WindowMonsterState.AttackWarning?GameText.Cue("window.aim"):State==WindowMonsterState.Knocking?GameText.Cue("window.knocking"):State==WindowMonsterState.Opening?GameText.Cue("window.opening"):State==WindowMonsterState.HeadEmerging?GameText.Cue("window.emerging"):State==WindowMonsterState.Retreat?GameText.Cue("window.retreat"):panel.IsWindowOpen?GameText.Cue("window.open"):"";

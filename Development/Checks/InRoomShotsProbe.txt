@@ -1,0 +1,11 @@
+status=done seconds=29
+phase at end: state=NightGameplay day=1 | intro auto-skip after suite=False
+finished=True passed=True
+checks (7):
+  SHOT: window_emerge_end | window HeadEmerging 1.99 s | Eyes_Emerge frame 35.9/36 | root (0.00, 0.00, 3.20) yaw 180 | head (-0.04, 1.27, 2.86) | head-camera 2.06 m
+  SHOT: window_stare | window AttackWarning 0.03 s | face target (-0.27, 1.39, 2.00) | Eyes_Stare frame 14.0/14 | root (0.00, 0.00, 3.20) yaw 180 | head (-0.24, 1.35, 2.06) | head-camera 1.28 m
+  SHOT: window_attack_f8 | window Attack 0.33 s | Eyes_Attack frame 8.6/15 | root (0.00, 0.00, 3.20) yaw 180 | head (-0.61, 1.12, 1.29) | head-camera 0.40 m
+  SHOT: underbed_emerge_60 | under bed Emerging 3.01 s | Mouth_Emerge frame 72.8/120 | root (-1.00, 0.03, -0.55) yaw 60 | head (-0.03, 0.27, 0.44) | head-camera 1.16 m
+  MOONLIGHT on the exposed Mouth head (-0.10, 0.66, 0.44): Window: moonlight (Spot): angle 3 of 8, distance 7.65/11.0, shadow casters in the way [] -> LIT
+  SHOT: underbed_exposed | under bed FullyExposed | Mouth_Exposed frame 120.0/120 | root (-1.00, 0.03, -0.55) yaw 60 | head (-0.10, 0.66, 0.44) | head-camera 0.91 m
+  SHOT: underbed_attack_f11 | under bed Attack 0.46 s | Mouth_Attack frame 11.7/24 | root (-1.00, 0.03, -0.55) yaw 60 | head (-0.56, 0.90, 0.74) | head-camera 0.32 m

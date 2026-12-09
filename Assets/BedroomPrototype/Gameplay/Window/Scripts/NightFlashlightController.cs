@@ -85,10 +85,18 @@ public sealed class NightFlashlightController : MonoBehaviour
         if(!IsEmitting||!face||!face.enabled)return false;
         Vector3 delta=face.bounds.center-phases.view.transform.position;
         if(delta.magnitude>range||Vector3.Angle(phases.view.transform.forward,delta)>Mathf.Min(faceToleranceDegrees,spotAngle*.45f))return false;
-        var hits=Physics.RaycastAll(phases.view.transform.position,delta.normalized,delta.magnitude+.2f,obstructionMask,QueryTriggerInteraction.Collide);
-        System.Array.Sort(hits,(a,b)=>a.distance.CompareTo(b.distance));
-        foreach(var hit in hits){if(hit.transform.IsChildOf(phases.movement.transform))continue;if(hit.collider==face)return true;if(!hit.collider.isTrigger)return false;}return false;
+        return Unobstructed(face,face.bounds.center);
     }
+    bool Unobstructed(Collider face,Vector3 point)
+    {
+        Vector3 origin=phases.view.transform.position,delta=point-origin;
+        var hits=Physics.RaycastAll(origin,delta.normalized,delta.magnitude+.2f,obstructionMask,QueryTriggerInteraction.Collide);
+        System.Array.Sort(hits,(a,b)=>a.distance.CompareTo(b.distance));
+        foreach(var hit in hits){if(hit.transform.IsChildOf(phases.movement.transform))continue;if(hit.collider==face)return true;if(Hidden(hit.collider))continue;if(!hit.collider.isTrigger)return false;}return false;
+    }
+    // Only what the player can see blocks the beam: a collider whose own renderer is switched off (like the old placeholder
+    // headboard box kept for collisions under the room art) does not.
+    static bool Hidden(Collider c)=>c.TryGetComponent<Renderer>(out var r)&&!r.enabled;
 public void ClearHeldInput() { requireRelease = Keyboard.current != null && Keyboard.current.fKey.isPressed; SuspendLight(); }
 }
 

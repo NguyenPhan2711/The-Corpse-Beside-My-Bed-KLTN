@@ -1,4 +1,4 @@
-status=done seconds=19
+status=done seconds=20
 phase at end: state=MorningExploration day=2 | intro auto-skip after suite=False
 finished=True passed=True
 checks (42):
@@ -14,9 +14,9 @@ checks (42):
   PASS: initial delay leads to scratching with no visible monster
   PASS: scratching warning leads to emergence
   PASS: a hand becomes visible before the torso
-  PASS: emerging hand has an unobstructed viewport ray past the mattress lip
+  PASS: emerging monster has an unobstructed viewport ray past the mattress lip by half of Emerging
   PASS: head and torso are fully revealed at bedside
-  PASS: exposed monster mesh clears mattress/frame/pillow colliders
+  PASS: exposed monster grips the bed without sinking into it: fingers at most 6 cm, body 2 cm into mattress/frame/pillow (deepest 5.4 cm, middle03_L)
   PASS: holding Space during emergence does not count as a counter
   PASS: early blanket still obscures vision and locks observation
   PASS: fully exposed head is visible from the default night camera

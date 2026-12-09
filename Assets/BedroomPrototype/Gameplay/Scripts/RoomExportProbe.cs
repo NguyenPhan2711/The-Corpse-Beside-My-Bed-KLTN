@@ -93,13 +93,13 @@ public sealed class RoomExportProbe : MonoBehaviour
         Aim(door.head.position + Vector3.down * .3f); yield return null;
         yield return Shot("ears_listening.png", "door " + door.State, door.State == DoorMonsterState.Listening, door.visual, "REF_Ears_Listening");
 
-        // 3. Eyes staring at headPosition.
+        // 3. Eyes staring from the window ledge.
         yield return Night(win); yield return Seconds(1);
         yield return Wait(() => win.State == WindowMonsterState.AttackWarning, 60); yield return Seconds(.4f);
         Aim(win.faceTarget.bounds.center + Vector3.down * .3f); yield return null;
         yield return Shot("eyes_stare.png", "window " + win.State, win.State == WindowMonsterState.AttackWarning, win.visual, "REF_Eyes_Stare");
 
-        // 4. Mouth exposed at exposedPosition.
+        // 4. Mouth exposed (the clip brings it beside the bed).
         yield return Night(bed); yield return Seconds(.5f); bed.ForceStartEncounter();
         yield return Wait(() => bed.State == UnderBedState.FullyExposed, 40); yield return Seconds(.3f);
         Aim(bed.head.position); yield return null;
@@ -188,8 +188,8 @@ public sealed class RoomExportProbe : MonoBehaviour
         root.underBed = new UnderBedInfo
         {
             transforms = Xfs(("visualRoot", bed.visualRoot), ("head", bed.head), ("hiddenPosition", bed.hiddenPosition), ("emergingPosition", bed.emergingPosition), ("exposedPosition", bed.exposedPosition), ("attackPosition", bed.attackPosition)),
-            biteMouthOffset = V(bed.biteMouthOffset), biteSeconds = bed.biteSeconds, biteDistance = bed.biteDistance,
-            note = "attackPosition is unused since T10: at the bite the root snaps to face the camera with the mouth biteDistance in front of it (biteMouthOffset is the mouth in visualRoot space at frame 11)."
+            biteSeconds = bed.biteSeconds,
+            note = "Since T13 the visualRoot sits on hiddenPosition in every state; the Mouth clips do all the movement (emergingPosition, exposedPosition and attackPosition are unused)."
         };
         root.monsterModels = new[] { Model("Ears", door.visual), Model("Eyes", win.visual), Model("Mouth", bed.visualRoot) };
         File.WriteAllText(ExportFolder + "Bedroom_Anchors.json", JsonUtility.ToJson(root, true));
@@ -261,7 +261,7 @@ public sealed class RoomExportProbe : MonoBehaviour
     [Serializable] public class ShotInfo { public string file, state; public CameraInfo camera; }
     [Serializable] public class DoorInfo { public XfInfo[] transforms; public float[] openingAngleByNight; public float swingSign; public float[] handleSwingDirectionUnity, handleSwingDirectionBlender; public string note; }
     [Serializable] public class WindowInfo { public XfInfo[] transforms; public float openingAngle; public float[] faceTargetBoundsCenterUnity, faceTargetBoundsSizeUnity, faceTargetBoundsCenterBlender, faceTargetBoundsSizeBlender; public float faceTargetSphereRadiusWorld; public string note; }
-    [Serializable] public class UnderBedInfo { public XfInfo[] transforms; public float[] biteMouthOffset; public float biteSeconds, biteDistance; public string note; }
+    [Serializable] public class UnderBedInfo { public XfInfo[] transforms; public float biteSeconds; public string note; }
     [Serializable] public class ModelInfo { public string monster, path, parentPath, fbx; public float[] localPosition, localRotationXYZW, localScale; public float fbxGlobalScale, fbxFileScale; public bool fbxUseFileScale; }
     [Serializable] public class LightInfo { public string role; public XfInfo transform; public string type; public float intensity, range, spotAngle, innerSpotAngle; public float[] colorRGB; public bool enabledAtExport; }
     [Serializable] public class Root { public string unityVersion, exportedAt, coordinateRule; public CameraInfo bedCamera, blanketCamera; public ShotInfo[] screenshots; public DoorInfo door; public WindowInfo window; public UnderBedInfo underBed; public ModelInfo[] monsterModels; public LightInfo[] lights; }
