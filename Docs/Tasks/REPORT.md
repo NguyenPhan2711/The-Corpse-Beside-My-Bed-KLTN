@@ -1,5 +1,12 @@
 # Reports from Claude Code (newest first)
 
+## 2026-12-09 — T7b Skip prompt always visible + skip after Try again — 64f90d4
+- "Hold [Tab] to skip" no longer depends on Hints: text and bar always show together while something can be skipped, bottom-right, 70 % opacity, fading in over 0.5 s from the start of the scene (fully there at once while Tab is held).
+- Try again: the night introduction replays as a normal dialogue, so the prompt shows and holding Tab starts the clock (Nights 1–3). With Story scenes = Skip, a retry goes straight to the night with no text or prompt. A retry never goes back to a morning scene. The lose screen shows no text before Try again (black hold, then the title and menu), so there is nothing to skip there.
+- Day 1 still ends on "Check your messages" after a skip (kept, as decided).
+- Checks: NarrativePlayModeChecks 81/81 (new e–h use the real Try again button), PixelUiPlayModeChecks 573/573.
+- Screenshots: Development/Skip/skip_prompt_retry_night3.png (Vietnamese, retro on) and skip_prompt_retry_night3_en_hints_off.png (English, Hints off, retro on).
+
 ## 2026-12-09 — T8 Audio: ambience + SFX pass — 988278a
 - Import: 7 loops >10 s stream, 37 others Vorbis 70 in memory. New Audio/MainMixer (Ambience/SFX/UI); every scene and code-made source is routed (monsters → SFX). Setup: Tools/Bedroom Prototype/Audio Pass Setup.
 - New BedroomAmbience ("Room ambience", 8 sources): night room tone, window wind, desk clock, crickets N1–2 / rain + thunder (40–90 s) N3, day room tone; 2 s crossfades; −6 dB duck for 3 s when any monster cue starts. Hallway creaks only when no cue now, none in the last 20 s and none can start within 20 s (pacing unchanged).

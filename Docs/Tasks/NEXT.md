@@ -71,7 +71,7 @@ Nguyên wants to skip the whole intro and every dialogue: for demos to the teach
 Commit: "Skip: intro and dialogue"
 Done: commit 7ca8909 (2026-12-09).
 
-## [ ] T7b — Skip prompt always visible + skip after Try again
+## [x] T7b — Skip prompt always visible + skip after Try again
 Skip if: a commit named "Skip: always visible, retry" already exists.
 
 Answers to the two questions in the T7 report:
@@ -86,6 +86,7 @@ Answers to the two questions in the T7 report:
    Run NarrativePlayModeChecks and PixelUiPlayModeChecks only.
 5. Screenshot for the thesis: Development/Skip/skip_prompt_retry_night3.png (retro on, Vietnamese), plus one in English with Hints off.
 Commit: "Skip: always visible, retry"
+Done: commit 64f90d4 (2026-12-09).
 
 ## [x] T8 — Audio: ambience + SFX pass
 Skip if: a commit named "Audio: ambience + SFX pass" already exists.
