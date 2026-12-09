@@ -295,7 +295,7 @@ Add **Tools > Bedroom Prototype > Export Room For Blender**. It writes to `Art/E
 
 Commit: "Export room for Blender"
 
-## [ ] T12 — Snappier door + window, short breath, light intensity slider
+## [x] T12 — Snappier door + window, short breath, light intensity slider (a4df906)
 Skip if: a commit named "Snappy door/window, breath, light slider" already exists.
 
 Nguyên's notes after playing T10.
@@ -344,3 +344,68 @@ Motion, all with hard ease-outs, no SmoothStep:
 - Run DoorPlayModeChecks, WindowPlayModeChecks, PixelUiPlayModeChecks and MonsterAudioPlayModeChecks only.
 
 Commit: "Snappy door/window, breath, light slider"
+
+## [ ] T13 — Window + under-bed monsters: new in-room animations
+Skip if: a commit named "Monsters: in-room clips for window + under bed" already exists. Do T12 first.
+
+**Why:** Nguyên's notes on T10:
+- the window monster didn't face him while staring, and should cling to the ledge with its face closer
+- the under-bed monster just rotated its whole model to face him
+
+**What changed:** Claude chat re-animated both monsters inside the room exported in T11, previewed through the bed camera.
+- Monster_Eyes.fbx and Monster_Mouth.fbx in Characters/Monsters/ were re-exported (same files, same GUIDs).
+- Previews are in Art/Monsters/AnimPreview/Final_v2/ (GIFs: player view + side view).
+- Sources: Art/Monsters/Monster_Eyes.blend and Monster_Mouth.blend. The room is linked from Art/Environment/Bedroom_Env.blend.
+
+**The key rule:** the clips now contain ALL the movement (climbing, crawling, turning, lunging), authored relative to one fixed anchor per monster.
+- The visual root must sit exactly on that anchor and never move or rotate in any state.
+- Remove every position/rotation lerp of the visual root for these two monsters, and the T10 "snap to face the camera" at attack start.
+
+**Anchors (Unity world):**
+- **Window (Eyes):** position (0, 0, 3.2), rotation (0, 180, 0), scale 1. Outside, under the window, facing into the room.
+  - Add it as a new Transform "clipAnchor" on WindowMonsterEncounter.
+  - Keep hiddenPosition etc. only if other code needs them.
+- **Under bed (Mouth):** exactly the existing `hiddenPosition` (Unity (-1.0, 0.03, -0.55), the same rotation it has now).
+
+**1. Import (keep the T10 settings: Generic, compression Off, prefix stripped)**
+- Eyes clips: Eyes_Emerge (36 f), **Eyes_LeanIn (14 f, new)**, Eyes_Stare (72 f, loop), Eyes_Flinch (36 f), Eyes_Attack (15 f).
+- Mouth clips: Mouth_Emerge (120 f), Mouth_Exposed (72 f, loop), Mouth_Retreat (48 f), Mouth_Attack (24 f).
+- The pelvis now carries large translations. Check that the Generic avatar's root node does not swallow them as root motion. Root node = the rig's `root` bone (it stays still in every clip) or None; Apply Root Motion OFF.
+
+**2. Window states → clips**
+- Hidden until the panel is fully open. Eyes_Emerge frame 1 is crouched below the sill and out of sight, so the visual can already be active at frame 1.
+- **HeadEmerging:**
+  - Play Eyes_Emerge, stretched to that state's duration. The hands slap the sill, it pulls up and peeks.
+  - If it has to wait its turn (T2), hold the last frame (peeking), still dimmed as now.
+- **Lean-in:** play Eyes_LeanIn, stretched to waitingLeanInSeconds, even when there is no wait. It climbs onto the sill and crouches in the window frame, gripping the inner ledge with its face toward the bed, about 1.25 m from the camera.
+- **AttackWarning:** Eyes_Stare loop. Head tilts and a jab toward the player. The reaction timer starts when LeanIn ends, as before.
+- **Retreat (torch):** Eyes_Flinch, stretched to retreatDuration. It recoils from the light, then slips off the ledge and drops out of sight.
+- **Attack:** Eyes_Attack, stretched to attackDuration. It pounces from the sill at the camera, ending about 0.4 m away.
+- **Check by numbers:** at Stare frame 1, the head bone should be within 10 cm of Unity (-0.24, 1.35, 2.06).
+- The torch faceTarget still rides on the head bone. Make sure the defend check works at the new face position (WindowPlayModeChecks).
+
+**3. Under-bed states → clips**
+- **Emerging:** Mouth_Emerge, stretched to emergingDuration. The sequence:
+  - a hand reaches out from under the bed on the player's side
+  - it belly-crawls out
+  - it turns toward the player while crawling toward the head of the bed
+  - it rises with both hands on the mattress edge and peers over at the player
+  - The head is first visible from the bed at about 45 % of the clip.
+- **FullyExposed / PlayerHiding:** Mouth_Exposed loop. The head stays turned to the camera, with snappy tilts, the jaw working and a jab.
+- **Retreat:** Mouth_Retreat, stretched to retreatDuration. It drops and scrambles back under the bed.
+- **Attack:** Mouth_Attack at normal speed, attackDuration stays 0.75 s.
+  - It lunges onto the mattress with its jaws wide in the player's face; the bite is at frame 11 = 0.458 s, then the head shakes.
+  - Delete the T10 bite-offset snapping (biteMouthOffset / biteDistance); the clip already lands the mouth about 0.45 m from the camera.
+- **Check by numbers:** at Exposed frame 1, the head bone should be within 10 cm of Unity (-0.10, 0.66, 0.44). That is beside the bed, next to the pillow end, much closer than before.
+- **Moonlight:** the end spot moved toward the head of the bed. If the T9 moonlight beam no longer reaches the Mouth's face there, re-aim the moonlight (keep the window-frame shadow on the floor). Don't add a new light.
+
+**4. Verify**
+- Screenshots in Development/Monsters/v2/, retro ON:
+  - window: at Emerge end, at Stare, and Attack frame 8
+  - under bed: at 60 % of Emerging, at Exposed, and Attack frame 11
+  - Take them from the bed camera turned toward the monster, as in the T11 export shots.
+- Compare them with the GIFs in Final_v2. The poses should match; nothing should float, sink into the floor/bed, or pass through the wall or window frame.
+- Run WindowPlayModeChecks, UnderBedPlayModeChecks and NightPacingChecks only. Fix any check that relied on the root moving.
+- In the report, list what Nguyên should check in play mode: the creep factor of the window perch and the under-bed peek, the timing of the Emerge stretch, and whether the moonlight shows the Mouth.
+
+Commit: "Monsters: in-room clips for window + under bed"

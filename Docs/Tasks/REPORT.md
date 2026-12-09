@@ -1,5 +1,19 @@
 # Reports from Claude Code (newest first)
 
+## 2026-12-10 — T12 Snappier door + window, short breath, light intensity slider — a4df906
+- Door opens inward (-95°). Nothing is in the swing's way and the sight lines stay clear, so no hinge swap. Shared easing helpers in Snap.cs.
+  - Opening: handle turns in 0.12 s, crack to 8° at frame 13, trembling hold, bang at frame 29: thrown open (expo-out) to 101°, two bounces.
+  - Retreat: slams in 0.15 s, 2° rebound. New Door_Bang.wav (0.23 s cut from AgressiveKnocking.mp3, pitch 0.8) plays on the bang and the slam.
+- Window: latch rattles, then the panel is thrown open in 0.2 s (101°, bounces), landing 0.09 s before the head starts to emerge. The opening sound moved to the throw. The player slam takes 0.15 s, rebounds 2°, then the latch clicks (UI_Toggle 0.5).
+- Breath: one source with a 0.04 s fade. R within 0.15 s of the last breath sound plays nothing. Tested by spamming R: never two at once.
+- Light intensity 50–200 % in the pause and main menus (keys settings.lightIntensity EN/VI). It scales every light and the ambient only while a frame renders. The torch cone is unchanged. On the main menu the title and Back button moved to fit the 6th row.
+- Proof in Development/Feel/: 4 frame strips (bed camera, retro on; times and angles in Checks/FeelShotsProbe.txt) and light_50/100/200.png.
+- Checks pass: Door, Window, PixelUi, MonsterAudio, SilentScheduling. The window torch checks now keep aiming at the face: the re-exported Monster_Eyes.fbx (uncommitted, T13?) puts the staring head at z 1.92 instead of 2.78, and it keeps moving.
+- Nguyên to decide:
+  - Door_Bang credit: the source and licence of AgressiveKnocking.mp3 aren't recorded, so CREDITS says "same as AgressiveKnocking.mp3". Please fill it in.
+  - Check the timings by eye and ear in Play mode.
+- Not committed (changed outside this task): Monster_Eyes/Mouth.fbx, Art/Monsters, fonts, UIRestyle.
+
 ## 2026-12-10 — T11 Export the room for Blender — b2fa5a2
 - New: Tools > Bedroom Prototype > Export Room For Blender. It plays Night 1 (RoomExportProbe) and writes Art/Environment/BedroomExport/:
   - Bedroom_Static.obj/.mtl: 116 objects, 25.5k vertices, door and window closed, corpse in its Night 1 pose.
