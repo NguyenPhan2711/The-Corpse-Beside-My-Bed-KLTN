@@ -555,6 +555,74 @@ MonoBehaviour:
     m_Localized: "B\u1ECF qua"
     m_Metadata:
       m_Items: []
+  - m_Id: 15149006897754112
+    m_Localized: "M\u1ED9t tr\xF2 ch\u01A1i c\u1EE7a"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15149007019388928
+    m_Localized: "Phan Trung Nguy\xEAn\n\u0110\u1EA1i h\u1ECDc Duy T\xE2n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15149007019388929
+    m_Localized: "Gi\u1EA3ng vi\xEAn h\u01B0\u1EDBng d\u1EABn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15149007019388930
+    m_Localized: "ThS. Nguy\u1EC5n Minh \u0110\u1EE9c"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15149007019388931
+    m_Localized: "\xC2m thanh"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15149007019388932
+    m_Localized: "\"raininwoods.aiff\" by klangfabrik (freesound.org) - CC0 - via
+      ESC-50\n\"rain_session_27sec_2006.wav\" by vibe_crc (freesound.org) - CC0 -
+      via ESC-50\n\"Wind and Sprinkling Rain\" by asbestos bill (freesound.org) -
+      CC0 - via ESC-50\n\"medium heavey rain.wav\" by Walter_Odington (freesound.org)
+      - CC0 - via ESC-50\n\"rain.wav\" by schafferdavid (freesound.org) - CC0 - via
+      ESC-50\nRed Eclipse sounds/ambience/windy.ogg - Quinton \"quin\" Reeves, Alex
+      \"blackshoe\" Anguix (Red Eclipse) - CC-BY-SA 4.0\n\"Crickets and Other Insects\"
+      by kslagerman (freesound.org) - CC0 - via ESC-50\n\"Old Scots Clock - Ticking.wav\"
+      by fauxpress (freesound.org) - CC0 - via ESC-50\nRed Eclipse forest1.ogg +
+      distant_cars.ogg (both from Freesound) - dobroide (Freesound 34580/7292/8043);
+      fresco & WIM (Freesound 34522/34523/26173) - CC-BY\n\"Creaking Floorboard.wav\"
+      by Benboncan (freesound.org) - CC-BY - via ESC-50\n\"CrDr_005.wav\" by tec
+      studios (freesound.org) - CC0 - via ESC-50\n\"20120720Thunder.wav\" by daveincamas
+      (freesound.org) - CC0 - via ESC-50\n\"Breath Human Sci.wav\" by cidchili (freesound.org)
+      - CC0 - via ESC-50\n\"Breath human Sci2.wav\" by cidchili (freesound.org) -
+      CC0 - via ESC-50\nInterface sounds by Kenney (kenney.nl) - CC0\n\"creaking
+      door.wav\" by Bratok999 (freesound.org) - CC0 - via ESC-50\n\"Breaking Glass
+      #3.wav\" by Agaxly (freesound.org) - CC0 - via ESC-50\n\"Breaking Glass #1.wav\"
+      by Agaxly (freesound.org) - CC0 - via ESC-50\n\"Keyboard Typing.wav\" by jpkweli
+      (freesound.org) - CC0 - via ESC-50\n\"Generic Alarm Clock\" by Yoyodaman234
+      (freesound.org) - CC0 - via ESC-50\nESC-50 dataset: K. J. Piczak, 2015.\nC\xE1c
+      \xE2m thanh c\xF2n l\u1EA1i do Phan Trung Nguy\xEAn t\u1EF1 t\u1ED5ng h\u1EE3p
+      cho tr\xF2 ch\u01A1i n\xE0y."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15149007019388933
+    m_Localized: "M\xF4 h\xECnh 3D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15149007019388934
+    m_Localized: 'MB-Lab - github.com/animate1978/MB-Lab
+
+      "Low Poly Male Base
+      (Slender)" - Sketchfab'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15149007019388935
+    m_Localized: "Ph\xF4ng ch\u1EEF"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15149007019388936
+    m_Localized: 'Tiny5 - Copyright 2022-2024 The Tiny5 Project Authors
+
+      SIL
+      Open Font License 1.1 - Google Fonts'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

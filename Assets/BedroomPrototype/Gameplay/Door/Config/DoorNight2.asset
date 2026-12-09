@@ -36,7 +36,7 @@ MonoBehaviour:
   doorCreaking: {fileID: 8300000, guid: 8b87bfb7d960c1a4caf82d713e599c91, type: 3}
   monsterListening: {fileID: 0}
   retreating: {fileID: 8300000, guid: de9f56dd28b0a304e90c94d88eac101b, type: 3}
-  attacking: {fileID: 0}
+  attacking: {fileID: 8300000, guid: ec1f0f95acc4c6e4ca158942b2f3aae3, type: 3}
   doorClosing: {fileID: 0}
   approachStartVolume: 0.12
   approachEndVolume: 0.55

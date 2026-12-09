@@ -45,7 +45,7 @@ checks (60):
   PASS: window knock clips never overlap and escalate
   PASS: opening transition starts optional latch and real opening clip after stopping knocks
   PASS: window opening tail is preserved into emergence
-  PASS: real F beam reaches face (on=True, charge=99.75453, angle=0.1557664, blanket=False, state=InBed)
+  PASS: real F beam reaches face (on=True, charge=99.68871, angle=0.1557664, blanket=False, state=InBed)
   PASS: real flashlight counter triggers retreat event without breathing leak
   PASS: actual open window selects silent mode before audio
   PASS: open-window approach/emergence/listening have no warning audio, even with sentinel clips assigned

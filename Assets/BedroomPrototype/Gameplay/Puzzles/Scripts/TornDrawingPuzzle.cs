@@ -54,7 +54,7 @@ public sealed class TornDrawingPuzzle : MonoBehaviour
     public void PickUp(int index)
     {
         if (!CanPickUp(index)) return;
-        lookedAtFirst = true; found[index] = true; Refresh();
+        lookedAtFirst = true; found[index] = true; Refresh(); if (view) view.PlayPickUp(); // the same paper sound as in the assembly view
         var keys = new List<string>(); if (!string.IsNullOrEmpty(scraps[index].lineKey)) keys.Add(scraps[index].lineKey); if (AllFound) keys.Add(allFoundKey);
         Say(keys, thoughtSeconds);
     }

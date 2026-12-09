@@ -539,6 +539,46 @@ MonoBehaviour:
     m_Key: settings.skip
     m_Metadata:
       m_Items: []
+  - m_Id: 15149006897754112
+    m_Key: credits.game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15149007019388928
+    m_Key: credits.gameLines
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15149007019388929
+    m_Key: credits.advisor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15149007019388930
+    m_Key: credits.advisorLines
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15149007019388931
+    m_Key: credits.audio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15149007019388932
+    m_Key: credits.audioLines
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15149007019388933
+    m_Key: credits.art
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15149007019388934
+    m_Key: credits.artLines
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15149007019388935
+    m_Key: credits.font
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15149007019388936
+    m_Key: credits.fontLines
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

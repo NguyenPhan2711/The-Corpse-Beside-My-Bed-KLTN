@@ -35,6 +35,7 @@ public sealed class EndingController : MonoBehaviour, IInteractable
     [Min(0)] public float holdSixAm = 2; [Min(0)] public float blackBeforeMorning = 2, fadeInSeconds = 4, pauseBeforeThoughts = .8f, pauseBeforeTruth = .6f, pauseBeforePhone = 1.2f, pauseBeforeCall = 1, blackAfterCall = 2, fadeToWhiteSeconds = 2.5f, cardFadeSeconds = 1.2f, continueAfter = 4;
     [Header("Audio (empty clips are skipped)")]
     [Tooltip("Long, shaky exhale over the black screen.")] public AudioClip exhaleClip; [Tooltip("Looped phone line noise during the call.")] public AudioClip phoneLineClip; [Range(0, 1)] public float exhaleVolume = .8f, phoneLineVolume = .4f;
+    [Tooltip("Low drone under the talk with The Truth; fades out when the phone is answered.")] public AudioClip droneClip; [Range(0, 1)] public float droneVolume = .15f; [Min(0)] public float droneFadeInSeconds = 3, droneFadeOutSeconds = 1.5f;
     [Header("End card")]
     [Tooltip("Tiny5 pixel font (PixelFontBuilder).")] public TMP_FontAsset font;
     [Tooltip("Main menu scene as listed in Build Settings.")] public string mainMenuScene = "MainMenu";
@@ -53,7 +54,7 @@ public sealed class EndingController : MonoBehaviour, IInteractable
 
     static readonly Color White = PixelUi.Hex(0xF2EEE4), Ink = PixelUi.Hex(0x1C1A18), InkDim = PixelUi.Hex(0x6B655A);
     const int BehindDialogue = 90, AboveHud = 250; // the HUD canvas is 100, the pause menu 300
-    Canvas canvas; Image cover; RectTransform card; GameObject caption; TMP_Text captionText; AudioSource voice, line;
+    Canvas canvas; Image cover; RectTransform card; GameObject caption; TMP_Text captionText; AudioSource voice, line, drone; Coroutine droneFade;
 
     void Awake()
     {
@@ -74,7 +75,7 @@ public sealed class EndingController : MonoBehaviour, IInteractable
         if (!IsRunning) return;
         StopAllCoroutines(); CurrentStep = Step.Inactive; ContinueShown = false;
         if (phases.ui.DialogueActive) phases.ui.CancelDialogue();
-        if (phone) phone.StopRinging(); if (voice) voice.Stop(); if (line) line.Stop();
+        if (phone) phone.StopRinging(); if (voice) voice.Stop(); if (line) line.Stop(); if (drone) drone.Stop();
         if (shards) shards.SetActive(false); if (ceilingSpots) { ceilingSpots.intensity = 0; ceilingSpots.enabled = false; }
         if (phases.corpse) phases.corpse.gameObject.SetActive(true);
         phases.timeOfDayLighting.ReleaseMorning();
@@ -142,6 +143,7 @@ public sealed class EndingController : MonoBehaviour, IInteractable
     }
     IEnumerator TruthRoutine()
     {
+        if (droneClip) { Play(ref drone, droneClip, 0, true); FadeDrone(droneVolume, droneFadeInSeconds); }
         yield return Say(truth);
         yield return GamePause.WaitRealtime(pauseBeforePhone);
         CurrentStep = Step.PhoneRinging; phone.StartRinging();
@@ -152,6 +154,7 @@ public sealed class EndingController : MonoBehaviour, IInteractable
         if (CurrentStep != Step.PhoneRinging) return;
         CurrentStep = Step.Call; phone.StopRinging(); phases.movement.enabled = false; phases.CaptureCursor(); // no mouse pointer on the black, white and end card screens
         Cover(Color.black, BehindDialogue); // a hard cut
+        FadeDrone(0, droneFadeOutSeconds);
         StartCoroutine(CallRoutine());
     }
     IEnumerator CallRoutine()
@@ -186,10 +189,20 @@ public sealed class EndingController : MonoBehaviour, IInteractable
         while (!done && phases.ui.DialogueActive) yield return null;
     }
 
+    void FadeDrone(float to, float seconds)
+    {
+        if (!drone) return; if (droneFade != null) StopCoroutine(droneFade); droneFade = StartCoroutine(Fade(drone, to, seconds));
+    }
+    static IEnumerator Fade(AudioSource source, float to, float seconds)
+    {
+        float from = source.volume;
+        for (float t = 0; t < seconds; t += GamePause.UnscaledDeltaTime) { source.volume = Mathf.Lerp(from, to, t / seconds); yield return null; }
+        source.volume = to; if (to <= 0) source.Stop();
+    }
     void Play(ref AudioSource source, AudioClip clip, float volume, bool loop)
     {
         if (!clip) return;
-        if (!source) { source = gameObject.AddComponent<AudioSource>(); source.playOnAwake = false; source.spatialBlend = 0; }
+        if (!source) source = GameAudio.NewSource(gameObject);
         source.clip = clip; source.volume = volume; source.loop = loop; source.Play();
     }
 

@@ -79,6 +79,18 @@ public sealed class BedroomEncounterDirector : MonoBehaviour, IMonsterEncounterC
     public float Cooldown(Object candidate)=>candidate==underBed?Mathf.Max(0,underBed.RemainingDormant):candidate==door?Mathf.Max(0,door.RemainingDormant):candidate==window?Mathf.Max(0,window.RemainingDormant):candidate==corpse?Mathf.Max(0,corpse.RemainingDormant):0;
     bool WarningOnly(Object candidate)=>candidate is UnderBedMonsterAI u?(u.State==UnderBedState.Scratching||u.State==UnderBedState.Emerging):candidate is DoorMonsterEncounter d?(d.State==DoorMonsterState.Approaching||d.State==DoorMonsterState.GentleKnocking||d.State==DoorMonsterState.AggressiveKnocking||d.State==DoorMonsterState.DoorOpening||d.State==DoorMonsterState.FakeRetreat):candidate is WindowMonsterEncounter w?(w.State==WindowMonsterState.Knocking||w.State==WindowMonsterState.SilentApproaching||w.State==WindowMonsterState.Opening||w.State==WindowMonsterState.HeadEmerging||w.State==WindowMonsterState.FakeOut):candidate is CorpseEncounterController c?(c.State==CorpseEncounterState.Beckoning||c.IsPaused):false;
     bool CanShareWarnings()=>CurrentSchedule&&CurrentSchedule.allowOverlappingWarnings&&active.Count<CurrentSchedule.maximumWarningConcurrency&&defenders.Count==0&&active.All(WarningOnly);
+    // Seconds before any threat could start (0 while one runs): the quiet interval and the shortest monster cooldown.
+    // BedroomAmbience uses it to keep house creaks clear of monster cues. Read-only, changes no scheduling.
+    public float NextThreatIn()
+    {
+        if(HasActiveThreat)return 0;
+        float soonest=float.MaxValue;
+        if(door&&door.encountersEnabled)soonest=Mathf.Min(soonest,Cooldown(door));
+        if(window&&window.encountersEnabled)soonest=Mathf.Min(soonest,Cooldown(window));
+        if(underBed&&underBed.encountersEnabled)soonest=Mathf.Min(soonest,Cooldown(underBed));
+        if(corpse&&corpse.encountersEnabled&&corpse.NightActive)soonest=Mathf.Min(soonest,Cooldown(corpse));
+        return Mathf.Max(availableAt-Time.time,soonest==float.MaxValue?0:soonest);
+    }
     bool Eligible(Object candidate)
     {
         if(!NightActive||phases.IsTransitioning)return false;

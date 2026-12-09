@@ -49,6 +49,9 @@ public sealed class MorningOpeningController:MonoBehaviour,IInteractable
  public AudioClip fliesClip,breathingClip,morningAmbienceClip;
  [Range(0,1)]public float fliesVolume=.25f,fliesCloseVolume=.45f,breathingVolume=.35f,ambienceVolume=.3f;
  [Min(.01f)]public float audioFadeSeconds=1.5f;
+ [Tooltip("Alarm clock when each morning's eyes open (Day 1: after the black screen).")]public AudioClip alarmClip;[Range(0,1)]public float alarmVolume=.7f,firstMorningAlarmVolume=.5f;
+ AudioSource alarmSource;
+ void Alarm(int day){if(!alarmClip)return;if(!alarmSource)alarmSource=GameAudio.NewSource(gameObject);alarmSource.PlayOneShot(alarmClip,day<=1?firstMorningAlarmVolume:alarmVolume);}
  [Header("Stained-glass light (pillows, sheets and wall beside the bed)")]
  public Light ceilingPatches;
  [Min(0)]public float patchIntensityOpening=2.6f,patchIntensityRestOfMorning=1.4f;
@@ -103,7 +106,7 @@ public sealed class MorningOpeningController:MonoBehaviour,IInteractable
   CurrentStep=Step.Intro;
   if(settings.blinkIntro)
   {
-   SetEyelids(0);phases.ui.SetFade(0);yield return Wait(blackSeconds);float open=0;
+   SetEyelids(0);phases.ui.SetFade(0);yield return Wait(blackSeconds);Alarm(playingDay);float open=0;
    for(int i=0;i<blinkOpenAmounts.Length;i++)
    {
     yield return Eyelids(open,blinkOpenAmounts[i],blinkOpenSeconds);open=blinkOpenAmounts[i];
@@ -112,7 +115,7 @@ public sealed class MorningOpeningController:MonoBehaviour,IInteractable
    }
    SetEyelids(1);
   }
-  else{SetEyelids(1);float t=0;while(t<shortFadeInSeconds){t+=GamePause.UnscaledDeltaTime;phases.ui.SetFade(1-Mathf.Clamp01(t/shortFadeInSeconds));yield return null;}phases.ui.SetFade(0);}
+  else{SetEyelids(1);Alarm(playingDay);float t=0;while(t<shortFadeInSeconds){t+=GamePause.UnscaledDeltaTime;phases.ui.SetFade(1-Mathf.Clamp01(t/shortFadeInSeconds));yield return null;}phases.ui.SetFade(0);}
   CurrentStep=Step.Waking;wakingSince=GamePause.UnscaledTime;mouseTravel=0;
  }
  static IEnumerator Wait(float seconds){float t=0;while(t<seconds){t+=GamePause.UnscaledDeltaTime;yield return null;}}
@@ -205,6 +208,7 @@ public sealed class MorningOpeningController:MonoBehaviour,IInteractable
   wakeThoughtDay=day;
   while(phases.IsTransitioning||phases.ui.ModalOpen)yield return null;
   if(phases.State!=BedroomPhase.MorningExploration||phases.tasks.CurrentDay!=day)yield break;
+  Alarm(day);
   yield return WakeThoughtThenObjective(s,day);
  }
  IEnumerator WakeThoughtThenObjective(DaySettings s,int day)

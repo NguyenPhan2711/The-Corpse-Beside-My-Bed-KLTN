@@ -27,7 +27,7 @@ public sealed class EndingPhone : MonoBehaviour, IInteractable
         if (IsRinging) return;
         IsRinging = true; clock = nextShake = 0; Show(true);
         if (!buzzLoop) return;
-        if (!buzzSource) { buzzSource = gameObject.AddComponent<AudioSource>(); buzzSource.playOnAwake = false; buzzSource.spatialBlend = 1; buzzSource.minDistance = .8f; buzzSource.maxDistance = 8; }
+        if (!buzzSource) { buzzSource = GameAudio.NewSource(gameObject); buzzSource.spatialBlend = 1; buzzSource.minDistance = .8f; buzzSource.maxDistance = 8; }
         buzzSource.clip = buzzLoop; buzzSource.loop = true; buzzSource.volume = 0; buzzSource.Play();
     }
     public void StopRinging()

@@ -76,7 +76,7 @@ public sealed class NightScreens : MonoBehaviour
     {
         yield return GamePause.WaitRealtime(clockFlipSeconds);
         clock.text = "6:00";
-        if (sixAmChime) { if (!chimeSource) { chimeSource = gameObject.AddComponent<AudioSource>(); chimeSource.playOnAwake = false; chimeSource.spatialBlend = 0; } chimeSource.PlayOneShot(sixAmChime); }
+        if (sixAmChime) { if (!chimeSource) { chimeSource = GameAudio.NewSource(gameObject); } chimeSource.PlayOneShot(sixAmChime); }
         yield return GamePause.WaitRealtime(titleDelaySeconds);
         for (float t = 0; t < titleFadeSeconds; t += GamePause.UnscaledDeltaTime) { titles.alpha = t / titleFadeSeconds; yield return null; }
         titles.alpha = 1;

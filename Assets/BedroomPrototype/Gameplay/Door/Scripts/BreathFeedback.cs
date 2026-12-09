@@ -21,6 +21,7 @@ public sealed class BreathFeedback : MonoBehaviour
     [Tooltip("The pixel HUD canvas (PixelCanvas); the air bar and the flash are built in it.")] public RectTransform hud;
     [Tooltip("Ambient / music sources to muffle while holding.")] public AudioSource[] roomSounds = new AudioSource[0];
     [Header("Audio (optional)")] public AudioClip heartbeat; public AudioClip inhale, exhale, gasp;
+    [Tooltip("Heartbeat once the air is low (below Fast Below). Empty: the calm one, pitched up.")] public AudioClip heartbeatFast; [Range(0, 1)] public float fastBelow = .3f;
     [Range(0, 1)] public float inhaleVolume = .45f, exhaleVolume = .3f, gaspVolume = .9f;
     [Header("Look")]
     [Range(0, 1)] public float maxVignette = .55f;
@@ -61,8 +62,8 @@ public sealed class BreathFeedback : MonoBehaviour
         var go = new GameObject("Breath feedback volume"); go.transform.SetParent(transform, false);
         volume = go.AddComponent<Volume>(); volume.isGlobal = true; volume.priority = 100; volume.sharedProfile = profile; volume.weight = 0;
 
-        oneShots = gameObject.AddComponent<AudioSource>(); oneShots.playOnAwake = false; oneShots.spatialBlend = 0;
-        heart = gameObject.AddComponent<AudioSource>(); heart.playOnAwake = false; heart.spatialBlend = 0; heart.loop = true;
+        oneShots = GameAudio.NewSource(gameObject);
+        heart = GameAudio.NewSource(gameObject, GameAudio.Channel.Sfx, true);
         foreach (var source in roomSounds) if (source) { var f = source.GetComponent<AudioLowPassFilter>(); if (!f) f = source.gameObject.AddComponent<AudioLowPassFilter>(); f.cutoffFrequency = 22000; filters.Add(f); }
         BuildHud();
     }
@@ -105,7 +106,8 @@ public sealed class BreathFeedback : MonoBehaviour
         if (heartbeat)
         {
             float loud = Amount * Mathf.Lerp(heartbeatQuiet, heartbeatLoud, spent);
-            if (heart.clip != heartbeat) heart.clip = heartbeat;
+            var clip = heartbeatFast && capacity < fastBelow ? heartbeatFast : heartbeat; // calm, then fast when the air runs low
+            if (heart.clip != clip) { heart.clip = clip; if (loud > .01f) heart.Play(); }
             heart.volume = loud; heart.pitch = Mathf.Lerp(heartbeatSlowPitch, heartbeatFastPitch, spent);
             if (loud > .01f && !heart.isPlaying) heart.Play(); else if (loud <= .01f && heart.isPlaying) heart.Stop();
         }

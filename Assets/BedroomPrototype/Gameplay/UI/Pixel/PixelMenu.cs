@@ -15,7 +15,7 @@ public sealed class PixelMenu : MonoBehaviour
     sealed class Hover : MonoBehaviour, IPointerEnterHandler
     {
         public PixelMenu menu; public int index;
-        public void OnPointerEnter(PointerEventData e) { if (menu.options[index].button.IsInteractable()) menu.Select(index); }
+        public void OnPointerEnter(PointerEventData e) { if (menu.options[index].button.IsInteractable()) menu.Move(index); }
     }
 
     const string Caret = "> ", NoCaret = "  ";
@@ -24,6 +24,7 @@ public sealed class PixelMenu : MonoBehaviour
     public float rowHeight = PixelUi.BodyLine, fontSize = PixelUi.Body;
     public Color selectedColor = PixelUi.TextColor, idleColor = PixelUi.Dim;
     public TMP_FontAsset font;
+    [Tooltip("Menu sounds (GameAudio): hover, click, back, toggle.")] public bool sounds = true;
     public int Selected { get; private set; }
     public int Count => options.Count;
     public float Height { get; private set; }
@@ -44,7 +45,7 @@ public sealed class PixelMenu : MonoBehaviour
         var hit = rt.gameObject.AddComponent<Image>(); hit.color = Color.clear; // invisible, but catches the mouse
         var button = rt.gameObject.AddComponent<Button>(); button.targetGraphic = hit; button.transition = Selectable.Transition.None;
         button.navigation = new Navigation { mode = Navigation.Mode.None };
-        button.onClick.AddListener(() => onClick?.Invoke());
+        var cue = CueFor(name); button.onClick.AddListener(() => { Sound(cue); onClick?.Invoke(); });
         var labelRect = PixelUi.Stretch(rt, "Label");
         var label = PixelUi.Text(labelRect, font, fontSize, idleColor, TextAlignmentOptions.TopLeft, !fitWidth);
         var hover = rt.gameObject.AddComponent<Hover>(); hover.menu = this; hover.index = options.Count;
@@ -55,7 +56,7 @@ public sealed class PixelMenu : MonoBehaviour
     // An option with a value: left/right (A/D, arrows) step it down/up, pressing it steps it up.
     public Button AddStepper(string name, Func<string> text, Action<int> step)
     {
-        var button = Add(name, text, () => { step(1); Refresh(); }); options[options.Count - 1].step = step; return button;
+        var button = Add(name, text, () => { step(1); Refresh(); }); options[options.Count - 1].step = step; return button; // Add gives it the toggle sound (settings.*)
     }
     public Button this[int index] => options[index].button;
 
@@ -63,6 +64,17 @@ public sealed class PixelMenu : MonoBehaviour
     {
         if (options.Count == 0) return;
         Selected = Mathf.Clamp(index, 0, options.Count - 1); Refresh();
+    }
+    // Selection moved by the player (mouse or keys): the same, with the hover sound.
+    void Move(int index) { int before = Selected; Select(index); if (Selected != before) Sound(GameAudio.UiCue.Hover); }
+    void Sound(GameAudio.UiCue cue) { if (sounds) GameAudio.Ui(cue); }
+    // Back/no options sound like going back, settings and languages like a switch, everything else like a click.
+    static GameAudio.UiCue CueFor(string name)
+    {
+        string n = name.ToLowerInvariant();
+        if (n.EndsWith("back") || n.EndsWith(".no")) return GameAudio.UiCue.Back;
+        if (n.StartsWith("settings.") || n.StartsWith("lang.")) return GameAudio.UiCue.Toggle;
+        return GameAudio.UiCue.Click;
     }
 
     // Re-reads the labels (after a language change, too) and lays the options out top to bottom.
@@ -104,11 +116,11 @@ public sealed class PixelMenu : MonoBehaviour
         var keys = Keyboard.current;
         if (keys == null || options.Count == 0 || Time.frameCount <= armedFrame || (GamePause.IsPaused && !worksWhilePaused)) return;
         if (!options[Selected].button.IsInteractable()) return;
-        if (keys.wKey.wasPressedThisFrame || keys.upArrowKey.wasPressedThisFrame) Select((Selected + options.Count - 1) % options.Count);
-        else if (keys.sKey.wasPressedThisFrame || keys.downArrowKey.wasPressedThisFrame) Select((Selected + 1) % options.Count);
+        if (keys.wKey.wasPressedThisFrame || keys.upArrowKey.wasPressedThisFrame) Move((Selected + options.Count - 1) % options.Count);
+        else if (keys.sKey.wasPressedThisFrame || keys.downArrowKey.wasPressedThisFrame) Move((Selected + 1) % options.Count);
         else if (keys.eKey.wasPressedThisFrame || keys.enterKey.wasPressedThisFrame || keys.numpadEnterKey.wasPressedThisFrame)
         { armedFrame = Time.frameCount; options[Selected].button.onClick.Invoke(); }
-        else if (options[Selected].step != null && (keys.aKey.wasPressedThisFrame || keys.leftArrowKey.wasPressedThisFrame)) { options[Selected].step(-1); Refresh(); }
-        else if (options[Selected].step != null && (keys.dKey.wasPressedThisFrame || keys.rightArrowKey.wasPressedThisFrame)) { options[Selected].step(1); Refresh(); }
+        else if (options[Selected].step != null && (keys.aKey.wasPressedThisFrame || keys.leftArrowKey.wasPressedThisFrame)) { options[Selected].step(-1); Refresh(); Sound(GameAudio.UiCue.Toggle); }
+        else if (options[Selected].step != null && (keys.dKey.wasPressedThisFrame || keys.rightArrowKey.wasPressedThisFrame)) { options[Selected].step(1); Refresh(); Sound(GameAudio.UiCue.Toggle); }
     }
 }

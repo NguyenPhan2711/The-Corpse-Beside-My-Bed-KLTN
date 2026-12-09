@@ -117,7 +117,7 @@ public sealed class BedroomPhaseController : MonoBehaviour
     {
         if (sting)
         {
-            if (!stingSource) { stingSource = gameObject.AddComponent<AudioSource>(); stingSource.playOnAwake = false; stingSource.spatialBlend = 0; stingSource.priority = 0; }
+            if (!stingSource) { stingSource = GameAudio.NewSource(gameObject); stingSource.priority = 0; }
             stingSource.PlayOneShot(sting);
         }
         if (shake) shakeRemaining = jumpscareShakeSeconds;

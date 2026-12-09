@@ -15,7 +15,8 @@ public sealed class NightFlashlightController : MonoBehaviour
     public bool lowBatteryFlicker=true;
     [Range(.01f,1)]public float lowBatteryFraction=.15f;
     [Range(0,.3f)]public float flickerDepth=.12f;
-    public AudioSource feedbackSource;public AudioClip emptyBatterySound;
+    public AudioSource feedbackSource;[Tooltip("Pressed with no battery (and when it runs out).")]public AudioClip emptyBatterySound;
+    public AudioClip onSound,offSound;[Range(0,1)]public float clickVolume=.6f;
     public float range=8,intensity=2.2f,spotAngle=38,faceToleranceDegrees=7;
     public LayerMask obstructionMask=~0;
     public float Charge {get;private set;}
@@ -37,6 +38,7 @@ public sealed class NightFlashlightController : MonoBehaviour
     void EnableIfAvailable(){if(phases&&phases.CanUseNightDefenses&&!requireRelease){toggleAction.Enable();active=true;}}
     public void SuspendLight(){toggleAction.Disable();active=false;SwitchedOn=false;IsRecharging=false;if(lamp)lamp.enabled=false;}
     void Deplete(){Charge=0;SwitchedOn=false;DepletedLockout=true;DepletionCount++;if(lamp)lamp.enabled=false;if(feedbackSource&&emptyBatterySound)feedbackSource.PlayOneShot(emptyBatterySound);}
+    void Click(AudioClip clip){if(feedbackSource&&clip)feedbackSource.PlayOneShot(clip,clickVolume);}
     void Update()
     {if(GamePause.IsPaused)return;
         bool running=phases.State==BedroomPhase.NightGameplay&&phases.night.Running;
@@ -48,8 +50,9 @@ public sealed class NightFlashlightController : MonoBehaviour
             if(!active){toggleAction.Enable();active=true;}
             if(toggleAction.WasPressedThisFrame())
             {
-                if(SwitchedOn)SwitchedOn=false;
-                else if(!batteryEnabled||(Charge>0&&!DepletedLockout))SwitchedOn=true;
+                if(SwitchedOn){SwitchedOn=false;Click(offSound);}
+                else if(!batteryEnabled||(Charge>0&&!DepletedLockout)){SwitchedOn=true;Click(onSound);}
+                else Click(emptyBatterySound);
             }
         }
         IsRecharging=false;

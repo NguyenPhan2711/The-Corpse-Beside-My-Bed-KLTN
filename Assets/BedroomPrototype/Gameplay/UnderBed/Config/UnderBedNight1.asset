@@ -34,5 +34,5 @@ MonoBehaviour:
   breathing: {fileID: 0}
   retreating: {fileID: 0}
   safeToUncover: {fileID: 0}
-  attacking: {fileID: 0}
+  attacking: {fileID: 8300000, guid: ec1f0f95acc4c6e4ca158942b2f3aae3, type: 3}
   loopScratching: 0

@@ -31,6 +31,8 @@ public sealed class FacePryActivity : MonoBehaviour
     [Min(0)] public float holdOnBareFace = 1.5f;
     [Header("Feedback (empty clips are skipped)")]
     public AudioClip heartbeatLoop, glassPopClip; [Range(0, 1)] public float heartbeatVolume = .6f, popVolume = .8f;
+    [Tooltip("Looped (with fades) while a piece is being worked loose.")] public AudioClip strainLoop; [Tooltip("When a piece is half loose.")] public AudioClip crackClip; [Tooltip("When the face is bare.")] public AudioClip revealSting;
+    [Range(0, 1)] public float strainVolume = .35f, crackVolume = .7f, revealVolume = .8f; [Min(.01f)] public float strainFadeSeconds = .15f;
     [Range(0, 1)] public float maxVignette = .5f; [Min(0)] public float shake = .004f, fullShake = .014f;
     public InputAction breathe = new InputAction("Calm down", InputActionType.Button, "<Keyboard>/r");
 
@@ -46,7 +48,7 @@ public sealed class FacePryActivity : MonoBehaviour
     public string ObjectiveText => !Today || phases.ui.DialogueActive ? null : CurrentStep == Step.FindTool ? GameText.UI("objective.findTool") : CurrentStep == Step.HaveTool || CurrentStep == Step.Prying ? GameText.Format(GameText.GameUI, "objective.removeGlass", Removed) : null;
 
     readonly Dictionary<int, float> progress = new Dictionary<int, float>();
-    Collider[] pieceColliders; Canvas canvas; TMP_Text help; Image meterFill; CanvasGroup meter; AudioSource heart, sfx; Volume volume; VolumeProfile profile; Vignette vignette;
+    Collider[] pieceColliders; Canvas canvas; TMP_Text help; Image meterFill; CanvasGroup meter; AudioSource heart, sfx, strain; bool straining; Volume volume; VolumeProfile profile; Vignette vignette;
     MaterialPropertyBlock block; int highlighted = -1; bool calmShown, popping; Vector3 camRest; Quaternion camRestRot; float rulerJiggle;
     static readonly int EmissionId = Shader.PropertyToID("_EmissionColor");
 
@@ -55,7 +57,7 @@ public sealed class FacePryActivity : MonoBehaviour
         pieceColliders = glass.fragments.Select(f => f.GetComponent<Collider>()).ToArray(); block = new MaterialPropertyBlock();
         profile = ScriptableObject.CreateInstance<VolumeProfile>(); profile.hideFlags = HideFlags.DontSave; vignette = profile.Add<Vignette>(true); vignette.color.Override(Color.black); vignette.intensity.Override(maxVignette); vignette.smoothness.Override(.5f);
         var go = new GameObject("Unease volume"); go.transform.SetParent(transform, false); volume = go.AddComponent<Volume>(); volume.isGlobal = true; volume.priority = 90; volume.sharedProfile = profile; volume.weight = 0;
-        heart = gameObject.AddComponent<AudioSource>(); heart.playOnAwake = false; heart.loop = true; heart.spatialBlend = 0; sfx = gameObject.AddComponent<AudioSource>(); sfx.playOnAwake = false; sfx.spatialBlend = 0;
+        heart = GameAudio.NewSource(gameObject, GameAudio.Channel.Sfx, true); sfx = GameAudio.NewSource(gameObject); strain = GameAudio.NewSource(gameObject, GameAudio.Channel.Sfx, true);
         BuildHud(); if (rulerInHand) rulerInHand.gameObject.SetActive(false);
     }
     void OnEnable() { breathe.Enable(); phases.tasks.Changed += OnTasksChanged; }
@@ -104,7 +106,7 @@ public sealed class FacePryActivity : MonoBehaviour
         if (Active >= 0)
         {
             if (speed > steadySpeed.y) Unease = Mathf.Min(1, Unease + (speed - steadySpeed.y) * uneasePerExtraSpeed * dt);
-            else if (speed >= steadySpeed.x) { progress[Active] = Progress(Active) + dt / Seconds(Active); rulerJiggle += speed * dt * 40; }
+            else if (speed >= steadySpeed.x) { float before = Progress(Active); progress[Active] = before + dt / Seconds(Active); rulerJiggle += speed * dt * 40; straining = true; if (before < .5f && Progress(Active) >= .5f && crackClip) sfx.PlayOneShot(crackClip, crackVolume); }
             if (Progress(Active) >= 1) StartCoroutine(Pop(Active));
         }
         if (speed <= steadySpeed.y) Unease = Mathf.Max(0, Unease - uneaseCalmPerSecond * dt);
@@ -127,7 +129,7 @@ public sealed class FacePryActivity : MonoBehaviour
     }
     IEnumerator Finish()
     {
-        CurrentStep = Step.Reveal; Unease = 0; yield return GamePause.WaitRealtime(holdOnBareFace);
+        CurrentStep = Step.Reveal; Unease = 0; if (revealSting) sfx.PlayOneShot(revealSting, revealVolume); yield return GamePause.WaitRealtime(holdOnBareFace);
         yield return Say(new[] { "d3.reveal.line0", "d3.reveal.line1", "d3.reveal.line2" }, null, 3.5f);
         ShowRuler(false, false); phases.EndPry(); while (phases.IsTransitioning) yield return null;
         phases.tasks.CompleteObjective(objectiveId); glass.ApplyCompleted(); CurrentStep = Step.Done;
@@ -143,8 +145,18 @@ public sealed class FacePryActivity : MonoBehaviour
         var r = glass.fragments[i]; var m = r.sharedMaterial; var glow = m.HasProperty(EmissionId) ? m.GetColor(EmissionId) : Color.black;
         block.Clear(); block.SetColor(EmissionId, glow * 2.2f + new Color(.18f, .18f, .2f)); r.SetPropertyBlock(block); // its edge catches the light
     }
+    // The strain loop fades in while a piece is being worked and out as soon as the ruler stops.
+    void UpdateStrain()
+    {
+        if (!strain) return; bool on = straining && strainLoop; straining = false;
+        if (on && !strain.isPlaying) { strain.clip = strainLoop; strain.volume = 0; strain.Play(); }
+        if (!strain.isPlaying) return;
+        strain.volume = Mathf.MoveTowards(strain.volume, on ? strainVolume : 0, strainVolume * Time.unscaledDeltaTime / strainFadeSeconds);
+        if (!on && strain.volume <= 0) strain.Stop();
+    }
     void UpdateFeedback(bool prying)
     {
+        UpdateStrain();
         float u = prying ? Unease : 0, dt = Time.unscaledDeltaTime;
         volume.weight = Mathf.MoveTowards(volume.weight, u, dt * 2); PostProcessingRequests.Set(this, volume.weight > .001f);
         if (heartbeatLoop) { heart.clip = heartbeatLoop; heart.volume = heartbeatVolume * u; heart.pitch = Mathf.Lerp(1, 1.5f, u); if (u > .02f && !heart.isPlaying) heart.Play(); else if (u <= .02f && heart.isPlaying) heart.Stop(); }

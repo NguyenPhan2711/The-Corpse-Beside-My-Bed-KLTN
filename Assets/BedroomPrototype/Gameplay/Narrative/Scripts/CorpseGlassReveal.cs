@@ -14,6 +14,7 @@ public sealed class CorpseGlassReveal:MonoBehaviour
  [Tooltip("Day 3 objective that takes the face glass off; once it is complete the face stays bare.")]public string pryObjective="pry";
  [Header("Face mask mode")][Tooltip("Material of a piece once it has been pried loose.")]public Material crackedMaterial;[Tooltip("Transparent copy of the cracked material, used while a piece fades out.")]public Material fadeMaterial;
  [Tooltip("How far (m) a pried piece drops and slides off the face.")]public float maskFall=.12f;[Min(.1f)]public float popShakeSeconds=.25f,popFallSeconds=.7f,popFadeSeconds=.6f;
+ [Tooltip("One of these plays where a pried piece lands.")]public AudioClip[] tinkClips=new AudioClip[0];[Range(0,1)]public float tinkVolume=.5f;AudioSource tink;
  [Header("Body glass by day")][Tooltip("Glass worn on Day 1 only (forearms, hands, lower legs, feet).")]public Renderer[] day1Glass=new Renderer[0];[Tooltip("Glass worn on Days 1 and 2 (torso, thighs, upper arms, neck, head).")]public Renderer[] day2Glass=new Renderer[0];
  public bool Finished{get;private set;}public bool Ready{get;private set;}
  public int PiecesLeft{get{int n=0;if(fragments!=null)foreach(var r in fragments)if(r&&r.enabled)n++;return n;}}
@@ -81,6 +82,12 @@ public sealed class CorpseGlassReveal:MonoBehaviour
  public void ApplyCompleted(){if(revealFill)revealFill.enabled=false;if(!Ready)BuildFragments();Finished=true;HideOriginal();foreach(var r in fragments)if(r)r.enabled=false;}
  void SetMaterial(Material m){if(!m)return;foreach(var r in fragments)if(r){var mats=r.sharedMaterials;for(int k=0;k<mats.Length;k++)mats[k]=m;r.sharedMaterials=mats;}}
  // One face piece comes loose: it cracks, shivers, tips off the face onto the sheet and fades out.
+ void Tink(Vector3 at)
+ {
+  if(tinkClips==null||tinkClips.Length==0)return;var clip=tinkClips[Random.Range(0,tinkClips.Length)];if(!clip)return;
+  if(!tink){var holder=new GameObject("Glass tink");holder.transform.SetParent(transform,false);tink=GameAudio.NewSource(holder);tink.spatialBlend=.8f;tink.minDistance=.5f;tink.maxDistance=8;}
+  tink.transform.position=at;tink.pitch=Random.Range(.92f,1.08f);tink.PlayOneShot(clip,tinkVolume);
+ }
  public IEnumerator PopPiece(int i)
  {
   if(!Ready)BuildFragments();var r=fragments[i];if(!r||!r.enabled)yield break;if(block==null)block=new MaterialPropertyBlock();
@@ -90,7 +97,8 @@ public sealed class CorpseGlassReveal:MonoBehaviour
   tr.position=start;mats=r.sharedMaterials;for(int k=0;k<mats.Length;k++)mats[k]=fadeMaterial?fadeMaterial:mats[k];r.sharedMaterials=mats;
   var side=Vector3.ProjectOnPlane(start-face.position,Vector3.up);side=side.sqrMagnitude>1e-6f?side.normalized:(i%2==0?Vector3.left:Vector3.right);
   var startRotation=tr.localRotation;t=0;float total=popFallSeconds+popFadeSeconds;
-  while(t<total){t+=GamePause.UnscaledDeltaTime;float fall=Mathf.Clamp01(t/popFallSeconds);
+  bool landed=false;
+  while(t<total){t+=GamePause.UnscaledDeltaTime;if(!landed&&t>=popFallSeconds){landed=true;Tink(tr.position);}float fall=Mathf.Clamp01(t/popFallSeconds);
    tr.position=start+(side*.8f+Vector3.down)*(maskFall*fall*fall)+side*.03f*fall;tr.localRotation=startRotation*Quaternion.Euler(fall*(70+i*7),fall*30,fall*(i%2==0?40:-40));
    block.SetColor(BaseColorId,new Color(1,1,1,1-Mathf.Clamp01((t-popFallSeconds)/popFadeSeconds)));r.SetPropertyBlock(block);yield return null;}
   r.enabled=false;RestoreFragment(i);if(PiecesLeft==0)Finished=true;

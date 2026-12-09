@@ -42,7 +42,7 @@ public sealed class PauseMenu : MonoBehaviour
     {
         if (!toggleAction.WasPressedThisFrame()) return;
         if (!IsOpen) { if (CanOpen) Open(); return; }
-        if (page != Page.Main) ShowMain(); else Resume();
+        if (page != Page.Main) { GameAudio.Ui(GameAudio.UiCue.Back); ShowMain(); } else { GameAudio.Ui(GameAudio.UiCue.PauseClose); Resume(); }
     }
 
     public bool Open()
@@ -52,7 +52,7 @@ public sealed class PauseMenu : MonoBehaviour
         IsOpen = true; GamePause.Pause(); phases.ReleaseCursor();
         root = PixelUi.Stretch(canvas.transform, "Pause", PixelUi.PauseDim); // the scene behind at ~35% brightness
         root.GetComponent<UnityEngine.UI.Image>().raycastTarget = true;
-        ShowMain(); return true;
+        ShowMain(); GameAudio.Ui(GameAudio.UiCue.PauseOpen); return true;
     }
     public void Resume()
     {

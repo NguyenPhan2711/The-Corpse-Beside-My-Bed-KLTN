@@ -21,7 +21,10 @@ public sealed class TornDrawingView : MonoBehaviour
     [Tooltip("Height of the sheet as a share of the screen. Leaves room for three pieces on each side and for the thoughts below.")] [Range(.3f, .9f)] public float sheetHeight = .625f;
     [Tooltip("Starting turns, in quarter turns clockwise.")] public int[] startTurns = { 1, 0, 2, 3, 1, 0 };
     [Tooltip("How close (share of the sheet's height) an upright piece must be to lock.")] [Range(.01f, .2f)] public float snapDistance = .07f;
-    [Tooltip("Short paper sound when the last piece locks. Optional.")] public AudioClip completeClip; [Range(0, 1)] public float completeVolume = .8f;
+    [Tooltip("Sting when the last piece locks and the drawing is whole. Optional.")] public AudioClip completeClip; [Range(0, 1)] public float completeVolume = .8f;
+    [Tooltip("Picked up / put down (not in place) / locks into its place. Optional.")] public AudioClip pickUpClip, placeClip, snapClip; [Range(0, 1)] public float paperVolume = .7f;
+    public void PlayPickUp() => Sound(pickUpClip, paperVolume);
+    void Sound(AudioClip clip, float volume) { if (!clip) return; if (!source) source = GameAudio.NewSource(gameObject); source.PlayOneShot(clip, volume); }
 
     public event Action Completed;
     public bool IsOpen => root && root.gameObject.activeSelf;
@@ -97,7 +100,7 @@ public sealed class TornDrawingView : MonoBehaviour
         help.gameObject.SetActive(playing && GameSettings.HintsOn); if (help.gameObject.activeSelf) help.text = GameText.UI("puzzle.help");
         var mouse = Mouse.current; if (!playing || mouse == null) return;
         var pointer = PlaceAt(mouse.position.ReadValue());
-        if (mouse.leftButton.wasPressedThisFrame) { held = PieceAt(pointer); if (held >= 0) { grip = places[held] - pointer; pieces[held].SetAsLastSibling(); } }
+        if (mouse.leftButton.wasPressedThisFrame) { held = PieceAt(pointer); if (held >= 0) { grip = places[held] - pointer; pieces[held].SetAsLastSibling(); Sound(pickUpClip, paperVolume); } }
         if (mouse.rightButton.wasPressedThisFrame)
         {
             int target = held >= 0 ? held : PieceAt(pointer);
@@ -110,7 +113,7 @@ public sealed class TornDrawingView : MonoBehaviour
         if (held < 0) return;
         var half = new Vector2(Screen.width, Screen.height) / (2 * PixelUi.Scale * sheet.sizeDelta.y); var centre = -sheet.anchoredPosition / sheet.sizeDelta.y;
         var to = pointer + grip; places[held] = new Vector2(Mathf.Clamp(to.x, centre.x - half.x, centre.x + half.x), Mathf.Clamp(to.y, centre.y - half.y, centre.y + half.y)); Apply(held);
-        if (!mouse.leftButton.isPressed) { int dropped = held; held = -1; TryLock(dropped); }
+        if (!mouse.leftButton.isPressed) { int dropped = held; held = -1; TryLock(dropped); if (!locked[dropped]) Sound(placeClip, paperVolume); }
     }
     // Topmost loose piece under the pointer.
     int PieceAt(Vector2 pointer)
@@ -127,10 +130,10 @@ public sealed class TornDrawingView : MonoBehaviour
     void TryLock(int i)
     {
         if (turns[i] != 0 || Vector2.Distance(places[i], Target(i)) > snapDistance) return;
-        locked[i] = true; Apply(i); pieces[i].SetAsFirstSibling();
+        locked[i] = true; Apply(i); pieces[i].SetAsFirstSibling(); Sound(snapClip, paperVolume);
         if (PlacedCount < 6) return;
         finished.enabled = true; // fills the hairline gaps between the torn edges
-        if (completeClip) { if (!source) { source = gameObject.AddComponent<AudioSource>(); source.playOnAwake = false; source.spatialBlend = 0; } source.PlayOneShot(completeClip, completeVolume); }
+        Sound(completeClip, completeVolume);
         Completed?.Invoke();
     }
 }

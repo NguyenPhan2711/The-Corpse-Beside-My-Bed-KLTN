@@ -49,6 +49,8 @@ public sealed class LaptopChatUI : MonoBehaviour
     public AudioSource sfxSource;
     [Tooltip("Looping source for the typing sound.")] public AudioSource typingSource;
     public AudioClip messageReceived, sendClick, typingLoop;
+    [Tooltip("The player's reply \"types\" this long (typing loop), then the send sound.")] [Min(0)] public float playerTypingSeconds = .7f;
+    Coroutine playerTyping;
 
     [Header("Attention cue (while 'Check your messages' is active)")]
     [Tooltip("Optional soft notification loop that plays while the cue is on.")] public AudioSource cueSource; public AudioClip cueLoop;
@@ -190,6 +192,7 @@ public sealed class LaptopChatUI : MonoBehaviour
         if (!IsOpen) return;
         IsOpen = false;
         foreach (var p in playback.Values) if (p.routine != null) StopCoroutine(p.routine);
+        if (playerTyping != null) { StopCoroutine(playerTyping); playerTyping = null; } typingByPlayer = false;
         playback.Clear(); UpdateTypingSound();
         Refresh(); if (useOverlayFallback && canvas) canvas.enabled = false;
         renderFrames = 2;
@@ -205,7 +208,7 @@ public sealed class LaptopChatUI : MonoBehaviour
         var step = tasks.PendingStep(id); if (step == null || index < 0 || index >= step.choices.Length) return;
         int before = tasks.Transcript(id).Count; var replies = step.choices[index].replies;
         if (!tasks.ChooseChatReply(id, index)) return;
-        Play(sendClick);
+        if (playerTyping != null) StopCoroutine(playerTyping); playerTyping = StartCoroutine(PlayerTypes());
         var p = Get(id); p.visible = before + 1; p.sentIndex = before;
         p.routine = StartCoroutine(ReplyRoutine(id, p, replies));
         Refresh();
@@ -270,10 +273,18 @@ public sealed class LaptopChatUI : MonoBehaviour
         p.routine = null; Refresh();
     }
     void SetTyping(Playback p, bool on) { p.typing = on; UpdateTypingSound(); Refresh(); }
+    // The keyboard is heard while the player's own reply is written, then the send sound; the contact's "typing..." is silent.
+    IEnumerator PlayerTypes()
+    {
+        typingByPlayer = typingLoop && playerTypingSeconds > 0; UpdateTypingSound();
+        if (typingByPlayer) yield return new WaitForSeconds(playerTypingSeconds);
+        typingByPlayer = false; UpdateTypingSound(); Play(sendClick); playerTyping = null;
+    }
+    bool typingByPlayer;
     void UpdateTypingSound()
     {
         if (!typingSource) return;
-        bool any = playback.Values.Any(x => x.typing);
+        bool any = typingByPlayer;
         if (any && typingLoop && !typingSource.isPlaying) { typingSource.clip = typingLoop; typingSource.loop = true; typingSource.Play(); }
         else if (!any && typingSource.isPlaying) typingSource.Stop();
     }

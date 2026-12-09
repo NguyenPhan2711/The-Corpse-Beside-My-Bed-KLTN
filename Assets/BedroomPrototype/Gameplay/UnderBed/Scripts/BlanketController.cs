@@ -11,6 +11,9 @@ public sealed class BlanketController : MonoBehaviour
     [Min(.01f)] public float uncoverSeconds = .22f;
     [Range(0, .2f)] public float uncoveredPressThreshold = .02f;
     public InputAction coverAction = new InputAction("Cover with blanket", InputActionType.Button, "<Keyboard>/space");
+    [Header("Audio (optional)")] public AudioClip rustleUp; public AudioClip rustleDown; [Range(0, 1)] public float rustleVolume = .5f;
+    AudioSource rustle;
+    void Rustle(AudioClip clip) { if (!clip) return; if (!rustle) rustle = GameAudio.NewSource(gameObject); rustle.PlayOneShot(clip, rustleVolume); }
     bool requireRelease;
     public bool HoldRequested { get; private set; }
     public float Coverage { get; private set; }
@@ -38,9 +41,9 @@ public sealed class BlanketController : MonoBehaviour
         if (held && !HoldRequested)
         {
             HoldRequested = true; FreshUncoveredPress = Coverage <= uncoveredPressThreshold; PressSequence++;
-            CoverStarted?.Invoke(this);
+            Rustle(rustleUp); CoverStarted?.Invoke(this);
         }
-        else if (!held && HoldRequested) { HoldRequested = false; FreshUncoveredPress = false; CoverReleased?.Invoke(this); }
+        else if (!held && HoldRequested) { HoldRequested = false; FreshUncoveredPress = false; Rustle(rustleDown); CoverReleased?.Invoke(this); }
         Coverage = Mathf.MoveTowards(Coverage, held ? 1 : 0, Time.deltaTime / Mathf.Max(.01f, held ? coverSeconds : uncoverSeconds));
         phases.SetObservationLock(this, IsCovering); ApplyOverlay();
     }
