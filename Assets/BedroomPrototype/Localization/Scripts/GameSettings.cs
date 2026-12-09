@@ -35,5 +35,17 @@ public static class GameSettings
         if(RetroOn==on)return;
         PlayerPrefs.SetInt(RetroKey,on?1:0);PlayerPrefs.Save();RetroChanged?.Invoke(on);
     }
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void ResetStatics(){HintsChanged=null;RetroChanged=null;}
+    // Brightness: exposure on the game camera, 1 = the game's own look. Steps of 10 %.
+    public const string BrightnessKey="settings.brightness";
+    public const float MinBrightness=.6f,MaxBrightness=1.6f,BrightnessStep=.1f;
+    public static event Action<float> BrightnessChanged;
+    public static float Brightness=>Mathf.Clamp(PlayerPrefs.GetFloat(BrightnessKey,1),MinBrightness,MaxBrightness);
+    public static void SetBrightness(float value)
+    {
+        value=Mathf.Clamp(Mathf.Round(value/BrightnessStep)*BrightnessStep,MinBrightness,MaxBrightness);if(Mathf.Approximately(Brightness,value))return;
+        PlayerPrefs.SetFloat(BrightnessKey,value);PlayerPrefs.Save();BrightnessChanged?.Invoke(value);
+    }
+    public static void StepBrightness(int steps)=>SetBrightness(Brightness+steps*BrightnessStep);
+    public static string BrightnessLabel(bool arrows=true)=>GameText.Get(GameText.Settings,"brightness")+": "+(arrows?"< ":"")+Mathf.RoundToInt(Brightness*100)+(arrows?"% >":"%");
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void ResetStatics(){HintsChanged=null;RetroChanged=null;BrightnessChanged=null;}
 }

@@ -11,7 +11,7 @@ using UnityEngine.UI;
 // Every option is a real Button, so code and the play-mode checks can still press it with onClick.
 public sealed class PixelMenu : MonoBehaviour
 {
-    sealed class Option { public Button button; public TMP_Text label; public Func<string> text; public RectTransform rect; }
+    sealed class Option { public Button button; public TMP_Text label; public Func<string> text; public RectTransform rect; public Action<int> step; }
     sealed class Hover : MonoBehaviour, IPointerEnterHandler
     {
         public PixelMenu menu; public int index;
@@ -51,6 +51,11 @@ public sealed class PixelMenu : MonoBehaviour
         options.Add(new Option { button = button, label = label, text = text, rect = rt });
         Selected = 0; armedFrame = Time.frameCount; Refresh();
         return button;
+    }
+    // An option with a value: left/right (A/D, arrows) step it down/up, pressing it steps it up.
+    public Button AddStepper(string name, Func<string> text, Action<int> step)
+    {
+        var button = Add(name, text, () => { step(1); Refresh(); }); options[options.Count - 1].step = step; return button;
     }
     public Button this[int index] => options[index].button;
 
@@ -103,5 +108,7 @@ public sealed class PixelMenu : MonoBehaviour
         else if (keys.sKey.wasPressedThisFrame || keys.downArrowKey.wasPressedThisFrame) Select((Selected + 1) % options.Count);
         else if (keys.eKey.wasPressedThisFrame || keys.enterKey.wasPressedThisFrame || keys.numpadEnterKey.wasPressedThisFrame)
         { armedFrame = Time.frameCount; options[Selected].button.onClick.Invoke(); }
+        else if (options[Selected].step != null && (keys.aKey.wasPressedThisFrame || keys.leftArrowKey.wasPressedThisFrame)) { options[Selected].step(-1); Refresh(); }
+        else if (options[Selected].step != null && (keys.dKey.wasPressedThisFrame || keys.rightArrowKey.wasPressedThisFrame)) { options[Selected].step(1); Refresh(); }
     }
 }
