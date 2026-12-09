@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 public enum NightPlayerState { InBed, GettingOutOfBed, OutOfBed, ReturningToBed }
-public enum BedroomPhase { MorningExploration, MorningDesk, NightGameplay, NightWon, NightLost, NightIntroduction, MorningOpening }
+public enum BedroomPhase { MorningExploration, MorningDesk, NightGameplay, NightWon, NightLost, NightIntroduction, MorningOpening, MorningPry }
 public enum LoseCause { Door, Window, UnderBed, Corpse, Other }
 
 public sealed class BedroomPhaseController : MonoBehaviour
@@ -49,6 +49,7 @@ public sealed class BedroomPhaseController : MonoBehaviour
     public MorningOpeningController opening;
     public EndingController ending;
     [Tooltip("Day 2 morning activity.")] public TornDrawingPuzzle tornDrawing;
+    [Tooltip("Day 3 morning activity.")] public FacePryActivity facePry;
     [Tooltip("Head on the pillow, looking along the bed.")] public Transform openingCameraAnchor;
     [Tooltip("Mouse-look limits around the opening anchor, in degrees. Right turns toward the corpse.")] [Range(0, 180)] public float openingLookLeft = 15, openingLookRight = 95, openingLookUp = 25, openingLookDown = 30;
     BedroomPhase state = BedroomPhase.MorningExploration;
@@ -127,15 +128,37 @@ public sealed class BedroomPhaseController : MonoBehaviour
         if (EndingActive) return; EndingActive = true;
         if (ending) ending.Begin(ui.nightScreens && ui.nightScreens.IsShowing); else Debug.LogWarning("[Ending] No EndingController assigned.");
     }
+    // Day 3: sitting on the bed, the camera moves to a fixed close-up over the corpse's face (no walking; the cursor is free).
+    public bool BeginPry(Transform closeUp)
+    {
+        if (State != BedroomPhase.MorningExploration || IsTransitioning || ui.ModalOpen) return false;
+        CacheStanding(); StartCoroutine(PryRoutine(closeUp)); return true;
+    }
+    IEnumerator PryRoutine(Transform closeUp)
+    {
+        IsTransitioning = true; SuspendMovement(); SetBodyVisible(false);
+        yield return MoveCamera(closeUp.position, closeUp.rotation);
+        State = BedroomPhase.MorningPry; IsTransitioning = false; ReleaseCursor();
+    }
+    public void EndPry() { if (State == BedroomPhase.MorningPry && !IsTransitioning) StartCoroutine(EndPryRoutine()); }
+    IEnumerator EndPryRoutine()
+    {
+        IsTransitioning = true;
+        yield return MoveCamera(standingPosition + standingRotation * cameraLocalPosition, standingRotation * cameraLocalRotation);
+        RestoreStanding(); SetBodyVisible(true); State = BedroomPhase.MorningExploration; IsTransitioning = false;
+    }
+    // The player's own body would stand between the camera and the bed during the close-up.
+    void SetBodyVisible(bool visible) { foreach (var r in bodyModel.GetComponentsInChildren<Renderer>(true)) r.forceRenderingOff = !visible; }
     // Developer shortcut: a fresh morning of this day, standing next to the bed.
     public void DebugBeginMorning(int day)
     {
         if (!(Application.isEditor || Debug.isDebugBuild)) return;
         CancelEnding(); if (opening) opening.Cancel(); if (introductions) introductions.CancelIntroduction(); StopAllCoroutines(); nightTravel = null; IsTransitioning = false; shakeRemaining = 0;
         night.StopNight(); ui.CancelDialogue(); if (ui.LaptopOpen) ui.laptop.Close(); ui.DismissResult(); ClearHeldDefenses(); SetPlayerState(NightPlayerState.InBed);
-        tasks.DebugResetDay(day); tasks.DebugSetDay(day); timeOfDayLighting.RestartDay();
+        tasks.DebugResetDay(day); tasks.DebugSetDay(day); timeOfDayLighting.RestartDay(); SetBodyVisible(true);
         RestoreStandingAt(opening.standPoint.position, opening.standPoint.rotation); standingPosition = opening.standPoint.position; standingRotation = opening.standPoint.rotation;
         State = BedroomPhase.MorningExploration; ui.SetFade(0);
+        if (corpse) corpse.reveal.ResetForNight(day); // after leaving the night: a restarted Day 3 has its face glass back
     }
     void CancelEnding() { if (ending) ending.Cancel(); EndingActive = false; }
     // Developer shortcut: straight to the ending from anywhere, as if Night 3 had just been survived.

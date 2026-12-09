@@ -1,20 +1,22 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-// The glass over the corpse's face and how it breaks (Night 3: glass.fracture, then glass.reveal).
-// Face-mask mode (sourceGlass empty, the CorpseGlass model): the fragments are the ready-made face mask pieces. Fracture
-// swaps them to a cracked material; the reveal lets each piece fall a little and fade out, uncovering the grey face.
+// The glass over the corpse's face, and the glass on its body.
+// Face-mask mode (sourceGlass empty, the CorpseGlass model): the fragments are the ready-made face mask pieces. They stay on
+// through Days 1-3 until the Day 3 morning activity (FacePryActivity) takes them off one by one (PopPiece: cracked, tips off
+// the face onto the sheet, fades). From then on, and on every Night 3 (retries and the ending too), the face is bare.
 // Body glass: falls off day by day, always read from MorningTaskManager.CurrentDay, so starting, retrying or jumping to a
 // day shows the right stage. Day 1 all glass; from the Day 2 morning day1Glass is gone; from the Day 3 morning day2Glass too.
 // Legacy mode (sourceGlass set): the old whole-body shell is baked and sliced into the fragments at start.
 public sealed class CorpseGlassReveal:MonoBehaviour
 {
  public SkinnedMeshRenderer[] sourceGlass;public Transform fragmentRoot,face;public MeshRenderer[] fragments;public Light revealFill;public SkinnedMeshRenderer corpseIdentity,playerIdentity;
- [Min(.1f)]public float fractureSeconds=.6f,revealSeconds=1.8f,observeSeconds=.8f;public int night2RemovedPieces=3,night3RemovedPieces=6;public float fragmentFall=.5f;
- [Header("Face mask mode")][Tooltip("Mask material once glass.fracture has cracked it.")]public Material crackedMaterial;[Tooltip("Transparent copy of the cracked material, used while the pieces fade out.")]public Material fadeMaterial;
- [Tooltip("How far (m) the pieces drop and slide off the face during the reveal.")]public float maskFall=.12f;[Tooltip("Mask pieces lost at the end of the fracture (legacy mode always loses 2).")]public int piecesLostOnFracture;
+ [Tooltip("Day 3 objective that takes the face glass off; once it is complete the face stays bare.")]public string pryObjective="pry";
+ [Header("Face mask mode")][Tooltip("Material of a piece once it has been pried loose.")]public Material crackedMaterial;[Tooltip("Transparent copy of the cracked material, used while a piece fades out.")]public Material fadeMaterial;
+ [Tooltip("How far (m) a pried piece drops and slides off the face.")]public float maskFall=.12f;[Min(.1f)]public float popShakeSeconds=.25f,popFallSeconds=.7f,popFadeSeconds=.6f;
  [Header("Body glass by day")][Tooltip("Glass worn on Day 1 only (forearms, hands, lower legs, feet).")]public Renderer[] day1Glass=new Renderer[0];[Tooltip("Glass worn on Days 1 and 2 (torso, thighs, upper arms, neck, head).")]public Renderer[] day2Glass=new Renderer[0];
- public bool Finished{get;private set;}public bool Cracked{get;private set;}public bool Ready{get;private set;}
+ public bool Finished{get;private set;}public bool Ready{get;private set;}
+ public int PiecesLeft{get{int n=0;if(fragments!=null)foreach(var r in fragments)if(r&&r.enabled)n++;return n;}}
  bool MaskMode=>sourceGlass==null||sourceGlass.Length==0;
  Vector3[] home;Quaternion[] homeRotation;Vector3[] homeScale;Material[][] intactMaterials;MaterialPropertyBlock block;readonly List<Mesh> meshes=new List<Mesh>();
  static readonly int BaseColorId=Shader.PropertyToID("_BaseColor");
@@ -38,8 +40,10 @@ public sealed class CorpseGlassReveal:MonoBehaviour
   var bones=mesh.bones;if(bones.Length==0)return null;var known=new HashSet<Transform>(bones);var parents=new Dictionary<string,string>();
   foreach(var bone in bones){if(!bone||parents.ContainsKey(bone.name))return null;parents.Add(bone.name,known.Contains(bone.parent)?bone.parent.name:"");}return parents;
  }
- MorningTaskManager tasks;int shownDay;
- void OnEnable(){var phases=GetComponent<CorpseEncounterController>().phases;tasks=phases?phases.tasks:null;if(!tasks)return;tasks.Changed+=DayMayHaveChanged;ApplyDayStage(tasks.CurrentDay);}
+ MorningTaskManager tasks;BedroomPhaseController phases;int shownDay;
+ // Bare once Day 3's activity is done, and always at night from Night 3 on (the face came off that morning).
+ public bool FaceBare=>tasks&&tasks.CurrentDay>=3&&(tasks.IsComplete(pryObjective)||(phases&&phases.IsNightPhase));// not NightWon: Night 2's 6 AM screen is where Day 3 begins
+ void OnEnable(){phases=GetComponent<CorpseEncounterController>().phases;tasks=phases?phases.tasks:null;if(!tasks)return;tasks.Changed+=DayMayHaveChanged;ApplyDayStage(tasks.CurrentDay);}
  void OnDisable(){if(tasks)tasks.Changed-=DayMayHaveChanged;}
  // Changed also fires for replies and objectives; only a new day touches the glass (it changes while the screen is black).
  void DayMayHaveChanged(){if(tasks.CurrentDay!=shownDay)ResetForNight(tasks.CurrentDay);}
@@ -70,39 +74,25 @@ public sealed class CorpseGlassReveal:MonoBehaviour
  }
  public void ResetForNight(int night)
  {
-  ApplyDayStage(night);if(revealFill)revealFill.enabled=false;if(!Ready)BuildFragments();Finished=false;Cracked=false;if(!Ready)return;HideOriginal();int removed=night>=3?night3RemovedPieces:night==2?night2RemovedPieces:0;
-  for(int i=0;i<fragments.Length;i++){RestoreFragment(i);fragments[i].enabled=i>=removed;}
+  ApplyDayStage(night);if(revealFill)revealFill.enabled=false;if(!Ready)BuildFragments();if(!Ready)return;StopAllCoroutines();HideOriginal();
+  if(night>=3&&FaceBare){ApplyCompleted();return;}
+  Finished=false;for(int i=0;i<fragments.Length;i++){RestoreFragment(i);fragments[i].enabled=true;}
  }
- public void ApplyCompleted(){if(revealFill)revealFill.enabled=false;if(!Ready)BuildFragments();Finished=true;Cracked=true;HideOriginal();foreach(var r in fragments)if(r)r.enabled=false;}
+ public void ApplyCompleted(){if(revealFill)revealFill.enabled=false;if(!Ready)BuildFragments();Finished=true;HideOriginal();foreach(var r in fragments)if(r)r.enabled=false;}
  void SetMaterial(Material m){if(!m)return;foreach(var r in fragments)if(r){var mats=r.sharedMaterials;for(int k=0;k<mats.Length;k++)mats[k]=m;r.sharedMaterials=mats;}}
- public IEnumerator Fracture()
+ // One face piece comes loose: it cracks, shivers, tips off the face onto the sheet and fades out.
+ public IEnumerator PopPiece(int i)
  {
-  Cracked=true;if(MaskMode)SetMaterial(crackedMaterial);
-  float t=0;while(t<fractureSeconds){t+=GamePause.UnscaledDeltaTime;for(int i=0;i<fragments.Length;i++)if(fragments[i].enabled)fragments[i].transform.localPosition=home[i]+new Vector3(Mathf.Sin(t*65+i)*.004f,0,0);yield return null;}
-  for(int i=0;i<fragments.Length;i++)fragments[i].transform.localPosition=home[i];
-  int lose=MaskMode?piecesLostOnFracture:2;int removed=0;for(int i=0;i<fragments.Length&&removed<lose;i++)if(fragments[i].enabled){fragments[i].enabled=false;removed++;}
- }
- public IEnumerator Reveal(BedroomPhaseController phases)
- {
-  if(!Ready)BuildFragments();HideOriginal();if(revealFill){revealFill.transform.position=face.position+new Vector3(.15f,.3f,.1f);revealFill.enabled=true;}
-  if(MaskMode){if(block==null)block=new MaterialPropertyBlock();SetMaterial(fadeMaterial?fadeMaterial:crackedMaterial);}
-  Vector3[] startWorld=new Vector3[fragments.Length];for(int i=0;i<fragments.Length;i++)startWorld[i]=fragments[i].transform.position;
-  float t=0;while(t<revealSeconds){t+=GamePause.UnscaledDeltaTime;float p=Mathf.Clamp01(t/Mathf.Max(.1f,revealSeconds));phases.SetNarrativeFocus(face,Mathf.SmoothStep(0,1,p*2));
-   for(int i=0;i<fragments.Length;i++)if(fragments[i].enabled)
-   {
-    float fall=Mathf.Clamp01((p-i*.025f)*1.5f);var tr=fragments[i].transform;
-    if(MaskMode)
-    {
-     // Pieces slip off the face: a small drop in world space, sideways away from the centre, tumbling, and fading out.
-     var side=Vector3.ProjectOnPlane(startWorld[i]-face.position,Vector3.up);side=side.sqrMagnitude>1e-6f?side.normalized:(i%2==0?Vector3.left:Vector3.right);
-     tr.position=startWorld[i]+(side*.6f+Vector3.down)*(maskFall*fall*fall)+side*.02f*fall;
-     tr.localRotation=homeRotation[i]*Quaternion.Euler(fall*(50+i*7),fall*30,fall*(i%2==0?35:-35));
-     block.SetColor(BaseColorId,new Color(1,1,1,1-Mathf.SmoothStep(.2f,1,fall)));fragments[i].SetPropertyBlock(block);
-    }
-    else{tr.localPosition=home[i]+new Vector3((i%2==0?-.12f:.12f)*fall,-fragmentFall*fall,0);tr.localRotation=homeRotation[i]*Quaternion.Euler(fall*(60+i*5),fall*35,fall*(i%2==0?40:-40));}
-    if(fall>=1)fragments[i].enabled=false;
-   }
-   yield return null;}
-  ApplyCompleted();if(revealFill)revealFill.enabled=true;yield return GamePause.WaitRealtime(observeSeconds);t=0;while(t<.4f){t+=GamePause.UnscaledDeltaTime;phases.SetNarrativeFocus(face,1-Mathf.Clamp01(t/.4f));yield return null;}phases.SetNarrativeFocus(null,0);if(revealFill)revealFill.enabled=false;
+  if(!Ready)BuildFragments();var r=fragments[i];if(!r||!r.enabled)yield break;if(block==null)block=new MaterialPropertyBlock();
+  var mats=r.sharedMaterials;for(int k=0;k<mats.Length;k++)mats[k]=crackedMaterial?crackedMaterial:mats[k];r.sharedMaterials=mats;
+  var tr=r.transform;var start=tr.position;float t=0;
+  while(t<popShakeSeconds){t+=GamePause.UnscaledDeltaTime;tr.position=start+Random.insideUnitSphere*.003f;yield return null;}
+  tr.position=start;mats=r.sharedMaterials;for(int k=0;k<mats.Length;k++)mats[k]=fadeMaterial?fadeMaterial:mats[k];r.sharedMaterials=mats;
+  var side=Vector3.ProjectOnPlane(start-face.position,Vector3.up);side=side.sqrMagnitude>1e-6f?side.normalized:(i%2==0?Vector3.left:Vector3.right);
+  var startRotation=tr.localRotation;t=0;float total=popFallSeconds+popFadeSeconds;
+  while(t<total){t+=GamePause.UnscaledDeltaTime;float fall=Mathf.Clamp01(t/popFallSeconds);
+   tr.position=start+(side*.8f+Vector3.down)*(maskFall*fall*fall)+side*.03f*fall;tr.localRotation=startRotation*Quaternion.Euler(fall*(70+i*7),fall*30,fall*(i%2==0?40:-40));
+   block.SetColor(BaseColorId,new Color(1,1,1,1-Mathf.Clamp01((t-popFallSeconds)/popFadeSeconds)));r.SetPropertyBlock(block);yield return null;}
+  r.enabled=false;RestoreFragment(i);if(PiecesLeft==0)Finished=true;
  }
 }

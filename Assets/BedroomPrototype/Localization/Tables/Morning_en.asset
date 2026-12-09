@@ -513,6 +513,50 @@ MonoBehaviour:
     m_Localized: It's just a drawing.
     m_Metadata:
       m_Items: []
+  - m_Id: 15080724375220224
+    m_Localized: His face is the only part still covered.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15080724480077824
+    m_Localized: I need something to pry it with.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15080724480077825
+    m_Localized: This will do.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15080724480077826
+    m_Localized: It's cold. Colder than glass should be.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15080724480077827
+    m_Localized: Every piece I take off, the room gets a little quieter.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15080724480077828
+    m_Localized: I know this jaw. I know this chin.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15080724480077829
+    m_Localized: Slow down. Breathe.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15080724480077830
+    m_Localized: ...It's me.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15080724480077831
+    m_Localized: It's always been me.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15080724480077832
+    m_Localized: I look so tired.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15080724480077833
+    m_Localized: Now you've seen him. Go to bed. I'll be here.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

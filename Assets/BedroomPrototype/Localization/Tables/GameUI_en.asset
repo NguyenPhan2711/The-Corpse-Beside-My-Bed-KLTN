@@ -503,6 +503,30 @@ MonoBehaviour:
     m_Localized: No new messages
     m_Metadata:
       m_Items: []
+  - m_Id: 15080726078107648
+    m_Localized: Find something to pry with
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15080726145216512
+    m_Localized: '[E] Take the ruler'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15080726145216513
+    m_Localized: Take the glass off his face ({0}/12)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15080726145216514
+    m_Localized: '[E] Sit on the bed'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15080726145216515
+    m_Localized: "Hold [LMB] on a piece \xB7 move the mouse to loosen it"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15080726145216516
+    m_Localized: Hold [R] to breathe
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

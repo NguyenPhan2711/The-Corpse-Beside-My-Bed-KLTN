@@ -514,6 +514,31 @@ MonoBehaviour:
     m_Localized: "Kh\xF4ng c\xF3 tin nh\u1EAFn m\u1EDBi"
     m_Metadata:
       m_Items: []
+  - m_Id: 15080726078107648
+    m_Localized: "T\xECm th\u1EE9 g\xEC \u0111\xF3 \u0111\u1EC3 c\u1EA1y"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15080726145216512
+    m_Localized: "[E] L\u1EA5y c\xE2y th\u01B0\u1EDBc"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15080726145216513
+    m_Localized: "G\u1EE1 k\xEDnh kh\u1ECFi m\u1EB7t h\u1EAFn ({0}/12)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15080726145216514
+    m_Localized: "[E] Ng\u1ED3i xu\u1ED1ng gi\u01B0\u1EDDng"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15080726145216515
+    m_Localized: "Gi\u1EEF [Chu\u1ED9t tr\xE1i] v\xE0o m\u1ED9t m\u1EA3nh \xB7 di
+      chu\u1ED9t \u0111\u1EC3 n\u1EDBi l\u1ECFng"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15080726145216516
+    m_Localized: "Gi\u1EEF [R] \u0111\u1EC3 h\xEDt th\u1EDF"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

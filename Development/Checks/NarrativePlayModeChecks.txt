@@ -1,10 +1,10 @@
-status=done seconds=48
+status=done seconds=44
 phase at end: state=NightWon day=3 | intro auto-skip after suite=False
 finished=True passed=True
-checks (61):
+checks (59):
   PASS: editable assets contain all supplied night dialogue
   PASS: the corpse is the player: all its skinned meshes use the visible player model's skeleton (same bones, same hierarchy)
-  PASS: no narrative voice AudioSources were introduced (3 opening ambience + 3 laptop sources allowed)
+  PASS: no narrative voice AudioSources were introduced (3 opening ambience + 3 laptop + 2 face-glass sources allowed)
   PASS: existing glass geometry builds reusable fragments
   PASS: existing UI opens a reusable protagonist/narration sequence
   PASS: blocking dialogue owns movement and E interaction mode
@@ -31,15 +31,13 @@ checks (61):
   PASS: retry/skip does not duplicate dialogue management
   PASS: Night 2 uses its shorter editable introduction
   PASS: corpse remains passive throughout Night 2
-  PASS: Night 3 begins with remaining glass and the correct dialogue
-  PASS: explicit glass.fracture event starts cracking at the configured line
-  PASS: dialogue resumes after the fracture event
-  PASS: reveal event temporarily hides the dialogue box
-  PASS: corpse cannot attack during the reveal animation
-  PASS: glass falls away reversibly and dialogue returns with the body intact
+  PASS: a fresh Day 3 morning still has all 12 face pieces (they come off in its activity)
+  PASS: Night 3 begins with the face already bare and the correct dialogue
+  PASS: the Night 3 introduction no longer breaks any glass
+  PASS: corpse cannot attack during the introduction
   PASS: corpse becomes eligible only after Night 3 intro with its configured initial delay (20 s)
   PASS: existing randomized director includes corpse weight and honors initial delay
-  PASS: Night 3 retry restores reveal setup without destroying objects
+  PASS: Night 3 retry keeps the face bare without destroying objects
   PASS: skipped Night 3 intro applies completed reveal before gameplay
   PASS: Night 3 corpse encounter can be force-started in bed
   PASS: corpse begins with a recognizable Beckoning warning
@@ -49,7 +47,7 @@ checks (61):
   PASS: early release loses partial resistance instead of allowing a tapping reset exploit
   PASS: sustained 1.75-second facing-Q resistance succeeds
   PASS: successful resistance restores camera without modifying its normal anchor
-  PASS: corpse success samples a randomized cooldown inside its config range (12-20 s, sampled 16.1 s)
+  PASS: corpse success samples a randomized cooldown inside its config range (12-20 s, sampled 13.5 s)
   PASS: corpse can begin another encounter for standing-state validation
   PASS: corpse warning safely permits getting out to close the window
   PASS: out-of-bed corpse progression and Q are safely paused

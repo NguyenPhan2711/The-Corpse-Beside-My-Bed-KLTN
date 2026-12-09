@@ -129,7 +129,7 @@ public sealed class BreathFeedback : MonoBehaviour
     void Apply(float amount)
     {
         if (volume) volume.weight = amount;
-        if (cameraData) cameraData.renderPostProcessing = postBefore || amount > .001f || ScreenBrightness.NeedsPostProcessing;
+        if (cameraData) cameraData.renderPostProcessing = postBefore || amount > .001f || PostProcessingRequests.Any;
         float cutoff = Mathf.Lerp(22000, muffledCutoff, amount);
         foreach (var f in filters) if (f) f.cutoffFrequency = cutoff;
     }

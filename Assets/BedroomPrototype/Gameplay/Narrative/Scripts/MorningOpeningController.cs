@@ -153,11 +153,11 @@ public sealed class MorningOpeningController:MonoBehaviour,IInteractable
   bool hint=CurrentStep==Step.Waking&&!lookedCloser&&mouseTravel<lookHintMouseThreshold&&GamePause.UnscaledTime-wakingSince>=lookHintDelay&&!FacingCorpse;
   if(hintText){hint&=GameSettings.HintsOn;hintText.gameObject.SetActive(hint);if(hint)hintText.text=GameText.UI("opening.lookHint");}
   if(messagesActive&&(LaptopDone||phases.IsNightPhase))messagesActive=false;
-  bool morning=phases.State==BedroomPhase.MorningExploration||phases.State==BedroomPhase.MorningDesk;
+  bool morning=phases.State==BedroomPhase.MorningExploration||phases.State==BedroomPhase.MorningDesk||phases.State==BedroomPhase.MorningPry;
   bool messages=messagesActive&&morning&&!phases.IsTransitioning&&!phases.ui.LaptopOpen&&!phases.ui.DialogueActive;
   bool desk=!messagesActive&&CurrentStep==Step.GoToDesk&&phases.State==BedroomPhase.MorningExploration;
   string endingObjective=phases.EndingActive&&phases.ending&&!phases.ui.ModalOpen?phases.ending.ObjectiveKey:null;
-  string puzzleObjective=phases.tornDrawing&&!phases.IsTransitioning&&!phases.ui.ModalOpen?phases.tornDrawing.ObjectiveText:null;
+  string puzzleObjective=phases.IsTransitioning||phases.ui.ModalOpen?null:phases.tornDrawing&&phases.tornDrawing.ObjectiveText!=null?phases.tornDrawing.ObjectiveText:phases.facePry&&morning?phases.facePry.ObjectiveText:null;
   if(objectiveText){objectiveText.gameObject.SetActive((messages||desk||endingObjective!=null||puzzleObjective!=null)&&GameSettings.HintsOn);if(endingObjective!=null)objectiveText.text=GameText.UI(endingObjective);else if(puzzleObjective!=null)objectiveText.text=puzzleObjective;else if(messages)objectiveText.text=GameText.UI("objective.checkMessages");else if(desk)objectiveText.text=GameText.UI("objective.goToDesk");}
   if(phases.ui.laptop)phases.ui.laptop.AttentionCue=messagesActive&&morning&&!phases.ui.LaptopOpen;
  }

@@ -499,6 +499,30 @@ MonoBehaviour:
     m_Key: chat.none
     m_Metadata:
       m_Items: []
+  - m_Id: 15080726078107648
+    m_Key: objective.findTool
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15080726145216512
+    m_Key: prompt.takeRuler
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15080726145216513
+    m_Key: objective.removeGlass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15080726145216514
+    m_Key: prompt.sitBed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15080726145216515
+    m_Key: prompt.pry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15080726145216516
+    m_Key: prompt.calm
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

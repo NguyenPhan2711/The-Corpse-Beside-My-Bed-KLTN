@@ -15,9 +15,8 @@ public sealed class NightIntroductionController:MonoBehaviour
   CancelIntroduction();reveal.ResetForNight(phases.tasks.CurrentDay);Finishing=false;int index=Mathf.Clamp(phases.tasks.CurrentDay-1,0,introductions.Length-1);
   if(debugAutoSkipAllIntroductions&&(Application.isEditor||Debug.isDebugBuild)){if(phases.tasks.CurrentDay==3)reveal.ApplyCompleted();seen[Mathf.Clamp(phases.tasks.CurrentDay-1,0,2)]=true;phases.BeginNightGameplay();return;}
   if(retry&&skipSeenAutomaticallyOnRetry&&CanSkip){FinishIntroduction();return;}
-  if(!phases.ui.TryShowDialogue(introductions[index],FinishIntroduction,HandleEvent))Debug.LogError("Night introduction could not open: another modal or dialogue owns input.");
+  if(!phases.ui.TryShowDialogue(introductions[index],FinishIntroduction))Debug.LogError("Night introduction could not open: another modal or dialogue owns input.");
  }
- IEnumerator HandleEvent(string id){if(id=="glass.fracture")yield return reveal.Fracture();else if(id=="glass.reveal")yield return reveal.Reveal(phases);}
  public void SkipIntroduction(){if(!CanSkip)return;FinishIntroduction();}
  public void DebugSkipIntroduction(){if((Application.isEditor||Debug.isDebugBuild)&&IsIntroducing)FinishIntroduction();}
  public void FinishIntroduction()

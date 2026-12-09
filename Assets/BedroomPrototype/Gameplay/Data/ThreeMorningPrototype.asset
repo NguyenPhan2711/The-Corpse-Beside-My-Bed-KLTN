@@ -105,8 +105,6 @@ MonoBehaviour:
           m_LocalVariables: []
         time: 
         unread: 0
-        storyValueId: 
-        storyValue: 
         typingDelay: 0
       - kind: 1
         text: Did you eat yet?
@@ -121,8 +119,6 @@ MonoBehaviour:
           m_LocalVariables: []
         time: 19:20
         unread: 0
-        storyValueId: 
-        storyValue: 
         typingDelay: 0
       - kind: 1
         text: Call me when you're free.
@@ -137,8 +133,6 @@ MonoBehaviour:
           m_LocalVariables: []
         time: 21:05
         unread: 0
-        storyValueId: 
-        storyValue: 
         typingDelay: 0
       - kind: 3
         text: MISSED CALL
@@ -153,8 +147,6 @@ MonoBehaviour:
           m_LocalVariables: []
         time: 21:06
         unread: 0
-        storyValueId: 
-        storyValue: 
         typingDelay: 0
       - kind: 0
         text: TODAY
@@ -169,8 +161,6 @@ MonoBehaviour:
           m_LocalVariables: []
         time: 
         unread: 0
-        storyValueId: 
-        storyValue: 
         typingDelay: 0
       - kind: 1
         text: How are you doing?
@@ -185,8 +175,6 @@ MonoBehaviour:
           m_LocalVariables: []
         time: 06:12
         unread: 1
-        storyValueId: 
-        storyValue: 
         typingDelay: 0
       steps:
       - choices:
@@ -215,8 +203,6 @@ MonoBehaviour:
               m_LocalVariables: []
             time: 06:48
             unread: 0
-            storyValueId: 
-            storyValue: 
             typingDelay: 0
         - text: Busy. Talk later.
           localizedText:
@@ -243,8 +229,6 @@ MonoBehaviour:
               m_LocalVariables: []
             time: 06:48
             unread: 0
-            storyValueId: 
-            storyValue: 
             typingDelay: 0
       - choices:
         - text: Ok.
@@ -272,8 +256,6 @@ MonoBehaviour:
               m_LocalVariables: []
             time: 06:49
             unread: 0
-            storyValueId: 
-            storyValue: 
             typingDelay: 0
           - kind: 1
             text: You barely reply. You don't call.
@@ -288,8 +270,6 @@ MonoBehaviour:
               m_LocalVariables: []
             time: 06:49
             unread: 0
-            storyValueId: 
-            storyValue: 
             typingDelay: 0
           - kind: 1
             text: You don't pick up when we call.
@@ -304,8 +284,6 @@ MonoBehaviour:
               m_LocalVariables: []
             time: 06:50
             unread: 0
-            storyValueId: 
-            storyValue: 
             typingDelay: 0
       storyValueId: D1_MOM
       leftOnReadValue: left_on_read
@@ -335,8 +313,6 @@ MonoBehaviour:
           m_LocalVariables: []
         time: 
         unread: 0
-        storyValueId: 
-        storyValue: 
         typingDelay: 0
       - kind: 1
         text: found our grade 12 photo today
@@ -351,8 +327,6 @@ MonoBehaviour:
           m_LocalVariables: []
         time: 22:40
         unread: 1
-        storyValueId: 
-        storyValue: 
         typingDelay: 0
       - kind: 1
         text: you still look exactly the same. are you okay?
@@ -367,8 +341,6 @@ MonoBehaviour:
           m_LocalVariables: []
         time: 22:41
         unread: 1
-        storyValueId: 
-        storyValue: 
         typingDelay: 0
       steps:
       - choices:
@@ -397,8 +369,6 @@ MonoBehaviour:
               m_LocalVariables: []
             time: 06:48
             unread: 0
-            storyValueId: 
-            storyValue: 
             typingDelay: 0
           - kind: 1
             text: but ok. glad you're still here
@@ -413,8 +383,6 @@ MonoBehaviour:
               m_LocalVariables: []
             time: 06:49
             unread: 0
-            storyValueId: 
-            storyValue: 
             typingDelay: 0
         - text: Busy lately, sorry.
           localizedText:
@@ -441,8 +409,6 @@ MonoBehaviour:
               m_LocalVariables: []
             time: 06:48
             unread: 0
-            storyValueId: 
-            storyValue: 
             typingDelay: 0
           - kind: 1
             text: you used to call me every night to complain about chemistry lol
@@ -457,8 +423,6 @@ MonoBehaviour:
               m_LocalVariables: []
             time: 06:49
             unread: 0
-            storyValueId: 
-            storyValue: 
             typingDelay: 0
           - kind: 1
             text: anyway. take care man
@@ -473,8 +437,6 @@ MonoBehaviour:
               m_LocalVariables: []
             time: 06:50
             unread: 0
-            storyValueId: 
-            storyValue: 
             typingDelay: 0
       storyValueId: D1_KHOA
       leftOnReadValue: left_on_read
@@ -504,8 +466,6 @@ MonoBehaviour:
           m_LocalVariables: []
         time: 
         unread: 0
-        storyValueId: 
-        storyValue: 
         typingDelay: 0
       - kind: 1
         text: are u alive
@@ -520,8 +480,6 @@ MonoBehaviour:
           m_LocalVariables: []
         time: 06:30
         unread: 1
-        storyValueId: 
-        storyValue: 
         typingDelay: 0
       - kind: 1
         text: don't answer that it's a stupid question
@@ -536,8 +494,6 @@ MonoBehaviour:
           m_LocalVariables: []
         time: 06:30
         unread: 1
-        storyValueId: 
-        storyValue: 
         typingDelay: 0
       - kind: 1
         text: answer it actually
@@ -552,8 +508,6 @@ MonoBehaviour:
           m_LocalVariables: []
         time: 06:31
         unread: 1
-        storyValueId: 
-        storyValue: 
         typingDelay: 0
       steps:
       - choices:
@@ -582,8 +536,6 @@ MonoBehaviour:
               m_LocalVariables: []
             time: 06:48
             unread: 0
-            storyValueId: 
-            storyValue: 
             typingDelay: 0
           - kind: 1
             text: drink some water. that's an order
@@ -598,8 +550,6 @@ MonoBehaviour:
               m_LocalVariables: []
             time: 06:49
             unread: 0
-            storyValueId: 
-            storyValue: 
             typingDelay: 0
         - text: lol
           localizedText:
@@ -626,8 +576,6 @@ MonoBehaviour:
               m_LocalVariables: []
             time: 06:48
             unread: 0
-            storyValueId: 
-            storyValue: 
             typingDelay: 0
           - kind: 1
             text: but i'll take it
@@ -642,8 +590,6 @@ MonoBehaviour:
               m_LocalVariables: []
             time: 06:49
             unread: 0
-            storyValueId: 
-            storyValue: 
             typingDelay: 0
       storyValueId: D1_VY
       leftOnReadValue: left_on_read
@@ -1150,6 +1096,18 @@ MonoBehaviour:
         m_TableEntryReference:
           m_KeyId: 2053838942245
           m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      required: 1
+    - id: pry
+      label: Take the glass off his face ({0}/12)
+      localizedLabel:
+        m_TableReference:
+          m_TableCollectionName: GameUI
+        m_TableEntryReference:
+          m_KeyId: 0
+          m_Key: objective.removeGlass
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []

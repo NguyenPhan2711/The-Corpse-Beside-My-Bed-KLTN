@@ -3,11 +3,10 @@ using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
 // Settings > Brightness: an exposure change on the game camera (GameSettings.Brightness, 1 = the game's own look).
-// Post-processing is only switched on while the setting is not 1 (BreathFeedback asks NeedsPostProcessing).
+// Post-processing is only switched on while the setting is not 1 (PostProcessingRequests).
 public sealed class ScreenBrightness : MonoBehaviour
 {
     public Camera view;
-    public static bool NeedsPostProcessing => !Mathf.Approximately(GameSettings.Brightness, 1);
     VolumeProfile profile; ColorAdjustments exposure; Volume volume; UniversalAdditionalCameraData cameraData;
 
     void Awake()
@@ -24,6 +23,6 @@ public sealed class ScreenBrightness : MonoBehaviour
     void Apply(float brightness)
     {
         exposure.postExposure.value = Mathf.Log(Mathf.Max(.01f, brightness), 2);
-        if (cameraData && NeedsPostProcessing) cameraData.renderPostProcessing = true; // BreathFeedback switches it back off when 1 again
+        bool needed = !Mathf.Approximately(brightness, 1); PostProcessingRequests.Set(this, needed); if (cameraData && needed) cameraData.renderPostProcessing = true; // BreathFeedback switches it back off when 1 again
     }
 }
