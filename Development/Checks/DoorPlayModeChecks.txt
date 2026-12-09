@@ -18,7 +18,7 @@ checks (29):
   PASS: humanoid appears in doorway
   PASS: listening allows camera movement
   PASS: R consumes capacity and suppresses breath
-  PASS: listening head faces protagonist after Animator update
+  PASS: listening body turns to face the protagonist and plays Ears_Listen (facing 0.99, clip Ears_Listen)
   PASS: survives full three-second listening check
   PASS: retreat hides model and closes door
   PASS: cooldown schedules new encounter

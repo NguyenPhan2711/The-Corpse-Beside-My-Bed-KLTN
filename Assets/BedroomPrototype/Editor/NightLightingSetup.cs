@@ -9,8 +9,7 @@ using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
 
-// "Night lighting: readable monsters": the threat lights, glowing eyes for the window monster and teeth for the under-bed
-// one, a slightly stronger torch, the night ambient, the Brightness setting (bedroom and main menu). Safe to run again.
+// "Night lighting: readable monsters": the threat lights, a slightly stronger torch, the night ambient, the Brightness setting (bedroom and main menu). Safe to run again.
 public static class NightLightingSetup
 {
     const string Materials = "Assets/BedroomPrototype/Gameplay/Lighting/";
@@ -30,29 +29,7 @@ public static class NightLightingSetup
         Moonlight(lights, rig);
         lights.corpseFace.light = Make(rig, "Corpse: face fill", LightType.Point, new Vector3(-1.72f, .98f, .58f), null, new Color(.78f, .8f, .88f), .45f); lights.corpseFace.intensity = .45f; // the face only (it follows the head)
 
-        // Eyes for the window monster: copies of the under-bed creature's eyes, on the same bone of the same rig.
-        var eyesFrom = d.underBed.GetComponentsInChildren<MeshRenderer>(true).Where(r => r.name == "Creature eye").ToArray(); var winHead = Bone(d.window.visual, "B-head");
-        foreach (var o in winHead.Cast<Transform>().Where(t => t.name == "Glowing eye").ToArray()) Object.DestroyImmediate(o.gameObject);
-        var eyeMat = Emissive("WindowMonsterEyes", new Color(.80f, .88f, 1), 2.6f);
-        foreach (var eye in eyesFrom)
-        {
-            var copy = Object.Instantiate(eye.gameObject, winHead); copy.name = "Glowing eye"; var src = eye.transform;
-            // The creature's eyes are discs lying flat (it looks up from under the bed); these face forward, out of the window.
-            copy.transform.localPosition = src.localPosition + new Vector3(0, 0, .006f); copy.transform.localRotation = Quaternion.Euler(90, 0, 0) * src.localRotation; copy.transform.localScale = src.localScale;
-            var r = copy.GetComponent<MeshRenderer>(); r.enabled = true; r.sharedMaterial = eyeMat; r.shadowCastingMode = ShadowCastingMode.Off; // the source is switched off while its creature hides
-        }
-        // Teeth for the under-bed monster: a row of small pale boxes under its eyes.
-        var bedHead = Bone(d.underBed.visualRoot, "B-head"); foreach (var o in bedHead.Cast<Transform>().Where(t => t.name == "Teeth").ToArray()) Object.DestroyImmediate(o.gameObject);
-        var teeth = new GameObject("Teeth").transform; teeth.SetParent(bedHead, false); var toothMat = Emissive("UnderBedTeeth", new Color(.86f, .82f, .70f), .55f);
-        // Measured on the head bone while the creature stands out of the bed: face forward is +z, the eyes sit at y .058 z .143.
-        teeth.localPosition = new Vector3(0, -.004f, .139f); teeth.localRotation = Quaternion.identity; teeth.localScale = Vector3.one;
-        for (int i = 0; i < 6; i++)
-        {
-            var t = GameObject.CreatePrimitive(PrimitiveType.Cube); Object.DestroyImmediate(t.GetComponent<Collider>()); t.name = "Tooth " + i; t.transform.SetParent(teeth, false);
-            t.transform.localPosition = new Vector3((i - 2.5f) * .0095f, (i % 2) * -.002f, 0); t.transform.localScale = new Vector3(.0068f, i % 2 == 0 ? .0145f : .011f, .005f);
-            var r = t.GetComponent<MeshRenderer>(); r.sharedMaterial = toothMat; r.shadowCastingMode = ShadowCastingMode.Off;
-        }
-
+        // The window monster's eyes and the under-bed monster's teeth glow through their own materials since T10 (EyeBall, Teeth).
         // Torch a bit stronger and wider; detection keeps its own narrow cone.
         var torch = d.window.flashlight; torch.intensity = 3; torch.spotAngle = 46; EditorUtility.SetDirty(torch);
         var time = phases.timeOfDayLighting; time.night.ambient = NightAmbient; EditorUtility.SetDirty(time);
@@ -65,7 +42,7 @@ public static class NightLightingSetup
 
         foreach (var o in new Object[] { lights, phases, brightness }) EditorUtility.SetDirty(o);
         AssetDatabase.SaveAssets(); EditorSceneManager.MarkSceneDirty(phases.gameObject.scene); EditorSceneManager.SaveScene(phases.gameObject.scene);
-        return "lights 4, window eyes " + eyesFrom.Length + ", teeth 6, " + MainMenuRow();
+        return "lights 4, " + MainMenuRow();
     }
 
     // T9: one permanent cold moonlight outside the window instead of the under-bed light and the window monster's backlight.

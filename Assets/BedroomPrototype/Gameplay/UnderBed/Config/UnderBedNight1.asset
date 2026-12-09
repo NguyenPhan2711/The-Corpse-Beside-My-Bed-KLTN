@@ -21,7 +21,7 @@ MonoBehaviour:
   retreatDuration: 2
   cooldownRange: {x: 20, y: 30}
   fakeOutChance: 0
-  attackDuration: 0.5
+  attackDuration: 0.75
   headTurnDuration: 0.3
   directorRetryDelay: 1
   earlyReleaseRule: 1
