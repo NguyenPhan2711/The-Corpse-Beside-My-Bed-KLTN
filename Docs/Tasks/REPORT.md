@@ -1,5 +1,14 @@
 # Reports from Claude Code (newest first)
 
+## 2026-12-09 — T7 Skip the intro and all dialogue — 7ca8909
+- New `StorySkip` (on BedroomHUD): "Hold [Tab] to skip" bottom-right with a bar that fills in 0.8 s; releasing early resets it, a tap does nothing, Escape still pauses. It covers the Day 1 opening (ends exactly like DebugSkipOpening), any dialogue (first reply taken, flags and handlers as normal, events run with their animation jumped to the end, `completed` once), and the Day 1 laptop (first reply for every message, then it closes). F7 (Dev) now calls the same skip.
+- Night introductions: the "already seen" Tab rule is gone; any intro can be skipped and the night starts right after. Ending: only the talks skip; phone, fade to white and end card still play.
+- Settings → "Story scenes: Play / Skip" (default Play, saved like Hints) in the pause menu and the main menu (new row; rows tightened to fit five). Skip passes all of the above on its own and the dialogue box never shows.
+- Keys (GameUI, EN/VI): skip.hold, settings.storyScenes, settings.play, settings.skip. Setup menu: Tools/Bedroom Prototype/Set Up Story Skip.
+- Checks: NarrativePlayModeChecks 75/75 (new a–d skip checks, Tab hold for night intros), PixelUiPlayModeChecks 409/409 (it still expected the old 4-row settings page; now 7 rows + Story scenes toggle).
+- Screenshot: Development/Skip/skip_prompt_half_opening.png (retro on, Vietnamese).
+- Please check: the prompt text follows Hints (hidden when Hints are off; the bar still shows while Tab is held). On Day 1 the objective after the skip is "Check your messages" (the desk objective only appears once messages are done), same as the normal flow.
+
 ## 2026-12-09 — T5 Day 3: pry the face glass — 1dfe83f
 - Day 3: Truth talks → d3.pry.intro → find the metal ruler on the desk → sit on the bed (corpse side) → fixed close-up over the face (no walking, cursor free, Esc pause works).
 - Hold LMB on a piece (edge highlight) and move the mouse back and forth; about 2–4 s per piece. Too fast fills Unease (heartbeat, vignette, slight shake). When full: hands shake, no progress, d3.pry.calm + "Hold [R] to breathe"; R calms it. No fail state.

@@ -53,7 +53,7 @@ Do **Prompt C** in Docs/ClaudeCode_Prompts_UI_Dialogue_Ending.md exactly. Note: 
 Commit: "Ending"
 Done by Nguyên on 2026-12-08, BEFORE T4/T5 (Prompt C was run first). T5 must keep the ending working (see the note in T5).
 
-## [ ] T7 — Skip the intro and all dialogue
+## [x] T7 — Skip the intro and all dialogue
 Skip if: a commit named "Skip: intro and dialogue" already exists.
 
 Nguyên wants to skip the whole intro and every dialogue: for demos to the teacher, for replays, and for testing. Make it a normal player feature, not Dev-only.
@@ -69,6 +69,7 @@ Nguyên wants to skip the whole intro and every dialogue: for demos to the teach
 4. Tests: add to NarrativePlayModeChecks: (a) skip the opening → same state as DebugSkipOpening; (b) skip a dialogue with choices → first-choice flags are set, completed is called once; (c) skip the Day 1 laptop chat → story values set, laptop closed; (d) Story scenes = Skip → Day 1 morning reaches "Go to the desk" with no dialogue panel shown. Run NarrativePlayModeChecks and PixelUiPlayModeChecks only.
 5. One screenshot of the skip prompt half-filled during the opening, retro ON, saved to Development/Skip/.
 Commit: "Skip: intro and dialogue"
+Done: commit 7ca8909 (2026-12-09).
 
 ## [ ] T8 — Audio: ambience + SFX pass
 Skip if: a commit named "Audio: ambience + SFX pass" already exists.
