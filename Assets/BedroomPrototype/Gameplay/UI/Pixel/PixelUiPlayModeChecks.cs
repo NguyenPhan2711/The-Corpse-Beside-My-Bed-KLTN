@@ -166,7 +166,7 @@ public sealed class PixelUiPlayModeChecks : MonoBehaviour
         yield return Press(Key.E);
         Check(ui.pauseMenu.CurrentPage == "Settings", "pause: E opens the settings page");
         menu = ui.pauseMenu.ButtonRoot.GetComponent<PixelMenu>();
-        Check(menu.Count == 7, "settings: English, Vietnamese, Hints, Story scenes, Retro filter, Brightness, Back");
+        Check(menu.Count == 8, "settings: English, Vietnamese, Hints, Story scenes, Retro filter, Brightness, Light intensity, Back");
         bool hints = GameSettings.HintsOn;
         menu[2].onClick.Invoke(); yield return Frames(2);
         Check(GameSettings.HintsOn == !hints && PlayerPrefs.GetInt(GameSettings.HintsKey) == (hints ? 0 : 1) && ui.pauseMenu.ButtonRoot.GetComponentsInChildren<TMP_Text>().Any(t => t.text.Contains(GameText.UI(hints ? "settings.off" : "settings.on"))), "settings: the Hints row flips Hints and saves it");
@@ -178,7 +178,11 @@ public sealed class PixelUiPlayModeChecks : MonoBehaviour
         Check(GameSettings.SkipStoryScenes == !skipStory && PlayerPrefs.GetInt(GameSettings.StoryScenesKey) == (skipStory ? 0 : 1) && ui.pauseMenu.ButtonRoot.GetComponentsInChildren<TMP_Text>().Any(t => t.text.Contains(GameText.UI(skipStory ? "settings.play" : "settings.skip"))), "settings: the Story scenes row flips Play / Skip and saves it");
         menu[3].onClick.Invoke(); yield return Frames(2);
         Check(GameSettings.SkipStoryScenes == skipStory, "settings: Story scenes flips back");
+        float light = GameSettings.LightIntensity;
         menu[6].onClick.Invoke(); yield return Frames(2);
+        Check(Mathf.Approximately(GameSettings.LightIntensity, Mathf.Min(GameSettings.MaxLightIntensity, light + GameSettings.LightIntensityStep)) && ui.pauseMenu.ButtonRoot.GetComponentsInChildren<TMP_Text>().Any(t => t.text.Contains(GameText.UI("settings.lightIntensity"))), "settings: the Light intensity row steps up and saves it");
+        GameSettings.SetLightIntensity(light); menu.Refresh(); yield return Frames(2);
+        menu[7].onClick.Invoke(); yield return Frames(2);
         Check(ui.pauseMenu.CurrentPage == "Main", "settings: Back returns to the pause menu");
         menu = ui.pauseMenu.ButtonRoot.GetComponent<PixelMenu>(); menu.Select(2);
         yield return Press(Key.E);

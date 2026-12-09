@@ -47,6 +47,19 @@ public static class GameSettings
     }
     public static void StepBrightness(int steps)=>SetBrightness(Brightness+steps*BrightnessStep);
     public static string BrightnessLabel(bool arrows=true)=>GameText.Get(GameText.Settings,"brightness")+": "+(arrows?"< ":"")+Mathf.RoundToInt(Brightness*100)+(arrows?"% >":"%");
+    // Light intensity: a multiplier on every scene light and the ambient while the frame renders (SceneLightIntensity),
+    // 1 = the game's own look. Separate from Brightness (camera exposure). Steps of 10 %, 50-200 %.
+    public const string LightIntensityKey="settings.lightIntensity";
+    public const float MinLightIntensity=.5f,MaxLightIntensity=2f,LightIntensityStep=.1f;
+    public static event Action<float> LightIntensityChanged;
+    public static float LightIntensity=>Mathf.Clamp(PlayerPrefs.GetFloat(LightIntensityKey,1),MinLightIntensity,MaxLightIntensity);
+    public static void SetLightIntensity(float value)
+    {
+        value=Mathf.Clamp(Mathf.Round(value/LightIntensityStep)*LightIntensityStep,MinLightIntensity,MaxLightIntensity);if(Mathf.Approximately(LightIntensity,value))return;
+        PlayerPrefs.SetFloat(LightIntensityKey,value);PlayerPrefs.Save();LightIntensityChanged?.Invoke(value);
+    }
+    public static void StepLightIntensity(int steps)=>SetLightIntensity(LightIntensity+steps*LightIntensityStep);
+    public static string LightIntensityLabel(bool arrows=true)=>GameText.UI("settings.lightIntensity")+": "+(arrows?"< ":"")+Mathf.RoundToInt(LightIntensity*100)+(arrows?"% >":"%");
     // Story scenes: Play (default) or Skip. Skip passes the opening, every dialogue and the Day 1 laptop chat on its own (StorySkip).
     public const string StoryScenesKey="settings.storyScenes";
     public static event Action<bool> StoryScenesChanged;
@@ -57,5 +70,5 @@ public static class GameSettings
         PlayerPrefs.SetInt(StoryScenesKey,skip?1:0);PlayerPrefs.Save();StoryScenesChanged?.Invoke(skip);
     }
     public static string StoryScenesLabel()=>GameText.UI("settings.storyScenes")+": "+GameText.UI(SkipStoryScenes?"settings.skip":"settings.play");
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void ResetStatics(){HintsChanged=null;RetroChanged=null;BrightnessChanged=null;StoryScenesChanged=null;}
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void ResetStatics(){HintsChanged=null;RetroChanged=null;BrightnessChanged=null;LightIntensityChanged=null;StoryScenesChanged=null;}
 }

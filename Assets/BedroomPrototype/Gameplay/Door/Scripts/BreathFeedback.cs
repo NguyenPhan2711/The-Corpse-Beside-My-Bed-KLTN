@@ -23,6 +23,8 @@ public sealed class BreathFeedback : MonoBehaviour
     [Header("Audio (optional)")] public AudioClip heartbeat; public AudioClip inhale, exhale, gasp;
     [Tooltip("Heartbeat once the air is low (below Fast Below). Empty: the calm one, pitched up.")] public AudioClip heartbeatFast; [Range(0, 1)] public float fastBelow = .3f;
     [Range(0, 1)] public float inhaleVolume = .45f, exhaleVolume = .3f, gaspVolume = .9f;
+    [Tooltip("Inhale and exhale share one source: starting one fades the other out over this long first.")] [Min(0)] public float breathFadeSeconds = .04f;
+    [Tooltip("R pressed again this soon after the last breath sound plays nothing (no stutter when spamming R).")] [Min(0)] public float breathRepeatGuard = .15f;
     [Header("Look")]
     [Range(0, 1)] public float maxVignette = .55f;
     [Range(-100, 0)] public float maxSaturation = -45;
@@ -46,9 +48,12 @@ public sealed class BreathFeedback : MonoBehaviour
     public int Inhales { get; private set; }
     public int Exhales { get; private set; }
     public int Gasps { get; private set; }
+    // Breath sounds actually started (inhale or exhale) and the most at once on the breath source (always 1).
+    public int BreathSoundsPlayed { get; private set; }
+    public AudioSource BreathSource => breathSource;
 
     Volume volume; VolumeProfile profile; UniversalAdditionalCameraData cameraData; bool postBefore;
-    AudioSource oneShots, heart; readonly List<AudioLowPassFilter> filters = new List<AudioLowPassFilter>();
+    AudioSource oneShots, heart, breathSource; AudioClip pendingClip; float pendingVolume, fadeLeft, lastBreathSound = -10, breathVolume; readonly List<AudioLowPassFilter> filters = new List<AudioLowPassFilter>();
     CanvasGroup barGroup; Image barFill, flash; bool wasHolding; float flashTime = -1;
 
     void Awake()
@@ -64,6 +69,7 @@ public sealed class BreathFeedback : MonoBehaviour
 
         oneShots = GameAudio.NewSource(gameObject);
         heart = GameAudio.NewSource(gameObject, GameAudio.Channel.Sfx, true);
+        breathSource = GameAudio.NewSource(gameObject);
         foreach (var source in roomSounds) if (source) { var f = source.GetComponent<AudioLowPassFilter>(); if (!f) f = source.gameObject.AddComponent<AudioLowPassFilter>(); f.cutoffFrequency = 22000; filters.Add(f); }
         BuildHud();
     }
@@ -84,7 +90,7 @@ public sealed class BreathFeedback : MonoBehaviour
 
     void OnGasp()
     {
-        Gasps++; flashTime = 0;
+        Gasps++; flashTime = 0; pendingClip = null; if (breathSource.isPlaying) fadeLeft = breathFadeSeconds; // the gasp cuts the breath short
         if (gasp) oneShots.PlayOneShot(gasp, gaspVolume);
     }
 
@@ -93,9 +99,10 @@ public sealed class BreathFeedback : MonoBehaviour
         if (GamePause.IsPaused || !breath) return;
         float dt = Time.deltaTime, capacity = Mathf.Clamp01(breath.Capacity), spent = 1 - capacity;
         bool holding = breath.IsHolding;
-        if (holding && !wasHolding) { Inhales++; if (inhale) oneShots.PlayOneShot(inhale, inhaleVolume); }
-        if (!holding && wasHolding && !breath.IsGasping) { Exhales++; if (exhale) oneShots.PlayOneShot(exhale, exhaleVolume); }
+        if (holding && !wasHolding) { Inhales++; Breathe(inhale, inhaleVolume); }
+        if (!holding && wasHolding && !breath.IsGasping) { Exhales++; Breathe(exhale, exhaleVolume); }
         wasHolding = holding;
+        UpdateBreathSource(dt);
 
         // Closes in slowly while holding (deeper as the air runs out), lets go quickly.
         float target = holding ? Mathf.Lerp(.35f, 1, spent) : 0;
@@ -126,6 +133,24 @@ public sealed class BreathFeedback : MonoBehaviour
             if (flashTime >= 0) { flashTime += dt; float a = flashAlpha * Mathf.Clamp01(1 - flashTime / flashSeconds); flash.color = new Color(1, 1, 1, a); if (flashTime >= flashSeconds) flashTime = -1; }
             else if (flash.color.a != 0) flash.color = new Color(1, 1, 1, 0);
         }
+    }
+
+    // One breath sound at a time: a new one fades the playing one out (breathFadeSeconds) and then starts.
+    // Within breathRepeatGuard of the last breath sound nothing plays, so spamming R never stutters.
+    void Breathe(AudioClip clip, float volume)
+    {
+        if (!clip || Time.unscaledTime - lastBreathSound < breathRepeatGuard) return;
+        lastBreathSound = Time.unscaledTime; BreathSoundsPlayed++;
+        if (breathSource.isPlaying && breathFadeSeconds > 0) { pendingClip = clip; pendingVolume = volume; fadeLeft = breathFadeSeconds; }
+        else StartBreath(clip, volume);
+    }
+    void StartBreath(AudioClip clip, float volume) { breathSource.Stop(); breathSource.clip = clip; breathSource.volume = breathVolume = volume; breathSource.Play(); }
+    void UpdateBreathSource(float dt)
+    {
+        if (fadeLeft <= 0) return;
+        fadeLeft -= dt; breathSource.volume = breathVolume * Mathf.Clamp01(fadeLeft / Mathf.Max(.001f, breathFadeSeconds));
+        if (fadeLeft > 0) return;
+        breathSource.Stop(); if (pendingClip) StartBreath(pendingClip, pendingVolume); pendingClip = null;
     }
 
     void Apply(float amount)

@@ -90,6 +90,7 @@ public sealed class PauseMenu : MonoBehaviour
         var retro = menu.Add("settings.retro", RetroLabel, null);
         retro.onClick.AddListener(() => { GameSettings.SetRetro(!GameSettings.RetroOn); menu.Refresh(); });
         menu.AddStepper("settings.brightness", () => GameSettings.BrightnessLabel(), GameSettings.StepBrightness);
+        menu.AddStepper("settings.lightIntensity", () => GameSettings.LightIntensityLabel(), GameSettings.StepLightIntensity);
         menu.Add("pause.back", () => GameText.UI("pause.back"), ShowMain);
     }
     static string RetroLabel() => GameText.UI("settings.retro") + ": " + GameText.UI(GameSettings.RetroOn ? "settings.on" : "settings.off");

@@ -27,7 +27,24 @@ MonoBehaviour:
   attackDuration: 0.7
   cooldown: {x: 12, y: 20}
   fakeOutChance: 0.33
-  openingAngle: 95
+  openingAngle: -95
+  handleTurnSeconds: 0.12
+  handleWiggle: 4
+  crackAt: 0.21666667
+  crackAngle: 8
+  crackSeconds: 0.07
+  holdTremble: 0.4
+  bangAt: 0.48333332
+  throwSeconds: 0.18
+  throwOvershoot: 6
+  bounceSeconds: 0.35
+  holdApproach: 0.3
+  slamAt: 0.5
+  slamSeconds: 0.15
+  slamRebound: 2
+  slamSettleSeconds: 0.25
+  doorBang: {fileID: 8300000, guid: 35b3d78019dc5e143abe70bb2547a748, type: 3}
+  doorBangVolume: 1
   distantFootsteps: {fileID: 0}
   approachingFootsteps: {fileID: 8300000, guid: de9f56dd28b0a304e90c94d88eac101b, type: 3}
   gentleKnocking: {fileID: 8300000, guid: cf25ab164dc9eeb4895ad70e04b62e32, type: 3}

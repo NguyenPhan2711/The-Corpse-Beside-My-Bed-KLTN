@@ -1,7 +1,7 @@
 status=done seconds=60
 phase at end: state=NightWon day=1 | intro auto-skip after suite=False
 finished=True passed=True
-checks (60):
+checks (61):
   PASS: monster audio silent during morning
   PASS: existing monster sources are spatial with no Doppler or autoplay
   PASS: player breathing and gasp remain camera-relative 2D
@@ -43,9 +43,10 @@ checks (60):
   PASS: closed window selects audible mode
   PASS: closed-window glass knocking plays
   PASS: window knock clips never overlap and escalate
-  PASS: opening transition starts optional latch and real opening clip after stopping knocks
+  PASS: opening transition stops knocks and rattles the latch first
+  PASS: real opening clip starts as the panel is thrown open
   PASS: window opening tail is preserved into emergence
-  PASS: real F beam reaches face (on=True, charge=99.68816, angle=0.1607126, blanket=False, state=InBed)
+  PASS: real F beam reaches face (on=True, charge=99.60667, angle=0.3000144, blanket=False, state=InBed)
   PASS: real flashlight counter triggers retreat event without breathing leak
   PASS: actual open window selects silent mode before audio
   PASS: open-window approach/emergence/listening have no warning audio, even with sentinel clips assigned

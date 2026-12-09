@@ -1,7 +1,7 @@
 status=done seconds=17
 phase at end: state=NightWon day=1 | intro auto-skip after suite=False
 finished=True passed=True
-checks (48):
+checks (50):
   PASS: window begins closed and monster hidden
   PASS: window encounter cannot start in morning
   PASS: F unavailable in morning
@@ -16,14 +16,16 @@ checks (48):
   PASS: reset closed clears accumulated danger
   PASS: night force starts window knocking
   PASS: knocking precedes opening
-  PASS: window opens visibly over time
+  PASS: the panel holds shut while the latch rattles
+  PASS: the panel is thrown open hard (0.07 s to the stop)
+  PASS: it overshoots its stop (101 deg) and bounces back to rest
   PASS: opening records open state and blocks premature closing
   PASS: head enters through window into bedroom
   PASS: aiming with flashlight off cannot counter
-  PASS: F flashlight detects face by aim and unobstructed raycast (on=True, angle=1.011624, head=(-0.55, 1.84, 2.78), camera=(333.32, 5.57, 358.80), hits=WindowFaceTarget)
+  PASS: F flashlight detects face by aim and unobstructed raycast (on=True, angle=2.884255, head=(-0.79, 1.75, 1.92), camera=(321.06, 0.00, 0.00), hits=WindowFaceTarget,Back wall above window)
   PASS: counter requires sustained exposure
   PASS: looking away resets continuous exposure
-  PASS: continuous 0.8-second face light repels monster
+  PASS: continuous 0.8-second face light repels monster (state Retreat, exposure 0.00, lit True)
   PASS: retreat hides monster but leaves window physically open
   PASS: flashlight charge recovers while off
   PASS: contextual get-out-of-bed prompt appears

@@ -1,4 +1,4 @@
-status=done seconds=49
+status=done seconds=47
 phase at end: state=NightWon day=1 | intro auto-skip after suite=False
 finished=True passed=True
 checks (33):
@@ -6,7 +6,7 @@ checks (33):
   PASS: closed window starts audible knocking mode
   PASS: closed window executes real quiet-knock playback
   PASS: closed knocking escalates to aggressive playback
-  PASS: closed window plays opening sound and visible animation
+  PASS: closed window is thrown open with the opening sound
   PASS: flashlight repels closed-window attack and leaves it open
   PASS: shared scheduler excludes window during its real cooldown
   PASS: already-open window enters silent approach directly

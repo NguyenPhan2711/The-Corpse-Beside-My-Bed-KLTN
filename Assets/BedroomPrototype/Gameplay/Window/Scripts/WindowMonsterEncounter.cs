@@ -33,7 +33,7 @@ public sealed class WindowMonsterEncounter : MonoBehaviour
  public bool FlashlightDetectionEnabled=>phases.CanUseNightDefenses&&State==WindowMonsterState.AttackWarning;
 
  float waitBlend;Renderer[] visualRenderers;MaterialPropertyBlock dimBlock;static readonly int BaseColorId=Shader.PropertyToID("_BaseColor"),EmissionColorId=Shader.PropertyToID("_EmissionColor"),SmoothnessId=Shader.PropertyToID("_Smoothness");
- float dormant,nextKnock,warningScale=1;int knockCount;bool session,leased;Vector3 retreatStart,attackStart,attackGoal;Quaternion attackRotation;
+ float dormant,nextKnock,warningScale=1;int knockCount;bool session,leased,thrown;Vector3 retreatStart,attackStart,attackGoal;Quaternion attackRotation;
  void Awake(){Hide();}
  float EmergeDuration=>SilentEncounter?Mathf.Max(Config.minimumEmerging,Config.silentEmergingDuration):Mathf.Max(Config.minimumEmerging,Config.emergingDuration*warningScale);
  void OnEnable(){if(phases){phases.PhaseChanged+=PhaseChanged;phases.NightPlayerStateChanged+=PlayerStateChanged;}if(panel)panel.Closed+=OnClosed;}
@@ -56,7 +56,7 @@ public sealed class WindowMonsterEncounter : MonoBehaviour
   StopAudio(State==WindowMonsterState.Opening&&next==WindowMonsterState.HeadEmerging&&!SilentEncounter?openingSource:null);
   if(next!=WindowMonsterState.HeadEmerging)SetWaitBlend(0);
   State=next;LogDiagnostic("state changed");StateElapsed=0;nextKnock=0;knockCount=0;Exposure=0;
-  if(next==WindowMonsterState.Opening&&!SilentEncounter&&!panel.IsWindowOpen){OpeningSoundCalls++;Play(latchSource,Config.latchRattle);Play(openingSource,Config.opening);}
+  if(next==WindowMonsterState.Opening){thrown=false;if(!SilentEncounter&&!panel.IsWindowOpen)Play(latchSource,Config.latchRattle);} // the opening sound goes with the throw
   if(next==WindowMonsterState.AttackWarning&&!SilentEncounter){ListeningSoundCalls++;breathingSource.volume=Config.monsterBreathingVolume;breathingSource.priority=Config.breathingPriority;Play(breathingSource,Config.monsterBreathing,true);}
   if(next==WindowMonsterState.Retreat)Play(retreatSource,Config.retreating);
   if(anim)switch(next)
@@ -94,7 +94,12 @@ public sealed class WindowMonsterEncounter : MonoBehaviour
     if(StateElapsed>=Config.fakeOutSilence)Finish();break;
    case WindowMonsterState.Opening:
     visual.gameObject.SetActive(true);visual.SetPositionAndRotation(approachPosition.position,approachPosition.rotation);
-    if(!panel.IsWindowOpen)panel.SetOpenAmount(Mathf.Clamp01(StateElapsed/Mathf.Max(.01f,Config.openingDuration)));
+    // The latch keeps rattling, then the panel is thrown open so it lands at the end of Opening, just before the hands come over the sill.
+    if(!panel.IsWindowOpen&&!thrown)
+    {
+     if(StateElapsed<Mathf.Max(0,Config.openingDuration-panel.throwSeconds))panel.Rattle(StateElapsed,1);
+     else{thrown=true;panel.Throw();if(!SilentEncounter){OpeningSoundCalls++;Play(openingSource,Config.opening);}}
+    }
     if(panel.IsWindowOpen){panel.HeadOccupiesOpening=true;Change(WindowMonsterState.HeadEmerging);}break;
    case WindowMonsterState.HeadEmerging:
     float e=Mathf.Clamp01(StateElapsed/EmergeDuration);

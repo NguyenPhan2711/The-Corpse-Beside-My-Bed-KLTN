@@ -1,7 +1,7 @@
 status=done seconds=15
 phase at end: state=NightWon day=1 | intro auto-skip after suite=False
 finished=True passed=True
-checks (29):
+checks (31):
   PASS: door cannot start in morning
   PASS: R inactive in morning
   PASS: existing morning laptop and Truth interactions unlock bed
@@ -20,7 +20,9 @@ checks (29):
   PASS: R consumes capacity and suppresses breath
   PASS: listening body turns to face the protagonist and plays Ears_Listen (facing 0.99, clip Ears_Listen)
   PASS: survives full three-second listening check
+  PASS: door is thrown open with a bang
   PASS: retreat hides model and closes door
+  PASS: retreat slams the door with a bang
   PASS: cooldown schedules new encounter
   PASS: release during listening uses existing loss
   PASS: loss cleans enemy and breath input
