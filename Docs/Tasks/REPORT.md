@@ -1,5 +1,15 @@
 # Reports from Claude Code (newest first)
 
+## 2026-12-10 — T9 Night: window moonlight + electronic ambience — 18b7766
+- Lighting: the under-bed light and the window monster's backlight are gone. One cold spot (#9DB4FF, 90, range 11, 16°, soft shadows) sits far outside the window. It throws the window frame onto the floor beside the bed and lights the Mouth up to its head. It is on for every night phase and off in the mornings and the ending, with a 2 s crossfade, and never follows a monster. Teeth and eye glow are kept. Tools > Set Up Moonlight; Lighting.md updated.
+- Shots: Development/Lighting/Moonlight/ (before_/after_, retro on). The Mouth reads dimly in the beam, the window monster gets a cold backlight, the door is unchanged. The before door shot caught Attack and the after one caught Listening; the lights are the same.
+- Audio: the "Electronic" layer (2D, 0.15, Nights 1–3; rain stays on top on Night 3) replaces the crickets. The cricket WAV is deleted. The replaced WAVs re-imported with the T8 settings. Credits match CREDITS_Audio.md. Unused WAVs: Glass_Shatter_Small only.
+- Checks: StoryLighting 42/42 (4 new moonlight checks), UnderBed 42/42, Window 48/48, MonsterAudio 60/60.
+  - StoryLighting and Window compare English prompt text, so they fail with the language on Vietnamese; they were run in EN.
+  - The UnderBed "one camera" check counted the laptop's render-texture camera. It now counts only cameras that draw to the screen; that was a stale check, not a T9 bug.
+- Check by ear: the electronic layer at 0.15 (it should be barely there, a low hum under the room tone), the torch clicks, the blanket rub.
+- Your call: the moon patch is deliberately dim; raise `moonlight.intensity` on BedroomGameplay > NightThreatLights if the Mouth is too hard to read on your screen. No window cookie (the real frame and the right curtain cast the shape).
+
 ## 2026-12-09 — T7b Skip prompt always visible + skip after Try again — 64f90d4
 - "Hold [Tab] to skip" no longer depends on Hints: text and bar always show together while something can be skipped, bottom-right, 70 % opacity, fading in over 0.5 s from the start of the scene (fully there at once while Tab is held).
 - Try again: the night introduction replays as a normal dialogue, so the prompt shows and holding Tab starts the clock (Nights 1–3). With Story scenes = Skip, a retry goes straight to the night with no text or prompt. A retry never goes back to a morning scene. The lose screen shows no text before Try again (black hold, then the title and menu), so there is nothing to skip there.

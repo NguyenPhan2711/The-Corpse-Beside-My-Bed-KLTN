@@ -151,7 +151,7 @@ Skip if: a commit named "Audio: ambience + SFX pass" already exists.
 Commit: "Audio: ambience + SFX pass"
 Done: commit 988278a (2026-12-09).
 
-## [ ] T9 — Night: window moonlight + electronic ambience
+## [x] T9 — Night: window moonlight + electronic ambience
 Skip if: a commit named "Night: window moonlight + electronic ambience" already exists.
 
 Nguyên's notes after playing (2026-12-09). The audio files are already done (Claude chat). This task is wiring and lighting.
@@ -183,6 +183,7 @@ Nguyên's notes after playing (2026-12-09). The audio files are already done (Cl
    - Fix any checks that referenced bedEdge or windowMoon. Run StoryLightingPlayModeChecks, UnderBedPlayModeChecks, WindowPlayModeChecks and MonsterAudioPlayModeChecks only.
    - You can't listen, so list in the report what Nguyên should check by ear: the electronic layer level at 0.15 (it should be barely there, a low hum under the room tone), torch clicks, blanket rub.
 Commit: "Night: window moonlight + electronic ambience"
+Done: commit 18b7766 (2026-12-10).
 
 ## [ ] T10 — Monsters: real models + animations
 Skip if: a commit named "Monsters: real models + animations" already exists. Do T9 first (the window moonlight is what lights the under-bed monster now).
