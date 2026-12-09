@@ -1,5 +1,19 @@
 # Reports from Claude Code (newest first)
 
+## 2026-12-10 — T10 Monsters: real models + animations — d75f928
+- Import: Ears/Eyes/Mouth FBX with a Generic rig and compression off; clips named without the rig prefix (only Listen, Stare and Exposed loop). URP/Lit materials use the v2 base colors, with emission on EyeBall and Teeth. Textures moved to Characters/Monsters/Textures; the .fbm folders are gone. Menus: Tools > Monsters: Import Models / Place In Scene. Placeholder prefabs are still on disk but out of the scene.
+- MonsterAnimation plays the clips (0.06 s fade, stretched to state durations). Removed the code poses: door head turn (the root yaws in Listening instead), window chest/head, under-bed squash/head.
+- Chomp: no lerp; at the attack start the Mouth snaps to face the camera with its mouth 0.4 m in front at frame 11 (attack 0.75 s, then lose, sting kept).
+- Placement: the headboard hides the window below about 1.65 m and the floor next to the bed from the pillow. So the Eyes face sits at about 1.9 m in the upper window, and the Mouth's emerging stop moved out to x 0 so its head shows from about 20 % of Emerging. Door/window attack anchors now ride with the camera.
+- Shots: Development/Monsters/ (10, retro on).
+- Checks: Door 15 s pass, Window 48/48, UnderBed 42/42, NightPacing 27/27 (EN). The door facing check now tests the body's yaw.
+  - storyScenes was left on (1) from an earlier session and broke the morning flow; reset to 0.
+- Check in play mode:
+  - clip timing (Ears_DoorOpen over handle + opening, Eyes_Emerge, Mouth_Emerge over 3.8–5 s, Mouth_Exposed loop)
+  - whether the moonlight shows the Mouth well enough
+  - the Eyes' raised hands in the window (they grip air, not the frame)
+- Your call: the door swings outward into the hallway while Ears_DoorOpen pushes forward; the hand isn't visible in the dark hallway, so it looks fine, but you may want the door to open inward.
+
 ## 2026-12-10 — T9 Night: window moonlight + electronic ambience — 18b7766
 - Lighting: the under-bed light and the window monster's backlight are gone. One cold spot (#9DB4FF, 90, range 11, 16°, soft shadows) sits far outside the window. It throws the window frame onto the floor beside the bed and lights the Mouth up to its head. It is on for every night phase and off in the mornings and the ending, with a 2 s crossfade, and never follows a monster. Teeth and eye glow are kept. Tools > Set Up Moonlight; Lighting.md updated.
 - Shots: Development/Lighting/Moonlight/ (before_/after_, retro on). The Mouth reads dimly in the beam, the window monster gets a cold backlight, the door is unchanged. The before door shot caught Attack and the after one caught Listening; the lights are the same.

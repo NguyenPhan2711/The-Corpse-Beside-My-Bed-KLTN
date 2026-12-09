@@ -185,7 +185,7 @@ Nguyên's notes after playing (2026-12-09). The audio files are already done (Cl
 Commit: "Night: window moonlight + electronic ambience"
 Done: commit 18b7766 (2026-12-10).
 
-## [ ] T10 — Monsters: real models + animations
+## [x] T10 — Monsters: real models + animations (d75f928)
 Skip if: a commit named "Monsters: real models + animations" already exists. Do T9 first (the window moonlight is what lights the under-bed monster now).
 
 The three placeholder monsters (DoorMonsterVisual, WindowMonsterVisual, UnderBedMonsterVisual) get replaced by the real rigged models. Claude chat already exported them from Blender. Nguyên approved every animation from preview GIFs in Art/Monsters/AnimPreview/Final/ (same names as the clips below).
