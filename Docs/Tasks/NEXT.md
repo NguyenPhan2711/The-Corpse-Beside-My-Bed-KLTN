@@ -41,11 +41,12 @@ Do prompt **P1** in Docs/ClaudeCode_Prompts_Puzzles.md exactly (including step 0
 Commit: "Day 2: torn drawing puzzle"
 Skipped: commit ff069a1 "Day 2: torn drawing puzzle" already exists (done 2026-12-09, P1 including step 0).
 
-## [ ] T5 — Day 3: pry the face glass
+## [x] T5 — Day 3: pry the face glass
 Skip if: a commit named "Day 3: pry the face glass" already exists.
 Note: the ending (T6) is already in. After the face glass comes off in Day 3, check that Night 3 and the ending still work with the face already bare (CorpseGlassReveal must not try to remove face glass again; the ending still hides the whole corpse root). Run NarrativePlayModeChecks.
 Do prompt **P2** in Docs/ClaudeCode_Prompts_Puzzles.md exactly.
 Commit: "Day 3: pry the face glass"
+Done: commit 1dfe83f (2026-12-09).
 
 ## [x] T6 — The ending
 Do **Prompt C** in Docs/ClaudeCode_Prompts_UI_Dialogue_Ending.md exactly. Note: since T5, the corpse face is already bare from Day 3 onward.
