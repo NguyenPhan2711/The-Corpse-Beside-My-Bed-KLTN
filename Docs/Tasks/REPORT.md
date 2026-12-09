@@ -1,5 +1,23 @@
 # Reports from Claude Code (newest first)
 
+## 2026-12-10 — T13 Window + under-bed monsters: new in-room clips — 335e7d2
+- Re-imported with the T10 settings; Eyes_LeanIn added. The motion node is the still `root` bone (0 mm drift), root motion off.
+- Eyes sit on a new clipAnchor (0, 0, 3.2), yaw 180; Mouth sits on hiddenPosition. Neither root moves in any state: all lerps and the T10 bite snap/biteDistance are gone.
+- Window clips: Emerge (hidden until the panel is open, holds the peek while waiting, dimmed), then LeanIn (waitingLeanInSeconds, always played; the reaction timer starts after it), Stare, Flinch, Attack.
+- Measured head positions:
+  - Stare frame 1: 0 cm from (-0.24, 1.35, 2.06). Exposed frame 1: 0 cm from (-0.10, 0.66, 0.44).
+  - Window attack frame 8: 0.40 m from the camera. Bite frame 11: 0.32 m.
+- Torch fix: an old placeholder "Headboard" box (renderer off, collider kept) hid the new face from the torch ray. Hidden colliders no longer block the beam.
+- Moonlight: the T9 beam still reaches the Mouth's face (3° inside the 8° cone, no shadow caster in the way), so it was not re-aimed.
+- Screenshots: Development/Monsters/v2/ (retro on). They match the Final_v2 GIF poses.
+- Checks pass: Window, UnderBed, NightPacing. Updated:
+  - NightPacing: the waiting face is measured by head distance.
+  - UnderBed: the hand-visible check is at 50 % of Emerging; gripping fingers may sink up to 6 cm into the bed (the left middle finger goes 5.4 cm into the mattress side), the body at most 2 cm.
+- Credits page: the aroth4 and E-Audio lines were added (EN + VI).
+- Nguyên to check in Play mode: how creepy the window perch and the under-bed peek feel, the Emerge stretch timing (Night 1 Mouth_Emerge is 5 s), and how much the moonlight shows the Mouth.
+- Needs a source from Nguyên: MainDoorMonster/AgressiveKnocking, GentleKnocking, OpenDoor, Walking; WindowMonster/KnockingWindow, OpenWindow; UnderTheBedMonster/Scratching (.mp3).
+- Not committed: Art/Monsters blends, AnimPreview, Backups; Art/Environment/Bedroom_Env.blend.
+
 ## 2026-12-10 — T12 Snappier door + window, short breath, light intensity slider — a4df906
 - Door opens inward (-95°). Nothing is in the swing's way and the sight lines stay clear, so no hinge swap. Shared easing helpers in Snap.cs.
   - Opening: handle turns in 0.12 s, crack to 8° at frame 13, trembling hold, bang at frame 29: thrown open (expo-out) to 101°, two bounces.

@@ -345,7 +345,7 @@ Motion, all with hard ease-outs, no SmoothStep:
 
 Commit: "Snappy door/window, breath, light slider"
 
-## [ ] T13 — Window + under-bed monsters: new in-room animations
+## [x] T13 — Window + under-bed monsters: new in-room animations (335e7d2)
 Skip if: a commit named "Monsters: in-room clips for window + under bed" already exists. Do T12 first.
 
 **Why:** Nguyên's notes on T10:
@@ -407,5 +407,10 @@ Skip if: a commit named "Monsters: in-room clips for window + under bed" already
 - Compare them with the GIFs in Final_v2. The poses should match; nothing should float, sink into the floor/bed, or pass through the wall or window frame.
 - Run WindowPlayModeChecks, UnderBedPlayModeChecks and NightPacingChecks only. Fix any check that relied on the root moving.
 - In the report, list what Nguyên should check in play mode: the creep factor of the window perch and the under-bed peek, the timing of the Emerge stretch, and whether the moonlight shows the Mouth.
+
+**5. Small extras**
+- Story/Door_Bang.wav was replaced in place (same name and GUID) with a CC0 door bang. CREDITS_Audio.md already credits aroth4 and E-Audio.
+- Add those two credit lines to the in-game Credits page.
+- MainDoorMonster/*.mp3 (knocking, walking, door open) and the other monster mp3s still have no source recorded. List them in the report as "needs a source from Nguyên".
 
 Commit: "Monsters: in-room clips for window + under bed"
