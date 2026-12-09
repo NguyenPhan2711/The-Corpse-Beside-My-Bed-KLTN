@@ -71,7 +71,23 @@ Nguyên wants to skip the whole intro and every dialogue: for demos to the teach
 Commit: "Skip: intro and dialogue"
 Done: commit 7ca8909 (2026-12-09).
 
-## [ ] T8 — Audio: ambience + SFX pass
+## [ ] T7b — Skip prompt always visible + skip after Try again
+Skip if: a commit named "Skip: always visible, retry" already exists.
+
+Answers to the two questions in the T7 report:
+1. **"Hold [Tab] to skip" must ALWAYS show while a skippable scene runs. It must not depend on Hints.** Nguyên needs it visible in the thesis presentation, and new players won't know about Tab otherwise. Remove the Hints check from StorySkip; the text and bar show together. Keep it small and quiet: bottom-right, ~70 % opacity, fading in 0.5 s after the scene starts, so it doesn't fight the dialogue box.
+2. **Day 1 ends on "Check your messages" after the skip. Keep it.** It's the same as the normal flow. The laptop chat can itself be skipped with Tab.
+3. **Try again must offer the skip.** After losing a night and pressing Try again, everything that replays before the clock starts (night introduction text, the Night 3 intro, any morning scene a retry goes back to) shows the prompt and can be held through. With Story scenes = Skip, a retry goes straight to the night. Also check the lose screen itself: if it plays any text before the Try again button, Tab skips it too.
+4. Tests: add to NarrativePlayModeChecks:
+   - (e) Hints off → the prompt text is visible during the Day 1 opening.
+   - (f) Lose Night 1 → Try again → the prompt shows during the night intro, and holding Tab starts the night.
+   - (g) Same as (f) on Night 3.
+   - (h) Story scenes = Skip → Try again → the clock starts with no intro text shown.
+   Run NarrativePlayModeChecks and PixelUiPlayModeChecks only.
+5. Screenshot for the thesis: Development/Skip/skip_prompt_retry_night3.png (retro on, Vietnamese), plus one in English with Hints off.
+Commit: "Skip: always visible, retry"
+
+## [x] T8 — Audio: ambience + SFX pass
 Skip if: a commit named "Audio: ambience + SFX pass" already exists.
 
 44 new WAVs are in Assets/BedroomPrototype/Audios/{Ambience,Player,Story,UI}/. CREDITS_Audio.md next to them says what each one is for. Don't edit the WAV files or the existing monster audio assignments.
@@ -132,3 +148,4 @@ Skip if: a commit named "Audio: ambience + SFX pass" already exists.
    - Run MonsterAudioPlayModeChecks and NightPacingChecks only. You can't listen, so list in the report what Nguyên should check by ear: Breath_In vs Breath_Out (the in/out guess was made from the spectrum), the overall mix, and whether the house creaks sound like a monster.
 
 Commit: "Audio: ambience + SFX pass"
+Done: commit 988278a (2026-12-09).

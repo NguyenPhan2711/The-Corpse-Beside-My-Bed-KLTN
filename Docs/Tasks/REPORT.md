@@ -1,5 +1,15 @@
 # Reports from Claude Code (newest first)
 
+## 2026-12-09 — T8 Audio: ambience + SFX pass — 988278a
+- Import: 7 loops >10 s stream, 37 others Vorbis 70 in memory. New Audio/MainMixer (Ambience/SFX/UI); every scene and code-made source is routed (monsters → SFX). Setup: Tools/Bedroom Prototype/Audio Pass Setup.
+- New BedroomAmbience ("Room ambience", 8 sources): night room tone, window wind, desk clock, crickets N1–2 / rain + thunder (40–90 s) N3, day room tone; 2 s crossfades; −6 dB duck for 3 s when any monster cue starts. Hallway creaks only when no cue now, none in the last 20 s and none can start within 20 s (pacing unchanged).
+- Player: breath in/out, gasp, calm→fast heartbeat under 30 %, blanket rustles, torch on/off/empty. Story: laptop in/typing (your replies only)/send, alarm each morning, 6 AM chime, Jumpscare_Sting in all 9 attack configs at 0.8, paper/snap/reveal (Day 2), strain/crack/pop/tinks/reveal (Day 3), ending exhale, phone buzz, drone 0.15 fading out on answer. Menus: hover/click/back/toggle, pause open/close.
+- Credits button + scrolling page on the main menu (EN/VI keys credits.*). It uses the main menu's font (Be Vietnam Pro, like the rest of that menu), not Tiny5.
+- Checks: MonsterAudioPlayModeChecks 60/60, NightPacingChecks 27/27. Unused WAVs: only Glass_Shatter_Small (Development/Audio/Unused.txt). NarrativePlayModeChecks AudioSource budget raised 34 → 43 (not run).
+- Please decide: Sketchfab "Low Poly Male Base (Slender)" author/link is unknown (the credit has no author yet). Glass_Shatter_Small has no place since T5 removed the night-intro glass breaking. The corpse's attack has no sting (it is quiet by design).
+- Listen for: Breath_In vs Breath_Out (are they the right way round?), the overall mix, and whether the hallway creaks could be mistaken for the door monster.
+- Note: T7b appeared in NEXT.md during this task; it is the next task.
+
 ## 2026-12-09 — T7 Skip the intro and all dialogue — 7ca8909
 - New `StorySkip` (on BedroomHUD): "Hold [Tab] to skip" bottom-right with a bar that fills in 0.8 s; releasing early resets it, a tap does nothing, Escape still pauses. It covers the Day 1 opening (ends exactly like DebugSkipOpening), any dialogue (first reply taken, flags and handlers as normal, events run with their animation jumped to the end, `completed` once), and the Day 1 laptop (first reply for every message, then it closes). F7 (Dev) now calls the same skip.
 - Night introductions: the "already seen" Tab rule is gone; any intro can be skipped and the night starts right after. Ending: only the talks skip; phone, fade to white and end card still play.
