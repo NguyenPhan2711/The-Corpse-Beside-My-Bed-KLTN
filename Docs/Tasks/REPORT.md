@@ -1,5 +1,27 @@
 # Reports from Claude Code (newest first)
 
+## 2026-12-11 — T20 Corpse: Blender clips, resist feel, jumpscare — 5bed6d0
+- **Bake** (Tools > Bedroom Prototype > Build Corpse Clips, report in Development/Corpse/clip_bake.txt):
+  - FBX bone positions are 1/100 of the scene's (the armature object has scale 100), so clip positions are scaled ×100.
+  - T: root 179.9° / 2.10 m; every other bone 0.000° / 0.00 mm.
+  - Only Beckon starts at rest. The other takes chain end to end, and Retreat ends exactly on the scene pose. So T comes from Beckon frame 0, and quaternion signs match across clips.
+- **Animator:** on CorpseGlass, switched on only for the encounter and switched off at the end of Retreat. RestorePose resets the 71 bones and blends over 0.3 s when the corpse is on screen.
+- **Code:** the head LookRotation and arm code are deleted (`reachingArm` is kept, unused). Tugs are timed from Struggle's normalized time. The fill light still follows the head; nothing followed the hand.
+- **Surrender:**
+  - 1.5 s of Struggle at 1.4×, then the Jumpscare clip and sting, a hard cut, a 0.4 s black hold, and the lose screen at 2.67 s.
+  - The "duck" pauses all other audio (AudioListener.pause); only the sting plays.
+- **Why `ui.SetFade` never showed:** the project is in Linear colour space, so the black overlay blends in linear light. At alpha 0.5 the screen dims by only about a quarter, and the corpse's face light brightened the frame more than that. Other fades only need to reach full black, which works, so there's no fix.
+- **Resist feel:** as in the task. AudioSource budget raised 47 → 52 (+5 corpse sources).
+- **Checks:** CorpseCoordination 34, Narrative 93, NightPacing 27, all PASS.
+- **Recordings:** Development/Corpse/encounter_v2/.
+- **Decide:** the clips themselves have hold-then-jerk keys well over 15° per frame:
+  - Reach `lowerarm_R` 139° at f64
+  - Jumpscare 169° at f3
+  - right-hand fingers 92°
+
+  The snap check therefore allows max(15°, the bone's own largest authored step). Smooth these in Blender if they're not intended.
+- **Not committed:** Art/Monsters/AnimPreview/corpse/ (60 MB of raw frames) and Bedroom_Env.blend. CorpseCoordination lost the night once in the old door step; it didn't happen again.
+
 ## 2026-12-11 — T19 Morning fixes + Day 3 glass rework — 513b5c0
 - **Debug text:** the "obstructed/blocked" reasons, the Door state cue and the day counter now show only with Developer mode on AND an F3–F6 overlay open (new DevMode.OverlayOpen). The DEV tag stays.
 - **Laptop:** Day 1 only; on Days 2–3 it has no prompt and won't open. Sitting at the desk still works (your choice). Day 2's "I should check my messages first" at The Truth is now "Not yet." / "Chưa phải lúc." (new key prompt.truthNotYet).

@@ -626,7 +626,7 @@ Nguyên's notes after playing Days 2–3 (2026-12-11).
 
 Commit: "Morning fixes + Day 3 glass rework"
 
-## [ ] T20 — Night 3 corpse: Blender clips, resist feel, jumpscare
+## [x] T20 — Night 3 corpse: Blender clips, resist feel, jumpscare (5bed6d0)
 Skip if: CorpseGlass already has an Animator playing the Corpse_* clips.
 
 **Why:** Nguyên wants the corpse animated properly, like the monsters. He asked for:
