@@ -2573,7 +2573,7 @@ GameObject:
   - component: {fileID: 160877556}
   - component: {fileID: 160877555}
   m_Layer: 0
-  m_Name: Sit on the bed (next to the corpse)
+  m_Name: Lean over the corpse (face glass)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2588,7 +2588,7 @@ Transform:
   m_GameObject: {fileID: 160877553}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.15, y: 0.78, z: 0.35}
+  m_LocalPosition: {x: -1.8207864, y: 0.86, z: 0.56031}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2613,7 +2613,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.7, y: 0.35, z: 1.1}
+  m_Size: {x: 0.6, y: 0.34, z: 0.95}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &160877556
 MonoBehaviour:
@@ -3140,7 +3140,7 @@ GameObject:
   m_Component:
   - component: {fileID: 195672136}
   m_Layer: 0
-  m_Name: Close-up over the face
+  m_Name: Close-up from the head of the bed
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3154,8 +3154,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 195672135}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.6059253, y: -0.13827442, z: -0.17429677, w: 0.763777}
-  m_LocalPosition: {x: -1.6907864, y: 1.2241004, z: 0.87031}
+  m_LocalRotation: {x: -0, y: 0.8783526, z: -0.4780134, w: 0}
+  m_LocalPosition: {x: -1.8207864, y: 1.65, z: 1.39031}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4019,6 +4019,59 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: -948095327472262413, guid: b039eb521033d2942a6fe34e7f2a6edc, type: 3}
   m_PrefabInstance: {fileID: 1090713176}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &283623958
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 283623959}
+  - component: {fileID: 283623960}
+  m_Layer: 0
+  m_Name: Desk sit zone (front edge)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &283623959
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 283623958}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.65000004, y: 0.77, z: 1.6600001}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2067803177}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &283623960
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 283623958}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.8, y: 0.16000003, z: 0.08}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &287427915
 GameObject:
   m_ObjectHideFlags: 0
@@ -15826,6 +15879,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BedroomInteractable
   action: 3
   phases: {fileID: 1736513951}
+  onlyColliders: []
+  maxDistance: 0
 --- !u!1 &1007527212
 GameObject:
   m_ObjectHideFlags: 0
@@ -31502,14 +31557,18 @@ MonoBehaviour:
   rulerOnDesk: {fileID: 246639597}
   rulerInHand: {fileID: 1375110864}
   closeUp: {fileID: 195672136}
+  closeUpFov: 28
   font: {fileID: 11400000, guid: 5a5a6a686f8a7bc4ca663e7b560bd169, type: 2}
   day: 3
   objectiveId: pry
-  secondsPerPiece: {x: 2, y: 4}
-  steadySpeed: {x: 0.12, y: 1.4}
-  uneasePerExtraSpeed: 0.45
-  uneaseCalmPerSecond: 0.08
-  breathePerSecond: 0.55
+  dragPixels: 120
+  keepOnRelease: 0.5
+  settleSeconds: 0.25
+  lift: 0.012
+  slide: 0.008
+  tilt: 24
+  ticks: 4
+  lookRange: 7
   thoughtAfter: 010000000400000008000000
   thoughtKeys:
   - d3.pry.first
@@ -31527,26 +31586,6 @@ MonoBehaviour:
   crackVolume: 0.7
   revealVolume: 0.8
   strainFadeSeconds: 0.15
-  maxVignette: 0.5
-  shake: 0.004
-  fullShake: 0.014
-  breathe:
-    m_Name: Calm down
-    m_Type: 1
-    m_ExpectedControlType: 
-    m_Id: 03598193-db2c-4bd9-b229-0eebcba4e314
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings:
-    - m_Name: 
-      m_Id: ba6fd54e-a965-450d-bc69-173236334ff3
-      m_Path: <Keyboard>/r
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Calm down
-      m_Flags: 0
-    m_Flags: 0
 --- !u!1 &1741598561
 GameObject:
   m_ObjectHideFlags: 0
@@ -34966,6 +35005,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BedroomInteractable
   action: 1
   phases: {fileID: 1736513951}
+  onlyColliders: []
+  maxDistance: 0
 --- !u!1 &1779482458
 GameObject:
   m_ObjectHideFlags: 0
@@ -44478,6 +44519,7 @@ Transform:
   - {fileID: 2126461205}
   - {fileID: 1314923092}
   - {fileID: 1215552986}
+  - {fileID: 283623959}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2067803178
@@ -44494,6 +44536,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BedroomInteractable
   action: 0
   phases: {fileID: 1736513951}
+  onlyColliders:
+  - {fileID: 283623960}
+  maxDistance: 0.9
 --- !u!1 &2067983250
 GameObject:
   m_ObjectHideFlags: 0
@@ -45510,6 +45555,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BedroomInteractable
   action: 0
   phases: {fileID: 1736513951}
+  onlyColliders:
+  - {fileID: 1679093367}
+  maxDistance: 0.9
 --- !u!114 &2123099296
 MonoBehaviour:
   m_ObjectHideFlags: 0

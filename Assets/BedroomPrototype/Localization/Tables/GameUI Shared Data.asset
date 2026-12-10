@@ -583,6 +583,14 @@ MonoBehaviour:
     m_Key: settings.lightIntensity
     m_Metadata:
       m_Items: []
+  - m_Id: 15649958551085056
+    m_Key: prompt.leanOver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15659944832393216
+    m_Key: prompt.truthNotYet
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

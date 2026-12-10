@@ -520,7 +520,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 15080726145216515
-    m_Localized: "Hold [LMB] on a piece \xB7 move the mouse to loosen it"
+    m_Localized: Hold left mouse on a glass piece and drag it away from his face.
     m_Metadata:
       m_Items: []
   - m_Id: 15080726145216516
@@ -613,6 +613,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 15256888662241280
     m_Localized: Light intensity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15649958551085056
+    m_Localized: '[E] Lean over him'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15659944832393216
+    m_Localized: Not yet.
     m_Metadata:
       m_Items: []
   references:

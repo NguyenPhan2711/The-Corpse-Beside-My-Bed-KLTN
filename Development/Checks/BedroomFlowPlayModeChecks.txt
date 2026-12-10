@@ -6,7 +6,7 @@ checks (76):
   PASS: bed rejects incomplete objectives
   PASS: original controller and collision enabled in morning
   PASS: new Input System W moves existing player
-  PASS: chair raycast gives sit prompt within 2m
+  PASS: chair raycast gives sit prompt within 0.9 m
   PASS: E at actual raycast target sits at desk
   PASS: sitting suspends WASD and capsule motion
   PASS: same camera reaches morning anchor
@@ -38,7 +38,7 @@ checks (76):
   PASS: dialogue history persists across days
   PASS: new day resets lighting and lamp without old milestones
   PASS: day 2 desk available
-  PASS: actual raycast reaches Laptop
+  PASS: day 2 laptop is off (T19)
   PASS: day 2 morning tasks complete but bed still locked
   PASS: actual raycast reaches TheTruth
   PASS: day 2 conversation replies (and the Day 3 pry) unlock bed
@@ -60,7 +60,7 @@ checks (76):
   PASS: dialogue history persists across days
   PASS: new day resets lighting and lamp without old milestones
   PASS: day 3 desk available
-  PASS: actual raycast reaches Laptop
+  PASS: day 3 laptop is off (T19)
   PASS: day 3 morning tasks complete but bed still locked
   PASS: actual raycast reaches TheTruth
   PASS: day 3 conversation replies (and the Day 3 pry) unlock bed

@@ -104,18 +104,30 @@ public sealed class PlayerInteractor : MonoBehaviour
         var hits = Physics.RaycastAll(view.transform.position, view.transform.forward, interactionDistance + 2f, raycastMask, QueryTriggerInteraction.Collide)
             .Where(h => !h.transform.IsChildOf(transform)).OrderBy(h => h.distance)
             .ThenBy(h => h.collider.isTrigger ? 0 : 1);
+        IInteractable deferred = null; RaycastHit deferredHit = default; // T19: a sit-down trigger yields to a pick-up behind it.
         foreach (var hit in hits)
         {
             var target = hit.collider.GetComponentsInParent<MonoBehaviour>().OfType<IInteractable>().FirstOrDefault();
             bool usable = target != null && (!night || target is WindowCloseInteractable || (target is BedroomInteractable bed && bed.action == BedroomInteractable.Action.GoToBed));
+            if (usable && target is BedroomInteractable zone && !zone.Accepts(hit.collider, hit.point, view.transform.position)) usable = false;
             if (usable && !string.IsNullOrEmpty(target.GetPrompt(this)))
             {
+                if (hit.collider.isTrigger && target is BedroomInteractable low && low.LowPriority && hit.distance <= interactionDistance)
+                {
+                    if (deferred == null) { deferred = target; deferredHit = hit; }
+                    continue;
+                }
                 CurrentCollider = hit.collider; TargetDistance = hit.distance;
-                if (hit.distance > interactionDistance) { ResolvedTargetName = ((Component)target).name + " (" + target.GetType().Name + ")"; BlockedReason = "Player too far away."; return; }
+                if (hit.distance > interactionDistance) { if (deferred != null) break; ResolvedTargetName = ((Component)target).name + " (" + target.GetType().Name + ")"; BlockedReason = "Player too far away."; return; }
                 Resolve(target); return;
             }
-            if (!hit.collider.isTrigger) { CurrentCollider = hit.collider; TargetDistance = hit.distance; BlockedReason = "Interaction target obstructed by " + hit.collider.name + "."; return; }
+            if (!hit.collider.isTrigger)
+            {
+                if (deferred != null) break;
+                CurrentCollider = hit.collider; TargetDistance = hit.distance; BlockedReason = "Interaction target obstructed by " + hit.collider.name + "."; return;
+            }
         }
+        if (deferred != null) { CurrentCollider = deferredHit.collider; TargetDistance = deferredHit.distance; Resolve(deferred); return; }
         BlockedReason = "No interaction target in view.";
     }
 }

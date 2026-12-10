@@ -165,23 +165,30 @@ public sealed class BedroomPhaseController : MonoBehaviour
         if (ending) ending.Begin(ui.nightScreens && ui.nightScreens.IsShowing); else Debug.LogWarning("[Ending] No EndingController assigned.");
     }
     // Day 3: sitting on the bed, the camera moves to a fixed close-up over the corpse's face (no walking; the cursor is free).
-    public bool BeginPry(Transform closeUp)
+    // fov > 0: the close-up's field of view (set while the screen is black, put back the same way).
+    public bool BeginPry(Transform closeUp, float fov = 0)
     {
         if (State != BedroomPhase.MorningExploration || IsTransitioning || ui.ModalOpen) return false;
-        CacheStanding(); StartCoroutine(PryRoutine(closeUp)); return true;
+        CacheStanding(); pryFovWas = view.fieldOfView; StartCoroutine(PryRoutine(closeUp, fov)); return true;
     }
-    IEnumerator PryRoutine(Transform closeUp)
+    float pryFovWas;
+    // A short fade to the head of the bed (standing behind the headboard, looking down at the face) and back.
+    IEnumerator PryRoutine(Transform closeUp, float fov)
     {
-        IsTransitioning = true; SuspendMovement(); SetBodyVisible(false);
-        yield return MoveCamera(closeUp.position, closeUp.rotation);
+        IsTransitioning = true; SuspendMovement();
+        yield return Fade(0, 1);
+        SetBodyVisible(false); view.transform.SetPositionAndRotation(closeUp.position, closeUp.rotation); if (fov > 0) view.fieldOfView = fov;
+        yield return Fade(1, 0);
         State = BedroomPhase.MorningPry; IsTransitioning = false; ReleaseCursor();
     }
     public void EndPry() { if (State == BedroomPhase.MorningPry && !IsTransitioning) StartCoroutine(EndPryRoutine()); }
     IEnumerator EndPryRoutine()
     {
         IsTransitioning = true;
-        yield return MoveCamera(standingPosition + standingRotation * cameraLocalPosition, standingRotation * cameraLocalRotation);
-        RestoreStanding(); SetBodyVisible(true); State = BedroomPhase.MorningExploration; IsTransitioning = false;
+        yield return Fade(0, 1);
+        view.fieldOfView = pryFovWas; RestoreStanding(); SetBodyVisible(true); State = BedroomPhase.MorningExploration;
+        yield return Fade(1, 0);
+        IsTransitioning = false;
     }
     // The player's own body would stand between the camera and the bed during the close-up.
     void SetBodyVisible(bool visible) { foreach (var r in bodyModel.GetComponentsInChildren<Renderer>(true)) r.forceRenderingOff = !visible; }
@@ -189,6 +196,7 @@ public sealed class BedroomPhaseController : MonoBehaviour
     public void DebugBeginMorning(int day)
     {
         if (!(Application.isEditor || Debug.isDebugBuild)) return;
+        if (State == BedroomPhase.MorningPry && pryFovWas > 0) view.fieldOfView = pryFovWas; // left mid-pry: the close-up lens goes back
         CancelEnding(); if (opening) opening.Cancel(); if (introductions) introductions.CancelIntroduction(); StopAllCoroutines(); nightTravel = null; IsTransitioning = false; shakeRemaining = 0;
         night.StopNight(); ui.CancelDialogue(); if (ui.LaptopOpen) ui.laptop.Close(); ui.DismissResult(); ClearHeldDefenses(); SetPlayerState(NightPlayerState.InBed);
         tasks.DebugResetDay(day); tasks.DebugSetDay(day); timeOfDayLighting.RestartDay(); SetBodyVisible(true);

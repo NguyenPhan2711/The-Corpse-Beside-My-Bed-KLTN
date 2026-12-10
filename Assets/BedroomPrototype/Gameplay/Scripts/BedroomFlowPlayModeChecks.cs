@@ -10,7 +10,7 @@ using UnityEngine.InputSystem.LowLevel;
 
 // Explicitly added only to a temporary Play-mode object by the Editor validation command.
 // This component is never saved to the bedroom scene and is excluded from builds.
-public sealed class BedroomFlowPlayModeChecks : MonoBehaviour
+public class BedroomFlowPlayModeChecks : MonoBehaviour
 {
     [Serializable] public class Report { public bool finished, passed; public string error; public List<string> checks = new List<string>(); }
     public Report report = new Report();
@@ -20,7 +20,7 @@ public sealed class BedroomFlowPlayModeChecks : MonoBehaviour
     Mouse mouse;
     InputSettings originalInputSettings, testInputSettings;
     float duration;
-    IEnumerator Start()
+    protected IEnumerator Start()
     {var opening=FindAnyObjectByType<MorningOpeningController>();if(opening)opening.DebugSkipOpening();
         phase = FindAnyObjectByType<BedroomPhaseController>(); duration = phase.night.nightDurationSeconds;
         originalInputSettings = InputSystem.settings;
@@ -106,6 +106,65 @@ public sealed class BedroomFlowPlayModeChecks : MonoBehaviour
         Key(UnityEngine.InputSystem.Key.Escape); yield return null; yield return null; Key();
         yield return Wait(() => phase.State == BedroomPhase.MorningExploration && !phase.IsTransitioning);
         Check(phase.State == BedroomPhase.MorningExploration && phase.movement.enabled && phase.capsule.enabled, "Escape outside dialogue safely stands up");
+        var zones = ZoneChecks(); while (zones.MoveNext()) yield return zones.Current; // inline, so a failed check reaches the runner's catch
+    }
+    // T19: the seat only reacts to the chair seat and the desk's front edge within 0.9 m; pick-ups win; the laptop is Day 1 only.
+    void Stand(Vector3 at) { phase.capsule.enabled = false; phase.movement.transform.position = at; phase.capsule.enabled = true; Physics.SyncTransforms(); }
+    IInteractable Aim(Vector3 target) { phase.view.transform.LookAt(target); Physics.SyncTransforms(); phase.interactor.RefreshTarget(); return phase.interactor.CurrentTarget; }
+    string Why() { var i = phase.interactor; return " (target " + i.ResolvedTargetName + ", collider " + (i.CurrentCollider ? i.CurrentCollider.name : "none") + " at " + i.TargetDistance.ToString("F2") + " m, reason '" + i.BlockedReason + "', eye " + phase.view.transform.position.ToString("F2") + ")"; }
+    IEnumerator ClearDialogue(float seconds = 30)
+    {
+        float end = Time.realtimeSinceStartup + seconds;
+        while (phase.ui.DialogueActive && Time.realtimeSinceStartup < end)
+        {
+            if (phase.ui.DialogueBusy) { yield return null; continue; }
+            yield return new WaitForSecondsRealtime(.12f);
+            Key(UnityEngine.InputSystem.Key.Enter); yield return null; yield return null; Key(); yield return null;
+        }
+        yield return null; yield return null;
+    }
+    IEnumerator ZoneChecks()
+    {
+        var seats = FindObjectsByType<BedroomInteractable>(FindObjectsInactive.Exclude).Where(b => b.action == BedroomInteractable.Action.SitAtDesk).ToArray();
+        var chair = seats.First(b => b.name == "Chair"); var desk = seats.First(b => b.name == "Study desk");
+        var seat = GameObject.Find("Seat").GetComponent<Collider>().bounds; var back = GameObject.Find("Chair back").GetComponent<Collider>().bounds;
+        var top = GameObject.Find("Desktop").GetComponent<Collider>().bounds; var edge = desk.onlyColliders.Length > 0 && desk.onlyColliders[0] ? desk.onlyColliders[0].bounds : top;
+        Check(chair.maxDistance > 0 && chair.maxDistance <= 1 && desk.onlyColliders.Length == 1 && edge.size.z < .15f, "desk seat zone is the chair seat and a thin front-edge trigger, reach " + chair.maxDistance + " m");
+        phase.ReleaseCursor();
+        Stand(new Vector3(.55f, .03f, 1.45f)); // beside the chair, 0.65 m from the seat
+        Check(ReferenceEquals(Aim(seat.center), chair), "close to the chair, aiming at the seat offers Sit at desk" + Why());
+        Stand(new Vector3(.80f, .03f, .95f)); // behind the chair
+        Check(!ReferenceEquals(Aim(back.center), chair), "the chair back does not sit down" + Why());
+        Check(Aim(new Vector3(1.75f, top.max.y, 2.45f)) == null, "the desktop surface does not sit down");
+        Stand(new Vector3(.75f, .03f, 1.50f));
+        Check(ReferenceEquals(Aim(edge.center), desk), "close to the desk, aiming at its front edge offers Sit at desk" + Why());
+        Stand(new Vector3(-.10f, .03f, .30f));
+        Check(Aim(seat.center) == null, "from about 1.7 m away the seat does not offer sitting");
+        // Day 2: every scrap near the desk is picked up, never a sit-down.
+        phase.DebugBeginMorning(2); yield return null; yield return null; var puzzle = phase.tornDrawing; puzzle.PickUp(0); yield return null;
+        var scraps = FindObjectsByType<TornPaperScrap>(FindObjectsInactive.Exclude).Where(sc => { var c = sc.GetComponent<Collider>(); var d = c.bounds.center - top.center; d.y = 0; return c.enabled && d.magnitude < 1.2f; }).ToArray();
+        Check(scraps.Length >= 2, "Day 2 has scraps near the desk (" + scraps.Length + ")");
+        foreach (var scrap in scraps)
+        {
+            yield return ClearDialogue(); // a pick-up can start a thought line
+            Stand(new Vector3(.75f, .03f, 1.45f)); var target = Aim(scrap.GetComponent<Collider>().bounds.center);
+            Check(ReferenceEquals(target, scrap), "aiming at " + scrap.name + " near the desk targets the scrap (target " + (target as Component ? ((Component)target).name : "none") + ") at " + scrap.GetComponent<Collider>().bounds.center.ToString("F2") + Why());
+            if (target != null) target.Interact(phase.interactor); yield return null;
+            Check(phase.State == BedroomPhase.MorningExploration && !scrap.GetComponent<Collider>().enabled, scrap.name + " is picked up and the player stays standing");
+        }
+        // Days 2 and 3: sitting still works (The Truth, the drawing), the laptop does nothing.
+        for (int day = 2; day <= 3; day++)
+        {
+            if (day == 3) { phase.DebugBeginMorning(3); yield return null; yield return null; }
+            yield return ClearDialogue();
+            chair.Interact(phase.interactor); yield return Wait(() => phase.State == BedroomPhase.MorningDesk && !phase.IsTransitioning);
+            Check(phase.State == BedroomPhase.MorningDesk, "day " + day + ": sitting at the desk still works");
+            var laptop = GameObject.Find("Laptop").GetComponent<BedroomInteractable>(); var aimed = Aim(GameObject.Find("Laptop lit screen").transform.position);
+            Check(!ReferenceEquals(aimed, laptop) && laptop.GetPrompt(phase.interactor) == "" && !laptop.CanInteract(phase.interactor), "day " + day + ": the laptop has no prompt and E does nothing");
+            phase.ui.OpenLaptop(); yield return null;
+            Check(!phase.ui.LaptopOpen, "day " + day + ": the laptop cannot be opened");
+            phase.StandUp(); yield return Wait(() => phase.State == BedroomPhase.MorningExploration && !phase.IsTransitioning);
+        }
     }
     IEnumerator Run()
     {
@@ -117,10 +176,10 @@ public sealed class BedroomFlowPlayModeChecks : MonoBehaviour
         phase.CaptureCursor(); Key(UnityEngine.InputSystem.Key.W); yield return new WaitForSeconds(.25f); Key(); yield return null;
         Check(Vector3.Distance(original, phase.movement.transform.position) > .1f, "new Input System W moves existing player");
         // Place the capsule in a clear aisle and look at the actual chair collider to exercise E + raycast.
-        phase.capsule.enabled = false; phase.movement.transform.position = new Vector3(.45f, .03f, .25f); phase.capsule.enabled = true;
+        phase.capsule.enabled = false; phase.movement.transform.position = new Vector3(.55f, .03f, 1.45f); phase.capsule.enabled = true; // beside the chair, within the seat's 0.9 m reach (T19)
         phase.ReleaseCursor(); var seat = GameObject.Find("Seat").GetComponent<Collider>().bounds.center;
         phase.view.transform.LookAt(seat); Physics.SyncTransforms(); phase.interactor.RefreshTarget();
-        Check(phase.interactor.CurrentPrompt == "[E] Sit at desk", "chair raycast gives sit prompt within 2m");
+        Check(phase.interactor.CurrentPrompt == "[E] Sit at desk", "chair raycast gives sit prompt within 0.9 m");
         Key(UnityEngine.InputSystem.Key.E); yield return null; yield return null; Key();
         yield return Wait(() => phase.State == BedroomPhase.MorningDesk && !phase.IsTransitioning);
         Check(phase.State == BedroomPhase.MorningDesk, "E at actual raycast target sits at desk");
@@ -131,7 +190,7 @@ public sealed class BedroomFlowPlayModeChecks : MonoBehaviour
         Check(phase.ui.LaptopOpen, "laptop chat opens"); phase.ui.laptop.SelectContact("mom");
         ReplyButton(); yield return null;
         Check(phase.tasks.Choices.Count(c => c.source == "laptop") == 1 && !phase.tasks.IsComplete("laptop"), "one actual reply preserves partial laptop progress");
-        phase.ui.CloseModal(); var returnPosition = new Vector3(.45f, .03f, .25f);
+        phase.ui.CloseModal(); var returnPosition = new Vector3(.55f, .03f, 1.45f);
         Check(phase.StandUp(), "can stand before finishing objectives");
         yield return Wait(() => phase.State == BedroomPhase.MorningExploration && !phase.IsTransitioning);
         Check(phase.movement.enabled && phase.capsule.enabled && Vector3.Distance(returnPosition, phase.movement.transform.position) < .1f, "standing restores saved safe position/controller");
@@ -140,7 +199,8 @@ public sealed class BedroomFlowPlayModeChecks : MonoBehaviour
         {
             Use("Chair"); yield return Wait(() => phase.State == BedroomPhase.MorningDesk && !phase.IsTransitioning);
             Check(phase.State == BedroomPhase.MorningDesk, "day " + day + " desk available");
-            RayUse("Laptop", GameObject.Find("Laptop lit screen").transform.position); yield return null;
+            if (day == 1) { RayUse("Laptop", GameObject.Find("Laptop lit screen").transform.position); yield return null; }
+            else Check(GameObject.Find("Laptop").GetComponent<BedroomInteractable>().GetPrompt(phase.interactor) == "", "day " + day + " laptop is off (T19)");
             phase.tasks.DebugFinishMorningTasks(); yield return null;
             Check(phase.tasks.TruthUnlocked && !phase.tasks.BedUnlocked, "day " + day + " morning tasks complete but bed still locked");
             phase.ui.CloseModal(); RayUse("TheTruth", GameObject.Find("TruthInteractionVolume").transform.position); yield return null;

@@ -50,7 +50,7 @@ public static class FacePrySetup
         }
         foreach (var o in new Object[] { activity, phases }) EditorUtility.SetDirty(o);
         AssetDatabase.SaveAssets(); EditorSceneManager.MarkSceneDirty(phases.gameObject.scene); EditorSceneManager.SaveScene(phases.gameObject.scene);
-        return "face pieces with colliders " + glass.fragments.Count(f => f.GetComponent<MeshCollider>()) + ", head " + head.ToString("F2") + ", close-up " + shot.position.ToString("F2");
+        return "face pieces with colliders " + glass.fragments.Count(f => f.GetComponent<MeshCollider>()) + ", head " + head.ToString("F2") + " | T19: " + MorningFixesSetup.Apply(); // the T19 spot, close-up and texts on top of the rebuilt rig
     }
     static GameObject Ruler(Transform parent, string name, Material metal)
     {

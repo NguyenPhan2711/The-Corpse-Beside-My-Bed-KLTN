@@ -1,0 +1,40 @@
+status=done seconds=70
+phase at end: state=MorningExploration day=3 | intro auto-skip after suite=False
+finished=True passed=True
+checks (36):
+  PASS: after The Truth the activity asks for a tool
+  PASS: the ruler is taken
+  PASS: aiming at the corpse offers [E] Lean over him (prompt '[E] Lean over him', target Lean over the corpse (face glass) (FacePryInteractable), collider Lean over the corpse (face glass) at 1.61 m, reason '', reach 2)
+  NOTE: fade: screen luminance 0.223 before, 0.039 0.3 s into the fade
+  PASS: the move to the head of the bed fades the screen
+  PASS: the player stands at the head of the bed with the cursor visible
+  NOTE: close-up camera (-1.82, 1.65, 1.39), 58 deg below horizontal, fov 28, face 0.82 m away, face glass spans viewport x 0.42-0.58, y 0.23-0.70
+  PASS: the view looks down at the face at 55-65 deg (58)
+  PASS: all 12 pieces are in view
+  PASS: the face is comfortably large (glass spans 46 % of the screen height)
+  SHOT: Development/Day3/pry/pry_start.png
+  PASS: pressing on piece 0 grabs a piece (active 0, hovered 0)
+  PASS: a 40 % drag does not pop the piece
+  PASS: letting go keeps half the progress (0.20)
+  PASS: pressing on piece 0 grabs a piece (active 0, hovered 0)
+  SHOT: Development/Day3/pry/pry_mid_drag.png
+  PASS: pressing on piece 1 grabs a piece (active 7, hovered 7)
+  NOTE: the centre of piece 1 is covered by piece 7 in front
+  PASS: pressing on piece 1 grabs a piece (active 1, hovered 1)
+  PASS: pressing on piece 2 grabs a piece (active 2, hovered 2)
+  PASS: pressing on piece 3 grabs a piece (active 10, hovered 10)
+  NOTE: the centre of piece 3 is covered by piece 10 in front
+  PASS: pressing on piece 3 grabs a piece (active 4, hovered 4)
+  NOTE: the centre of piece 3 is covered by piece 4 in front
+  PASS: pressing on piece 3 grabs a piece (active 3, hovered 3)
+  PASS: pressing on piece 5 grabs a piece (active 5, hovered 5)
+  PASS: pressing on piece 6 grabs a piece (active 6, hovered 6)
+  PASS: pressing on piece 8 grabs a piece (active 8, hovered 8)
+  PASS: pressing on piece 9 grabs a piece (active 9, hovered 9)
+  PASS: pressing on piece 11 grabs a piece (active 11, hovered 11)
+  NOTE: piece lift at 7/12 of the drag (about 70 %): 0:11mm 1:0mm 1:12mm 2:12mm 3:0mm 3:0mm 3:12mm 5:12mm 6:12mm 8:12mm 9:12mm 11:12mm
+  PASS: creak ticks play while a piece comes loose (36)
+  PASS: dragging each piece outward removes all 12 (12)
+  SHOT: Development/Day3/pry/pry_bare_face.png
+  PASS: the reveal plays and the morning carries on
+  PASS: the close-up lens is put back (fov 70, was 70)
