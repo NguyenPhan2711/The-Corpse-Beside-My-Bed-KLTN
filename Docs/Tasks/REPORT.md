@@ -1,5 +1,23 @@
 # Reports from Claude Code (newest first)
 
+## 2026-12-11 — T18 Export the corpse rig for Blender — 191d5de
+- Files in Art/Environment/BedroomExport/, made by Tools > Bedroom Prototype > Export Corpse Rig For Blender (CorpseExportProbe, play mode):
+  - **Bedroom_Corpse.json:** 220 transforms (71 bones), 143 renderers with their glass stage, model info, encounter references, head face axis, and 3 bed cameras.
+  - **Bedroom_Corpse_Pose.obj/.mtl:** CorpseSkin as drawn on Night 3. All glass is off that night, so it's one object of 10,590 vertices. The OBJ bounds match the JSON's head position in Blender coordinates.
+- Night 1 vs Night 3: no transform differs. The glass stages only turn renderers on and off: 14 are drawn only on Night 1, the 12 face pieces plus Glass_Day1 and Glass_Day2.
+- Model: CorpseGlass.fbx is Generic, with no avatar and no clips (Import Animation off).
+  - The scene copy is not a prefab instance.
+  - There is no Animator, so there is no night state or clip and no root motion.
+  - CorpseBody.controller ("Temporary lying pose") is used only by the old StainedGlassCorpse.prefab.
+- Encounter references:
+  - bodyRoot = CorpseBody
+  - head = …/neck/head
+  - reachingArm = …/clavicle_R/upperarm_R
+  - mattress = Bed/Mattress (outside the corpse)
+- Cameras: the bed camera at rest; the camera facing the head with no drop (y 1.00); the same at full drop at the end of Reaching (y 0.87, drop 0.130 m).
+- Head bug: the face points along the head bone's local +Z (13° off), so the forward axis is fine. The ~111° twist comes from LookRotation's world-up forcing local +Y upward on a body lying down. The code was not changed.
+- Couldn't capture: the Animator state/clip and root motion, because no Animator exists. The 126 renderers of the old placeholder (Head/Neck/"Glass panel N", all off) are listed but not exported.
+
 ## 2026-12-11 — T17 Corpse encounter recordings — 4d58119
 - Files in Development/Corpse/encounter/ (640×360, bed camera, retro on, Hints off, Light 100 %; each has a _sheet.png of every 12th frame):
   - corpse_beckon_reach.gif: 9.0 s, 12 fps (24 fps went over 8 MB).

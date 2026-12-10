@@ -550,3 +550,30 @@ Skip if: Development/Corpse/encounter/ already holds the GIFs below.
 Also save a contact sheet of every 12th frame for each (corpse_*_sheet.png), all in Development/Corpse/encounter/. Keep GIFs under about 8 MB (drop to 12 fps if needed).
 
 **Report:** list the files, and the numbers the encounter actually uses (from CorpseNight3.asset), so Nguyên can compare. Note anything that looks broken (clipping, popping on Retreat → RestorePose, the head snapping). Commit the GIFs and sheets: "Corpse encounter recordings".
+
+## [x] T18 — Export the corpse rig for Blender (data only, no gameplay changes) (191d5de)
+Skip if: Art/Environment/BedroomExport/Bedroom_Corpse.json already exists.
+
+**Why:** Nguyên saw the T17 recordings and wants the corpse properly animated in Blender, like the monsters: beckon, reach, a resist struggle, a jumpscare on surrender, and a smooth retreat.
+- **The bug he noticed:** the head "spins horizontally" instead of turning sideways. It comes from CorpseEncounterController.LateUpdate: `head.rotation = Slerp(..., Quaternion.LookRotation(view - head, Vector3.up))` on a body lying on its back. The head bone's forward axis isn't the face, and world-up forces it upright, so it twists about 111°.
+- That code will be replaced by clips in a later task. Don't fix it here.
+
+Use the existing T11 exporter style: a Tools menu item or a probe like CorpseShotsProbe. Write files only.
+
+**1. Bedroom_Corpse.json** in Art/Environment/BedroomExport/
+- **When to capture:** in PLAY mode, Night 3, corpse Dormant, after its Animator has applied the resting pose (the pose players see). If Night 3's glass stage changes bone poses, also capture at Night 1.
+- **For every Transform from StainedGlassFigurePlaceholder down** (CorpseBody, CorpseGlass, CorpseRig, every bone, FaceGlass_* and other children), write:
+  - hierarchy path
+  - Unity world position, world rotation (xyzw) and lossyScale
+  - local position, local rotation and local scale
+  - Blender position, forward (Unity +Z), up (Unity +Y) and right (Unity +X), using the T11 rule bx = −ux, by = −uz, bz = uy
+- **The model asset** the CorpseGlass instance comes from (expected Characters/Corpse/CorpseGlass.fbx): path, rig type (Humanoid or Generic), avatar source, scale factor, the clips in it, the Animator controller and the state/clip it plays at night, and whether Apply Root Motion is on.
+- **Renderers:** every SkinnedMeshRenderer (name, root bone, bone count, which glass/day stage it belongs to) and every MeshRenderer parented to a bone.
+- **The encounter's references:** which Transforms CorpseEncounterController uses as bodyRoot, head, reachingArm and mattress, by path.
+- **The player's bed camera pose** at the moment of the T17 recording frames, both at full camera drop and with no drop.
+
+**2. Bedroom_Corpse_Pose.obj:** the corpse baked as rendered at that moment, same coordinate and winding rules as T11. Claude chat uses it to check the conversion.
+
+**3. Report:** the file list and anything you couldn't capture.
+
+Commit: "Export corpse rig for Blender"
