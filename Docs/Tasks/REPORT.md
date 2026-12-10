@@ -1,5 +1,16 @@
 # Reports from Claude Code (newest first)
 
+## 2026-12-10 — T14 Out of bed: exposure timer + instant loss — 69c43c7
+- Rules for the thesis: standing (OutOfBed or GettingOutOfBed) when the door starts to open, or when the under-bed monster would come out, is an instant loss with the sting. ReturningToBed counts as in bed.
+- Door caught: the door is thrown open with a bang, the camera snaps to the doorway in 0.25 s, then Ears_Attack lunges to the player's face (Development/OutOfBed/door_caught_standing_*.png).
+- Under-bed caught: sting, then straight to the lose screen. Mouth_Attack lunges at the empty bed, so from a standing camera nothing is seen (screenshot: underbed_caught_standing_lunge). The `lungeWhenCaughtStanding` toggle switches it back.
+- Exposure timer (director): at 12 s standing the floor creaks (Amb_FloorCreak_01) and something breathes (Breath_Out, pitch 0.7), both 3D under the bed. With Hints on: "You shouldn't be out of bed." / "Không nên rời khỏi giường."
+- At 18 s the door or the under-bed monster is force-started, picked by the night's weights; it ignores cooldowns but waits while another threat is active. Logged as "[MonsterDirector] forced (out of bed)". The timer resets when the player is back in bed and after each forced start.
+- Hint "Get back in bed!" / "Quay lại giường!" (cue.getBackToBed) while standing during door approach/knocking or under-bed scratching.
+- outOfBedAttackGrace was removed. A defense that begins while the player is still returning to bed waits until they are in bed, then gets returnedDefenseGrace (1.5 s).
+- Checks: the new OutOfBedChecks pass 57/57 (12.000 s warn, 18.002 s force). NightPacing, Door, UnderBed, Window and SilentScheduling pass.
+- For you: NightStateRepairChecks (not run) still expects the old 10 s out-of-bed grace in its standing section and will fail there; say if I should rewrite it. Door_Slam.wav, its CREDITS line and the NEXT.md edits from your chat are left for T15.
+
 ## 2026-12-10 — T13 Window + under-bed monsters: new in-room clips — 335e7d2
 - Re-imported with the T10 settings; Eyes_LeanIn added. The motion node is the still `root` bone (0 mm drift), root motion off.
 - Eyes sit on a new clipAnchor (0, 0, 3.2), yaw 180; Mouth sits on hiddenPosition. Neither root moves in any state: all lerps and the T10 bite snap/biteDistance are gone.

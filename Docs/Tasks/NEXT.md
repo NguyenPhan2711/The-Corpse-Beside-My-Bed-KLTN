@@ -415,36 +415,75 @@ Skip if: a commit named "Monsters: in-room clips for window + under bed" already
 
 Commit: "Monsters: in-room clips for window + under bed"
 
-## [ ] T14 — Out of bed: exposure timer + 5 s return grace
-Skip if: a commit named "Out of bed: exposure timer, 5 s grace" already exists.
+## [x] T14 — Out of bed: exposure timer + instant loss when a monster appears (69c43c7)
+Skip if: a commit named "Out of bed: exposure timer, instant loss" already exists.
 
-**Why:** Nguyên's decision (2026-12-10). Standing out of bed is a partial exploit today. The window monster and the corpse never start while the player stands, and nothing punishes just walking around.
+**Why:** Nguyên's decision (2026-12-10, replaces the earlier 5 s idea). The knocks/footsteps and the scratching already give plenty of warning. So if the player is still out of bed when the monster actually APPEARS, they lose at once.
 
-**1. Exposure timer** (BedroomEncounterDirector, or a small OutOfBedPressure component next to it)
-- Count the seconds the player is OutOfBed during NightGameplay. Reset to 0 every time they get back InBed, and after each forced start.
-- New fields, with config, on the director (same place as outOfBedAttackGrace):
-  - outOfBedForceAfter = **18 s**
-  - outOfBedWarnAt = **12 s**
-- **At outOfBedWarnAt:** a warning cue. Play Amb_FloorCreak_01.wav from under/behind the bed, and a short whispered breath: Breath_Out.wav, pitched down about 0.7, quiet, 3D at the bed. If Hints are on, also show a cue line: key cue.outOfBedWarn = "You shouldn't be out of bed." / "Không nên rời khỏi giường."
-- **At outOfBedForceAfter:** force-start ONE encounter that can run while standing: the door or the under-bed monster. Pick at random between the eligible ones, weighted by the current night's schedule weights.
-  - **Do:** ignore the pacing cooldown (availableAt).
-  - **Don't:** start it while another threat is already active. If one is active, wait until it ends, then start. The timer keeps counting meanwhile.
-  - It runs its normal sequence (footsteps/knocks, or scratching then emerging), so the player still gets the usual audio warning. Log it as forced ("out of bed").
-- The window monster and the corpse still never start while standing (unchanged).
+**1. Instant loss**
+- **Appear moment:**
+  - Door: the moment the door starts opening (DoorOpening begins, the handle turn included).
+  - Under bed: the moment Emerging begins.
+- If the player is OutOfBed or GettingOutOfBed at that moment: Fail at once. Use the normal fail path, with the jumpscare and Jumpscare_Sting.
+  - Door: Ears_Attack from the doorway.
+  - Under bed: skip the crawl and go straight to the lose screen, or play Mouth_Attack if it reads well from a standing camera. Pick whichever looks right in a screenshot.
+- ReturningToBed counts as in bed (fair to a player who made it to the bed in time).
+- **Remove the out-of-bed defence grace:**
+  - outOfBedAttackGrace is no longer used for "player not in bed". Delete the field and the DeferBedAttack branches, or set it to 0.
+  - returnedDefenseGrace (1.5 s) stays: it only applies when the player is back in bed.
+- While out of bed, the knocking and scratching stages run normally. That is the player's warning to get back.
+- **Hint:** if Hints are on, show a cue line when a door/under-bed warning stage starts while the player is standing: key cue.getBackToBed = "Get back in bed!" / "Quay lại giường!".
 
-**2. Return grace 10 s → 5 s**
-- Set outOfBedAttackGrace to **5** (the default in code AND the value on the scene's director).
-- returnedDefenseGrace stays 1.5 s.
-- If the under-bed "return to bed" cue shows a countdown, it must show 5.
+**2. Exposure timer** (unchanged from the earlier plan)
+- Count the seconds OutOfBed during NightGameplay. Reset on returning to bed and after each forced start.
+- outOfBedWarnAt = **12 s**:
+  - floor creak (Amb_FloorCreak_01) from under/behind the bed
+  - a quiet whispered breath (Breath_Out, pitch about 0.7, 3D at the bed)
+  - with Hints on, the cue cue.outOfBedWarn = "You shouldn't be out of bed." / "Không nên rời khỏi giường."
+- outOfBedForceAfter = **18 s**:
+  - Force-start the door or the under-bed monster, picked at random by the night's schedule weights. Ignore the pacing cooldown, but never start while another threat is active (wait for it to end).
+  - It runs its normal warning stage, so the player can still get back before it appears.
+  - Log it as forced ("out of bed").
+- The window monster and the corpse still never start while standing.
 
-**3. Checks:** add them to NightPacingChecks, or a new OutOfBedChecks run alongside it.
-- Standing out of bed with nothing active: the warning cue fires at 12 s, and a door or under-bed encounter starts at 18 s (± one frame).
-- Returning to bed at 17 s resets the timer: no forced start, and standing again needs a full 18 s.
-- While a threat is active, nothing is force-started. It starts after that threat ends if the player is still standing.
-- Window and corpse requests are still cancelled while standing.
-- Grace: a door Listening / under-bed FullyExposed that begins while standing fails at 5 s, not before. Returning at 4 s survives, and the defence works after the 1.5 s.
+**3. Checks:** add to NightPacingChecks, or a new OutOfBedChecks run alongside it.
+- Warning cue at 12 s, forced door/under-bed start at 18 s (± one frame).
+- Returning at 17 s resets the timer.
+- Nothing is forced while a threat is active.
+- Window and corpse are still cancelled while standing.
+- **Door:**
+  - Standing when DoorOpening begins = immediate fail.
+  - Back in bed during the knocking = no fail; the normal listening defence works.
+- **Under bed:**
+  - Standing when Emerging begins = immediate fail.
+  - Back in bed during the scratching = normal encounter.
+- ReturningToBed at the appear moment = no fail.
 - Run NightPacingChecks (+ OutOfBedChecks), DoorPlayModeChecks, UnderBedPlayModeChecks, WindowPlayModeChecks and SilentSchedulingPlayModeChecks only.
 
-**4. Docs:** update the out-of-bed rules in the GDD notes, if a design doc in Docs/ describes them. List the new numbers in the report so Nguyên can put them in the thesis.
+**4. Docs:** list the new rules and numbers in the report for the thesis.
 
-Commit: "Out of bed: exposure timer, 5 s grace"
+Commit: "Out of bed: exposure timer, instant loss"
+
+## [ ] T15 — Door slam sound + dev "Skip night"
+Skip if: a commit named "Door slam + dev skip night" already exists.
+
+**1. Door slam sound**
+- New file: Audios/Story/Door_Slam.wav (0.9 s, CC0, already in CREDITS_Audio.md). It's the door slammed shut: air push, thud, latch click, frame rattle.
+- Play it, 3D at the door, every time the door SLAMS shut: the door monster's retreat close, and any other scripted night close.
+  - Time it to the frame the door hits the frame (the end of the 0.15 s slam), not the start.
+  - Door_Bang stays on the door being thrown OPEN.
+- Add Door_Slam to the in-game Credits lines if the credits list per file.
+
+**2. Dev mode: Skip night** (only when DevMode.Enabled, which already means editor/development builds only)
+- **F7 = Skip night.**
+  - During NightGameplay: ends the night as a win exactly as if the clock reached 6 AM. Monsters stop and hide, the "night survived" screen shows, and the next morning follows the normal path.
+  - During NightIntroduction: skip the intro, then do the same.
+  - Does nothing in other phases.
+- **Buttons in the F6 Narrative debug panel**, next to Start Night 1/2/3:
+  - "Skip night (win)"
+  - "Morning Day 2" and "Morning Day 3" (use the existing BedroomPhaseController.DebugBeginMorning)
+- The F4/F5 debug overlays and the "DEV" tag list F7 in their help text.
+- **Check:** in DevMode, start Night 1 → F7 → Day 2 morning loads with the Day 2 content. Do the same from Night 2 → Day 3. F7 does nothing when DevMode is off.
+- Run NarrativePlayModeChecks and BedroomFlowPlayModeChecks only.
+
+Commit: "Door slam + dev skip night"
