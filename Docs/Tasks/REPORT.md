@@ -1,5 +1,21 @@
 # Reports from Claude Code (newest first)
 
+## 2026-12-11 — T19 Morning fixes + Day 3 glass rework — 513b5c0
+- **Debug text:** the "obstructed/blocked" reasons, the Door state cue and the day counter now show only with Developer mode on AND an F3–F6 overlay open (new DevMode.OverlayOpen). The DEV tag stays.
+- **Laptop:** Day 1 only; on Days 2–3 it has no prompt and won't open. Sitting at the desk still works (your choice). Day 2's "I should check my messages first" at The Truth is now "Not yet." / "Chưa phải lúc." (new key prompt.truthNotYet).
+- **Desk seat:** only the chair seat and a thin front-edge trigger on the desk, within 0.9 m. The chair back and desktop no longer sit you down. A scrap or the ruler behind the seat zone wins.
+- **Day 3:** [E] "Lean over him" fades you to standing at the head of the bed, 58° down, FOV 28, glass 46% of the screen height. Hold and drag a piece outward. Letting go keeps half the progress; about 120 px pops it. Creak ticks and the heartbeat rise; R/unease removed.
+- **Changed from spec:**
+  - The camera stands at z 1.39, not 1.75, to reach the 55–65° view.
+  - Look-around is ±7° rather than ±10°, because the narrow lens made ±10° push the face off screen.
+- **Checks:** FacePryChecks 27/27, DeskControlChecks 26, BedroomFlow 76, TextCleanup 26, Narrative 93, all PASS.
+- **Screenshots:** Development/Day3/pry/.
+- **Please review:**
+  - VI "Cúi xuống bên hắn" ("hắn") vs "anh ấy" in prompt.pry.
+  - "Not yet." wording.
+  - Unused keys prompt.calm and d3.pry.calm (kept).
+  - Seen from the head of the bed, the face is upside-down.
+
 ## 2026-12-11 — T18 Export the corpse rig for Blender — 191d5de
 - Files in Art/Environment/BedroomExport/, made by Tools > Bedroom Prototype > Export Corpse Rig For Blender (CorpseExportProbe, play mode):
   - **Bedroom_Corpse.json:** 220 transforms (71 bones), 143 renderers with their glass stage, model info, encounter references, head face axis, and 3 bed cameras.

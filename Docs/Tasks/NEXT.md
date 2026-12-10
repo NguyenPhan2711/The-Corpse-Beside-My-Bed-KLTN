@@ -577,3 +577,156 @@ Use the existing T11 exporter style: a Tools menu item or a probe like CorpseSho
 **3. Report:** the file list and anything you couldn't capture.
 
 Commit: "Export corpse rig for Blender"
+
+## [x] T19 — Morning fixes: no debug text, laptop off on Days 2–3, smaller desk seat, new Day 3 glass mini-game (513b5c0)
+Skip if: a commit named "Morning fixes + Day 3 glass rework" already exists.
+
+Nguyên's notes after playing Days 2–3 (2026-12-11).
+
+**1. Remove the "Target obstruction …" text.**
+- Search the whole project (scripts, prefabs, scenes, localization tables) for "obstruct" and any similar debug/probe strings that can reach the screen.
+- Remove every one that can show in play mode, the editor included, unless it only shows when DevMode is on AND a debug overlay (F3–F6) is open.
+- List what you removed in the report.
+
+**2. Laptop off on Days 2 and 3** (nobody writes after Day 1).
+- **Day 2 and Day 3 mornings:**
+  - The laptop can't be used: no prompt, and E does nothing.
+  - Drop the "Reply to your messages" objective (day2.obj.laptop / day3.obj.laptop) from those days, so the objective list and morning completion no longer wait for it.
+  - Keep the localization keys; just don't use them.
+- **Sitting at the desk is also off on Days 2 and 3.** It only exists for the laptop. Day 1 is unchanged.
+- **Still works on Days 2–3:** taking the ruler from the desk (Day 3), and the drawing scrap "behind the laptop" (Day 2, d2.find.laptop).
+- If a Truth line or objective refers to replying to messages on Days 2–3, list it in the report. Don't rewrite story text.
+
+**3. Smaller "sit at desk" zone (Day 1).**
+- Shrink its interaction collider to the chair seat and the front edge of the desk.
+- Require the player to be within about 0.9 m and aiming at it.
+- Pick-up interactables (the drawing scraps, the ruler, the painting/drawing on Day 2) always win over sitting when both are under the crosshair.
+- Check: on Day 2, aiming at every scrap near the desk picks it up and never sits down.
+
+**4. Day 3 glass mini-game: rework the pose and the controls** (FacePryActivity)
+- **Pose:**
+  - The player no longer sits on the bed. After taking the ruler, pressing E at the corpse moves the player (with the usual short fade) to STAND at the head of the bed. That's between the headboard and the window wall, on the corpse's side, about Unity (−1.8, 1.65, 1.75), in the space behind the headboard.
+  - The view looks DOWN at the corpse's face, about 55–65° below horizontal, with the whole face and all 12 pieces in view and comfortably large.
+  - Look-around is locked to a small range (about ±10°), so the face stays framed.
+  - Re-make the `closeUp` pose to match and check the framing with a screenshot.
+- **Controls (replace the hold-and-wiggle mechanic):**
+  - The cursor is visible. Hovering a loose piece outlines it.
+  - Hold left mouse on a piece and DRAG it away from the face, in any direction outward from the face's centre.
+  - The piece lifts and tilts with the drag. The ruler tip wedges under it. Creak/crack ticks get louder as it goes.
+  - At about 120 px of drag (scaled to the screen height) the piece pops off with the existing pop sound and falls onto the sheet.
+  - Releasing early: the piece settles back halfway (it keeps 50 % of the progress).
+  - Any piece can be taken in any order.
+- **Remove** the Unease meter, the "too fast" rule and the R "calm down" step, together with the d3.pry.calm thought. The heartbeat now rises with the number of pieces removed instead.
+- **Help line** (Hints on): prompt.pry = "Hold left mouse on a glass piece and drag it away from his face." / "Giữ chuột trái lên một mảnh kính rồi kéo nó ra khỏi mặt anh ấy."
+- Keep the thoughts after pieces 1, 4 and 8, the reveal lines, The Truth's last line and the end of the morning as they are.
+- **Check:** a test that drags each piece outward with a simulated mouse removes all 12, and the reveal plays. Short drags (< 50 %) don't pop.
+- Screenshots in Development/Day3/pry/: the start view, mid-drag on one piece, and the bare face.
+
+**Verify:** run NarrativePlayModeChecks, BedroomFlowPlayModeChecks and DeskControlChecks (update it for the smaller zone and Days 2–3 off), plus the new pry check.
+
+Commit: "Morning fixes + Day 3 glass rework"
+
+## [ ] T20 — Night 3 corpse: Blender clips, resist feel, jumpscare
+Skip if: CorpseGlass already has an Animator playing the Corpse_* clips.
+
+**Why:** Nguyên wants the corpse animated properly, like the monsters. He asked for:
+- the head to turn sideways on the pillow instead of spinning (the 111° LookRotation bug)
+- a real jumpscare when he loses
+- a struggle that *feels* like resisting
+
+The clips are made in Blender in the room, on the exact scene pose. Previews are in Art/Monsters/AnimPreview/Corpse_v1/: one GIF per clip (player view + a view from the player's side of the bed), a top-view MP4 and two full-sequence MP4s, "BreakFree" and "Caught". The source is Art/Monsters/Corpse_Anim.blend, made by scripts/corpse_anim.py.
+
+**Already in the project:**
+- `Assets/BedroomPrototype/Characters/Corpse/Corpse_Anim.fbx`
+  - armature `CorpseRig` only, same bone names as CorpseGlass.fbx
+  - 5 takes, 24 fps, every bone keyed every frame
+  - frame 1 of every take is the scene's resting pose
+- `Audios/Story/Corpse_Jumpscare.wav` (1.4 s) and `Audios/Story/Corpse_Tug.wav` (0.45 s). Their CREDITS_Audio.md rows are already added; add them to the in-game credits if that lists files.
+
+| Clip | Frames (s) | Loop | What happens | Timing marks |
+|---|---|:-:|---|---|
+| Corpse_Beckon | 120 (5.0) | | finger twitch; the head rolls sideways on the pillow toward the player in 3 creaking jerks, then trembles | — |
+| Corpse_Reach | 96 (4.0) | | finger twitch, then he creaks over onto his LEFT side to face the player (two jerks), drags himself ~30 cm closer in two scoots, and his top (RIGHT) arm reaches over and grabs the player's shoulder | hand lands at f67 (2.75 s) |
+| Corpse_Struggle | 48 (2.0) | ✓ | on his side, gripping with the right hand; two yanks back toward himself | pulls start f4 / f28 (0.125 s / 1.125 s), peak f6 / f30 |
+| Corpse_Retreat | 28 (1.17) | | lets go, slides back and rolls onto his back on the pillow | last frame = the scene pose exactly |
+| Corpse_Jumpscare | 18 (0.75) | | lunges across the bed, both hands grab the player's chest, the face fills the view | hit f3 (0.083 s), face closest from f9, cut at the end |
+
+**1. Import and bake the clips**
+- **Import settings for Corpse_Anim.fbx:**
+  - Generic, no avatar.
+  - Import Animation on, Anim. Compression Off.
+  - Loop Time only on Struggle.
+  - Rename the takes to the names in the table.
+- **Add an editor tool:** Tools > Bedroom Prototype > Build Corpse Clips. It writes `Characters/Corpse/Clips/Corpse_*.anim` bound to CorpseGlass's hierarchy (paths `CorpseRig/root/...`).
+  - Blender's rig sits at the world origin, so root and pelvis are in a different parent space than in the scene. Fix that per bone:
+    - `T = sceneLocal × clipLocal(t=0)⁻¹`, as a full position + rotation matrix.
+    - sceneLocal is CorpseGlass's resting local transform, as saved in the scene (it matches Bedroom_Corpse.json).
+    - Every key becomes `T × clipLocal(t)`.
+    - Keep position and rotation curves only.
+  - Report the angle and offset of T for every bone. Root and pelvis will be large; every other bone should be under 0.5° and 1 mm. If any other bone is over 2°, stop and report it (that would mean a bone-axis mismatch). Don't hand-fix it.
+- The clip timing marks above can be AnimationEvents (with a small receiver on CorpseGlass) or normalizedTime checks in the controller. Your choice.
+
+**2. Animator on CorpseGlass**
+- Controller `Corpse_Night3.controller`:
+  - states Beckon, Reach, Struggle, Retreat, Jumpscare
+  - Write Defaults off, Apply Root Motion off, Always Animate
+- **The Animator is enabled only during the Night 3 encounter.** Everywhere else (Days 1–3, the Day 3 pry, glass stages, Nights 1–2) it stays disabled, so the bones keep the scene pose exactly as now.
+- **Disable it at the end of Retreat.** The pose is then already at rest, so nothing snaps.
+- **Keep RestorePose for retries and reloads only.** If it ever runs while the corpse is on screen, blend it over 0.3 s.
+
+**3. CorpseEncounterController**
+- **Delete the head and arm code:** the LateUpdate head LookRotation and the reachingArm rotation. The clips do it now; the grabbing hand is the RIGHT one (his top arm once he rolls onto his side). Point anything that follows the hand (Corpse_Tug at hand, the corpse fill light) at hand_R. Leave the reachingArm field unused, or remove it with its references.
+- **Beckoning:** play Beckon at speed `5.0 / beckoningSeconds`.
+- **Reaching:**
+  - Play Reach at speed `4.0 / reachingSeconds`.
+  - It holds on its last frame if time is left.
+- **Resisting** (Q held while facing it):
+  - CrossFade 0.25 s into Struggle. If Reach hadn't got there yet he jerks up and grabs; that's intended.
+  - Releasing Q: CrossFade 0.25 s back to Reach at its last frame. The timers work as now.
+- **Broke free:** CrossFade 0.1 s into Retreat, at speed `1.17 / retreatSeconds`. At its end, disable the Animator.
+- **Surrender** (2.5 s total, replaces the rigid body slide that went through the pillow):
+  - **0–1.5 s:** Struggle at 1.4× speed, with strong tugs (see 4) and the camera dragged toward the corpse (the existing drop, plus up to 6° yaw toward it).
+  - **At 1.5 s:**
+    - CrossFade 0.05 s into Jumpscare.
+    - Play Corpse_Jumpscare.wav in 2D at full volume. Duck everything else.
+    - Camera punch: FOV −8° over 0.08 s, plus shake of 0.05 m decaying over 0.3 s.
+  - **End of the clip (0.75 s):**
+    - Hard cut to black, with no fade.
+    - Hold 0.4 s, letting the sting's tail ring.
+    - Then the lose screen as now.
+  - `ui.SetFade` never showed (T17). Find out why and say so in the report. Fix it if other code relies on it; the jumpscare itself doesn't need it.
+
+**4. Resist feel** (everything scales down as resistance progress rises, so breaking free feels like winning)
+- **Tugs, synced to Struggle's pulls** (0.125 s and 1.125 s of every loop, so 2 per 2 s, scaled with the clip speed):
+  - The camera jerks 4 cm toward the corpse and 3° yaw toward its face over 0.06 s, then eases back over 0.35 s.
+  - Corpse_Tug.wav plays 3D at hand_R.
+  - The player's effort: Breath_Out at 0.6 volume, pitch random 0.9–1.1, alternating with Breath_In.
+  - The screen edges darken in a short pulse.
+- **Continuous while Struggling:**
+  - Small camera tremble (about 0.4°), which grows as Reaching's time runs out.
+  - Heartbeat_Fast_Loop fades in from the start of Reach and fades out over 1.5 s after Retreat.
+  - The mouse/look is heavier: look sensitivity × 0.35.
+- **Breaking free:**
+  - Breath_Gasp.
+  - The camera shoves back 6 cm away from the corpse over 0.1 s, then settles.
+  - The heartbeat slows (crossfade to Heartbeat_Calm_Loop for 3 s, then out).
+- Keep the existing drop/roll, but don't add a second shake on top of these.
+- Mind the AudioSource budget in NarrativePlayModeChecks (raise it if needed and say by how much).
+
+**5. Checks** (extend CorpseCoordinationChecks)
+- At Dormant, and at Beckon time 0: every bone within 0.5 cm / 0.5° of the scene pose.
+- Beckon → Reach → Struggle (hold Q until free) → Retreat:
+  - no bone turns more than 15° between two frames (catches snaps)
+  - after Retreat, every bone is within 0.5 cm / 0.5° of the scene pose, and the Animator is disabled
+- Surrender reaches the lose screen within 3 s, and the jumpscare sting plays once.
+- Day 3 pry and Day 1/2 glass stages: the Animator stays disabled and the bones are unchanged.
+- Run CorpseCoordinationChecks, NarrativePlayModeChecks and NightPacingChecks.
+
+**6. Recordings:** re-run CorpseShotsProbe (same setup as T17) into Development/Corpse/encounter_v2/:
+- corpse_beckon_reach.gif
+- corpse_resist.gif
+- corpse_surrender.gif (must include the jumpscare and the cut)
+- corpse_side.gif
+- a contact sheet for each
+
+Commit: "Corpse: Blender clips, resist feel, jumpscare"
