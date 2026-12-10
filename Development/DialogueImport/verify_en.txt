@@ -1,0 +1,61 @@
+PASS language set to en
+--- Day 1 (en) state MorningExploration
+PASS Day 1: Truth before chats -> 'I should check my messages first.'
+PASS Day 1: no Truth progress before chats
+PASS Day 1: laptop opens
+PASS Day 1 mom: every history line resolves in en (6 lines)
+PASS Day 1 mom: picked 'I'm fine. Is everything okay at home?' (replied_fine), 1 replies, last: 'Nothing's wrong. Just checking in.'
+PASS Day 1 mom: picked 'Ok.' (replied_ok), 3 replies, last: 'You don't pick up when we call.'
+PASS Day 1 mom: finished after 2 step(s); story value D1_MOM=replied_ok
+PASS Day 1 khoa: every history line resolves in en (3 lines)
+PASS Day 1 khoa: picked 'Still here.' (replied_still_here), 2 replies, last: 'but ok. glad you're still here'
+PASS Day 1 khoa: finished after 1 step(s); story value D1_KHOA=replied_still_here
+PASS Day 1 vy: every history line resolves in en (4 lines)
+PASS Day 1 vy: picked 'yeah. just tired.' (replied_tired), 2 replies, last: 'drink some water. that's an order'
+PASS Day 1 vy: finished after 1 step(s); story value D1_VY=replied_tired
+PASS Day 1: laptop objective complete
+PASS Day 1: Truth conversation opens with 7 talks (expected 7)
+  talk1 line: 'Hello there.' replies: '...I haven't slept in days. I'm seeing things.' / 'Who are you?'
+PASS Day 1: all 7 Truth talks answered, truth objective complete
+--- Day 2 (en) state MorningDesk
+PASS Day 2: Truth before chats -> 'I should check my messages first.'
+PASS Day 2: no Truth progress before chats
+PASS Day 2 mom: conditional lines shown [chat.d2.mom.hy0] expected [chat.d2.mom.hy0]
+PASS Day 2 khoa: conditional lines shown [chat.d2.khoa.hy0] expected [chat.d2.khoa.hy0]
+PASS Day 2 vy: conditional lines shown [chat.d2.vy.hy0] expected [chat.d2.vy.hy0]
+PASS Day 2: laptop opens
+PASS Day 2 mom: every history line resolves in en (7 lines)
+PASS Day 2 mom: picked 'I'll try to come home.' (will_try), 3 replies, last: 'Don't tell your father yet. I want to see his face.'
+PASS Day 2 mom: finished after 1 step(s); story value D2_MOM=will_try
+PASS Day 2 khoa: every history line resolves in en (7 lines)
+PASS Day 2 khoa: picked 'I'll think about it.' (will_think), 2 replies, last: 'i'll save you a seat'
+PASS Day 2 khoa: finished after 1 step(s); story value D2_KHOA=will_think
+PASS Day 2 vy: every history line resolves in en (6 lines)
+PASS Day 2 vy: picked 'maybe another day.' (another_day), 2 replies, last: 'you don't have to open the door. i just want to know you're there'
+PASS Day 2 vy: finished after 1 step(s); story value D2_VY=another_day
+PASS Day 2: laptop objective complete
+PASS Day 2: Truth conversation opens with 6 talks (expected 6)
+  talk1 line: 'You survived. Don't look so disappointed.' replies: 'I'm not.' / 'What was that last night?'
+PASS Day 2: all 6 Truth talks answered, truth objective complete
+--- Day 3 (en) state MorningDesk
+PASS Day 3: Truth before chats -> 'I should check my messages first.'
+PASS Day 3: no Truth progress before chats
+PASS Day 3 mom: conditional lines shown [chat.d3.mom.hy0,chat.d3.mom.hy1] expected [chat.d3.mom.hy0,chat.d3.mom.hy1]
+PASS Day 3 khoa: conditional lines shown [chat.d3.khoa.hy0] expected [chat.d3.khoa.hy0]
+PASS Day 3 vy: conditional lines shown [chat.d3.vy.h2] expected [chat.d3.vy.h2]
+PASS Day 3: laptop opens
+PASS Day 3 mom: every history line resolves in en (10 lines)
+PASS Day 3 mom: picked 'I'll call you tonight, Mom.' (will_call), 3 replies, last: 'I love you, sweetheart.'
+PASS Day 3 mom: finished after 1 step(s); story value D3_MOM=will_call
+PASS Day 3 khoa: every history line resolves in en (9 lines)
+PASS Day 3 khoa: picked 'Thanks, man. I won't.' (wont_disappear), 2 replies, last: 'reunion's on the 18th btw'
+PASS Day 3 khoa: finished after 1 step(s); story value D3_KHOA=wont_disappear
+PASS Day 3 vy: every history line resolves in en (10 lines)
+PASS Day 3 vy: picked 'thank you.' (replied_thanks), 3 replies, last: 'leave the bowl outside, i'll get it friday'
+PASS Day 3 vy: finished after 1 step(s); story value D3_VY=replied_thanks
+PASS Day 3: laptop objective complete
+PASS Day 3: Truth conversation opens with 7 talks (expected 7)
+  talk1 line: 'Last night.' replies: 'Don't.' / '...'
+PASS Day 3: all 7 Truth talks answered, truth objective complete
+language restored to en
+RESULT: all passed

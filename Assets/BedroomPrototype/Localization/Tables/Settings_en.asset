@@ -38,6 +38,10 @@ MonoBehaviour:
     m_Localized: "Ti\u1EBFng Vi\u1EC7t"
     m_Metadata:
       m_Items: []
+  - m_Id: 15072934889992192
+    m_Localized: Brightness
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

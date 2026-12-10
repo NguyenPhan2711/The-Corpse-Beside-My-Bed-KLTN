@@ -1,0 +1,50 @@
+status=done seconds=25
+phase at end: state=NightIntroduction day=1 | intro auto-skip after suite=False
+finished=True passed=True
+checks (46):
+  PASS: run 1 start: Enter Play Mode Options: domain reload off
+  PASS: run 1 start: statics start clean (developer mode off, not paused, time scale 1, audio on)
+  PASS: run 1 start: pixel scale is floor(height / 360)
+  PASS: run 1 start: the game starts in the morning
+  PASS: 1920x1080 vi: Game view at 1920x1080
+  PASS: 1920x1080 vi: HUD scale x3
+  PASS: 1920x1080 vi: dialogue opens (TheTruth)
+  PASS: 1920x1080 vi: dialogue lines no wider than 70% of the screen
+  PASS: 1920x1080 vi: dialogue: size 16, #F2EEE4, box black 85%
+  PASS: 1920x1080 vi: dialogue + replies: 4 texts, every accent has a glyph, nothing overflows
+  SHOT: Development/Fixes/1080p_vi_dialogue.png
+  PASS: 1920x1080 vi: dialogue opens (Thought)
+  PASS: 1920x1080 vi: thought: 1 texts, every accent has a glyph, nothing overflows
+  PASS: 1920x1080 vi: pause opens
+  PASS: 1920x1080 vi: pause: 7 texts, every accent has a glyph, nothing overflows
+  PASS: 1920x1080 vi: settings: 7 texts, every accent has a glyph, nothing overflows
+  PASS: 1920x1080 vi: controls: 11 texts, every accent has a glyph, nothing overflows
+  PASS: 1920x1080 vi: game over: 3 texts, every accent has a glyph, nothing overflows
+  PASS: 1920x1080 vi: 6 AM: 3 texts, every accent has a glyph, nothing overflows
+  PASS: 1280x720 vi: Game view at 1280x720
+  PASS: 1280x720 vi: HUD scale x2
+  PASS: 1280x720 vi: dialogue opens (TheTruth)
+  PASS: 1280x720 vi: dialogue lines no wider than 70% of the screen
+  PASS: 1280x720 vi: dialogue: size 16, #F2EEE4, box black 85%
+  PASS: 1280x720 vi: dialogue + replies: 4 texts, every accent has a glyph, nothing overflows
+  PASS: 1280x720 vi: dialogue opens (Thought)
+  PASS: 1280x720 vi: thought: 1 texts, every accent has a glyph, nothing overflows
+  PASS: 1280x720 vi: pause opens
+  PASS: 1280x720 vi: pause: 7 texts, every accent has a glyph, nothing overflows
+  PASS: 1280x720 vi: settings: 7 texts, every accent has a glyph, nothing overflows
+  PASS: 1280x720 vi: controls: 11 texts, every accent has a glyph, nothing overflows
+  PASS: 1280x720 vi: game over: 3 texts, every accent has a glyph, nothing overflows
+  PASS: 1280x720 vi: 6 AM: 3 texts, every accent has a glyph, nothing overflows
+  PASS: run 1 flow: sit at the desk
+  PASS: run 1 flow: stand up
+  PASS: run 1 flow: go to bed
+  PASS: run 1 flow: Night 1 begins
+  PASS: breath: breath feedback is in the scene
+  PASS: breath: nothing shows before R
+  PASS: breath: holding: vignette closing in (0.44), post-processing on, air bar draining (0.70), room muffled (12700 Hz)
+  PASS: breath: air bar turns red in the last 30%
+  SHOT: Development/Fixes/1080p_vi_breath_low.png
+  PASS: breath: gasp: short screen flash
+  PASS: breath: after release: air refills with the bar showing, the effect lets go
+  PASS: breath: the night keeps running
+  PASS: run 1 retry: retry restores the night (screen gone, time and audio back)

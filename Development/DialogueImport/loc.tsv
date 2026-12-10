@@ -1,0 +1,218 @@
+Morning	chat.d1.khoa.s0.c0	Still here.	Vẫn còn đây.	keep
+Morning	chat.d1.khoa.s0.c0.r0	weird way to say it	trả lời gì kì vậy	set
+Morning	chat.d1.khoa.s0.c0.r1	but ok. glad you're still here	mà thôi. còn ở đây là tốt rồi	set
+Morning	chat.d1.khoa.s0.c1	Busy lately, sorry.	Dạo này bận, xin lỗi nhé.	keep
+Morning	chat.d1.khoa.s0.c1.r0	all good	không sao	set
+Morning	chat.d1.khoa.s0.c1.r1	you used to call me every night to complain about chemistry lol	hồi đó đêm nào mày cũng gọi tao than môn hóa lol	set
+Morning	chat.d1.khoa.s0.c1.r2	anyway. take care man	thôi. giữ sức khỏe nha mày	set
+Morning	chat.d1.vy.s0.c0	yeah. just tired.	ừ. chỉ hơi mệt.	keep
+Morning	chat.d1.vy.s0.c0.r0	ok. tired is allowed	ok. mệt thì được phép	set
+Morning	chat.d1.vy.s0.c0.r1	drink some water. that's an order	uống nước đi. lệnh đấy	set
+Morning	chat.d1.vy.s0.c1	lol	lol	keep
+Morning	chat.d1.vy.s0.c1.r0	lol is not an answer	lol không phải câu trả lời	set
+Morning	chat.d1.vy.s0.c1.r1	but i'll take it	nhưng tớ nhận tạm	set
+Morning	day1.talk1.line	Hello there.	Chào cậu.	set
+Morning	day1.talk1.reply1	...I haven't slept in days. I'm seeing things.	...Mấy hôm nay mình không ngủ được. Chắc mình đang thấy ảo giác.	set
+Morning	day1.talk1.reply2	Who are you?	Cậu là ai?	set
+Morning	day1.talk2.line	I read your mother's messages with you. You hate them, huh?	Tôi đọc tin nhắn của mẹ cậu cùng cậu rồi. Cậu ghét họ, phải không?	set
+Morning	day1.talk2.reply1	I don't.	Không.	set
+Morning	day1.talk2.reply2	Don't say that.	Đừng nói thế.	set
+Morning	day1.talk3.line	Seems like it to me. "Ok." That's all she gets?	Tôi thấy thì có đấy. "Vâng." Mẹ cậu chỉ nhận được có thế thôi à?	set
+Morning	day1.talk3.reply1	I just... don't know how to talk to them.	Tôi chỉ... không biết nói chuyện với họ thế nào.	set
+Morning	day1.talk3.reply2	What else am I supposed to say?	Thế tôi phải nói gì nữa?	set
+Morning	day1.talk4.line	Go on. Say the rest. You've been rehearsing it for months.	Nói tiếp đi. Cậu tập đoạn này mấy tháng nay rồi mà.	set
+Morning	day1.talk4.reply1	I feel like a burden. I'm not the son they wanted.	Tôi thấy mình là gánh nặng. Tôi không phải đứa con họ mong muốn.	set
+Morning	day1.talk4.reply2	...I'm not a good son.	...Tôi không phải đứa con ngoan.	set
+Morning	day1.talk5.line	And?	Rồi sao nữa?	set
+Morning	day1.talk5.reply1	I don't deserve their love.	Tôi không xứng đáng với tình thương của họ.	set
+Morning	day1.talk5.reply2	I don't deserve any of it.	Tôi không xứng đáng với bất cứ thứ gì.	set
+Morning	day1.talk6.line	There it is. You say it so easily. Like it's a fact, not a feeling.	Đấy. Cậu nói điều đó dễ dàng quá. Như thể nó là sự thật, chứ không phải cảm xúc.	set
+Morning	day1.talk6.reply1	Isn't it?	Chẳng phải sao?	set
+Morning	day1.talk6.reply2	...	...	set
+Morning	day1.talk7.line	Go to bed. He's waiting for you. He always is.	Đi ngủ đi. Hắn đang đợi cậu. Lúc nào hắn cũng đợi.	set
+Morning	day1.talk7.reply1	I know.	Tôi biết.	set
+Morning	day1.talk7.reply2	Leave me alone.	Để tôi yên.	set
+Morning	chat.date.yesterday	YESTERDAY	HÔM QUA	keep
+Morning	chat.d1.mom.h5	How are you doing?	Dạo này con thế nào?	keep
+Morning	chat.d2.mom.hy0	Ok.	Vâng.	set
+Morning	chat.d2.mom.hy1	Busy. Talk later.	Con bận. Nói sau nhé.	set
+Morning	chat.date.today	TODAY	HÔM NAY	keep
+Morning	chat.d2.mom.h1	Your father asked about you at dinner.	Tối qua bố hỏi về con lúc ăn cơm.	set
+Morning	chat.d2.mom.h2	He wants to know if you're coming home for Tết.	Bố hỏi Tết này con có về không.	set
+Morning	chat.d2.mom.h3	I told him you're busy with school.	Mẹ bảo con bận học.	set
+Morning	chat.d2.mom.s0.c0	I'll try to come home.	Con sẽ cố về ạ.	set
+Morning	chat.d2.mom.s0.c0.r0	Really?	Thật hả con?	set
+Morning	chat.d2.mom.s0.c0.r1	I'll make thịt kho trứng. Your favorite.	Mẹ sẽ kho thịt trứng. Món con thích nhất.	set
+Morning	chat.d2.mom.s0.c0.r2	Don't tell your father yet. I want to see his face.	Đừng nói với bố vội. Mẹ muốn xem mặt bố lúc đó.	set
+Morning	chat.d2.mom.s0.c1	I don't think I can this year.	Năm nay chắc con không về được ạ.	set
+Morning	chat.d2.mom.s0.c1.r0	Oh.	Thế à.	set
+Morning	chat.d2.mom.s0.c1.r1	Okay. School comes first.	Ừ. Việc học là trên hết.	set
+Morning	chat.d2.mom.s0.c1.r2	We'll still save you some bánh chưng.	Bố mẹ vẫn để phần bánh chưng cho con.	set
+Morning	chat.date.yesterday	YESTERDAY	HÔM QUA	set
+Morning	chat.d1.khoa.h2	you still look exactly the same. are you okay?	mày vẫn y hệt hồi đó. mày ổn không?	keep
+Morning	chat.d2.khoa.hy0	Still here.	Vẫn còn đây.	set
+Morning	chat.d2.khoa.hy1	Busy lately, sorry.	Dạo này bận, xin lỗi nhé.	set
+Morning	chat.date.today	TODAY	HÔM NAY	set
+Morning	chat.d2.khoa.h1	class reunion is in january	tháng 1 lớp mình họp lớp đấy	set
+Morning	chat.d2.khoa.h2	everyone keeps asking about you	đứa nào cũng hỏi thăm mày	set
+Morning	chat.d2.khoa.h3	i told them you're alive. that's all i know lol	tao bảo mày vẫn còn sống. tao chỉ biết có thế lol	set
+Morning	chat.d2.khoa.s0.c0	I'll think about it.	Để tao suy nghĩ.	set
+Morning	chat.d2.khoa.s0.c0.r0	that's more than you said last year	thế còn hơn năm ngoái mày nói rồi	set
+Morning	chat.d2.khoa.s0.c0.r1	i'll save you a seat	tao giữ cho mày một chỗ	set
+Morning	chat.d2.khoa.s0.c1	Probably not.	Chắc không đi đâu.	set
+Morning	chat.d2.khoa.s0.c1.r0	yeah. figured	ừ. tao đoán thế	set
+Morning	chat.d2.khoa.s0.c1.r1	it's not the same without you though	nhưng thiếu mày chán lắm	set
+Morning	chat.date.monday	MONDAY	THỨ HAI	keep
+Morning	chat.d3.vy.h1	are u alive	còn sống không đấy	keep
+Morning	chat.d2.vy.hy0	yeah. just tired.	ừ. chỉ hơi mệt.	set
+Morning	chat.d2.vy.hy1	lol	lol	set
+Morning	chat.date.today	TODAY	HÔM NAY	set
+Morning	chat.d3.vy.h4	i can stop by after class if u want company	tan học tớ ghé qua nếu cậu muốn có người bầu bạn	keep
+Morning	chat.d2.vy.h2	i'll bring snacks. or not. no pressure	tớ mang đồ ăn vặt. hoặc không. không ép đâu	set
+Morning	chat.d2.vy.s0.c0	maybe another day.	để hôm khác nhé.	set
+Morning	chat.d2.vy.s0.c0.r0	i'll pass by around 6 anyway	6 giờ tớ vẫn ghé qua	set
+Morning	chat.d2.vy.s0.c0.r1	you don't have to open the door. i just want to know you're there	cậu không cần mở cửa đâu. tớ chỉ muốn biết cậu còn ở đó	set
+Morning	chat.d2.vy.s0.c1	I'm okay. really.	tớ ổn mà. thật đấy.	set
+Morning	chat.d2.vy.s0.c1.r0	u said that yesterday too	hôm qua cậu cũng nói thế	set
+Morning	chat.d2.vy.s0.c1.r1	i'll pass by around 6. you don't have to open the door	6 giờ tớ ghé. cậu không cần mở cửa đâu	set
+Morning	day2.talk1.line	You survived. Don't look so disappointed.	Cậu sống sót rồi. Đừng làm mặt thất vọng thế.	set
+Morning	day2.talk1.reply1	I'm not.	Tôi đâu có.	set
+Morning	day2.talk1.reply2	What was that last night?	Đêm qua là cái gì vậy?	set
+Morning	day2.talk2.line	Everything that came for you last night, you already knew. You've been holding your breath around people for months.	Tất cả những thứ tìm đến cậu đêm qua, cậu đều biết cả. Mấy tháng nay cậu đã nín thở mỗi khi ở gần người khác rồi.	set
+Morning	day2.talk2.reply1	That's not the same.	Đó đâu phải cùng một chuyện.	set
+Morning	day2.talk2.reply2	...I know.	...Tôi biết.	set
+Morning	day2.talk3.line	Your mother asked about Tết. Khoa asked about the reunion. Vy is coming at six.	Mẹ cậu hỏi chuyện Tết. Khoa hỏi chuyện họp lớp. Còn Vy, sáu giờ sẽ ghé qua.	set
+Morning	day2.talk3.reply1	I didn't ask them to.	Tôi đâu có nhờ họ.	set
+Morning	day2.talk3.reply2	Why do they keep trying?	Sao họ cứ cố mãi thế?	set
+Morning	day2.talk4.line	Look at all these doors people keep holding open for you. And you, standing very still, hoping their arms get tired.	Nhìn xem, bao nhiêu cánh cửa người ta cứ giữ mở cho cậu. Còn cậu thì đứng im thật im, mong họ mỏi tay.	set
+Morning	day2.talk4.reply1	Maybe they should.	Có lẽ họ nên mỏi thật.	set
+Morning	day2.talk4.reply2	I'm scared of what they'll see.	Tôi sợ họ thấy tôi thế này.	set
+Morning	day2.talk5.line	If she knocks tonight, you'll hold your breath. Just like you practiced.	Nếu tối nay cô ấy gõ cửa, cậu sẽ nín thở. Đúng như cậu đã tập.	set
+Morning	day2.talk5.reply1	Stop.	Thôi đi.	set
+Morning	day2.talk5.reply2	...	...	set
+Morning	day2.talk6.line	Things get louder once you start listening. Tonight will be worse.	Một khi đã bắt đầu lắng nghe, mọi thứ sẽ ồn ào hơn. Đêm nay sẽ tệ hơn.	set
+Morning	day2.talk6.reply1	I'll get through it.	Tôi sẽ vượt qua được.	set
+Morning	day2.talk6.reply2	I'm tired.	Tôi mệt rồi.	set
+Morning	chat.date.yesterday	YESTERDAY	HÔM QUA	set
+Morning	chat.d2.mom.h2	He wants to know if you're coming home for Tết.	Bố hỏi Tết này con có về không.	keep
+Morning	chat.d3.mom.hy0	I'll try to come home.	Con sẽ cố về ạ.	set
+Morning	chat.d3.mom.hy1	Your father smiled all evening after I told him.	Mẹ kể xong, bố cười suốt cả buổi tối.	set
+Morning	chat.d3.mom.hy2	I don't think I can this year.	Năm nay chắc con không về được ạ.	set
+Morning	chat.system.missedCall	MISSED CALL	CUỘC GỌI NHỠ	keep
+Morning	chat.date.today	TODAY	HÔM NAY	set
+Morning	chat.d3.mom.h1	I dreamt about you last night.	Đêm qua mẹ mơ thấy con.	set
+Morning	chat.d3.mom.h2	You were small. You were laughing at something on TV.	Con còn bé tí. Con đang cười vì cái gì đó trên ti vi.	set
+Morning	chat.d3.mom.h3	I woke up and couldn't remember the last time I heard you laugh.	Mẹ tỉnh dậy mà không nhớ lần cuối nghe con cười là khi nào.	set
+Morning	chat.d3.mom.h4	Call me when you wake up. Please.	Con dậy thì gọi cho mẹ nhé. Mẹ xin con.	set
+Morning	chat.d3.mom.s0.c0	I'll call you tonight, Mom.	Tối nay con gọi mẹ ạ.	set
+Morning	chat.d3.mom.s0.c0.r0	Okay.	Ừ.	set
+Morning	chat.d3.mom.s0.c0.r1	I'll wait.	Mẹ đợi.	set
+Morning	chat.d3.mom.s0.c0.r2	I love you, sweetheart.	Mẹ thương con.	set
+Morning	chat.d3.mom.s0.c1	I'm sorry, Mom.	Con xin lỗi mẹ.	set
+Morning	chat.d3.mom.s0.c1.r0	Sorry for what?	Xin lỗi chuyện gì?	set
+Morning	chat.d3.mom.s0.c1.r1	You don't have to be sorry.	Con không cần xin lỗi.	set
+Morning	chat.d3.mom.s0.c1.r2	Just come home sometime.	Lúc nào rảnh thì về nhà nhé con.	set
+Morning	chat.date.yesterday	YESTERDAY	HÔM QUA	set
+Morning	chat.d2.khoa.h1	class reunion is in january	tháng 1 lớp mình họp lớp đấy	keep
+Morning	chat.d3.khoa.hy0	I'll think about it.	Để tao suy nghĩ.	set
+Morning	chat.d3.khoa.hy1	Probably not.	Chắc không đi đâu.	set
+Morning	chat.date.today	TODAY	HÔM NAY	set
+Morning	chat.d3.khoa.sys0	KHOA SENT A PHOTO	KHOA ĐÃ GỬI MỘT ẢNH	set
+Morning	chat.d3.khoa.h1	remember this? you drew our homeroom teacher as a frog on the board	nhớ cái này không? mày vẽ cô chủ nhiệm thành con ếch trên bảng	set
+Morning	chat.d3.khoa.h2	we cleaned the classroom for a week lol	hai đứa bị phạt trực nhật cả tuần lol	set
+Morning	chat.d3.khoa.h3	whatever's going on with you, you don't have to tell me	có chuyện gì thì mày không cần kể đâu	set
+Morning	chat.d3.khoa.h4	just don't disappear completely ok	chỉ đừng biến mất luôn là được	set
+Morning	chat.d3.khoa.s0.c0	Thanks, man. I won't.	Cảm ơn mày. Tao sẽ không biến mất đâu.	set
+Morning	chat.d3.khoa.s0.c0.r0	ok. holding you to that	ok. tao nhớ đấy	set
+Morning	chat.d3.khoa.s0.c0.r1	reunion's on the 18th btw	họp lớp ngày 18 nha	set
+Morning	chat.d3.khoa.s0.c1	I'm fine.	Tao ổn.	set
+Morning	chat.d3.khoa.s0.c1.r0	ok	ừ	set
+Morning	chat.d3.khoa.s0.c1.r1	you always say that	lúc nào mày cũng nói thế	set
+Morning	chat.d3.khoa.s0.c1.r2	i'm still here though	nhưng tao vẫn ở đây	set
+Morning	chat.d3.vy.h2	yeah. just tired.	ừ. chỉ hơi mệt.	keep
+Morning	chat.d3.vy.h2b	lol	lol	set
+Morning	chat.d3.vy.s0.c0	thank you.	cảm ơn.	keep
+Morning	chat.d3.vy.s0.c0.r0	!!!	!!!	set
+Morning	chat.d3.vy.s0.c0.r1	it was just instant porridge with extra steps	chỉ là cháo gói nấu thêm tí thôi	set
+Morning	chat.d3.vy.s0.c0.r2	leave the bowl outside, i'll get it friday	để cái tô ngoài cửa nha, thứ sáu tớ qua lấy	set
+Morning	chat.d3.vy.s0.c1	please stop coming.	đừng đến nữa.	keep
+Morning	chat.d3.vy.s0.c1.r0	ok.	ok.	set
+Morning	chat.d3.vy.s0.c1.r1	i won't knock anymore.	tớ sẽ không gõ cửa nữa.	set
+Morning	chat.d3.vy.s0.c1.r2	but if you ever want me to, just say so. i'll come.	nhưng nếu có lúc nào cậu muốn, cứ nói. tớ sẽ đến.	set
+Morning	day3.talk1.line	Last night.	Đêm qua.	set
+Morning	day3.talk1.reply1	Don't.	Đừng.	set
+Morning	day3.talk1.reply2	...	...	set
+Morning	day3.talk2.line	He's heavier now, isn't he? He takes up more of the bed every night.	Hắn nặng hơn rồi, phải không? Mỗi đêm hắn lại chiếm thêm một chút giường.	set
+Morning	day3.talk2.reply1	He's always been there.	Hắn lúc nào chẳng ở đó.	set
+Morning	day3.talk2.reply2	I don't want to talk about him.	Tôi không muốn nói về hắn.	set
+Morning	day3.talk3.line	Your mother dreamt about you. She heard you laugh in her sleep. When did you last laugh awake?	Mẹ cậu mơ thấy cậu. Trong mơ bà nghe thấy cậu cười. Lần cuối cậu cười lúc tỉnh là khi nào?	set
+Morning	day3.talk3.reply1	I don't remember.	Tôi không nhớ.	set
+Morning	day3.talk3.reply2	Leave her out of this.	Đừng lôi mẹ tôi vào.	set
+Morning	day3.talk4.line	You keep telling yourself you're protecting them by disappearing. That they'd be lighter without you. That's his voice, not yours.	Cậu cứ tự nhủ rằng biến mất là đang bảo vệ họ. Rằng không có cậu, họ sẽ nhẹ nhõm hơn. Đó là giọng của hắn, không phải của cậu.	set
+Morning	day3.talk4.reply1	How do you know the difference?	Làm sao cậu phân biệt được?	set
+Morning	day3.talk4.reply2	Maybe he's right.	Biết đâu hắn nói đúng.	set
+Morning	day3.talk5.line	Tonight he'll ask you to lie down with him. He'll be gentle about it. He always is.	Đêm nay hắn sẽ bảo cậu nằm xuống cạnh hắn. Hắn sẽ dịu dàng lắm. Lúc nào hắn cũng vậy.	set
+Morning	day3.talk5.reply1	And if I say no?	Nếu tôi từ chối thì sao?	set
+Morning	day3.talk5.reply2	I'm so tired.	Tôi mệt lắm rồi.	set
+Morning	day3.talk6.line	Then look at him. Really look. That's all I can tell you. I'm only the truth. I can't choose for you.	Thì nhìn hắn đi. Nhìn cho thật kỹ. Tôi chỉ nói được đến thế. Tôi chỉ là sự thật, tôi không chọn thay cậu được.	set
+Morning	day3.talk6.reply1	Will you be there?	Cậu sẽ ở đó chứ?	set
+Morning	day3.talk6.reply2	...	...	set
+Morning	day3.talk7.line	I'm always here. That's the problem, and the point.	Tôi lúc nào cũng ở đây. Đó là vấn đề, mà cũng là lý do.	set
+Morning	day3.talk7.reply1	...	...	set
+Morning	day3.talk7.reply2	Okay.	Ừ.	set
+Dialogue	ending.line00	Quiet.	Yên tĩnh quá.	set
+Dialogue	ending.line01	...It's gone.	...Nó đi rồi.	set
+Dialogue	ending.line02	No. Not gone. Broken.	Không. Không phải đi. Mà vỡ rồi.	set
+Dialogue	ending.line03	Pieces of colored glass, all over the sheets.	Những mảnh thủy tinh màu vương khắp tấm ga.	set
+Dialogue	ending.line04	I'll probably keep finding them for a long time.	Chắc mình sẽ còn nhặt thấy chúng rất lâu nữa.	set
+Dialogue	ending.line05	The smell is gone, though.	Nhưng cái mùi thì hết rồi.	set
+Dialogue	ending.line06	Morning.	Chào buổi sáng.	set
+Dialogue	ending.line07	You're still here.	Cậu vẫn còn ở đây.	set
+Dialogue	ending.line08	Yeah.	Ừ.	set
+Dialogue	ending.line09	Still here.	Vẫn còn ở đây.	set
+Dialogue	ending.line10	He'll come back some nights. You know that.	Sẽ có những đêm hắn quay lại. Cậu biết mà.	set
+Dialogue	ending.line11	But now you know how to look at him.	Nhưng giờ cậu biết cách nhìn thẳng vào hắn rồi.	set
+Dialogue	ending.line12	Hello? ...Is that you?	Alô? ...Con đấy à?	set
+Dialogue	ending.line13	You picked up.	Con nghe máy rồi.	set
+Dialogue	ending.line14	Hi, Mom.	Con chào mẹ.	set
+Dialogue	ending.line15	...Can I come home for a while?	...Con về nhà ít hôm được không mẹ?	set
+Dialogue	ending.line16	Of course. Of course you can.	Được chứ. Được chứ con.	set
+GameUI	endcard.title	The Corpse Beside My Bed	The Corpse Beside My Bed	set
+GameUI	endcard.line	Some nights, he comes back. That's okay. You don't have to face him alone.	Sẽ có những đêm hắn quay lại. Không sao cả. Bạn không phải đối mặt với hắn một mình.	set
+GameUI	endcard.support	If you're struggling, please talk to someone you trust.	Nếu bạn đang gặp khó khăn, hãy tìm đến một người bạn tin tưởng.	set
+GameUI	endcard.credit1	A game by Phan Trung Nguyên	Trò chơi của Phan Trung Nguyên	set
+GameUI	endcard.credit2	Supervisor: ThS. Nguyễn Minh Đức	Giảng viên hướng dẫn: ThS. Nguyễn Minh Đức	set
+GameUI	endcard.credit3	Duy Tân University — 2026	Đại học Duy Tân — 2026	set
+GameUI	endcard.thanks	Thank you for playing.	Cảm ơn bạn đã chơi.	set
+GameUI	endcard.continue	Press any key	Nhấn phím bất kỳ	set
+GameUI	speaker.Mom	MOM	MẸ	set
+GameUI	speaker.Protagonist	ME	MÌNH	set
+GameUI	prompt.answerPhone	[E] Answer the phone	[E] Nghe điện thoại	set
+GameUI	objective.answerPhone	Answer the phone	Nghe điện thoại	set
+GameUI	phone.calling	MOM — CALLING	MẸ — ĐANG GỌI	set
+GameUI	laptop.title	CHAT.EXE	CHAT.EXE	set
+GameUI	laptop.titleSender	CHAT.EXE - {0}	CHAT.EXE - {0}	set
+GameUI	pause.title	PAUSED	TẠM DỪNG	set
+GameUI	pause.resume	Resume	Tiếp tục	set
+GameUI	pause.settings	Settings	Cài đặt	set
+GameUI	pause.mainMenu	Quit to main menu	Về màn hình chính	set
+GameUI	pause.quit	Quit game	Thoát trò chơi	set
+GameUI	pause.confirmNight	Tonight's progress will be lost. Are you sure?	Tiến trình đêm nay sẽ mất. Bạn chắc chứ?	set
+GameUI	pause.confirm	Unsaved progress will be lost. Are you sure?	Tiến trình chưa lưu sẽ mất. Bạn chắc chứ?	set
+GameUI	pause.yes	Yes	Có	set
+GameUI	pause.no	No	Không	set
+GameUI	pause.back	Back	Quay lại	set
+GameUI	gameover.title	YOU DIDN'T MAKE IT TO 6 AM	CẬU ĐÃ KHÔNG TRỤ ĐƯỢC ĐẾN 6 GIỜ SÁNG	set
+GameUI	gameover.door	It heard you breathe.	Nó nghe thấy cậu thở rồi.	set
+GameUI	gameover.window	You didn't keep the light on its face.	Cậu không giữ ánh đèn trên mặt nó.	set
+GameUI	gameover.underbed	It reached you before the blanket did.	Nó tới chỗ cậu trước cả tấm chăn.	set
+GameUI	gameover.corpse	You stopped looking at him.	Cậu đã thôi nhìn vào hắn.	set
+GameUI	gameover.generic	Something reached you before dawn.	Có thứ gì đó đã tới được chỗ cậu trước bình minh.	set
+GameUI	result.retry	Try again	Thử lại	set
+GameUI	result.mainMenu	Main menu	Màn hình chính	set
+GameUI	result.wonTitle	6 AM	6 GIỜ SÁNG	set
+GameUI	result.wonSub	NIGHT {0} SURVIVED	ĐÃ QUA ĐÊM {0}	set
+GameUI	result.nextMorning	Continue	Tiếp tục	set
+GameUI	result.wonNext			remove
+GameUI	result.wonLast			remove
+GameUI	prompt.truthLater	I should check my messages first.	Mình nên xem tin nhắn trước đã.	set

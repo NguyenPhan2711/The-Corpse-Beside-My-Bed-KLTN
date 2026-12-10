@@ -103,9 +103,9 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
     charactersPerSecond: -1
-    eventId: glass.fracture
+    eventId: 
     eventAfterLine: 1
-    pauseForAnimation: 1
+    pauseForAnimation: 0
     hideDuringEvent: 0
     condition:
       day: 0
@@ -128,10 +128,10 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
     charactersPerSecond: -1
-    eventId: glass.reveal
+    eventId: 
     eventAfterLine: 1
-    pauseForAnimation: 1
-    hideDuringEvent: 1
+    pauseForAnimation: 0
+    hideDuringEvent: 0
     condition:
       day: 0
       night: 0

@@ -12,6 +12,46 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6744d86d8547dde4287bcb93686f99db, type: 3}
   m_Name: ThreeMorningPrototype
   m_EditorClassIdentifier: Assembly-CSharp::MorningContent
+  contacts:
+  - id: mom
+    name: Mom
+    localizedName:
+      m_TableReference:
+        m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+      m_TableEntryReference:
+        m_KeyId: 8352346385362944
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    initial: M
+    color: {r: 0.54901963, g: 0.18431373, b: 0.22352941, a: 1}
+  - id: khoa
+    name: Khoa
+    localizedName:
+      m_TableReference:
+        m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+      m_TableEntryReference:
+        m_KeyId: 8352346448277504
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    initial: K
+    color: {r: 0.18431373, g: 0.41960785, b: 0.34117648, a: 1}
+  - id: vy
+    name: Vy
+    localizedName:
+      m_TableReference:
+        m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+      m_TableEntryReference:
+        m_KeyId: 8352346448277505
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    initial: V
+    color: {r: 0.3647059, g: 0.24705882, b: 0.47843137, a: 1}
   days:
   - title: Morning 1
     objectives:
@@ -39,91 +79,526 @@ MonoBehaviour:
         m_WaitForCompletion: 0
         m_LocalVariables: []
       required: 1
-    messages:
-    - id: class
-      sender: Class group - Morning 1
-      localizedSender:
+    chats:
+    - contactId: mom
+      status: ONLINE
+      localizedStatus:
         m_TableReference:
           m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
         m_TableEntryReference:
-          m_KeyId: 2053838942208
+          m_KeyId: 8352346465054720
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
-      body: The seminar starts at ten. Are you coming today?
-      localizedBody:
+      history:
+      - kind: 0
+        text: YESTERDAY
+        localizedText:
+          m_TableReference:
+            m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+          m_TableEntryReference:
+            m_KeyId: 8352346448277506
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        time: 
+        unread: 0
+        typingDelay: 0
+      - kind: 1
+        text: Did you eat yet?
+        localizedText:
+          m_TableReference:
+            m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+          m_TableEntryReference:
+            m_KeyId: 8352346456666112
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        time: 19:20
+        unread: 0
+        typingDelay: 0
+      - kind: 1
+        text: Call me when you're free.
+        localizedText:
+          m_TableReference:
+            m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+          m_TableEntryReference:
+            m_KeyId: 8352346456666113
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        time: 21:05
+        unread: 0
+        typingDelay: 0
+      - kind: 3
+        text: MISSED CALL
+        localizedText:
+          m_TableReference:
+            m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+          m_TableEntryReference:
+            m_KeyId: 8352346456666114
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        time: 21:06
+        unread: 0
+        typingDelay: 0
+      - kind: 0
+        text: TODAY
+        localizedText:
+          m_TableReference:
+            m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+          m_TableEntryReference:
+            m_KeyId: 8352346456666115
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        time: 
+        unread: 0
+        typingDelay: 0
+      - kind: 1
+        text: How are you doing?
+        localizedText:
+          m_TableReference:
+            m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+          m_TableEntryReference:
+            m_KeyId: 8352346456666116
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        time: 06:12
+        unread: 1
+        typingDelay: 0
+      steps:
+      - choices:
+        - text: I'm fine. Is everything okay at home?
+          localizedText:
+            m_TableReference:
+              m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+            m_TableEntryReference:
+              m_KeyId: 8352346460860416
+              m_Key: 
+            m_FallbackState: 0
+            m_WaitForCompletion: 0
+            m_LocalVariables: []
+          storyValue: replied_fine
+          replies:
+          - kind: 1
+            text: Nothing's wrong. Just checking in.
+            localizedText:
+              m_TableReference:
+                m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+              m_TableEntryReference:
+                m_KeyId: 8352346456666117
+                m_Key: 
+              m_FallbackState: 0
+              m_WaitForCompletion: 0
+              m_LocalVariables: []
+            time: 06:48
+            unread: 0
+            typingDelay: 0
+        - text: Busy. Talk later.
+          localizedText:
+            m_TableReference:
+              m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+            m_TableEntryReference:
+              m_KeyId: 8352346460860417
+              m_Key: 
+            m_FallbackState: 0
+            m_WaitForCompletion: 0
+            m_LocalVariables: []
+          storyValue: replied_busy
+          replies:
+          - kind: 1
+            text: Nothing's wrong. Just checking in.
+            localizedText:
+              m_TableReference:
+                m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+              m_TableEntryReference:
+                m_KeyId: 8352346456666117
+                m_Key: 
+              m_FallbackState: 0
+              m_WaitForCompletion: 0
+              m_LocalVariables: []
+            time: 06:48
+            unread: 0
+            typingDelay: 0
+      - choices:
+        - text: Ok.
+          localizedText:
+            m_TableReference:
+              m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+            m_TableEntryReference:
+              m_KeyId: 8352346460860421
+              m_Key: 
+            m_FallbackState: 0
+            m_WaitForCompletion: 0
+            m_LocalVariables: []
+          storyValue: replied_ok
+          replies:
+          - kind: 1
+            text: We worry about you.
+            localizedText:
+              m_TableReference:
+                m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+              m_TableEntryReference:
+                m_KeyId: 8352346460860418
+                m_Key: 
+              m_FallbackState: 0
+              m_WaitForCompletion: 0
+              m_LocalVariables: []
+            time: 06:49
+            unread: 0
+            typingDelay: 0
+          - kind: 1
+            text: You barely reply. You don't call.
+            localizedText:
+              m_TableReference:
+                m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+              m_TableEntryReference:
+                m_KeyId: 8352346460860419
+                m_Key: 
+              m_FallbackState: 0
+              m_WaitForCompletion: 0
+              m_LocalVariables: []
+            time: 06:49
+            unread: 0
+            typingDelay: 0
+          - kind: 1
+            text: You don't pick up when we call.
+            localizedText:
+              m_TableReference:
+                m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+              m_TableEntryReference:
+                m_KeyId: 8352346460860420
+                m_Key: 
+              m_FallbackState: 0
+              m_WaitForCompletion: 0
+              m_LocalVariables: []
+            time: 06:50
+            unread: 0
+            typingDelay: 0
+      storyValueId: D1_MOM
+      leftOnReadValue: left_on_read
+      onLeftOnRead: 1
+    - contactId: khoa
+      status: AWAY 3 MIN
+      localizedStatus:
         m_TableReference:
           m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
         m_TableEntryReference:
-          m_KeyId: 2053838942209
+          m_KeyId: 8352346465054725
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
-      replies:
-      - I'll try to be there.
-      - Please send me the notes.
-      localizedReplies:
-      - m_TableReference:
-          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
-        m_TableEntryReference:
-          m_KeyId: 2053838942210
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      - m_TableReference:
-          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
-        m_TableEntryReference:
-          m_KeyId: 2053838942211
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-    - id: friend
-      sender: A friend - Morning 1
-      localizedSender:
+      history:
+      - kind: 0
+        text: YESTERDAY
+        localizedText:
+          m_TableReference:
+            m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+          m_TableEntryReference:
+            m_KeyId: 8352346448277506
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        time: 
+        unread: 0
+        typingDelay: 0
+      - kind: 1
+        text: found our grade 12 photo today
+        localizedText:
+          m_TableReference:
+            m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+          m_TableEntryReference:
+            m_KeyId: 8352346465054721
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        time: 22:40
+        unread: 1
+        typingDelay: 0
+      - kind: 1
+        text: you still look exactly the same. are you okay?
+        localizedText:
+          m_TableReference:
+            m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+          m_TableEntryReference:
+            m_KeyId: 8352346465054722
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        time: 22:41
+        unread: 1
+        typingDelay: 0
+      steps:
+      - choices:
+        - text: Still here.
+          localizedText:
+            m_TableReference:
+              m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+            m_TableEntryReference:
+              m_KeyId: 8352346465054723
+              m_Key: 
+            m_FallbackState: 0
+            m_WaitForCompletion: 0
+            m_LocalVariables: []
+          storyValue: replied_still_here
+          replies:
+          - kind: 1
+            text: weird way to say it
+            localizedText:
+              m_TableReference:
+                m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+              m_TableEntryReference:
+                m_KeyId: 12554337949003776
+                m_Key: 
+              m_FallbackState: 0
+              m_WaitForCompletion: 0
+              m_LocalVariables: []
+            time: 06:48
+            unread: 0
+            typingDelay: 0
+          - kind: 1
+            text: but ok. glad you're still here
+            localizedText:
+              m_TableReference:
+                m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+              m_TableEntryReference:
+                m_KeyId: 12554338037084160
+                m_Key: 
+              m_FallbackState: 0
+              m_WaitForCompletion: 0
+              m_LocalVariables: []
+            time: 06:49
+            unread: 0
+            typingDelay: 0
+        - text: Busy lately, sorry.
+          localizedText:
+            m_TableReference:
+              m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+            m_TableEntryReference:
+              m_KeyId: 8352346465054724
+              m_Key: 
+            m_FallbackState: 0
+            m_WaitForCompletion: 0
+            m_LocalVariables: []
+          storyValue: replied_busy
+          replies:
+          - kind: 1
+            text: all good
+            localizedText:
+              m_TableReference:
+                m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+              m_TableEntryReference:
+                m_KeyId: 12554338037084161
+                m_Key: 
+              m_FallbackState: 0
+              m_WaitForCompletion: 0
+              m_LocalVariables: []
+            time: 06:48
+            unread: 0
+            typingDelay: 0
+          - kind: 1
+            text: you used to call me every night to complain about chemistry lol
+            localizedText:
+              m_TableReference:
+                m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+              m_TableEntryReference:
+                m_KeyId: 12554338037084162
+                m_Key: 
+              m_FallbackState: 0
+              m_WaitForCompletion: 0
+              m_LocalVariables: []
+            time: 06:49
+            unread: 0
+            typingDelay: 0
+          - kind: 1
+            text: anyway. take care man
+            localizedText:
+              m_TableReference:
+                m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+              m_TableEntryReference:
+                m_KeyId: 12554338037084163
+                m_Key: 
+              m_FallbackState: 0
+              m_WaitForCompletion: 0
+              m_LocalVariables: []
+            time: 06:50
+            unread: 0
+            typingDelay: 0
+      storyValueId: D1_KHOA
+      leftOnReadValue: left_on_read
+      onLeftOnRead: 0
+    - contactId: vy
+      status: ONLINE
+      localizedStatus:
         m_TableReference:
           m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
         m_TableEntryReference:
-          m_KeyId: 2053838942212
+          m_KeyId: 8352346465054720
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
-      body: You have been quiet. Can you let me know you're awake?
-      localizedBody:
-        m_TableReference:
-          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
-        m_TableEntryReference:
-          m_KeyId: 2053838942213
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      replies:
-      - I'm awake. Thank you.
-      - I need a little more time.
-      localizedReplies:
-      - m_TableReference:
-          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
-        m_TableEntryReference:
-          m_KeyId: 2053838942214
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      - m_TableReference:
-          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
-        m_TableEntryReference:
-          m_KeyId: 2053838942215
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
+      history:
+      - kind: 0
+        text: TODAY
+        localizedText:
+          m_TableReference:
+            m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+          m_TableEntryReference:
+            m_KeyId: 8352346456666115
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        time: 
+        unread: 0
+        typingDelay: 0
+      - kind: 1
+        text: are u alive
+        localizedText:
+          m_TableReference:
+            m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+          m_TableEntryReference:
+            m_KeyId: 8352346465054726
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        time: 06:30
+        unread: 1
+        typingDelay: 0
+      - kind: 1
+        text: don't answer that it's a stupid question
+        localizedText:
+          m_TableReference:
+            m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+          m_TableEntryReference:
+            m_KeyId: 8352346465054727
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        time: 06:30
+        unread: 1
+        typingDelay: 0
+      - kind: 1
+        text: answer it actually
+        localizedText:
+          m_TableReference:
+            m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+          m_TableEntryReference:
+            m_KeyId: 8352346465054728
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        time: 06:31
+        unread: 1
+        typingDelay: 0
+      steps:
+      - choices:
+        - text: yeah. just tired.
+          localizedText:
+            m_TableReference:
+              m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+            m_TableEntryReference:
+              m_KeyId: 8352346465054729
+              m_Key: 
+            m_FallbackState: 0
+            m_WaitForCompletion: 0
+            m_LocalVariables: []
+          storyValue: replied_tired
+          replies:
+          - kind: 1
+            text: ok. tired is allowed
+            localizedText:
+              m_TableReference:
+                m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+              m_TableEntryReference:
+                m_KeyId: 12554338037084164
+                m_Key: 
+              m_FallbackState: 0
+              m_WaitForCompletion: 0
+              m_LocalVariables: []
+            time: 06:48
+            unread: 0
+            typingDelay: 0
+          - kind: 1
+            text: drink some water. that's an order
+            localizedText:
+              m_TableReference:
+                m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+              m_TableEntryReference:
+                m_KeyId: 12554338037084165
+                m_Key: 
+              m_FallbackState: 0
+              m_WaitForCompletion: 0
+              m_LocalVariables: []
+            time: 06:49
+            unread: 0
+            typingDelay: 0
+        - text: lol
+          localizedText:
+            m_TableReference:
+              m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+            m_TableEntryReference:
+              m_KeyId: 8352346465054730
+              m_Key: 
+            m_FallbackState: 0
+            m_WaitForCompletion: 0
+            m_LocalVariables: []
+          storyValue: replied_lol
+          replies:
+          - kind: 1
+            text: lol is not an answer
+            localizedText:
+              m_TableReference:
+                m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+              m_TableEntryReference:
+                m_KeyId: 12554338037084166
+                m_Key: 
+              m_FallbackState: 0
+              m_WaitForCompletion: 0
+              m_LocalVariables: []
+            time: 06:48
+            unread: 0
+            typingDelay: 0
+          - kind: 1
+            text: but i'll take it
+            localizedText:
+              m_TableReference:
+                m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+              m_TableEntryReference:
+                m_KeyId: 12554338037084167
+                m_Key: 
+              m_FallbackState: 0
+              m_WaitForCompletion: 0
+              m_LocalVariables: []
+            time: 06:49
+            unread: 0
+            typingDelay: 0
+      storyValueId: D1_VY
+      leftOnReadValue: left_on_read
+      onLeftOnRead: 0
+    laptopClock: 06:47
+    laptopBattery: 23
+    laptopBatteryLow: 0
     conversation:
-    - line: You answered them. Did it make the room any less quiet?
+    - line: Hello there.
       localizedLine:
         m_TableReference:
           m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
@@ -134,8 +609,8 @@ MonoBehaviour:
         m_WaitForCompletion: 0
         m_LocalVariables: []
       replies:
-      - It was a start.
-      - I don't know yet.
+      - ...I haven't slept in days. I'm seeing things.
+      - Who are you?
       localizedReplies:
       - m_TableReference:
           m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
@@ -153,7 +628,7 @@ MonoBehaviour:
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
-    - line: You could leave the chair. I would still be here when you came back.
+    - line: I read your mother's messages with you. You hate them, huh?
       localizedLine:
         m_TableReference:
           m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
@@ -164,8 +639,8 @@ MonoBehaviour:
         m_WaitForCompletion: 0
         m_LocalVariables: []
       replies:
-      - Then I'll stand up.
-      - You sound very sure of that.
+      - I don't.
+      - Don't say that.
       localizedReplies:
       - m_TableReference:
           m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
@@ -183,7 +658,7 @@ MonoBehaviour:
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
-    - line: The bed is waiting. This morning is yours to finish.
+    - line: Seems like it to me. "Ok." That's all she gets?
       localizedLine:
         m_TableReference:
           m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
@@ -194,8 +669,8 @@ MonoBehaviour:
         m_WaitForCompletion: 0
         m_LocalVariables: []
       replies:
-      - I've done what I needed to.
-      - I'll decide when I'm ready.
+      - I just... don't know how to talk to them.
+      - What else am I supposed to say?
       localizedReplies:
       - m_TableReference:
           m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
@@ -213,18 +688,138 @@ MonoBehaviour:
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
+    - line: Go on. Say the rest. You've been rehearsing it for months.
+      localizedLine:
+        m_TableReference:
+          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+        m_TableEntryReference:
+          m_KeyId: 12554338041278464
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      replies:
+      - I feel like a burden. I'm not the son they wanted.
+      - ...I'm not a good son.
+      localizedReplies:
+      - m_TableReference:
+          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+        m_TableEntryReference:
+          m_KeyId: 12554338041278465
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      - m_TableReference:
+          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+        m_TableEntryReference:
+          m_KeyId: 12554338041278466
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - line: And?
+      localizedLine:
+        m_TableReference:
+          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+        m_TableEntryReference:
+          m_KeyId: 12554338041278467
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      replies:
+      - I don't deserve their love.
+      - I don't deserve any of it.
+      localizedReplies:
+      - m_TableReference:
+          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+        m_TableEntryReference:
+          m_KeyId: 12554338041278468
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      - m_TableReference:
+          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+        m_TableEntryReference:
+          m_KeyId: 12554338041278469
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - line: There it is. You say it so easily. Like it's a fact, not a feeling.
+      localizedLine:
+        m_TableReference:
+          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+        m_TableEntryReference:
+          m_KeyId: 12554338041278470
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      replies:
+      - Isn't it?
+      - ...
+      localizedReplies:
+      - m_TableReference:
+          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+        m_TableEntryReference:
+          m_KeyId: 12554338041278471
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      - m_TableReference:
+          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+        m_TableEntryReference:
+          m_KeyId: 12554338041278472
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - line: Go to bed. He's waiting for you. He always is.
+      localizedLine:
+        m_TableReference:
+          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+        m_TableEntryReference:
+          m_KeyId: 12554338041278473
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      replies:
+      - I know.
+      - Leave me alone.
+      localizedReplies:
+      - m_TableReference:
+          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+        m_TableEntryReference:
+          m_KeyId: 12554338041278474
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      - m_TableReference:
+          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+        m_TableEntryReference:
+          m_KeyId: 12554338041278475
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
     laptopObjectiveId: laptop
     truthObjectiveId: truth
   - title: Morning 2
     objectives:
-    - id: laptop
-      label: Read and reply to both laptop messages
+    - id: puzzle
+      label: Put the drawing back together
       localizedLabel:
         m_TableReference:
-          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+          m_TableCollectionName: GameUI
         m_TableEntryReference:
-          m_KeyId: 2053838942225
-          m_Key: 
+          m_KeyId: 0
+          m_Key: objective.assemble
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
@@ -241,121 +836,104 @@ MonoBehaviour:
         m_WaitForCompletion: 0
         m_LocalVariables: []
       required: 1
-    messages:
-    - id: class
-      sender: Class group - Morning 2
-      localizedSender:
-        m_TableReference:
-          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
-        m_TableEntryReference:
-          m_KeyId: 2053838942227
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      body: We saved you a seat yesterday. Do you want the notes?
-      localizedBody:
-        m_TableReference:
-          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
-        m_TableEntryReference:
-          m_KeyId: 2053838942228
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      replies:
-      - I'll try to be there.
-      - Please send me the notes.
-      localizedReplies:
-      - m_TableReference:
-          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
-        m_TableEntryReference:
-          m_KeyId: 2053838942229
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      - m_TableReference:
-          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
-        m_TableEntryReference:
-          m_KeyId: 2053838942230
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-    - id: friend
-      sender: A friend - Morning 2
-      localizedSender:
-        m_TableReference:
-          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
-        m_TableEntryReference:
-          m_KeyId: 2053838942231
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      body: I can stop by after class, if you want company.
-      localizedBody:
-        m_TableReference:
-          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
-        m_TableEntryReference:
-          m_KeyId: 2053838942232
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      replies:
-      - I'm awake. Thank you.
-      - I need a little more time.
-      localizedReplies:
-      - m_TableReference:
-          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
-        m_TableEntryReference:
-          m_KeyId: 2053838942233
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      - m_TableReference:
-          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
-        m_TableEntryReference:
-          m_KeyId: 2053838942234
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
+    chats: []
+    laptopClock: 07:05
+    laptopBattery: 11
+    laptopBatteryLow: 0
     conversation:
-    - line: You answered them. Did it make the room any less quiet?
+    - line: You remember me now.
       localizedLine:
         m_TableReference:
-          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+          m_TableCollectionName: Morning
         m_TableEntryReference:
-          m_KeyId: 2053838942235
-          m_Key: 
+          m_KeyId: 0
+          m_Key: d2.truth1.line
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
       replies:
-      - It was a start.
-      - I don't know yet.
+      - You're... from this?
+      - I tore it up.
       localizedReplies:
       - m_TableReference:
-          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+          m_TableCollectionName: Morning
         m_TableEntryReference:
-          m_KeyId: 2053838942236
-          m_Key: 
+          m_KeyId: 0
+          m_Key: d2.truth1.reply1
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
       - m_TableReference:
-          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+          m_TableCollectionName: Morning
         m_TableEntryReference:
-          m_KeyId: 2053838942237
-          m_Key: 
+          m_KeyId: 0
+          m_Key: d2.truth1.reply2
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
-    - line: You could leave the chair. I would still be here when you came back.
+    - line: You drew me the year you stopped being afraid of the dark. You told me
+        everything back then.
+      localizedLine:
+        m_TableReference:
+          m_TableCollectionName: Morning
+        m_TableEntryReference:
+          m_KeyId: 0
+          m_Key: d2.truth2.line
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      replies:
+      - I was a kid.
+      - ...
+      localizedReplies:
+      - m_TableReference:
+          m_TableCollectionName: Morning
+        m_TableEntryReference:
+          m_KeyId: 0
+          m_Key: d2.truth2.reply1
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      - m_TableReference:
+          m_TableCollectionName: Morning
+        m_TableEntryReference:
+          m_KeyId: 0
+          m_Key: d2.truth2.reply2
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - line: Then you tore it up, the year you stopped telling anyone anything.
+      localizedLine:
+        m_TableReference:
+          m_TableCollectionName: Morning
+        m_TableEntryReference:
+          m_KeyId: 0
+          m_Key: d2.truth3.line
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      replies:
+      - I'm sorry.
+      - It's just a drawing.
+      localizedReplies:
+      - m_TableReference:
+          m_TableCollectionName: Morning
+        m_TableEntryReference:
+          m_KeyId: 0
+          m_Key: d2.truth3.reply1
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      - m_TableReference:
+          m_TableCollectionName: Morning
+        m_TableEntryReference:
+          m_KeyId: 0
+          m_Key: d2.truth3.reply2
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - line: Everything that came for you last night, you already knew. You've been
+        holding your breath around people for months.
       localizedLine:
         m_TableReference:
           m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
@@ -366,8 +944,8 @@ MonoBehaviour:
         m_WaitForCompletion: 0
         m_LocalVariables: []
       replies:
-      - Then I'll stand up.
-      - You sound very sure of that.
+      - That's not the same.
+      - ...I know.
       localizedReplies:
       - m_TableReference:
           m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
@@ -385,7 +963,7 @@ MonoBehaviour:
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
-    - line: The bed is waiting. This morning is yours to finish.
+    - line: Nobody wrote today. You noticed.
       localizedLine:
         m_TableReference:
           m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
@@ -396,8 +974,8 @@ MonoBehaviour:
         m_WaitForCompletion: 0
         m_LocalVariables: []
       replies:
-      - I've done what I needed to.
-      - I'll decide when I'm ready.
+      - I wasn't waiting.
+      - Why would they keep trying?
       localizedReplies:
       - m_TableReference:
           m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
@@ -415,22 +993,101 @@ MonoBehaviour:
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
-    laptopObjectiveId: laptop
-    truthObjectiveId: truth
-  - title: Morning 3
-    objectives:
-    - id: laptop
-      label: Read and reply to both laptop messages
-      localizedLabel:
+    - line: Look at all these doors people keep holding open for you. And you, standing
+        very still, hoping their arms get tired.
+      localizedLine:
         m_TableReference:
           m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
         m_TableEntryReference:
-          m_KeyId: 2053838942244
+          m_KeyId: 12554338041278503
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
-      required: 1
+      replies:
+      - Maybe they should.
+      - I'm scared of what they'll see.
+      localizedReplies:
+      - m_TableReference:
+          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+        m_TableEntryReference:
+          m_KeyId: 12554338041278504
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      - m_TableReference:
+          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+        m_TableEntryReference:
+          m_KeyId: 12554338041278505
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - line: If someone knocks tonight, you'll hold your breath. Just like you practiced.
+      localizedLine:
+        m_TableReference:
+          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+        m_TableEntryReference:
+          m_KeyId: 12554338041278506
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      replies:
+      - Stop.
+      - ...
+      localizedReplies:
+      - m_TableReference:
+          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+        m_TableEntryReference:
+          m_KeyId: 12554338041278507
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      - m_TableReference:
+          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+        m_TableEntryReference:
+          m_KeyId: 12554338041278508
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - line: Things get louder once you start listening. Tonight will be worse.
+      localizedLine:
+        m_TableReference:
+          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+        m_TableEntryReference:
+          m_KeyId: 12554338041278509
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      replies:
+      - I'll get through it.
+      - I'm tired.
+      localizedReplies:
+      - m_TableReference:
+          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+        m_TableEntryReference:
+          m_KeyId: 12554338041278510
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      - m_TableReference:
+          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+        m_TableEntryReference:
+          m_KeyId: 12554338041278511
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    laptopObjectiveId: laptop
+    truthObjectiveId: truth
+  - title: Morning 3
+    objectives:
     - id: truth
       label: Finish the conversation with The Truth
       localizedLabel:
@@ -443,91 +1100,24 @@ MonoBehaviour:
         m_WaitForCompletion: 0
         m_LocalVariables: []
       required: 1
-    messages:
-    - id: class
-      sender: Class group - Morning 3
-      localizedSender:
+    - id: pry
+      label: Take the glass off his face ({0}/12)
+      localizedLabel:
         m_TableReference:
-          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+          m_TableCollectionName: GameUI
         m_TableEntryReference:
-          m_KeyId: 2053838942246
-          m_Key: 
+          m_KeyId: 0
+          m_Key: objective.removeGlass
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
-      body: Your presentation slot is still open. Should we keep it?
-      localizedBody:
-        m_TableReference:
-          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
-        m_TableEntryReference:
-          m_KeyId: 2053838942247
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      replies:
-      - I'll try to be there.
-      - Please send me the notes.
-      localizedReplies:
-      - m_TableReference:
-          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
-        m_TableEntryReference:
-          m_KeyId: 2053843136512
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      - m_TableReference:
-          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
-        m_TableEntryReference:
-          m_KeyId: 2053843136513
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-    - id: friend
-      sender: A friend - Morning 3
-      localizedSender:
-        m_TableReference:
-          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
-        m_TableEntryReference:
-          m_KeyId: 2053843136514
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      body: We can talk whenever you're ready. No explanation needed.
-      localizedBody:
-        m_TableReference:
-          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
-        m_TableEntryReference:
-          m_KeyId: 2053843136515
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      replies:
-      - I'm awake. Thank you.
-      - I need a little more time.
-      localizedReplies:
-      - m_TableReference:
-          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
-        m_TableEntryReference:
-          m_KeyId: 2053843136516
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      - m_TableReference:
-          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
-        m_TableEntryReference:
-          m_KeyId: 2053843136517
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
+      required: 1
+    chats: []
+    laptopClock: 06:02
+    laptopBattery: 4
+    laptopBatteryLow: 1
     conversation:
-    - line: You answered them. Did it make the room any less quiet?
+    - line: Last night.
       localizedLine:
         m_TableReference:
           m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
@@ -538,8 +1128,8 @@ MonoBehaviour:
         m_WaitForCompletion: 0
         m_LocalVariables: []
       replies:
-      - It was a start.
-      - I don't know yet.
+      - Don't.
+      - ...
       localizedReplies:
       - m_TableReference:
           m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
@@ -557,7 +1147,7 @@ MonoBehaviour:
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
-    - line: You could leave the chair. I would still be here when you came back.
+    - line: He's heavier now, isn't he? He takes up more of the bed every night.
       localizedLine:
         m_TableReference:
           m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
@@ -568,8 +1158,8 @@ MonoBehaviour:
         m_WaitForCompletion: 0
         m_LocalVariables: []
       replies:
-      - Then I'll stand up.
-      - You sound very sure of that.
+      - He's always been there.
+      - I don't want to talk about him.
       localizedReplies:
       - m_TableReference:
           m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
@@ -587,7 +1177,7 @@ MonoBehaviour:
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
-    - line: The bed is waiting. This morning is yours to finish.
+    - line: In that drawing, everyone was smiling. When did you last laugh?
       localizedLine:
         m_TableReference:
           m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
@@ -598,8 +1188,8 @@ MonoBehaviour:
         m_WaitForCompletion: 0
         m_LocalVariables: []
       replies:
-      - I've done what I needed to.
-      - I'll decide when I'm ready.
+      - I don't remember.
+      - Don't bring that up.
       localizedReplies:
       - m_TableReference:
           m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
@@ -613,6 +1203,129 @@ MonoBehaviour:
           m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
         m_TableEntryReference:
           m_KeyId: 2053843136526
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - line: You keep telling yourself you're protecting them by disappearing. That
+        they'd be lighter without you. That's his voice, not yours.
+      localizedLine:
+        m_TableReference:
+          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+        m_TableEntryReference:
+          m_KeyId: 12554338049667073
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      replies:
+      - How do you know the difference?
+      - Maybe he's right.
+      localizedReplies:
+      - m_TableReference:
+          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+        m_TableEntryReference:
+          m_KeyId: 12554338049667074
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      - m_TableReference:
+          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+        m_TableEntryReference:
+          m_KeyId: 12554338049667075
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - line: Tonight he'll ask you to lie down with him. He'll be gentle about it.
+        He always is.
+      localizedLine:
+        m_TableReference:
+          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+        m_TableEntryReference:
+          m_KeyId: 12554338049667076
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      replies:
+      - And if I say no?
+      - I'm so tired.
+      localizedReplies:
+      - m_TableReference:
+          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+        m_TableEntryReference:
+          m_KeyId: 12554338049667077
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      - m_TableReference:
+          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+        m_TableEntryReference:
+          m_KeyId: 12554338049667078
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - line: Then look at him. Really look. That's all I can tell you. I'm only the
+        truth. I can't choose for you.
+      localizedLine:
+        m_TableReference:
+          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+        m_TableEntryReference:
+          m_KeyId: 12554338049667079
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      replies:
+      - Will you be there?
+      - ...
+      localizedReplies:
+      - m_TableReference:
+          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+        m_TableEntryReference:
+          m_KeyId: 12554338049667080
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      - m_TableReference:
+          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+        m_TableEntryReference:
+          m_KeyId: 12554338049667081
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - line: I'm always here. That's the problem, and the point.
+      localizedLine:
+        m_TableReference:
+          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+        m_TableEntryReference:
+          m_KeyId: 12554338049667082
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      replies:
+      - ...
+      - Okay.
+      localizedReplies:
+      - m_TableReference:
+          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+        m_TableEntryReference:
+          m_KeyId: 12554338049667083
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      - m_TableReference:
+          m_TableCollectionName: GUID:53ae1a046ddfae24e8cdd286fbf75766
+        m_TableEntryReference:
+          m_KeyId: 12554338049667084
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0

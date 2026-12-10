@@ -1,0 +1,85 @@
+status=done seconds=60
+phase at end: state=NightWon day=3 | intro auto-skip after suite=False
+finished=True passed=True
+checks (81):
+  PASS: editable assets contain all supplied night dialogue
+  PASS: the corpse is the player: all its skinned meshes use the visible player model's skeleton (same bones, same hierarchy)
+  PASS: no narrative voice AudioSources were introduced (3 opening ambience + 3 laptop + 3 face-glass + 8 room ambience sources allowed)
+  PASS: existing glass geometry builds reusable fragments
+  PASS: story skip is in the scene (hold 0.8 s)
+  PASS: the Day 1 opening starts again for the skip checks
+  PASS: opening: the Hold [Tab] prompt starts faded out
+  PASS: (e) Hints off: the Hold [Tab] prompt text is visible during the Day 1 opening (70 % after a 0.5 s fade-in)
+  PASS: opening: a quick Tab tap does not skip
+  PASS: opening: the bar fills while Tab is held
+  PASS: opening: releasing early resets the bar
+  PASS: (a) skipping the opening ends like DebugSkipOpening: standing at the stand point, no fade, can walk, Check your messages objective on
+  PASS: the Day 1 opening starts again with Story scenes: Skip
+  PASS: a thought opens with Story scenes: Skip
+  PASS: (d) Story scenes: Skip reaches the Day 1 morning (standing, objective on) by itself and no dialogue box is ever shown
+  PASS: a dialogue with replies and an event opens
+  PASS: dialogue: the Hold [Tab] prompt is offered
+  PASS: (b) skipping a dialogue takes every first reply (flag + handler), runs its event to the end state and calls completed once
+  PASS: laptop: the chat can be skipped while messages are left
+  PASS: (c) skipping the laptop answers every message with its first reply (D1_MOM=replied_ok, D1_KHOA=replied_still_here, D1_VY=replied_tired) and closes it
+  PASS: existing UI opens a reusable protagonist/narration sequence
+  PASS: blocking dialogue owns movement and E interaction mode
+  PASS: a second dialogue cannot open over the first
+  PASS: speaker style and optional typewriter display correctly
+  PASS: E and WASD cannot leak through blocking dialogue
+  PASS: first left click completes text without advancing line
+  PASS: configured keyboard advance moves exactly one line
+  PASS: last line closes dialogue, fires explicit event and completion once
+  PASS: previous exploration movement mode is restored
+  PASS: simple day/story-flag conditions are supported
+  PASS: unmet dialogue condition is rejected
+  PASS: laptop opens its chat window
+  PASS: morning Truth conversation uses the reusable dialogue box
+  PASS: morning replies still record choices and unlock bed
+  PASS: normal tasks/light/bed path enters the new introduction flow
+  PASS: Night 1 introduction pauses clock and director at 12 AM
+  PASS: held defenses cannot consume resources or act during introduction
+  PASS: no encounter can start or attack during an introduction
+  PASS: the first introduction can be skipped too (Hold [Tab])
+  PASS: night gameplay starts only after manual dialogue completion and pause
+  PASS: corpse is completely passive on Night 1
+  PASS: retry reuses the same introduction
+  PASS: (f) Night 1 lost, Try again: the Hold [Tab] prompt shows during the night introduction
+  PASS: a quick Tab tap does not skip the introduction
+  PASS: (f) holding Tab after Try again starts the Night 1 clock
+  PASS: retry/skip does not duplicate dialogue management
+  PASS: Night 2 uses its shorter editable introduction
+  PASS: corpse remains passive throughout Night 2
+  PASS: a fresh Day 3 morning still has all 12 face pieces (they come off in its activity)
+  PASS: Night 3 begins with the face already bare and the correct dialogue
+  PASS: the Night 3 introduction no longer breaks any glass
+  PASS: corpse cannot attack during the introduction
+  PASS: corpse becomes eligible only after Night 3 intro with its configured initial delay (20 s)
+  PASS: existing randomized director includes corpse weight and honors initial delay
+  PASS: Night 3 retry keeps the face bare without destroying objects
+  PASS: (g) Night 3 lost, Try again: the Hold [Tab] prompt shows during the night introduction
+  PASS: (g) holding Tab after Try again starts the Night 3 clock
+  PASS: skipped Night 3 intro applies completed reveal before gameplay
+  PASS: (h) Story scenes: Skip, Try again: the Night 3 clock starts with no introduction text or prompt shown
+  PASS: Night 3 corpse encounter can be force-started in bed
+  PASS: corpse begins with a recognizable Beckoning warning
+  PASS: holding Q before encounter start does not grant protection
+  PASS: reaching adds camera pull without changing the base anchor
+  PASS: valid Q gaze begins sustained resistance and blocks incompatible defenses
+  PASS: early release loses partial resistance instead of allowing a tapping reset exploit
+  PASS: sustained 1.75-second facing-Q resistance succeeds
+  PASS: successful resistance restores camera without modifying its normal anchor
+  PASS: corpse success samples a randomized cooldown inside its config range (12-20 s, sampled 14.8 s)
+  PASS: corpse can begin another encounter for standing-state validation
+  PASS: corpse warning safely permits getting out to close the window
+  PASS: out-of-bed corpse progression and Q are safely paused
+  PASS: returning from corpse pause keeps the existing bed interaction
+  PASS: return preserves deferred corpse encounter state
+  PASS: rapid Q tapping test starts
+  PASS: rapid Q tapping cannot complete resistance or stall committed danger
+  PASS: corpse failure test starts
+  PASS: Q while looking away cannot resist
+  PASS: unresisted pull enters quiet surrender failure
+  PASS: corpse failure uses existing loss and clears all additive effects
+  PASS: existing night victory remains functional
+  PASS: one existing gameplay camera and AudioListener remain

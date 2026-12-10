@@ -28,8 +28,13 @@ public sealed class NightStateRepairChecks : MonoBehaviour
         InputSystem.QueueDeltaStateEvent(mouse.delta, delta / p.movement.mouseSensitivity); yield return null; yield return null;
     }
     void Reply() { p.ui.ActiveButtonRoot.GetComponentsInChildren<UnityEngine.UI.Button>().First(b => b.gameObject.activeSelf && b != p.ui.buttonTemplate).onClick.Invoke(); }
+// Mechanic suite: night introductions are skipped for the run and the previous setting is restored afterwards.
+ NightIntroductionController skipIntro;bool skipIntroWas;
+ void SkipIntroductions(){skipIntro=FindAnyObjectByType<NightIntroductionController>();if(skipIntro){skipIntroWas=skipIntro.debugAutoSkipAllIntroductions;skipIntro.debugAutoSkipAllIntroductions=true;}}
+ void RestoreIntroductions(){if(skipIntro)skipIntro.debugAutoSkipAllIntroductions=skipIntroWas;skipIntro=null;}
+ void OnDestroy(){RestoreIntroductions();}
     IEnumerator Start()
-    {var opening=FindAnyObjectByType<MorningOpeningController>();if(opening)opening.DebugSkipOpening();
+    {var opening=FindAnyObjectByType<MorningOpeningController>();if(opening)opening.DebugSkipOpening();SkipIntroductions();
         p = FindAnyObjectByType<BedroomPhaseController>(); window = FindAnyObjectByType<WindowMonsterEncounter>(); door = FindAnyObjectByType<DoorMonsterEncounter>(); under = FindAnyObjectByType<UnderBedMonsterAI>();
         SchedulingTestOverride.Configure(window.director,100);window.director.quietInterval=3;window.director.automaticScheduling=false;
         flash = window.flashlight; breath = door.breath; blanket = under.blanket;
@@ -43,14 +48,14 @@ public sealed class NightStateRepairChecks : MonoBehaviour
         var runner = Run(); while (true) { bool more = false; object next = null; try { more = runner.MoveNext(); if (more) next = runner.Current; } catch (Exception ex) { report.error = ex.ToString(); break; } if (!more) break; yield return next; }
         Key(); InputSystem.RemoveDevice(keyboard); InputSystem.RemoveDevice(mouse); InputSystem.settings = originalInput; Destroy(testInput);
         foreach (var c in window.nightConfigs) Destroy(c); window.nightConfigs = oldWindow; foreach (var c in door.nightConfigs) Destroy(c); door.nightConfigs = oldDoor; foreach (var c in under.nightConfigs) Destroy(c); under.nightConfigs = oldUnder;
-        p.NightPlayerStateChanged -= states.Add; report.finished = true; report.passed = string.IsNullOrEmpty(report.error);
+        p.NightPlayerStateChanged -= states.Add; RestoreIntroductions(); report.finished = true; report.passed = string.IsNullOrEmpty(report.error);
         System.IO.File.WriteAllText("Temp/BedroomPrototype/NightStateRepairChecks.json", JsonUtility.ToJson(report, true)); Debug.Log("Night state repair checks: " + report.passed + " " + report.error);
     }
     IEnumerator Run()
     {
         yield return null;
         Check(FindObjectsByType<PlayerInteractor>().Length == 1 && p.interactor.InteractionInputEnabled, "one centralized E handler remains enabled");
-        p.SitAtDesk(); yield return Wait(() => p.State == BedroomPhase.MorningDesk && !p.IsTransitioning); p.ui.OpenLaptop(); for (int i = 0; i < p.tasks.Definition.messages.Length; i++) { Reply(); yield return null; } p.ui.CloseModal(); p.ui.OpenTruth(); for (int i = 0; i < p.tasks.Definition.conversation.Length; i++) { Reply(); yield return null; } p.ui.CloseModal();
+        p.SitAtDesk(); yield return Wait(() => p.State == BedroomPhase.MorningDesk && !p.IsTransitioning); p.ui.OpenLaptop(); p.tasks.DebugFinishMorningTasks();yield return null; p.ui.CloseModal(); p.ui.OpenTruth(); for (int i = 0; i < p.tasks.Definition.conversation.Length; i++) { Reply(); yield return null; } p.ui.CloseModal();
         Check(p.tasks.BedUnlocked, "morning laptop and Truth interactions remain intact"); p.StandUp(); yield return Wait(() => p.State == BedroomPhase.MorningExploration && !p.IsTransitioning); p.ceilingSwitch.SetLight(false); Check(p.GoToBed(), "morning-to-night bed transition still works"); yield return Wait(() => p.CanUseNightDefenses); yield return null;
         Check(p.PlayerState == NightPlayerState.InBed && !p.movement.enabled, "InBed uses stationary night camera");
         yield return Keys(UnityEngine.InputSystem.Key.F); yield return Keys(); Check(flash.IsEmitting, "F works in bed");

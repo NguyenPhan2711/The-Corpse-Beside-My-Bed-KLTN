@@ -15,7 +15,8 @@ public sealed class NightFlashlightController : MonoBehaviour
     public bool lowBatteryFlicker=true;
     [Range(.01f,1)]public float lowBatteryFraction=.15f;
     [Range(0,.3f)]public float flickerDepth=.12f;
-    public AudioSource feedbackSource;public AudioClip emptyBatterySound;
+    public AudioSource feedbackSource;[Tooltip("Pressed with no battery (and when it runs out).")]public AudioClip emptyBatterySound;
+    public AudioClip onSound,offSound;[Range(0,1)]public float clickVolume=.6f;
     public float range=8,intensity=2.2f,spotAngle=38,faceToleranceDegrees=7;
     public LayerMask obstructionMask=~0;
     public float Charge {get;private set;}
@@ -37,8 +38,9 @@ public sealed class NightFlashlightController : MonoBehaviour
     void EnableIfAvailable(){if(phases&&phases.CanUseNightDefenses&&!requireRelease){toggleAction.Enable();active=true;}}
     public void SuspendLight(){toggleAction.Disable();active=false;SwitchedOn=false;IsRecharging=false;if(lamp)lamp.enabled=false;}
     void Deplete(){Charge=0;SwitchedOn=false;DepletedLockout=true;DepletionCount++;if(lamp)lamp.enabled=false;if(feedbackSource&&emptyBatterySound)feedbackSource.PlayOneShot(emptyBatterySound);}
+    void Click(AudioClip clip){if(feedbackSource&&clip)feedbackSource.PlayOneShot(clip,clickVolume);}
     void Update()
-    {
+    {if(GamePause.IsPaused)return;
         bool running=phases.State==BedroomPhase.NightGameplay&&phases.night.Running;
         bool allowed=running&&phases.CanUseNightDefenses;
         if(requireRelease&&(Keyboard.current==null||!Keyboard.current.fKey.isPressed))requireRelease=false;
@@ -48,15 +50,17 @@ public sealed class NightFlashlightController : MonoBehaviour
             if(!active){toggleAction.Enable();active=true;}
             if(toggleAction.WasPressedThisFrame())
             {
-                if(SwitchedOn)SwitchedOn=false;
-                else if(!batteryEnabled||(Charge>0&&!DepletedLockout))SwitchedOn=true;
+                if(SwitchedOn){SwitchedOn=false;Click(offSound);}
+                else if(!batteryEnabled||(Charge>0&&!DepletedLockout)){SwitchedOn=true;Click(onSound);}
+                else Click(emptyBatterySound);
             }
         }
         IsRecharging=false;
         if(running&&batteryEnabled)
         {
             // Switched-on drain continues under the blanket; covering cannot recharge an enabled torch.
-            if(SwitchedOn){Charge=Mathf.Max(0,Charge-drainPerSecond*Time.deltaTime);if(Charge<=0)Deplete();}
+            // Exception: pointed at a window monster whose face is not fully in yet (often waiting for another threat to finish).
+            if(SwitchedOn){if(!OnUnreadyFace){Charge=Mathf.Max(0,Charge-drainPerSecond*Time.deltaTime);if(Charge<=0)Deplete();}}
             else if(Charge<maximumCharge){float recharge=RechargePerSecond;Charge=Mathf.Min(maximumCharge,Charge+recharge*Time.deltaTime);IsRecharging=recharge>0;}
             if(DepletedLockout&&Charge>=maximumCharge*minimumReactivationFraction)DepletedLockout=false;
         }
@@ -66,15 +70,33 @@ public sealed class NightFlashlightController : MonoBehaviour
         lamp.intensity=intensity*flicker;
         lamp.enabled=allowed&&SwitchedOn&&Charge>0&&!DepletedLockout&&!blanket.IsCovering;
     }
+    // The light cone is on the window monster before light can repel it. Costs nothing, also if the blanket comes up meanwhile.
+    public bool OnUnreadyFace
+    {
+        get
+        {
+            var window=director?director.window:null;if(!SwitchedOn||!window||!window.FaceNotReady||!window.faceTarget)return false;
+            Vector3 delta=window.faceTarget.bounds.center-phases.view.transform.position;
+            return delta.magnitude<=range&&Vector3.Angle(phases.view.transform.forward,delta)<=spotAngle*.5f;
+        }
+    }
     public bool Illuminates(Collider face)
     {
         if(!IsEmitting||!face||!face.enabled)return false;
         Vector3 delta=face.bounds.center-phases.view.transform.position;
         if(delta.magnitude>range||Vector3.Angle(phases.view.transform.forward,delta)>Mathf.Min(faceToleranceDegrees,spotAngle*.45f))return false;
-        var hits=Physics.RaycastAll(phases.view.transform.position,delta.normalized,delta.magnitude+.2f,obstructionMask,QueryTriggerInteraction.Collide);
-        System.Array.Sort(hits,(a,b)=>a.distance.CompareTo(b.distance));
-        foreach(var hit in hits){if(hit.transform.IsChildOf(phases.movement.transform))continue;if(hit.collider==face)return true;if(!hit.collider.isTrigger)return false;}return false;
+        return Unobstructed(face,face.bounds.center);
     }
+    bool Unobstructed(Collider face,Vector3 point)
+    {
+        Vector3 origin=phases.view.transform.position,delta=point-origin;
+        var hits=Physics.RaycastAll(origin,delta.normalized,delta.magnitude+.2f,obstructionMask,QueryTriggerInteraction.Collide);
+        System.Array.Sort(hits,(a,b)=>a.distance.CompareTo(b.distance));
+        foreach(var hit in hits){if(hit.transform.IsChildOf(phases.movement.transform))continue;if(hit.collider==face)return true;if(Hidden(hit.collider))continue;if(!hit.collider.isTrigger)return false;}return false;
+    }
+    // Only what the player can see blocks the beam: a collider whose own renderer is switched off (like the old placeholder
+    // headboard box kept for collisions under the room art) does not.
+    static bool Hidden(Collider c)=>c.TryGetComponent<Renderer>(out var r)&&!r.enabled;
 public void ClearHeldInput() { requireRelease = Keyboard.current != null && Keyboard.current.fKey.isPressed; SuspendLight(); }
 }
 

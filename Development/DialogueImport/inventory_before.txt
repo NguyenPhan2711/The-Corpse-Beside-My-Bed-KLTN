@@ -1,0 +1,221 @@
+=== DAY 1 title=Morning 1 objectives=laptop[Morning:day1.obj.laptop],truth[Morning:day1.obj.truth] laptopObj=laptop
+  THREAD mom sv=D1_MOM lor=left_on_read/TypingThenStops status=Morning:chat.status.online
+    H DateSeparator t= u=False Morning:chat.date.yesterday
+    H Incoming t=19:20 u=False Morning:chat.d1.mom.h1
+    H Incoming t=21:05 u=False Morning:chat.d1.mom.h2
+    H System t=21:06 u=False Morning:chat.system.missedCall
+    H DateSeparator t= u=False Morning:chat.date.today
+    H Incoming t=06:12 u=True Morning:chat.d1.mom.h5
+    S0 C sv=replied_fine Morning:chat.d1.mom.s0.c0
+       R Incoming t=06:48 u=False Morning:chat.d1.mom.s0.r0
+    S0 C sv=replied_busy Morning:chat.d1.mom.s0.c1
+       R Incoming t=06:48 u=False Morning:chat.d1.mom.s0.r0
+    S1 C sv=replied_ok Morning:chat.d1.mom.s1.c0
+       R Incoming t=06:49 u=False Morning:chat.d1.mom.s1.r0
+       R Incoming t=06:49 u=False Morning:chat.d1.mom.s1.r1
+       R Incoming t=06:50 u=False Morning:chat.d1.mom.s1.r2
+  THREAD khoa sv=D1_KHOA lor=left_on_read/Nothing status=Morning:chat.status.away3
+    H DateSeparator t= u=False Morning:chat.date.yesterday
+    H Incoming t=22:40 u=True Morning:chat.d1.khoa.h1
+    H Incoming t=22:41 u=True Morning:chat.d1.khoa.h2
+    S0 C sv=replied_still_here Morning:chat.d1.khoa.s0.c0
+    S0 C sv=replied_busy Morning:chat.d1.khoa.s0.c1
+  THREAD vy sv=D1_VY lor=left_on_read/Nothing status=Morning:chat.status.online
+    H DateSeparator t= u=False Morning:chat.date.today
+    H Incoming t=06:30 u=True Morning:chat.d1.vy.h1
+    H Incoming t=06:30 u=True Morning:chat.d1.vy.h2
+    H Incoming t=06:31 u=True Morning:chat.d1.vy.h3
+    S0 C sv=replied_tired Morning:chat.d1.vy.s0.c0
+    S0 C sv=replied_lol Morning:chat.d1.vy.s0.c1
+  TALK Morning:day1.talk1.line | Morning:day1.talk1.reply1 | Morning:day1.talk1.reply2 ids=It was a start./I don't know yet.
+  TALK Morning:day1.talk2.line | Morning:day1.talk2.reply1 | Morning:day1.talk2.reply2 ids=Then I'll stand up./You sound very sure of that.
+  TALK Morning:day1.talk3.line | Morning:day1.talk3.reply1 | Morning:day1.talk3.reply2 ids=I've done what I needed to./I'll decide when I'm ready.
+=== DAY 2 title=Morning 2 objectives=laptop[Morning:day2.obj.laptop],truth[Morning:day2.obj.truth] laptopObj=laptop
+  THREAD mom sv=D2_MOM lor=left_on_read/TypingThenStops status=Morning:chat.status.online
+    H DateSeparator t= u=False Morning:chat.date.today
+    H Incoming t=06:20 u=True Morning:chat.d2.mom.h0
+    S0 C sv=draft_a Morning:chat.d2.mom.s0.c0
+    S0 C sv=draft_b Morning:chat.d2.mom.s0.c1
+  THREAD khoa sv=D2_KHOA lor=left_on_read/Nothing status=Morning:chat.status.away3
+    H DateSeparator t= u=False Morning:chat.date.today
+    H Incoming t=23:10 u=True Morning:chat.d2.khoa.h0
+    S0 C sv=draft_a Morning:chat.d2.khoa.s0.c0
+    S0 C sv=draft_b Morning:chat.d2.khoa.s0.c1
+  THREAD vy sv=D2_VY lor=left_on_read/Nothing status=Morning:chat.status.online
+    H DateSeparator t= u=False Morning:chat.date.today
+    H Incoming t=06:40 u=True Morning:chat.d2.vy.h0
+    S0 C sv=draft_a Morning:chat.d2.vy.s0.c0
+    S0 C sv=draft_b Morning:chat.d2.vy.s0.c1
+  TALK Morning:day2.talk1.line | Morning:day2.talk1.reply1 | Morning:day2.talk1.reply2 ids=It was a start./I don't know yet.
+  TALK Morning:day2.talk2.line | Morning:day2.talk2.reply1 | Morning:day2.talk2.reply2 ids=Then I'll stand up./You sound very sure of that.
+  TALK Morning:day2.talk3.line | Morning:day2.talk3.reply1 | Morning:day2.talk3.reply2 ids=I've done what I needed to./I'll decide when I'm ready.
+=== DAY 3 title=Morning 3 objectives=laptop[Morning:day3.obj.laptop],truth[Morning:day3.obj.truth] laptopObj=laptop
+  THREAD mom sv=D3_MOM lor=left_on_read/TypingThenStops status=Morning:chat.status.online
+    H DateSeparator t= u=False Morning:chat.date.today
+    H Incoming t=05:40 u=True Morning:chat.d3.mom.h0
+    S0 C sv=draft_a Morning:chat.d3.mom.s0.c0
+    S0 C sv=draft_b Morning:chat.d3.mom.s0.c1
+  THREAD khoa sv=D3_KHOA lor=left_on_read/Nothing status=Morning:chat.status.away3
+    H DateSeparator t= u=False Morning:chat.date.today
+    H Incoming t=01:12 u=True Morning:chat.d3.khoa.h0
+    S0 C sv=draft_a Morning:chat.d3.khoa.s0.c0
+    S0 C sv=draft_b Morning:chat.d3.khoa.s0.c1
+  THREAD vy sv=D3_VY lor=left_on_read/Nothing status=Morning:chat.status.online
+    H DateSeparator t= u=False Morning:chat.date.monday
+    H Incoming t= u=False Morning:chat.d3.vy.h1
+    H Outgoing t= u=False Morning:chat.d3.vy.h2
+    H DateSeparator t= u=False Morning:chat.date.tuesday
+    H Incoming t=16:12 u=False Morning:chat.d3.vy.h4
+    H Incoming t=23:48 u=False Morning:chat.d3.vy.h5
+    H DateSeparator t= u=False Morning:chat.date.today
+    H Incoming t= u=True Morning:chat.d3.vy.h7
+    H Incoming t= u=True Morning:chat.d3.vy.h8
+    H Incoming t=05:51 u=True Morning:chat.d3.vy.h9
+    S0 C sv=replied_thanks Morning:chat.d3.vy.s0.c0
+    S0 C sv=replied_stop Morning:chat.d3.vy.s0.c1
+  TALK Morning:day3.talk1.line | Morning:day3.talk1.reply1 | Morning:day3.talk1.reply2 ids=It was a start./I don't know yet.
+  TALK Morning:day3.talk2.line | Morning:day3.talk2.reply1 | Morning:day3.talk2.reply2 ids=Then I'll stand up./You sound very sure of that.
+  TALK Morning:day3.talk3.line | Morning:day3.talk3.reply1 | Morning:day3.talk3.reply2 ids=I've done what I needed to./I'll decide when I'm ready.
+=== TABLE Morning entries=110 locales=en,vi
+  day1.obj.laptop = Read and reply to both laptop messages
+  day1.obj.truth = Finish the conversation with The Truth
+  day1.msg.class.sender = Class group - Morning 1
+  day1.msg.class.body = The seminar starts at ten. Are you coming today?
+  day1.msg.class.reply1 = I'll try to be there.
+  day1.msg.class.reply2 = Please send me the notes.
+  day1.msg.friend.sender = A friend - Morning 1
+  day1.msg.friend.body = You have been quiet. Can you let me know you're awake?
+  day1.msg.friend.reply1 = I'm awake. Thank you.
+  day1.msg.friend.reply2 = I need a little more time.
+  day1.talk1.line = You answered them. Did it make the room any less quiet?
+  day1.talk1.reply1 = It was a start.
+  day1.talk1.reply2 = I don't know yet.
+  day1.talk2.line = You could leave the chair. I would still be here when you ca…
+  day1.talk2.reply1 = Then I'll stand up.
+  day1.talk2.reply2 = You sound very sure of that.
+  day1.talk3.line = The bed is waiting. This morning is yours to finish.
+  day1.talk3.reply1 = I've done what I needed to.
+  day1.talk3.reply2 = I'll decide when I'm ready.
+  day2.obj.laptop = Read and reply to both laptop messages
+  day2.obj.truth = Finish the conversation with The Truth
+  day2.msg.class.sender = Class group - Morning 2
+  day2.msg.class.body = We saved you a seat yesterday. Do you want the notes?
+  day2.msg.class.reply1 = I'll try to be there.
+  day2.msg.class.reply2 = Please send me the notes.
+  day2.msg.friend.sender = A friend - Morning 2
+  day2.msg.friend.body = I can stop by after class, if you want company.
+  day2.msg.friend.reply1 = I'm awake. Thank you.
+  day2.msg.friend.reply2 = I need a little more time.
+  day2.talk1.line = You answered them. Did it make the room any less quiet?
+  day2.talk1.reply1 = It was a start.
+  day2.talk1.reply2 = I don't know yet.
+  day2.talk2.line = You could leave the chair. I would still be here when you ca…
+  day2.talk2.reply1 = Then I'll stand up.
+  day2.talk2.reply2 = You sound very sure of that.
+  day2.talk3.line = The bed is waiting. This morning is yours to finish.
+  day2.talk3.reply1 = I've done what I needed to.
+  day2.talk3.reply2 = I'll decide when I'm ready.
+  day3.obj.laptop = Read and reply to both laptop messages
+  day3.obj.truth = Finish the conversation with The Truth
+  day3.msg.class.sender = Class group - Morning 3
+  day3.msg.class.body = Your presentation slot is still open. Should we keep it?
+  day3.msg.class.reply1 = I'll try to be there.
+  day3.msg.class.reply2 = Please send me the notes.
+  day3.msg.friend.sender = A friend - Morning 3
+  day3.msg.friend.body = We can talk whenever you're ready. No explanation needed.
+  day3.msg.friend.reply1 = I'm awake. Thank you.
+  day3.msg.friend.reply2 = I need a little more time.
+  day3.talk1.line = You answered them. Did it make the room any less quiet?
+  day3.talk1.reply1 = It was a start.
+  day3.talk1.reply2 = I don't know yet.
+  day3.talk2.line = You could leave the chair. I would still be here when you ca…
+  day3.talk2.reply1 = Then I'll stand up.
+  day3.talk2.reply2 = You sound very sure of that.
+  day3.talk3.line = The bed is waiting. This morning is yours to finish.
+  day3.talk3.reply1 = I've done what I needed to.
+  day3.talk3.reply2 = I'll decide when I'm ready.
+  chat.contact.mom = Mom
+  chat.contact.khoa = Khoa
+  chat.contact.vy = Vy
+  chat.date.yesterday = YESTERDAY
+  chat.d1.mom.h1 = Did you eat yet?
+  chat.d1.mom.h2 = Call me when you're free.
+  chat.system.missedCall = MISSED CALL
+  chat.date.today = TODAY
+  chat.d1.mom.h5 = How are you doing?
+  chat.d1.mom.s0.r0 = Nothing's wrong. Just checking in.
+  chat.d1.mom.s0.c0 = I'm fine. Is everything okay at home?
+  chat.d1.mom.s0.c1 = Busy. Talk later.
+  chat.d1.mom.s1.r0 = We worry about you.
+  chat.d1.mom.s1.r1 = You barely reply. You don't call.
+  chat.d1.mom.s1.r2 = You don't pick up when we call.
+  chat.d1.mom.s1.c0 = Ok.
+  chat.status.online = ONLINE
+  chat.d1.khoa.h1 = found our grade 12 photo today
+  chat.d1.khoa.h2 = you still look exactly the same. are you okay?
+  chat.d1.khoa.s0.c0 = Still here.
+  chat.d1.khoa.s0.c1 = Busy lately, sorry.
+  chat.status.away3 = AWAY 3 MIN
+  chat.d1.vy.h1 = are u alive
+  chat.d1.vy.h2 = don't answer that it's a stupid question
+  chat.d1.vy.h3 = answer it actually
+  chat.d1.vy.s0.c0 = yeah. just tired.
+  chat.d1.vy.s0.c1 = lol
+  chat.d2.mom.h0 = [DRAFT] Mom, day 2 message
+  chat.d2.mom.s0.c0 = [DRAFT] reply A
+  chat.d2.mom.s0.c1 = [DRAFT] reply B
+  chat.d2.khoa.h0 = [DRAFT] Khoa, day 2 message
+  chat.d2.khoa.s0.c0 = [DRAFT] reply A
+  chat.d2.khoa.s0.c1 = [DRAFT] reply B
+  chat.d2.vy.h0 = [DRAFT] Vy, day 2 message
+  chat.d2.vy.s0.c0 = [DRAFT] reply A
+  chat.d2.vy.s0.c1 = [DRAFT] reply B
+  chat.d3.mom.h0 = [DRAFT] Mom, day 3 message
+  chat.d3.mom.s0.c0 = [DRAFT] reply A
+  chat.d3.mom.s0.c1 = [DRAFT] reply B
+  chat.d3.khoa.h0 = [DRAFT] Khoa, day 3 message
+  chat.d3.khoa.s0.c0 = [DRAFT] reply A
+  chat.d3.khoa.s0.c1 = [DRAFT] reply B
+  chat.date.monday = MONDAY
+  chat.d3.vy.h1 = are u alive
+  chat.d3.vy.h2 = yeah. just tired.
+  chat.date.tuesday = TUESDAY
+  chat.d3.vy.h4 = i can stop by after class if u want company
+  chat.d3.vy.h5 = knocked twice. nobody answered
+  chat.d3.vy.h7 = ok i left soup outside your door
+  chat.d3.vy.h8 = eat it pls
+  chat.d3.vy.h9 = not asking for a reply. just eat
+  chat.d3.vy.s0.c0 = thank you.
+  chat.d3.vy.s0.c1 = please stop coming.
+=== TABLE GameUI entries=80 locales=en,vi
+  prompt.sitDesk = [E] Sit at desk
+  prompt.laptop = [E] Interact with laptop
+  prompt.truth = [E] Talk to The Truth
+  prompt.returnBed = [E] Return to bed
+  prompt.notSleepy = I'm not sleepy yet.
+  prompt.goBed = [E] Go to bed
+  prompt.lightFirst = I should turn off the light first.
+  prompt.getOutOfBed = [E] Get out of bed
+  prompt.closeWindow = [E] Close window
+  prompt.lightOff = [E] Turn off light
+  prompt.lightOn = [E] Turn on light
+  laptop.title = PROTOTYPE LAPTOP
+  laptop.titleSender = PROTOTYPE LAPTOP - {0}
+  truth.finished = The required conversation is finished. Your choices have bee…
+  result.wonTitle = 6 AM - NIGHT SURVIVED
+  result.lostTitle = NIGHT LOST
+  result.wonLast = Three-night prototype complete.
+Your dialogue choices remain…
+  result.wonNext = Morning {0} is ready.
+  result.lostBody = Something reached you before dawn.
+  result.retry = Retry night
+  result.nextMorning = Begin next morning
+  speaker.TheTruth = THE TRUTH
+  speaker.Protagonist = PROTAGONIST
+  speaker.Narration = NARRATION
+  prompt.lookCloser = [E] Look closer
+  prompt.getUp = [E] Get up
+  objective.goToDesk = Go to the desk
+  speaker.Thought = 
+  objective.checkMessages = Check your messages
+=== TABLE Dialogue entries=49 locales=en,vi

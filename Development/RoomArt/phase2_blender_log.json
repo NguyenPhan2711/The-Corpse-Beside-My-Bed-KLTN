@@ -1,0 +1,40 @@
+{
+  "ok": true,
+  "drape_iterations": [
+    9,
+    0
+  ],
+  "drape_check": {
+    "Rest": {
+      "verts_under_drape": 1658,
+      "poking_through": 0
+    },
+    "Beckoning": {
+      "verts_under_drape": 1658,
+      "poking_through": 0
+    },
+    "Reaching": {
+      "verts_under_drape": 1658,
+      "poking_through": 0
+    },
+    "SurrenderHalf": {
+      "verts_under_drape": 1658,
+      "poking_through": 0
+    },
+    "SurrenderEnd": {
+      "verts_under_drape": 1658,
+      "poking_through": 0
+    }
+  },
+  "drape_tris": 242,
+  "drape_max_y": 1.153,
+  "valance_min_hem": 0.3379140184425385,
+  "tris": {
+    "Corpse_LegDrape": 242,
+    "Bed_Skirt": 126,
+    "Headboard_Low": 48,
+    "Curtain_Rod": 44,
+    "Curtain_Left": 144,
+    "Curtain_Right": 180
+  }
+}

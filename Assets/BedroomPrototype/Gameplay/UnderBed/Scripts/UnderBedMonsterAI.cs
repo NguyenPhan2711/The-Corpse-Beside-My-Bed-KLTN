@@ -21,7 +21,11 @@ public sealed class UnderBedMonsterAI : MonoBehaviour
     public Renderer[] handRenderers, headRenderers, bodyRenderers, legRenderers;
     public AudioSource scratchingSource, emergingSource, exposedSource, breathingSource, retreatSource, safeCueSource, attackSource;
     [Tooltip("Optional future director implementing IMonsterEncounterCoordinator.")] public MonoBehaviour encounterCoordinator;
+    [Tooltip("Plays the Mouth clips: Emerge (stretched to the night's emerging time), Exposed, Retreat, Attack.")] public MonsterAnimation anim;
+    [Tooltip("The bite frame of Mouth_Attack (frame 11 at 24 fps). The clip itself lands the mouth in the player's face.")] [Min(0)] public float biteSeconds = 11 / 24f;
     public bool encountersEnabled = true;
+    [Tooltip("Loud 2D sting when this monster attacks (plus a short camera shake). Optional.")] public AudioClip jumpscareSting;
+
     public bool attacksEnabled = true;
     public bool preserveAttackTailOnLoss = true;
     [SerializeField] UnderBedState currentState = UnderBedState.Dormant;
@@ -45,8 +49,6 @@ public sealed class UnderBedMonsterAI : MonoBehaviour
     float safeCueUntil;
     double reactionDeadline;
     uint exposureSequence;
-    Vector3 retreatStart, attackStart, attackGoal, retreatScale;
-    Quaternion retreatRotation, attackRotation, attackGoalRotation, headStartRotation;
     IMonsterEncounterCoordinator Coordinator => encounterCoordinator as IMonsterEncounterCoordinator;
     bool NightActive => phases.State == BedroomPhase.NightGameplay && phases.night.Running;
     void OnEnable()
@@ -63,7 +65,7 @@ public sealed class UnderBedMonsterAI : MonoBehaviour
     }
     void OnPhaseChanged(BedroomPhase state) { if (state != BedroomPhase.NightGameplay) StopSession(); }
     void Update()
-    {
+    {if(GamePause.IsPaused)return;
         var config = CurrentConfig;
         if (!NightActive || !encountersEnabled || config == null || !config.encounterEnabled) { if (sessionActive || encounterActive) StopSession(); return; }
         if (!sessionActive) { sessionActive = true; ResetEncounter(); }
@@ -98,18 +100,14 @@ public sealed class UnderBedMonsterAI : MonoBehaviour
                 break;
             case UnderBedState.Attack:
                 if (!attacksEnabled) { Finish(UnderBedOutcome.Failed); ReturnDormant(); break; }
-                float t = Mathf.SmoothStep(0, 1, Mathf.Clamp01(stateTime / config.attackDuration));
-                visualRoot.SetPositionAndRotation(Vector3.Lerp(attackStart, attackGoal, t), Quaternion.Slerp(attackRotation, attackGoalRotation, t));
-                if (stateTime >= config.attackDuration) { Finish(UnderBedOutcome.Failed); phases.LoseNight(); }
+                // The lunge onto the mattress, the bite (frame 11) and the head shake are all in Mouth_Attack; the root stays on its anchor.
+                if (stateTime >= config.attackDuration) { Finish(UnderBedOutcome.Failed); phases.LoseNight(LoseCause.UnderBed); }
                 break;
         }
     }
     void LateUpdate()
     {
         if (State == UnderBedState.Attack && attackSource) attackSource.transform.position = head.position;
-        if (State != UnderBedState.FullyExposed || !NightActive) return;
-        var target = Quaternion.LookRotation((phases.view.transform.position - head.position).normalized, Vector3.up);
-        head.rotation = Quaternion.Slerp(headStartRotation, target, Mathf.Clamp01(stateTime / CurrentConfig.headTurnDuration));
     }
     bool TryBegin(bool forced = false)
     {
@@ -123,13 +121,21 @@ public sealed class UnderBedMonsterAI : MonoBehaviour
     void ChangeState(UnderBedState value)
     {
         currentState = value; stateTime = 0; StateChanged?.Invoke(value);
+        if (anim) switch (value)
+        {
+            case UnderBedState.Emerging: anim.Play("Mouth_Emerge", CurrentConfig.emergingDuration, true); break;
+            case UnderBedState.FullyExposed: case UnderBedState.PlayerHiding: anim.Play("Mouth_Exposed"); break;
+            case UnderBedState.Retreat: anim.Play("Mouth_Retreat", CurrentConfig.retreatDuration, true); break;
+            case UnderBedState.Attack: anim.Play("Mouth_Attack", 0, true); break;
+            case UnderBedState.Dormant: case UnderBedState.Scratching: anim.Stop(); break;
+        }
         if (value == UnderBedState.Emerging) { Stop(scratchingSource); Play(emergingSource, CurrentConfig.emerging); }
     }
     void Expose(float window)
     {
         AnimateEmergence(1); ChangeState(UnderBedState.FullyExposed); reactionDeadline = Time.timeAsDouble + window;
         if (encounterCoordinator is BedroomEncounterDirector director) { director.BeginBedDefense(this); reactionDeadline += director.ConcurrentDefenseGrace(this); }
-        exposureSequence = blanket.PressSequence; headStartRotation = head.rotation;
+        exposureSequence = blanket.PressSequence;
         Stop(scratchingSource); Stop(emergingSource); Play(exposedSource, CurrentConfig.exposed); Play(breathingSource, CurrentConfig.breathing, true);
     }
     void OnCoverStarted(BlanketController cover)
@@ -150,7 +156,6 @@ public sealed class UnderBedMonsterAI : MonoBehaviour
     }
     void BeginRetreat()
     {
-        retreatStart = visualRoot.position; retreatRotation = visualRoot.rotation; retreatScale = visualRoot.localScale;
         ChangeState(UnderBedState.Retreat); Stop(breathingSource); Play(retreatSource, CurrentConfig.retreating);
     }
     void Succeed()
@@ -166,11 +171,8 @@ public sealed class UnderBedMonsterAI : MonoBehaviour
         FailedDefenses++; DefenseFailed?.Invoke(this);
         if (CurrentConfig.logDefenses) Debug.Log("Under-bed defense failed: " + reason);
         if (!attacksEnabled) { Finish(UnderBedOutcome.Failed); ReturnDormant(); return; }
-        attackStart = visualRoot.position; attackRotation = visualRoot.rotation;
-        attackGoalRotation = Quaternion.LookRotation(-phases.view.transform.forward, Vector3.up);
-        var headLocal = visualRoot.InverseTransformPoint(head.position);
-        attackGoal = attackPosition.position - attackGoalRotation * Vector3.Scale(headLocal, Vector3.one);
-        visualRoot.localScale = Vector3.one; SetVisible(true, true, true, true);
+        phases.PlayJumpscare(jumpscareSting);
+        Pin(); SetVisible(true, true, true, true);
         phases.SetObservationLock(this, true); ChangeState(UnderBedState.Attack); StopAudio(); Play(attackSource, CurrentConfig.attacking);
     }
     // Scratching stops and nothing emerges; ends like a real encounter so pacing and cooldown still apply.
@@ -217,28 +219,12 @@ public sealed class UnderBedMonsterAI : MonoBehaviour
         if (phases != null) phases.SetObservationLock(this, false);
     }
     public void SetEncountersEnabled(bool value) { encountersEnabled = value; if (!value) StopSession(); }
-    void AnimateEmergence(float t)
-    {
-        float slide = Mathf.SmoothStep(0, 1, Mathf.Clamp01(t / .28f));
-        float rise = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.25f, 1, t));
-        visualRoot.position = t < .28f ? Vector3.Lerp(hiddenPosition.position, emergingPosition.position, slide) : Vector3.Lerp(emergingPosition.position, exposedPosition.position, rise);
-        visualRoot.rotation = Quaternion.Slerp(emergingPosition.rotation, exposedPosition.rotation, rise);
-        visualRoot.localScale = new Vector3(1, Mathf.Lerp(.18f, 1, rise), 1);
-        SetVisible(t > .03f, t >= .36f, t >= .58f, t >= .58f);
-    }
-    void AnimateRetreat(float t)
-    {
-        float shrink = Mathf.SmoothStep(0, 1, Mathf.Clamp01(t / .55f));
-        visualRoot.localScale = Vector3.Lerp(retreatScale, new Vector3(1, .18f, 1), shrink);
-        visualRoot.position = t < .55f ? Vector3.Lerp(retreatStart, emergingPosition.position, shrink) : Vector3.Lerp(emergingPosition.position, hiddenPosition.position, Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.55f, 1, t)));
-        visualRoot.rotation = Quaternion.Slerp(retreatRotation, emergingPosition.rotation, t);
-        SetVisible(t < 1, t < .55f, t < .5f, t < .5f);
-    }
-    void HideVisual()
-    {
-        SetVisible(false, false, false, false);
-        if (visualRoot != null && hiddenPosition != null) { visualRoot.SetPositionAndRotation(hiddenPosition.position, hiddenPosition.rotation); visualRoot.localScale = new Vector3(1, .18f, 1); }
-    }
+    // The Mouth clips are authored relative to hiddenPosition and do all the crawling, turning, rising and lunging:
+    // the root sits there in every state. Emerge starts under the bed, so the model can be visible from its first frame.
+    void Pin() { if (visualRoot != null && hiddenPosition != null) visualRoot.SetPositionAndRotation(hiddenPosition.position, hiddenPosition.rotation); }
+    void AnimateEmergence(float t) { Pin(); SetVisible(true, true, true, true); }
+    void AnimateRetreat(float t) { Pin(); SetVisible(t < 1, t < 1, t < 1, t < 1); }
+    void HideVisual() { SetVisible(false, false, false, false); Pin(); }
     void SetVisible(bool hand, bool face, bool body, bool legs)
     {
         Visible(handRenderers, hand); Visible(headRenderers, face); Visible(bodyRenderers, body); Visible(legRenderers, legs);

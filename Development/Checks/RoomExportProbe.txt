@@ -1,0 +1,10 @@
+status=done seconds=43
+phase at end: state=NightGameplay day=1 | intro auto-skip after suite=False
+finished=True passed=True
+checks (6):
+  SHOT: empty_room.png | Night 1, door and window closed, no monster
+  STATIC: 116 objects, 25524 vertices
+  SHOT: ears_listening.png | door Listening | ref REF_Ears_Listening
+  SHOT: eyes_stare.png | window AttackWarning | ref REF_Eyes_Stare
+  SHOT: mouth_exposed.png | under bed FullyExposed | ref REF_Mouth_Exposed
+  WROTE: Bedroom_Anchors.json 42 KB, Bedroom_Refs.mtl 1 KB, Bedroom_Refs.obj 3485 KB, Bedroom_Static.mtl 4 KB, Bedroom_Static.obj 2487 KB, ReadMe.txt 1 KB

@@ -39,7 +39,7 @@ MonoBehaviour:
   monsterBreathing: {fileID: 0}
   retreating: {fileID: 0}
   closing: {fileID: 0}
-  attacking: {fileID: 0}
+  attacking: {fileID: 8300000, guid: ec1f0f95acc4c6e4ca158942b2f3aae3, type: 3}
   quietKnockVolume: 0.2
   aggressiveKnockVolume: 0.65
   monsterBreathingVolume: 0.14
@@ -56,3 +56,6 @@ MonoBehaviour:
   silentEmergingDuration: 2.5
   silentReactionWindow: 2.5
   showSilentAttackDebugCue: 0
+  waitingDepth: 0.35
+  waitingBrightness: 0.2
+  waitingLeanInSeconds: 0.5

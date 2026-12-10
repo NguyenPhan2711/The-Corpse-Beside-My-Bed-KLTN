@@ -210,6 +210,78 @@ MonoBehaviour:
     m_Localized: The smell is awful, though.
     m_Metadata:
       m_Items: []
+  - m_Id: 8373373429559296
+    m_Localized: I should check my messages.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457658634240
+    m_Localized: Quiet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457696382976
+    m_Localized: ...It's gone.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457700577280
+    m_Localized: No. Not gone. Broken.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457700577281
+    m_Localized: Pieces of colored glass, all over the sheets.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457700577282
+    m_Localized: I'll probably keep finding them for a long time.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457700577283
+    m_Localized: The smell is gone, though.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457700577284
+    m_Localized: Morning.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457700577285
+    m_Localized: You're still here.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457700577286
+    m_Localized: Yeah.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457700577287
+    m_Localized: Still here.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457700577288
+    m_Localized: He'll come back some nights. You know that.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457700577289
+    m_Localized: But now you know how to look at him.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457700577290
+    m_Localized: Hello? ...Is that you?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457700577291
+    m_Localized: You picked up.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457704771584
+    m_Localized: Hi, Mom.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457704771585
+    m_Localized: ...Can I come home for a while?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457704771586
+    m_Localized: Of course. Of course you can.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -21,6 +21,8 @@ public sealed class TimeOfDayLightingController : MonoBehaviour
         [Tooltip("Base color of the hallway surfaces behind the main door.")]
         public Color hallwayColor = new Color(.3f, .29f, .27f);
         [Min(0)] public float hallwayLightIntensity = .35f;
+        [Tooltip("Sodium streetlight shining in through the window (0 = off).")]
+        [Min(0)] public float streetLightIntensity = 0;
         [Range(0, 1)] public float reflectionIntensity = 1;
     }
     public enum MilestoneKind { LaptopReply, TruthReplyCount, ObjectiveComplete }
@@ -42,6 +44,8 @@ public sealed class TimeOfDayLightingController : MonoBehaviour
     public Renderer exteriorBackdrop;
     public Renderer[] hallwaySurfaces;
     public Light hallwayLight;
+    [Tooltip("Optional spot light outside the window; its intensity follows each profile's streetLightIntensity.")]
+    public Light streetLight;
     [Min(.01f)] public float transitionSeconds = 3f;
     [Range(0, 1)] public float afternoonThreshold = .2f;
     [Range(0, 1)] public float eveningThreshold = .6f;
@@ -52,8 +56,9 @@ public sealed class TimeOfDayLightingController : MonoBehaviour
     public LightingProfile night = new LightingProfile { daylightColor = new Color(.40f, .52f, .82f), daylightIntensity = .08f, lightRotation = new Vector3(25, 180, 0), ambient = new Color(.04f, .05f, .085f), windowColor = new Color(.025f, .035f, .075f), windowEmission = new Color(.01f, .016f, .04f), exteriorSky = new Color(.035f, .05f, .1f), hallwayColor = new Color(.02f, .022f, .03f), hallwayLightIntensity = .025f, reflectionIntensity = .1f };
     public StoryMilestone[] milestones =
     {
-        new StoryMilestone { id = "message-class", kind = MilestoneKind.LaptopReply, messageOrObjectiveId = "class" },
-        new StoryMilestone { id = "message-friend", kind = MilestoneKind.LaptopReply, messageOrObjectiveId = "friend" },
+        new StoryMilestone { id = "chat-mom", day = 1, kind = MilestoneKind.LaptopReply, messageOrObjectiveId = "mom" },
+        new StoryMilestone { id = "chat-khoa", day = 1, kind = MilestoneKind.LaptopReply, messageOrObjectiveId = "khoa" },
+        new StoryMilestone { id = "drawing", day = 2, kind = MilestoneKind.ObjectiveComplete, messageOrObjectiveId = "puzzle", weight = 2 },
         new StoryMilestone { id = "truth-1", kind = MilestoneKind.TruthReplyCount, replyCount = 1 },
         new StoryMilestone { id = "truth-2", kind = MilestoneKind.TruthReplyCount, replyCount = 2 },
         new StoryMilestone { id = "truth-3", kind = MilestoneKind.TruthReplyCount, replyCount = 3 }
@@ -94,7 +99,7 @@ public sealed class TimeOfDayLightingController : MonoBehaviour
     {
         switch (milestone.kind)
         {
-            case MilestoneKind.LaptopReply: return tasks.Current.repliedMessages.Contains(milestone.messageOrObjectiveId);
+            case MilestoneKind.LaptopReply: return tasks.IsChatFinished(milestone.messageOrObjectiveId); // chat contact id, finished = replied through or left on read
             case MilestoneKind.TruthReplyCount: return tasks.Current.conversationStep >= milestone.replyCount;
             default: return tasks.IsComplete(milestone.messageOrObjectiveId);
         }
@@ -108,7 +113,7 @@ public sealed class TimeOfDayLightingController : MonoBehaviour
     }
     public void ReevaluateMilestones()
     {
-        if (!initialized) return;
+        if (!initialized || holdMorning) return;
         if (observedDay != tasks.CurrentDay) ResetDay(false);
         if (IsNight) return;
         var applicable = milestones.Where(m => m != null && !string.IsNullOrEmpty(m.id) && (m.day == 0 || m.day == tasks.CurrentDay)).GroupBy(m => m.id).Select(g => g.First()).ToArray();
@@ -123,14 +128,25 @@ public sealed class TimeOfDayLightingController : MonoBehaviour
         BlendTo(next == StoryTimeOfDay.Afternoon ? afternoon : next == StoryTimeOfDay.Evening ? evening : lateEvening, false);
         StageChanged?.Invoke(next);
     }
+    // The ending's morning: morning light at once, lamp off, and the finished tasks no longer move the day on.
+    bool holdMorning;
+    public void HoldMorning()
+    {
+        holdMorning = true; IsNight = false; currentStage = StoryTimeOfDay.Morning; ceilingSwitch.SetLight(false);
+        BlendTo(morning, true); StageChanged?.Invoke(currentStage);
+    }
+    // Debug only: the next task change starts its day from the morning again.
+    public void ReleaseMorning() { if (!holdMorning) return; holdMorning = false; observedDay = 0; }
+    // Debug only: the current day from its first light.
+    public void RestartDay() { holdMorning = false; ResetDay(true); ReevaluateMilestones(); }
     public void EnterNight()
     {
-        IsNight = true; BlendTo(night, false);
+        holdMorning = false; IsNight = true; BlendTo(night, false);
     }
     LightingProfile Capture()
     {
         return new LightingProfile { daylightColor = windowDaylight.color, daylightIntensity = windowDaylight.intensity, lightRotation = windowDaylight.transform.eulerAngles, shadowStrength = windowDaylight.shadowStrength, ambient = RenderSettings.ambientLight, windowColor = appliedWindowColor, windowEmission = appliedWindowEmission,
-            exteriorSky = appliedExterior, hallwayColor = appliedHallway, hallwayLightIntensity = hallwayLight != null ? hallwayLight.intensity : 0, reflectionIntensity = RenderSettings.reflectionIntensity };
+            exteriorSky = appliedExterior, hallwayColor = appliedHallway, hallwayLightIntensity = hallwayLight != null ? hallwayLight.intensity : 0, streetLightIntensity = streetLight != null && streetLight.enabled ? streetLight.intensity : 0, reflectionIntensity = RenderSettings.reflectionIntensity };
     }
     void BlendTo(LightingProfile profile, bool immediate)
     {
@@ -145,9 +161,9 @@ public sealed class TimeOfDayLightingController : MonoBehaviour
     }
     void Apply(float t)
     {
-        windowDaylight.enabled = true;
         windowDaylight.color = Color.Lerp(start.daylightColor, destination.daylightColor, t);
         windowDaylight.intensity = Mathf.Lerp(start.daylightIntensity, destination.daylightIntensity, t);
+        windowDaylight.enabled = windowDaylight.intensity > .001f; // a profile with no daylight (night) frees the light slot
         windowDaylight.transform.rotation = Quaternion.Slerp(Quaternion.Euler(start.lightRotation), Quaternion.Euler(destination.lightRotation), t);
         windowDaylight.shadowStrength = Mathf.Lerp(start.shadowStrength, destination.shadowStrength, t);
         RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
@@ -169,5 +185,6 @@ public sealed class TimeOfDayLightingController : MonoBehaviour
         if (exteriorBackdrop != null) { exteriorBlock.Clear(); exteriorBlock.SetColor("_BaseColor", appliedExterior); exteriorBackdrop.SetPropertyBlock(exteriorBlock); }
         if (hallwaySurfaces != null) { exteriorBlock.Clear(); exteriorBlock.SetColor("_BaseColor", appliedHallway); foreach (var surface in hallwaySurfaces) if (surface != null) surface.SetPropertyBlock(exteriorBlock); }
         if (hallwayLight != null) { hallwayLight.intensity = Mathf.Lerp(start.hallwayLightIntensity, destination.hallwayLightIntensity, t); hallwayLight.enabled = hallwayLight.intensity > .001f; }
+        if (streetLight != null) { streetLight.intensity = Mathf.Lerp(start.streetLightIntensity, destination.streetLightIntensity, t); streetLight.enabled = streetLight.intensity > .001f; }
     }
 }

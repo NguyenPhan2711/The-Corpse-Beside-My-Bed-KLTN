@@ -44,7 +44,7 @@ public sealed class HoldBreathController : MonoBehaviour
         if(breathingSource)breathingSource.Stop();if(gaspSource&&gasp)gaspSource.PlayOneShot(gasp,gaspVolume);Gasped?.Invoke();
     }
     void Update()
-    {
+    {if(GamePause.IsPaused)return;
         bool running=phases.State==BedroomPhase.NightGameplay&&phases.night.Running;
         bool physical=Keyboard.current!=null&&Keyboard.current.rKey.isPressed;
         if(!physical){requireRelease=false;exhaustedRelease=false;}

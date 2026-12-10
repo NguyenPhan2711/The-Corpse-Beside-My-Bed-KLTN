@@ -1,0 +1,143 @@
+# Bedroom_Static materials (Kd = base color as stored in Unity, map_Kd = absolute path)
+newmtl None
+Kd 0.8 0.8 0.8
+
+newmtl M_Props
+Kd 1 1 1
+map_Kd G:/Unity Project/The Corpse Beside My Bed/Assets/BedroomPrototype/Environment/Textures/T_Props_Atlas.png
+
+newmtl SwitchRocker
+Kd 0.25 0.28 0.27
+
+newmtl M_Glow_Floor
+Kd 1 0.72 0.42
+map_Kd G:/Unity Project/The Corpse Beside My Bed/Assets/BedroomPrototype/Environment/Textures/T_Glow_Floor.png
+
+newmtl M_Wall_Front
+Kd 1 1 1
+map_Kd G:/Unity Project/The Corpse Beside My Bed/Assets/BedroomPrototype/Environment/Textures/T_Wall_Front.png
+
+newmtl Corpse_FaceGlass
+Kd 1 1 1
+map_Kd G:/Unity Project/The Corpse Beside My Bed/Assets/BedroomPrototype/Characters/Corpse/Corpse_GlassPalette.png
+
+newmtl M_Hallway_Wall
+Kd 1 1 1
+map_Kd G:/Unity Project/The Corpse Beside My Bed/Assets/BedroomPrototype/Environment/Textures/T_Hallway_Wall.png
+
+newmtl M_Props_2Sided
+Kd 1 1 1
+map_Kd G:/Unity Project/The Corpse Beside My Bed/Assets/BedroomPrototype/Environment/Textures/T_Props_Atlas.png
+
+newmtl M_Wood_Dark
+Kd 1 1 1
+map_Kd G:/Unity Project/The Corpse Beside My Bed/Assets/BedroomPrototype/Environment/Textures/T_Wood_Dark.png
+
+newmtl TheTruth_Paper
+Kd 1 1 1
+map_Kd G:/Unity Project/The Corpse Beside My Bed/Assets/BedroomPrototype/Characters/TheTruth/TheTruth_Body.png
+
+newmtl M_WindowPaint
+Kd 1 1 1
+map_Kd G:/Unity Project/The Corpse Beside My Bed/Assets/BedroomPrototype/Environment/Textures/T_WindowPaint.png
+
+newmtl M_Valance
+Kd 1 1 1
+map_Kd G:/Unity Project/The Corpse Beside My Bed/Assets/BedroomPrototype/Environment/Textures/T_Valance.png
+
+newmtl M_Ceiling
+Kd 1 1 1
+map_Kd G:/Unity Project/The Corpse Beside My Bed/Assets/BedroomPrototype/Environment/Textures/T_Ceiling.png
+
+newmtl M_Wall_Back
+Kd 1 1 1
+map_Kd G:/Unity Project/The Corpse Beside My Bed/Assets/BedroomPrototype/Environment/Textures/T_Wall_Back.png
+
+newmtl M_Calendar
+Kd 1 1 1
+map_Kd G:/Unity Project/The Corpse Beside My Bed/Assets/BedroomPrototype/Environment/Textures/T_Calendar.png
+
+newmtl WindowDaylight
+Kd 0.57 0.76 0.85
+
+newmtl SwitchPlate
+Kd 0.73 0.72 0.65
+
+newmtl M_Glow_Gap
+Kd 1 0.72 0.42
+
+newmtl M_Glow_Door
+Kd 1 0.72 0.42
+map_Kd G:/Unity Project/The Corpse Beside My Bed/Assets/BedroomPrototype/Environment/Textures/T_Glow_Door.png
+
+newmtl M_Metal_Worn
+Kd 1 1 1
+map_Kd G:/Unity Project/The Corpse Beside My Bed/Assets/BedroomPrototype/Environment/Textures/T_Metal_Worn.png
+
+newmtl M_Blanket
+Kd 1 1 1
+map_Kd G:/Unity Project/The Corpse Beside My Bed/Assets/BedroomPrototype/Environment/Textures/T_Blanket.png
+
+newmtl DarkMetal
+Kd 0.065 0.075 0.085
+
+newmtl M_Shadow_UnderBed
+Kd 1 1 1
+map_Kd G:/Unity Project/The Corpse Beside My Bed/Assets/BedroomPrototype/Environment/Textures/T_Shadow_UnderBed.png
+
+newmtl M_Door
+Kd 1 1 1
+map_Kd G:/Unity Project/The Corpse Beside My Bed/Assets/BedroomPrototype/Environment/Textures/T_Door.png
+
+newmtl M_Floor_Tiles
+Kd 1 1 1
+map_Kd G:/Unity Project/The Corpse Beside My Bed/Assets/BedroomPrototype/Environment/Textures/T_Floor_Tiles.png
+
+newmtl M_Furniture_Light
+Kd 1 1 1
+map_Kd G:/Unity Project/The Corpse Beside My Bed/Assets/BedroomPrototype/Environment/Textures/T_Furniture_Light.png
+
+newmtl M_Wall_Right
+Kd 1 1 1
+map_Kd G:/Unity Project/The Corpse Beside My Bed/Assets/BedroomPrototype/Environment/Textures/T_Wall_Right.png
+
+newmtl M_Pillow
+Kd 1 1 1
+map_Kd G:/Unity Project/The Corpse Beside My Bed/Assets/BedroomPrototype/Environment/Textures/T_Pillow.png
+
+newmtl M_Hallway_Floor
+Kd 1 1 1
+map_Kd G:/Unity Project/The Corpse Beside My Bed/Assets/BedroomPrototype/Environment/Textures/T_Hallway_Floor.png
+
+newmtl LaptopScreenRT
+Kd 1 1 1
+
+newmtl TheTruth_Face
+Kd 1 1 1
+map_Kd G:/Unity Project/The Corpse Beside My Bed/Assets/BedroomPrototype/Characters/TheTruth/TheTruth_Faces.png
+
+newmtl M_Sheet
+Kd 1 1 1
+map_Kd G:/Unity Project/The Corpse Beside My Bed/Assets/BedroomPrototype/Environment/Textures/T_Sheet.png
+
+newmtl M_LED_Red
+Kd 1 0.06 0.04
+
+newmtl ExteriorSky
+Kd 1 1 1
+
+newmtl M_Curtain
+Kd 1 1 1
+map_Kd G:/Unity Project/The Corpse Beside My Bed/Assets/BedroomPrototype/Environment/Textures/T_Curtain.png
+
+newmtl M_Wall_Left
+Kd 1 1 1
+map_Kd G:/Unity Project/The Corpse Beside My Bed/Assets/BedroomPrototype/Environment/Textures/T_Wall_Left.png
+
+newmtl Corpse_SkinGrey
+Kd 1 1 1
+map_Kd G:/Unity Project/The Corpse Beside My Bed/Assets/BedroomPrototype/Characters/Corpse/Corpse_Skin_Albedo.png
+
+newmtl Corpse_Glass
+Kd 1 1 1
+map_Kd G:/Unity Project/The Corpse Beside My Bed/Assets/BedroomPrototype/Characters/Corpse/Corpse_GlassPalette.png

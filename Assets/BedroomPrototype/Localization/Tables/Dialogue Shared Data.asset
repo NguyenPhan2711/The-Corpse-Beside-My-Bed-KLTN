@@ -207,6 +207,78 @@ MonoBehaviour:
     m_Key: opening.day1.line03
     m_Metadata:
       m_Items: []
+  - m_Id: 8373373429559296
+    m_Key: opening.checkMessages
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457658634240
+    m_Key: ending.line00
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457696382976
+    m_Key: ending.line01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457700577280
+    m_Key: ending.line02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457700577281
+    m_Key: ending.line03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457700577282
+    m_Key: ending.line04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457700577283
+    m_Key: ending.line05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457700577284
+    m_Key: ending.line06
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457700577285
+    m_Key: ending.line07
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457700577286
+    m_Key: ending.line08
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457700577287
+    m_Key: ending.line09
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457700577288
+    m_Key: ending.line10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457700577289
+    m_Key: ending.line11
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457700577290
+    m_Key: ending.line12
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457700577291
+    m_Key: ending.line13
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457704771584
+    m_Key: ending.line14
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457704771585
+    m_Key: ending.line15
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554457704771586
+    m_Key: ending.line16
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

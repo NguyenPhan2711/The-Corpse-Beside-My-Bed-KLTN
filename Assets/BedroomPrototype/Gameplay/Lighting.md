@@ -62,3 +62,13 @@ The initial unfocused test rejected synthetic E input; this was resolved in the 
 ## Manual tuning
 
 No required wiring remains. Adjust stage colors, transition duration, source intensity/angle, milestone weights/thresholds and switch starting state in the Inspector. Final models may require camera/pose and exposure balancing. Progress is still session-only, as in the previous prototype. No additional storyline, enemy AI or save system was added.
+
+## Night lights (NightThreatLights, rig "Night threat lights" under BedroomGameplay)
+
+- **Window: moonlight** — one cold spot (#9DB4FF, intensity 90, range 11, 16° cone, soft shadows) far outside the window at (-1.2, 3.4, 7.5), aimed at (0.45, 0.6, -0.4). It passes under the wall above the window and left of the drawn right curtain, so the frame and crossbars throw a dim patch on the floor beside the bed (player's side) where the under-bed monster stands up, and it lights that monster up to the head. On the way in it backlights the window monster. Its range ends before the door wall, so the door scene is unchanged.
+  - On for every night phase (intro, gameplay, won, lost), off in the mornings and the ending; 2 s crossfade, the same as the ambience. It never follows a monster.
+  - Rebuild with Tools > Bedroom Prototype > Set Up Moonlight (values in NightLightingSetup).
+- **Door: hallway light** and **Door: rim on the head** — warm, only while the door is open for the Ears monster.
+- **Corpse: face fill** — Night 3, while the corpse reaches for the player.
+- The window monster's eyes and the under-bed monster's teeth are emissive; there is no light under the bed any more (removed in T9).
+- Screenshots: Development/Lighting/Moonlight/ (MoonlightShotsProbe, run through PlayModeCheckRunner).

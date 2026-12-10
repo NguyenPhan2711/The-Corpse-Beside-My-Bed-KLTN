@@ -1,0 +1,110 @@
+THREAD	1	khoa	D1_KHOA	Nothing	patch
+C	chat.d1.khoa.s0.c0	replied_still_here
+R	chat.d1.khoa.s0.c0.r0	0
+R	chat.d1.khoa.s0.c0.r1	0
+C	chat.d1.khoa.s0.c1	replied_busy
+R	chat.d1.khoa.s0.c1.r0	0
+R	chat.d1.khoa.s0.c1.r1	0
+R	chat.d1.khoa.s0.c1.r2	0
+THREAD	1	vy	D1_VY	Nothing	patch
+C	chat.d1.vy.s0.c0	replied_tired
+R	chat.d1.vy.s0.c0.r0	0
+R	chat.d1.vy.s0.c0.r1	0
+C	chat.d1.vy.s0.c1	replied_lol
+R	chat.d1.vy.s0.c1.r0	0
+R	chat.d1.vy.s0.c1.r1	0
+THREAD	2	mom	D2_MOM	TypingThenStops	rebuild
+H	chat.date.yesterday	Date			
+H	chat.d1.mom.h5	In	07:02		
+H	chat.d2.mom.hy0	Out	07:40	D1_MOM	replied_ok
+H	chat.d2.mom.hy1	Out	07:40	D1_MOM	replied_busy
+H	chat.date.today	Date			
+H	chat.d2.mom.h1	In	06:15		
+H	chat.d2.mom.h2	In	06:15		
+H	chat.d2.mom.h3	In	06:16		
+C	chat.d2.mom.s0.c0	will_try
+R	chat.d2.mom.s0.c0.r0	0
+R	chat.d2.mom.s0.c0.r1	0
+R	chat.d2.mom.s0.c0.r2	0
+C	chat.d2.mom.s0.c1	cant_come
+R	chat.d2.mom.s0.c1.r0	0
+R	chat.d2.mom.s0.c1.r1	0
+R	chat.d2.mom.s0.c1.r2	0
+THREAD	2	khoa	D2_KHOA	Nothing	rebuild
+H	chat.date.yesterday	Date			
+H	chat.d1.khoa.h2	In	21:10		
+H	chat.d2.khoa.hy0	Out	21:30	D1_KHOA	replied_still_here
+H	chat.d2.khoa.hy1	Out	21:30	D1_KHOA	replied_busy
+H	chat.date.today	Date			
+H	chat.d2.khoa.h1	In	08:05		
+H	chat.d2.khoa.h2	In	08:05		
+H	chat.d2.khoa.h3	In	08:06		
+C	chat.d2.khoa.s0.c0	will_think
+R	chat.d2.khoa.s0.c0.r0	0
+R	chat.d2.khoa.s0.c0.r1	0
+C	chat.d2.khoa.s0.c1	probably_not
+R	chat.d2.khoa.s0.c1.r0	0
+R	chat.d2.khoa.s0.c1.r1	0
+THREAD	2	vy	D2_VY	Nothing	rebuild
+H	chat.date.monday	Date			
+H	chat.d3.vy.h1	In	22:41		
+H	chat.d2.vy.hy0	Out	22:58	D1_VY	replied_tired
+H	chat.d2.vy.hy1	Out	22:58	D1_VY	replied_lol
+H	chat.date.today	Date			
+H	chat.d3.vy.h4	In	11:20		
+H	chat.d2.vy.h2	In	11:20		
+C	chat.d2.vy.s0.c0	another_day
+R	chat.d2.vy.s0.c0.r0	0
+R	chat.d2.vy.s0.c0.r1	0
+C	chat.d2.vy.s0.c1	im_okay
+R	chat.d2.vy.s0.c1.r0	0
+R	chat.d2.vy.s0.c1.r1	0
+THREAD	3	mom	D3_MOM	TypingThenStops	rebuild
+H	chat.date.yesterday	Date			
+H	chat.d2.mom.h2	In	06:15		
+H	chat.d3.mom.hy0	Out	06:50	D2_MOM	will_try
+H	chat.d3.mom.hy1	In	20:12	D2_MOM	will_try
+H	chat.d3.mom.hy2	Out	06:50	D2_MOM	cant_come
+H	chat.system.missedCall	Sys	21:30		
+H	chat.date.today	Date			
+H	chat.d3.mom.h1	In	05:48		
+H	chat.d3.mom.h2	In	05:48		
+H	chat.d3.mom.h3	In	05:49		
+H	chat.d3.mom.h4	In	05:50		
+C	chat.d3.mom.s0.c0	will_call
+R	chat.d3.mom.s0.c0.r0	0
+R	chat.d3.mom.s0.c0.r1	0
+R	chat.d3.mom.s0.c0.r2	0
+C	chat.d3.mom.s0.c1	sorry
+R	chat.d3.mom.s0.c1.r0	0
+R	chat.d3.mom.s0.c1.r1	0
+R	chat.d3.mom.s0.c1.r2	0
+THREAD	3	khoa	D3_KHOA	Nothing	rebuild
+H	chat.date.yesterday	Date			
+H	chat.d2.khoa.h1	In	08:05		
+H	chat.d3.khoa.hy0	Out	08:30	D2_KHOA	will_think
+H	chat.d3.khoa.hy1	Out	08:30	D2_KHOA	probably_not
+H	chat.date.today	Date			
+H	chat.d3.khoa.sys0	Sys	09:12		
+H	chat.d3.khoa.h1	In	09:12		
+H	chat.d3.khoa.h2	In	09:13		
+H	chat.d3.khoa.h3	In	09:15		
+H	chat.d3.khoa.h4	In	09:15		
+C	chat.d3.khoa.s0.c0	wont_disappear
+R	chat.d3.khoa.s0.c0.r0	0
+R	chat.d3.khoa.s0.c0.r1	0
+C	chat.d3.khoa.s0.c1	im_fine
+R	chat.d3.khoa.s0.c1.r0	0
+R	chat.d3.khoa.s0.c1.r1	0
+R	chat.d3.khoa.s0.c1.r2	0
+THREAD	3	vy	D3_VY	Nothing	vy3
+H	chat.d3.vy.h2	Out		D1_VY	replied_tired
+H	chat.d3.vy.h2b	Out		D1_VY	replied_lol
+C	chat.d3.vy.s0.c0	replied_thanks
+R	chat.d3.vy.s0.c0.r0	0
+R	chat.d3.vy.s0.c0.r1	0
+R	chat.d3.vy.s0.c0.r2	0
+C	chat.d3.vy.s0.c1	replied_stop
+R	chat.d3.vy.s0.c1.r0	6.0
+R	chat.d3.vy.s0.c1.r1	0
+R	chat.d3.vy.s0.c1.r2	0

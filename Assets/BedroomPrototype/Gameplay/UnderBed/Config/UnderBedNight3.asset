@@ -21,7 +21,7 @@ MonoBehaviour:
   retreatDuration: 2
   cooldownRange: {x: 12, y: 20}
   fakeOutChance: 0.33
-  attackDuration: 0.5
+  attackDuration: 0.75
   headTurnDuration: 0.3
   directorRetryDelay: 1
   earlyReleaseRule: 0
@@ -34,5 +34,5 @@ MonoBehaviour:
   breathing: {fileID: 0}
   retreating: {fileID: 0}
   safeToUncover: {fileID: 0}
-  attacking: {fileID: 0}
+  attacking: {fileID: 8300000, guid: ec1f0f95acc4c6e4ca158942b2f3aae3, type: 3}
   loopScratching: 0

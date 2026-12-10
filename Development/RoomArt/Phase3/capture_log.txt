@@ -1,0 +1,8 @@
+TheTruth (True, 8492 verts) overlapping props: none
+Morning views (state MorningExploration)
+Night views (state NightGameplay)
+sightline door opening: 242 samples, blocked by new props: 0
+sightline window opening + sill: 336 samples, blocked by new props: 0
+sightline floor beside bed: 315 samples, blocked by new props: 0
+sightline monster head/attack points: 6 samples, blocked by new props: 0
+walking paths: 8/8 clear (player capsule r=0.25 h=1.8)

@@ -72,11 +72,25 @@ public sealed class BedroomEncounterDirector : MonoBehaviour, IMonsterEncounterC
     [ContextMenu("Restart automatic scheduling (debug)")]
     public void RestartAutomaticScheduling(){if(!Application.isPlaying)return;session=false;EnsureSession();LogDecision("explicit debug scheduler restart",null,null);}
     public float SampleCooldown(Vector2 range){EnsureSession();float min=Mathf.Max(0,range.x),max=Mathf.Max(min,range.y);return min+(float)random.NextDouble()*(max-min);}
+    // Quiet after everything has ended; its own range, so cues can overlap closely and still leave time to recover.
+    float Recovery(){var r=CurrentSchedule?CurrentSchedule.recoveryInterval:Vector2.zero;return r.y<=0?Interval():(Mathf.Max(0,r.x)+(float)random.NextDouble()*Mathf.Max(0,r.y-Mathf.Max(0,r.x)))/HourMultiplier;}
     float Interval(){var c=CurrentSchedule;float min=c?Mathf.Max(.05f,c.opportunityInterval.x):8,max=c?Mathf.Max(min,c.opportunityInterval.y):14;return (min+(float)random.NextDouble()*(max-min))/HourMultiplier;}
     BedroomEncounterKind Kind(Object candidate)=>candidate==underBed?BedroomEncounterKind.UnderBed:candidate==door?BedroomEncounterKind.Door:candidate==window?BedroomEncounterKind.Window:candidate==corpse?BedroomEncounterKind.Corpse:BedroomEncounterKind.None;
     public float Cooldown(Object candidate)=>candidate==underBed?Mathf.Max(0,underBed.RemainingDormant):candidate==door?Mathf.Max(0,door.RemainingDormant):candidate==window?Mathf.Max(0,window.RemainingDormant):candidate==corpse?Mathf.Max(0,corpse.RemainingDormant):0;
     bool WarningOnly(Object candidate)=>candidate is UnderBedMonsterAI u?(u.State==UnderBedState.Scratching||u.State==UnderBedState.Emerging):candidate is DoorMonsterEncounter d?(d.State==DoorMonsterState.Approaching||d.State==DoorMonsterState.GentleKnocking||d.State==DoorMonsterState.AggressiveKnocking||d.State==DoorMonsterState.DoorOpening||d.State==DoorMonsterState.FakeRetreat):candidate is WindowMonsterEncounter w?(w.State==WindowMonsterState.Knocking||w.State==WindowMonsterState.SilentApproaching||w.State==WindowMonsterState.Opening||w.State==WindowMonsterState.HeadEmerging||w.State==WindowMonsterState.FakeOut):candidate is CorpseEncounterController c?(c.State==CorpseEncounterState.Beckoning||c.IsPaused):false;
     bool CanShareWarnings()=>CurrentSchedule&&CurrentSchedule.allowOverlappingWarnings&&active.Count<CurrentSchedule.maximumWarningConcurrency&&defenders.Count==0&&active.All(WarningOnly);
+    // Seconds before any threat could start (0 while one runs): the quiet interval and the shortest monster cooldown.
+    // BedroomAmbience uses it to keep house creaks clear of monster cues. Read-only, changes no scheduling.
+    public float NextThreatIn()
+    {
+        if(HasActiveThreat)return 0;
+        float soonest=float.MaxValue;
+        if(door&&door.encountersEnabled)soonest=Mathf.Min(soonest,Cooldown(door));
+        if(window&&window.encountersEnabled)soonest=Mathf.Min(soonest,Cooldown(window));
+        if(underBed&&underBed.encountersEnabled)soonest=Mathf.Min(soonest,Cooldown(underBed));
+        if(corpse&&corpse.encountersEnabled&&corpse.NightActive)soonest=Mathf.Min(soonest,Cooldown(corpse));
+        return Mathf.Max(availableAt-Time.time,soonest==float.MaxValue?0:soonest);
+    }
     bool Eligible(Object candidate)
     {
         if(!NightActive||phases.IsTransitioning)return false;
@@ -128,8 +142,8 @@ public sealed class BedroomEncounterDirector : MonoBehaviour, IMonsterEncounterC
     }
     void MarkStarted(Object candidate){LastSelected=Kind(candidate);if(!firstStarted){FirstSelected=LastSelected;firstStarted=true;}}
     void Update()
-    {
-        if(!NightActive){session=false;requests.Clear();defenseGrace.Clear();active.Clear();defenders.Clear();concurrentDefenders.Clear();operationOwner=null;return;}
+    {if(GamePause.IsPaused)return;
+        if(!NightActive){session=false;requests.Clear();defenseGrace.Clear();active.Clear();defenders.Clear();concurrentDefenders.Clear();heldDefense.Clear();operationOwner=null;return;}
         EnsureSession();
         if(!automaticScheduling||Time.time<nextOpportunity)return;
         if(Time.time<availableAt||(!CanShareWarnings()&&HasActiveThreat)||operationOwner||phases.IsTransitioning||windowPanel.IsAnimating)
@@ -168,13 +182,37 @@ public sealed class BedroomEncounterDirector : MonoBehaviour, IMonsterEncounterC
         Debug.Log("[MonsterDirector] Night="+phases.tasks.CurrentDay+" | Player="+phases.PlayerState+" | Seed="+SessionSeed+" | Eligible="+candidates+" | "+result+" | Status="+string.Join(", ",all.Where(a=>a).Select(a=>Kind(a)+": "+SelectionBlockedReason(a)))+" | Cooldowns="+string.Join(",",all.Where(a=>a).Select(a=>Kind(a)+"="+Cooldown(a).ToString("F1")))+" | WindowOpen="+windowPanel.IsWindowOpen+" | Danger="+(window?window.DangerMultiplier:1).ToString("F1"));
     }
     // One defense at a time unless the night allows concurrent defense; a later defender then gets extra grace.
+    // Concurrent defense only applies to pairs listed in the schedule's compatibleDefensePairs. Any other later
+    // threat is held before its defense stage (its reaction timer has not started) until the earlier defender has
+    // released its slot (its encounter is over, as on nights without concurrent defense), then for the quiet gap.
     public bool TryBeginDefense(Object candidate)
     {
         if(defenders.Contains(candidate))return true;
+        if(CurrentSchedule&&CurrentSchedule.allowConcurrentDefense&&!CompatibleDefenseClear(candidate))return false;
         if(operationOwner||phases.IsTransitioning||(candidate!=underBed&&blanket.IsCovering))return false;
         if(defenders.Count>0&&!(CurrentSchedule&&CurrentSchedule.allowConcurrentDefense&&defenders.Count<CurrentSchedule.maximumWarningConcurrency))return false;
         if(defenders.Count>0)concurrentDefenders.Add(candidate);
         defenders.Add(candidate);return true;
+    }
+    // Whether TryBeginDefense would make this threat wait right now. Reserves nothing.
+    public bool DefenseMustWait(Object candidate)
+    {
+        if(defenders.Contains(candidate))return false;
+        if(operationOwner||phases.IsTransitioning||(candidate!=underBed&&blanket.IsCovering))return true;
+        bool concurrent=CurrentSchedule&&CurrentSchedule.allowConcurrentDefense;
+        if(!concurrent)return defenders.Count>0;
+        return defenders.Count>=CurrentSchedule.maximumWarningConcurrency||defenders.Any(d=>d&&!CurrentSchedule.DefensesCompatible(Kind(d),Kind(candidate)))||(heldDefense.TryGetValue(candidate,out float readyAt)&&(readyAt==float.MaxValue||Time.time<readyAt));
+    }
+    readonly Dictionary<Object,float> heldDefense=new Dictionary<Object,float>();
+    public bool IsDefenseHeld(Object candidate)=>heldDefense.ContainsKey(candidate);
+    bool CompatibleDefenseClear(Object candidate)
+    {
+        var kind=Kind(candidate);
+        if(defenders.Any(d=>d&&d!=candidate&&!CurrentSchedule.DefensesCompatible(Kind(d),kind))){heldDefense[candidate]=float.MaxValue;return false;}
+        if(!heldDefense.TryGetValue(candidate,out float readyAt))return true;
+        if(readyAt==float.MaxValue){heldDefense[candidate]=Time.time+quietInterval;return false;} // the blocking defender just released
+        if(Time.time<readyAt)return false;
+        heldDefense.Remove(candidate);return true;
     }
     public float ConcurrentDefenseGrace(Object candidate)=>concurrentDefenders.Contains(candidate)&&CurrentSchedule?CurrentSchedule.concurrentDefenseGrace:0;
     public int DefenderCount=>defenders.Count;
@@ -183,12 +221,12 @@ public sealed class BedroomEncounterDirector : MonoBehaviour, IMonsterEncounterC
     public void BeginBedDefense(Object candidate){defenders.Add(candidate);if(phases.PlayerState!=NightPlayerState.InBed||phases.IsTransitioning)defenseGrace[candidate]=Time.time+outOfBedAttackGrace;else defenseGrace.Remove(candidate);}
     public bool DeferBedAttack(Object candidate)=>defenseGrace.TryGetValue(candidate,out float until)&&Time.time<until;
     public float RemainingBedGrace(Object candidate)=>defenseGrace.TryGetValue(candidate,out float until)?Mathf.Max(0,until-Time.time):0;
-    public void CancelRequest(Object candidate){bool pending=requests.Remove(candidate);if(pending&&candidate is WindowMonsterEncounter w&&w.logDiagnostics&&(Application.isEditor||Debug.isDebugBuild))Debug.Log("[Window] Pending scheduling request cleared | Player="+(phases?phases.PlayerState.ToString():"Unavailable"));}
+    public void CancelRequest(Object candidate){heldDefense.Remove(candidate);bool pending=requests.Remove(candidate);if(pending&&candidate is WindowMonsterEncounter w&&w.logDiagnostics&&(Application.isEditor||Debug.isDebugBuild))Debug.Log("[Window] Pending scheduling request cleared | Player="+(phases?phases.PlayerState.ToString():"Unavailable"));}
     public void Release(Object candidate)
     {
         CancelRequest(candidate);defenseGrace.Remove(candidate);if(operationOwner==candidate)operationOwner=null;RemoveDefender(candidate);
         if(!active.Remove(candidate))return;availableAt=Time.time+quietInterval;
-        if(session&&active.Count==0)nextOpportunity=Time.time+Interval();
+        if(session&&active.Count==0)nextOpportunity=Time.time+Recovery();
     }
     public bool TryStartEncounter(UnderBedMonsterAI encounter)=>RequestScheduled(encounter);
     public void EncounterEnded(UnderBedMonsterAI encounter,UnderBedOutcome outcome)=>Release(encounter);

@@ -73,3 +73,13 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# Blender autosave backups
+*.blend1
+
+# Blender preview scratch (keep Final/, Final_v2/, animlib.py, scripts/)
+/Art/Monsters/AnimPreview/E2/
+/Art/Monsters/AnimPreview/M2/
+/Art/Monsters/AnimPreview/Video/
+/Art/Monsters/AnimPreview/*.png
+/Art/Monsters/AnimPreview/*.jpg

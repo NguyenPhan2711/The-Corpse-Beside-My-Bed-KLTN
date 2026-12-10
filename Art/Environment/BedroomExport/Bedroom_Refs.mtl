@@ -1,0 +1,35 @@
+# Bedroom_Refs materials (Kd = base color as stored in Unity, map_Kd = absolute path)
+newmtl None
+Kd 0.8 0.8 0.8
+
+newmtl EarsBodySkin
+Kd 1 1 1
+map_Kd G:/Unity Project/The Corpse Beside My Bed/Assets/BedroomPrototype/Characters/Monsters/Textures/EarsBodySkin_BaseColor_v2.png
+
+newmtl EarSkin
+Kd 1 1 1
+map_Kd G:/Unity Project/The Corpse Beside My Bed/Assets/BedroomPrototype/Characters/Monsters/Textures/EarSkin_BaseColor_v2.png
+
+newmtl EyesBodySkin
+Kd 1 1 1
+map_Kd G:/Unity Project/The Corpse Beside My Bed/Assets/BedroomPrototype/Characters/Monsters/Textures/EyesBodySkin_BaseColor_v2.png
+
+newmtl EyeLid
+Kd 1 1 1
+map_Kd G:/Unity Project/The Corpse Beside My Bed/Assets/BedroomPrototype/Characters/Monsters/Textures/EyeLid_BaseColor_v2.png
+
+newmtl EyeBall
+Kd 1 1 1
+map_Kd G:/Unity Project/The Corpse Beside My Bed/Assets/BedroomPrototype/Characters/Monsters/Textures/EyeBall_BaseColor_v2.png
+
+newmtl MouthSkin
+Kd 1 1 1
+map_Kd G:/Unity Project/The Corpse Beside My Bed/Assets/BedroomPrototype/Characters/Monsters/Textures/MouthSkin_BaseColor_v2.png
+
+newmtl MouthCavity
+Kd 1 1 1
+map_Kd G:/Unity Project/The Corpse Beside My Bed/Assets/BedroomPrototype/Characters/Monsters/Textures/MouthCavity_BaseColor_v2.png
+
+newmtl Teeth
+Kd 1 1 1
+map_Kd G:/Unity Project/The Corpse Beside My Bed/Assets/BedroomPrototype/Characters/Monsters/Textures/Teeth_BaseColor_v2.png

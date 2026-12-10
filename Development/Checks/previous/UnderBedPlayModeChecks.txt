@@ -1,0 +1,12 @@
+status=done seconds=0
+phase at end: state=MorningExploration day=1 dialogue=none truthDone=False
+finished=True passed=False
+error: System.Exception: three separate configs retain requested forgiving Night 1 defaults
+  at UnderBedPlayModeChecks.Check (System.Boolean ok, System.String label) [0x0002f] in G:\Unity Project\The Corpse Beside My Bed\Assets\BedroomPrototype\Gameplay\UnderBed\Scripts\UnderBedPlayModeChecks.cs:70 
+  at UnderBedPlayModeChecks+<Run>d__35.MoveNext () [0x001c2] in G:\Unity Project\The Corpse Beside My Bed\Assets\BedroomPrototype\Gameplay\UnderBed\Scripts\UnderBedPlayModeChecks.cs:150 
+  at UnderBedPlayModeChecks+<Start>d__20.MoveNext () [0x0028c] in G:\Unity Project\The Corpse Beside My Bed\Assets\BedroomPrototype\Gameplay\UnderBed\Scripts\UnderBedPlayModeChecks.cs:52 
+checks (4):
+  PASS: monster is hidden and dormant in morning
+  PASS: debug force cannot trigger a morning encounter
+  PASS: Space has no blanket effect on morning controls
+  FAIL: three separate configs retain requested forgiving Night 1 defaults

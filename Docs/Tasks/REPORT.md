@@ -1,0 +1,117 @@
+# Reports from Claude Code (newest first)
+
+## 2026-12-10 — T13 Window + under-bed monsters: new in-room clips — 335e7d2
+- Re-imported with the T10 settings; Eyes_LeanIn added. The motion node is the still `root` bone (0 mm drift), root motion off.
+- Eyes sit on a new clipAnchor (0, 0, 3.2), yaw 180; Mouth sits on hiddenPosition. Neither root moves in any state: all lerps and the T10 bite snap/biteDistance are gone.
+- Window clips: Emerge (hidden until the panel is open, holds the peek while waiting, dimmed), then LeanIn (waitingLeanInSeconds, always played; the reaction timer starts after it), Stare, Flinch, Attack.
+- Measured head positions:
+  - Stare frame 1: 0 cm from (-0.24, 1.35, 2.06). Exposed frame 1: 0 cm from (-0.10, 0.66, 0.44).
+  - Window attack frame 8: 0.40 m from the camera. Bite frame 11: 0.32 m.
+- Torch fix: an old placeholder "Headboard" box (renderer off, collider kept) hid the new face from the torch ray. Hidden colliders no longer block the beam.
+- Moonlight: the T9 beam still reaches the Mouth's face (3° inside the 8° cone, no shadow caster in the way), so it was not re-aimed.
+- Screenshots: Development/Monsters/v2/ (retro on). They match the Final_v2 GIF poses.
+- Checks pass: Window, UnderBed, NightPacing. Updated:
+  - NightPacing: the waiting face is measured by head distance.
+  - UnderBed: the hand-visible check is at 50 % of Emerging; gripping fingers may sink up to 6 cm into the bed (the left middle finger goes 5.4 cm into the mattress side), the body at most 2 cm.
+- Credits page: the aroth4 and E-Audio lines were added (EN + VI).
+- Nguyên to check in Play mode: how creepy the window perch and the under-bed peek feel, the Emerge stretch timing (Night 1 Mouth_Emerge is 5 s), and how much the moonlight shows the Mouth.
+- Needs a source from Nguyên: MainDoorMonster/AgressiveKnocking, GentleKnocking, OpenDoor, Walking; WindowMonster/KnockingWindow, OpenWindow; UnderTheBedMonster/Scratching (.mp3).
+- Not committed: Art/Monsters blends, AnimPreview, Backups; Art/Environment/Bedroom_Env.blend.
+
+## 2026-12-10 — T12 Snappier door + window, short breath, light intensity slider — a4df906
+- Door opens inward (-95°). Nothing is in the swing's way and the sight lines stay clear, so no hinge swap. Shared easing helpers in Snap.cs.
+  - Opening: handle turns in 0.12 s, crack to 8° at frame 13, trembling hold, bang at frame 29: thrown open (expo-out) to 101°, two bounces.
+  - Retreat: slams in 0.15 s, 2° rebound. New Door_Bang.wav (0.23 s cut from AgressiveKnocking.mp3, pitch 0.8) plays on the bang and the slam.
+- Window: latch rattles, then the panel is thrown open in 0.2 s (101°, bounces), landing 0.09 s before the head starts to emerge. The opening sound moved to the throw. The player slam takes 0.15 s, rebounds 2°, then the latch clicks (UI_Toggle 0.5).
+- Breath: one source with a 0.04 s fade. R within 0.15 s of the last breath sound plays nothing. Tested by spamming R: never two at once.
+- Light intensity 50–200 % in the pause and main menus (keys settings.lightIntensity EN/VI). It scales every light and the ambient only while a frame renders. The torch cone is unchanged. On the main menu the title and Back button moved to fit the 6th row.
+- Proof in Development/Feel/: 4 frame strips (bed camera, retro on; times and angles in Checks/FeelShotsProbe.txt) and light_50/100/200.png.
+- Checks pass: Door, Window, PixelUi, MonsterAudio, SilentScheduling. The window torch checks now keep aiming at the face: the re-exported Monster_Eyes.fbx (uncommitted, T13?) puts the staring head at z 1.92 instead of 2.78, and it keeps moving.
+- Nguyên to decide:
+  - Door_Bang credit: the source and licence of AgressiveKnocking.mp3 aren't recorded, so CREDITS says "same as AgressiveKnocking.mp3". Please fill it in.
+  - Check the timings by eye and ear in Play mode.
+- Not committed (changed outside this task): Monster_Eyes/Mouth.fbx, Art/Monsters, fonts, UIRestyle.
+
+## 2026-12-10 — T11 Export the room for Blender — b2fa5a2
+- New: Tools > Bedroom Prototype > Export Room For Blender. It plays Night 1 (RoomExportProbe) and writes Art/Environment/BedroomExport/:
+  - Bedroom_Static.obj/.mtl: 116 objects, 25.5k vertices, door and window closed, corpse in its Night 1 pose.
+  - Bedroom_Refs.obj/.mtl: Ears listening, Eyes staring, Mouth exposed, each baked in game in the same frame as its screenshot.
+  - Bedroom_Anchors.json and ReadMe.txt.
+- Coordinates: Blender = (-x, -z, y), winding reversed. Checked: the REFs land in the doorway, the window and the floor spot; the winding agrees with the normals on more than 99 % of sampled faces. Nothing was skipped.
+- JSON contents:
+  - the bed camera (FOV 70, 16:9); the blanket camera is the same pose, because the blanket is an overlay
+  - the exact camera of each screenshot
+  - door/window/under-bed anchors; the door swing is 95° with the handle moving out into the hallway
+  - window faceTarget bounds in the stare pose; model instances (FBX scale 1); moonlight and torch
+- Screenshots: Development/Export/ (empty room at the bed camera at rest, plus one per monster aimed at it), retro off, hints off, 1080p.
+- No gameplay or scene changes. Not committed: CREDITS_Audio.md and Breath_In/Out.wav changed outside this task.
+
+## 2026-12-10 — T10 Monsters: real models + animations — d75f928
+- Import: Ears/Eyes/Mouth FBX with a Generic rig and compression off; clips named without the rig prefix (only Listen, Stare and Exposed loop). URP/Lit materials use the v2 base colors, with emission on EyeBall and Teeth. Textures moved to Characters/Monsters/Textures; the .fbm folders are gone. Menus: Tools > Monsters: Import Models / Place In Scene. Placeholder prefabs are still on disk but out of the scene.
+- MonsterAnimation plays the clips (0.06 s fade, stretched to state durations). Removed the code poses: door head turn (the root yaws in Listening instead), window chest/head, under-bed squash/head.
+- Chomp: no lerp; at the attack start the Mouth snaps to face the camera with its mouth 0.4 m in front at frame 11 (attack 0.75 s, then lose, sting kept).
+- Placement: the headboard hides the window below about 1.65 m and the floor next to the bed from the pillow. So the Eyes face sits at about 1.9 m in the upper window, and the Mouth's emerging stop moved out to x 0 so its head shows from about 20 % of Emerging. Door/window attack anchors now ride with the camera.
+- Shots: Development/Monsters/ (10, retro on).
+- Checks: Door 15 s pass, Window 48/48, UnderBed 42/42, NightPacing 27/27 (EN). The door facing check now tests the body's yaw.
+  - storyScenes was left on (1) from an earlier session and broke the morning flow; reset to 0.
+- Check in play mode:
+  - clip timing (Ears_DoorOpen over handle + opening, Eyes_Emerge, Mouth_Emerge over 3.8–5 s, Mouth_Exposed loop)
+  - whether the moonlight shows the Mouth well enough
+  - the Eyes' raised hands in the window (they grip air, not the frame)
+- Your call: the door swings outward into the hallway while Ears_DoorOpen pushes forward; the hand isn't visible in the dark hallway, so it looks fine, but you may want the door to open inward.
+
+## 2026-12-10 — T9 Night: window moonlight + electronic ambience — 18b7766
+- Lighting: the under-bed light and the window monster's backlight are gone. One cold spot (#9DB4FF, 90, range 11, 16°, soft shadows) sits far outside the window. It throws the window frame onto the floor beside the bed and lights the Mouth up to its head. It is on for every night phase and off in the mornings and the ending, with a 2 s crossfade, and never follows a monster. Teeth and eye glow are kept. Tools > Set Up Moonlight; Lighting.md updated.
+- Shots: Development/Lighting/Moonlight/ (before_/after_, retro on). The Mouth reads dimly in the beam, the window monster gets a cold backlight, the door is unchanged. The before door shot caught Attack and the after one caught Listening; the lights are the same.
+- Audio: the "Electronic" layer (2D, 0.15, Nights 1–3; rain stays on top on Night 3) replaces the crickets. The cricket WAV is deleted. The replaced WAVs re-imported with the T8 settings. Credits match CREDITS_Audio.md. Unused WAVs: Glass_Shatter_Small only.
+- Checks: StoryLighting 42/42 (4 new moonlight checks), UnderBed 42/42, Window 48/48, MonsterAudio 60/60.
+  - StoryLighting and Window compare English prompt text, so they fail with the language on Vietnamese; they were run in EN.
+  - The UnderBed "one camera" check counted the laptop's render-texture camera. It now counts only cameras that draw to the screen; that was a stale check, not a T9 bug.
+- Check by ear: the electronic layer at 0.15 (it should be barely there, a low hum under the room tone), the torch clicks, the blanket rub.
+- Your call: the moon patch is deliberately dim; raise `moonlight.intensity` on BedroomGameplay > NightThreatLights if the Mouth is too hard to read on your screen. No window cookie (the real frame and the right curtain cast the shape).
+
+## 2026-12-09 — T7b Skip prompt always visible + skip after Try again — 64f90d4
+- "Hold [Tab] to skip" no longer depends on Hints: text and bar always show together while something can be skipped, bottom-right, 70 % opacity, fading in over 0.5 s from the start of the scene (fully there at once while Tab is held).
+- Try again: the night introduction replays as a normal dialogue, so the prompt shows and holding Tab starts the clock (Nights 1–3). With Story scenes = Skip, a retry goes straight to the night with no text or prompt. A retry never goes back to a morning scene. The lose screen shows no text before Try again (black hold, then the title and menu), so there is nothing to skip there.
+- Day 1 still ends on "Check your messages" after a skip (kept, as decided).
+- Checks: NarrativePlayModeChecks 81/81 (new e–h use the real Try again button), PixelUiPlayModeChecks 573/573.
+- Screenshots: Development/Skip/skip_prompt_retry_night3.png (Vietnamese, retro on) and skip_prompt_retry_night3_en_hints_off.png (English, Hints off, retro on).
+
+## 2026-12-09 — T8 Audio: ambience + SFX pass — 988278a
+- Import: 7 loops >10 s stream, 37 others Vorbis 70 in memory. New Audio/MainMixer (Ambience/SFX/UI); every scene and code-made source is routed (monsters → SFX). Setup: Tools/Bedroom Prototype/Audio Pass Setup.
+- New BedroomAmbience ("Room ambience", 8 sources): night room tone, window wind, desk clock, crickets N1–2 / rain + thunder (40–90 s) N3, day room tone; 2 s crossfades; −6 dB duck for 3 s when any monster cue starts. Hallway creaks only when no cue now, none in the last 20 s and none can start within 20 s (pacing unchanged).
+- Player: breath in/out, gasp, calm→fast heartbeat under 30 %, blanket rustles, torch on/off/empty. Story: laptop in/typing (your replies only)/send, alarm each morning, 6 AM chime, Jumpscare_Sting in all 9 attack configs at 0.8, paper/snap/reveal (Day 2), strain/crack/pop/tinks/reveal (Day 3), ending exhale, phone buzz, drone 0.15 fading out on answer. Menus: hover/click/back/toggle, pause open/close.
+- Credits button + scrolling page on the main menu (EN/VI keys credits.*). It uses the main menu's font (Be Vietnam Pro, like the rest of that menu), not Tiny5.
+- Checks: MonsterAudioPlayModeChecks 60/60, NightPacingChecks 27/27. Unused WAVs: only Glass_Shatter_Small (Development/Audio/Unused.txt). NarrativePlayModeChecks AudioSource budget raised 34 → 43 (not run).
+- Please decide: Sketchfab "Low Poly Male Base (Slender)" author/link is unknown (the credit has no author yet). Glass_Shatter_Small has no place since T5 removed the night-intro glass breaking. The corpse's attack has no sting (it is quiet by design).
+- Listen for: Breath_In vs Breath_Out (are they the right way round?), the overall mix, and whether the hallway creaks could be mistaken for the door monster.
+- Note: T7b appeared in NEXT.md during this task; it is the next task.
+
+## 2026-12-09 — T7 Skip the intro and all dialogue — 7ca8909
+- New `StorySkip` (on BedroomHUD): "Hold [Tab] to skip" bottom-right with a bar that fills in 0.8 s; releasing early resets it, a tap does nothing, Escape still pauses. It covers the Day 1 opening (ends exactly like DebugSkipOpening), any dialogue (first reply taken, flags and handlers as normal, events run with their animation jumped to the end, `completed` once), and the Day 1 laptop (first reply for every message, then it closes). F7 (Dev) now calls the same skip.
+- Night introductions: the "already seen" Tab rule is gone; any intro can be skipped and the night starts right after. Ending: only the talks skip; phone, fade to white and end card still play.
+- Settings → "Story scenes: Play / Skip" (default Play, saved like Hints) in the pause menu and the main menu (new row; rows tightened to fit five). Skip passes all of the above on its own and the dialogue box never shows.
+- Keys (GameUI, EN/VI): skip.hold, settings.storyScenes, settings.play, settings.skip. Setup menu: Tools/Bedroom Prototype/Set Up Story Skip.
+- Checks: NarrativePlayModeChecks 75/75 (new a–d skip checks, Tab hold for night intros), PixelUiPlayModeChecks 409/409 (it still expected the old 4-row settings page; now 7 rows + Story scenes toggle).
+- Screenshot: Development/Skip/skip_prompt_half_opening.png (retro on, Vietnamese).
+- Please check: the prompt text follows Hints (hidden when Hints are off; the bar still shows while Tab is held). On Day 1 the objective after the skip is "Check your messages" (the desk objective only appears once messages are done), same as the normal flow.
+
+## 2026-12-09 — T5 Day 3: pry the face glass — 1dfe83f
+- Day 3: Truth talks → d3.pry.intro → find the metal ruler on the desk → sit on the bed (corpse side) → fixed close-up over the face (no walking, cursor free, Esc pause works).
+- Hold LMB on a piece (edge highlight) and move the mouse back and forth; about 2–4 s per piece. Too fast fills Unease (heartbeat, vignette, slight shake). When full: hands shake, no progress, d3.pry.calm + "Hold [R] to breathe"; R calms it. No fail state.
+- Pieces crack, tip, fall onto the sheet and fade. Thoughts after pieces 1/4/8. After 12: hold on the bare face, d3.reveal.line0–2, stand up, Truth d3.truth.after, bed unlocks.
+- CorpseGlassReveal: face glass stays until the activity is done; bare on Night 3, retries and the ending. The glass-breaking part of the Night 3 intro was removed; the clock starts right after the intro text. Restarting Day 3 puts all 12 pieces and the ruler back.
+- Dev panel: "Day 3: remove all face glass". Setup menu: Tools/Bedroom Prototype/Set Up Face Glass Activity.
+- Played Day 3 in English from waking to Night 3 (incl. one Unease → breathe cycle): 0 problems. NarrativePlayModeChecks 59/59, CorpseCoordinationChecks 14/14 (AudioSource budget 32 → 34 for heartbeat + glass pop).
+- Screenshots: Development/Puzzles/01_closeup_pieces_removed, 02_unease_full, 03_bare_face (retro on).
+- Heartbeat / glass-pop sound fields are empty (fill in during T8). Font SDF atlas changes from play mode were left uncommitted.
+
+## 2026-12-09 — T3 Night lighting: readable monsters — d77e48a
+- New `NightThreatLights`: each light fades in with its monster and out when it leaves. Door: warm hallway light behind the open door plus a warm rim on the head. Window: cold moonlight behind and to the side (outlines head and shoulders). Under the bed: a low cold light between its head and the player. Corpse: a small fill that follows its face while it reaches.
+- Window monster had no eyes: added two small glowing eyes (dark and dim while it waits its turn). Under-bed monster got a row of slightly glowing teeth.
+- Torch 2.2 → 3.0, cone 38° → 46°; detection cone unchanged. Night ambient +25 %. No tonemapping or post-processing was crushing the image (camera post is off).
+- Settings → Brightness (60–160 %, default 100 % = old look) in the pause menu and the main menu; "brightness" key added to the Settings table (EN/VI).
+- Screenshots: Development/Lighting/before_* and after_* (door, window, under-bed, corpse while holding Q), retro on.
+- To check by eye: the door light also brightens the room a little while the door is open, and the under-bed light is fairly strong. Tune in BedroomGameplay → NightThreatLights.
+- Also: T4 was already done (ff069a1), so I marked it [x].
+

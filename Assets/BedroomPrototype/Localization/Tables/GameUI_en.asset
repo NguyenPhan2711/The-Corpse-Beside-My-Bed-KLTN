@@ -155,11 +155,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1771797164049
-    m_Localized: PROTOTYPE LAPTOP
+    m_Localized: CHAT.EXE
     m_Metadata:
       m_Items: []
   - m_Id: 1771797164050
-    m_Localized: PROTOTYPE LAPTOP - {0}
+    m_Localized: CHAT.EXE - {0}
     m_Metadata:
       m_Items: []
   - m_Id: 1771797164051
@@ -167,38 +167,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1771797164052
-    m_Localized: The required conversation is finished. Your choices have been recorded.
+    m_Localized: The Truth has nothing more to say.
     m_Metadata:
       m_Items: []
   - m_Id: 1771797164053
-    m_Localized: 6 AM - NIGHT SURVIVED
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1771797164054
-    m_Localized: NIGHT LOST
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1771797164055
-    m_Localized: 'Three-night prototype complete.
-
-      Your dialogue choices remain
-      in this session''s progression data.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1771797164056
-    m_Localized: Morning {0} is ready.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1771797164057
-    m_Localized: Something reached you before dawn.
+    m_Localized: 6 AM
     m_Metadata:
       m_Items: []
   - m_Id: 1771797164058
-    m_Localized: Retry night
+    m_Localized: Try again
     m_Metadata:
       m_Items: []
   - m_Id: 1771797164059
-    m_Localized: Begin next morning
+    m_Localized: Continue
     m_Metadata:
       m_Items: []
   - m_Id: 1771797164060
@@ -218,7 +199,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1771797164064
-    m_Localized: PROTAGONIST
+    m_Localized: ME
     m_Metadata:
       m_Items: []
   - m_Id: 1771797164065
@@ -251,6 +232,387 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 3632542315393027
     m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8352348079861760
+    m_Localized: Leave it on read
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720741781504
+    m_Localized: CHATS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696064
+    m_Localized: Search...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696065
+    m_Localized: 'REPLY:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696066
+    m_Localized: NOTHING LEFT TO SAY.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696067
+    m_Localized: YOU LEFT IT ON READ.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696068
+    m_Localized: SELECT A CHAT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696069
+    m_Localized: CONNECTED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696070
+    m_Localized: IDLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696071
+    m_Localized: '{0} IS TYPING...'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696072
+    m_Localized: TYPING...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696073
+    m_Localized: SENT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696074
+    m_Localized: SEEN {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696075
+    m_Localized: 'You: '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696076
+    m_Localized: MENU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696077
+    m_Localized: BATT {0}%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696078
+    m_Localized: DAY {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696079
+    m_Localized: File    Edit    View    Help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696080
+    m_Localized: MY PC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696081
+    m_Localized: SEMINAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696082
+    m_Localized: TRASH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8373374599770112
+    m_Localized: Check your messages
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458619129856
+    m_Localized: The Corpse Beside My Bed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267200
+    m_Localized: Some nights, he comes back. That's okay. You don't have to face
+      him alone.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267201
+    m_Localized: If you're struggling, please talk to someone you trust.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267202
+    m_Localized: "A game by Phan Trung Nguy\xEAn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267203
+    m_Localized: "Supervisor: ThS. Nguy\u1EC5n Minh \u0110\u1EE9c"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267204
+    m_Localized: "Duy T\xE2n University \u2014 2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267205
+    m_Localized: Thank you for playing.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267206
+    m_Localized: Press any key
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267207
+    m_Localized: MOM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267208
+    m_Localized: '[E] Answer the phone'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267209
+    m_Localized: Answer the phone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267210
+    m_Localized: "MOM \u2014 CALLING"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267211
+    m_Localized: PAUSED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267212
+    m_Localized: Resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267213
+    m_Localized: Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267214
+    m_Localized: Quit to main menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267215
+    m_Localized: Quit game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267216
+    m_Localized: Tonight's progress will be lost. Are you sure?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267217
+    m_Localized: Unsaved progress will be lost. Are you sure?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267218
+    m_Localized: Yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267219
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267220
+    m_Localized: Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267221
+    m_Localized: YOU DIDN'T MAKE IT TO 6 AM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267227
+    m_Localized: Main menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458673655808
+    m_Localized: NIGHT {0} SURVIVED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458673655809
+    m_Localized: I should check my messages first.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715645145088
+    m_Localized: Hints
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715833888768
+    m_Localized: On
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277376
+    m_Localized: Off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277377
+    m_Localized: Controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277378
+    m_Localized: "W A S D \u2014 Move"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277379
+    m_Localized: "Mouse \u2014 Look"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277380
+    m_Localized: "E \u2014 Interact"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277381
+    m_Localized: "R (hold) \u2014 Hold your breath"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277382
+    m_Localized: "F \u2014 Flashlight"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277383
+    m_Localized: "Space (hold) \u2014 Hide under the blanket"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277384
+    m_Localized: "Q (hold) \u2014 Resist"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277385
+    m_Localized: "Esc \u2014 Pause"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13239659273379840
+    m_Localized: Retro filter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14908786122108928
+    m_Localized: Find the torn pieces ({0}/6)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14908786168246272
+    m_Localized: Put the drawing back together
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14908786168246273
+    m_Localized: '[E] Pick up'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14908786168246274
+    m_Localized: '[E] Put the pieces together'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14908786168246275
+    m_Localized: "Drag a piece into place \xB7 Right-click to rotate"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14908786168246276
+    m_Localized: No new messages
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15080726078107648
+    m_Localized: Find something to pry with
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15080726145216512
+    m_Localized: '[E] Take the ruler'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15080726145216513
+    m_Localized: Take the glass off his face ({0}/12)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15080726145216514
+    m_Localized: '[E] Sit on the bed'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15080726145216515
+    m_Localized: "Hold [LMB] on a piece \xB7 move the mouse to loosen it"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15080726145216516
+    m_Localized: Hold [R] to breathe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15135709490262016
+    m_Localized: Hold [Tab] to skip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15135709548982272
+    m_Localized: Story scenes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15135709548982273
+    m_Localized: Play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15135709548982274
+    m_Localized: Skip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15149006897754112
+    m_Localized: A game by
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15149007019388928
+    m_Localized: "Phan Trung Nguy\xEAn\nDuy T\xE2n University"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15149007019388929
+    m_Localized: Advisor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15149007019388930
+    m_Localized: "ThS. Nguy\u1EC5n Minh \u0110\u1EE9c"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15149007019388931
+    m_Localized: Audio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15149007019388932
+    m_Localized: "\"raininwoods.aiff\" by klangfabrik (freesound.org) - CC0 - via
+      ESC-50\n\"rain_session_27sec_2006.wav\" by vibe_crc (freesound.org) - CC0 -
+      via ESC-50\n\"Wind and Sprinkling Rain\" by asbestos bill (freesound.org) -
+      CC0 - via ESC-50\n\"medium heavey rain.wav\" by Walter_Odington (freesound.org)
+      - CC0 - via ESC-50\n\"rain.wav\" by schafferdavid (freesound.org) - CC0 - via
+      ESC-50\nRed Eclipse sounds/ambience/windy.ogg - Quinton \"quin\" Reeves, Alex
+      \"blackshoe\" Anguix (Red Eclipse) - CC-BY-SA 4.0\n\"Old Scots Clock - Ticking.wav\"
+      by fauxpress (freesound.org) - CC0 - via ESC-50\nRed Eclipse distant_cars.ogg
+      (from Freesound) - fresco & WIM (Freesound 34522/34523/26173) - CC-BY\n\"Creaking
+      Floorboard.wav\" by Benboncan (freesound.org) - CC-BY - via ESC-50\n\"CrDr_005.wav\"
+      by tec studios (freesound.org) - CC0 - via ESC-50\n\"20120720Thunder.wav\"
+      by daveincamas (freesound.org) - CC0 - via ESC-50\n\"Breath Human Sci.wav\"
+      by cidchili (freesound.org) - CC0 - via ESC-50\n\"Breath human Sci2.wav\" by
+      cidchili (freesound.org) - CC0 - via ESC-50\nInterface sounds by Kenney (kenney.nl)
+      - CC0\n\"Computer Mouse Clicks\" by YOH (freesound.org) - CC0 - via ESC-50\n\"creaking
+      door.wav\" by Bratok999 (freesound.org) - CC0 - via ESC-50\n\"Breaking Glass
+      #3.wav\" by Agaxly (freesound.org) - CC0 - via ESC-50\n\"Breaking Glass #1.wav\"
+      by Agaxly (freesound.org) - CC0 - via ESC-50\n\"Keyboard Typing.wav\" by jpkweli
+      (freesound.org) - CC0 - via ESC-50\n\"Generic Alarm Clock\" by Yoyodaman234
+      (freesound.org) - CC0 - via ESC-50\nESC-50 dataset: K. J. Piczak, 2015.\nAll
+      other sounds synthesised for this game by Phan Trung Nguy\xEAn.\n\"Large wood
+      door Knocking\" by aroth4 (freesound.org) - CC0 - via ESC-50\n\"Door Open and
+      Close - Close Mic\" by E-Audio (freesound.org) - CC0 - via ESC-50"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15149007019388933
+    m_Localized: 3D models
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15149007019388934
+    m_Localized: 'MB-Lab - github.com/animate1978/MB-Lab
+
+      "Low Poly Male Base
+      (Slender)" - Sketchfab'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15149007019388935
+    m_Localized: Font
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15149007019388936
+    m_Localized: 'Tiny5 - Copyright 2022-2024 The Tiny5 Project Authors
+
+      SIL
+      Open Font License 1.1 - Google Fonts'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15256888662241280
+    m_Localized: Light intensity
     m_Metadata:
       m_Items: []
   references:

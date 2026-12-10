@@ -1,0 +1,2 @@
+Morning done (state MorningExploration frame 4661 ambient RGBA(0.280, 0.330, 0.400, 1.000))
+Night done (state NightIntroduction frame 7968 ambient RGBA(0.040, 0.050, 0.085, 1.000))

@@ -1,0 +1,35 @@
+status=done seconds=15
+phase at end: state=NightWon day=1 | intro auto-skip after suite=False
+finished=True passed=True
+checks (31):
+  PASS: door cannot start in morning
+  PASS: R inactive in morning
+  PASS: existing morning laptop and Truth interactions unlock bed
+  PASS: player stationary in bed
+  PASS: door debug starts hidden
+  PASS: F4 displays state, listening timer and breath meter
+  PASS: closing F4 releases its own camera lock
+  PASS: force starts at night
+  PASS: footsteps precede knocks
+  PASS: door closed for gentle knocks
+  PASS: separate progressive knock channels
+  PASS: handle physically turns
+  PASS: door physically swings around hinge
+  PASS: humanoid appears in doorway
+  PASS: listening allows camera movement
+  PASS: R consumes capacity and suppresses breath
+  PASS: listening body turns to face the protagonist and plays Ears_Listen (facing 0.99, clip Ears_Listen)
+  PASS: survives full three-second listening check
+  PASS: door is thrown open with a bang
+  PASS: retreat hides model and closes door
+  PASS: retreat slams the door with a bang
+  PASS: cooldown schedules new encounter
+  PASS: release during listening uses existing loss
+  PASS: loss cleans enemy and breath input
+  PASS: retry supports encounter reset
+  PASS: early hold consumes finite capacity before listening
+  PASS: exhaustion triggers involuntary gasp and attack
+  PASS: starts after second retry
+  PASS: director blocks simultaneous under-bed encounter
+  PASS: victory cancels encounter and closes door
+  PASS: one gameplay camera and listener

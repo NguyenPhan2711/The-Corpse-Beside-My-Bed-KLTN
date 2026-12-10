@@ -1,0 +1,61 @@
+PASS language set to vi
+--- Day 1 (vi) state MorningExploration
+PASS Day 1: Truth before chats -> 'Mình nên xem tin nhắn trước đã.'
+PASS Day 1: no Truth progress before chats
+PASS Day 1: laptop opens
+PASS Day 1 mom: every history line resolves in vi (6 lines)
+PASS Day 1 mom: picked 'Con bận. Nói sau nhé.' (replied_busy), 1 replies, last: 'Không có gì đâu. Mẹ chỉ hỏi thăm thôi.'
+PASS Day 1 mom: picked 'Vâng.' (replied_ok), 3 replies, last: 'Bố mẹ gọi thì con không nghe máy.'
+PASS Day 1 mom: finished after 2 step(s); story value D1_MOM=replied_ok
+PASS Day 1 khoa: every history line resolves in vi (3 lines)
+PASS Day 1 khoa: picked 'Dạo này bận, xin lỗi nhé.' (replied_busy), 3 replies, last: 'thôi. giữ sức khỏe nha mày'
+PASS Day 1 khoa: finished after 1 step(s); story value D1_KHOA=replied_busy
+PASS Day 1 vy: every history line resolves in vi (4 lines)
+PASS Day 1 vy: picked 'lol' (replied_lol), 2 replies, last: 'nhưng tớ nhận tạm'
+PASS Day 1 vy: finished after 1 step(s); story value D1_VY=replied_lol
+PASS Day 1: laptop objective complete
+PASS Day 1: Truth conversation opens with 7 talks (expected 7)
+  talk1 line: 'Chào cậu.' replies: '...Mấy hôm nay mình không ngủ được. Chắc mình đang thấy ảo giác.' / 'Cậu là ai?'
+PASS Day 1: all 7 Truth talks answered, truth objective complete
+--- Day 2 (vi) state MorningDesk
+PASS Day 2: Truth before chats -> 'Mình nên xem tin nhắn trước đã.'
+PASS Day 2: no Truth progress before chats
+PASS Day 2 mom: conditional lines shown [chat.d2.mom.hy0] expected [chat.d2.mom.hy0]
+PASS Day 2 khoa: conditional lines shown [chat.d2.khoa.hy1] expected [chat.d2.khoa.hy1]
+PASS Day 2 vy: conditional lines shown [chat.d2.vy.hy1] expected [chat.d2.vy.hy1]
+PASS Day 2: laptop opens
+PASS Day 2 mom: every history line resolves in vi (7 lines)
+PASS Day 2 mom: picked 'Năm nay chắc con không về được ạ.' (cant_come), 3 replies, last: 'Bố mẹ vẫn để phần bánh chưng cho con.'
+PASS Day 2 mom: finished after 1 step(s); story value D2_MOM=cant_come
+PASS Day 2 khoa: every history line resolves in vi (7 lines)
+PASS Day 2 khoa: picked 'Chắc không đi đâu.' (probably_not), 2 replies, last: 'nhưng thiếu mày chán lắm'
+PASS Day 2 khoa: finished after 1 step(s); story value D2_KHOA=probably_not
+PASS Day 2 vy: every history line resolves in vi (6 lines)
+PASS Day 2 vy: picked 'tớ ổn mà. thật đấy.' (im_okay), 2 replies, last: '6 giờ tớ ghé. cậu không cần mở cửa đâu'
+PASS Day 2 vy: finished after 1 step(s); story value D2_VY=im_okay
+PASS Day 2: laptop objective complete
+PASS Day 2: Truth conversation opens with 6 talks (expected 6)
+  talk1 line: 'Cậu sống sót rồi. Đừng làm mặt thất vọng thế.' replies: 'Tôi đâu có.' / 'Đêm qua là cái gì vậy?'
+PASS Day 2: all 6 Truth talks answered, truth objective complete
+--- Day 3 (vi) state MorningDesk
+PASS Day 3: Truth before chats -> 'Mình nên xem tin nhắn trước đã.'
+PASS Day 3: no Truth progress before chats
+PASS Day 3 mom: conditional lines shown [chat.d3.mom.hy2] expected [chat.d3.mom.hy2]
+PASS Day 3 khoa: conditional lines shown [chat.d3.khoa.hy1] expected [chat.d3.khoa.hy1]
+PASS Day 3 vy: conditional lines shown [chat.d3.vy.h2b] expected [chat.d3.vy.h2b]
+PASS Day 3: laptop opens
+PASS Day 3 mom: every history line resolves in vi (9 lines)
+PASS Day 3 mom: picked 'Con xin lỗi mẹ.' (sorry), 3 replies, last: 'Lúc nào rảnh thì về nhà nhé con.'
+PASS Day 3 mom: finished after 1 step(s); story value D3_MOM=sorry
+PASS Day 3 khoa: every history line resolves in vi (9 lines)
+PASS Day 3 khoa: picked 'Tao ổn.' (im_fine), 3 replies, last: 'nhưng tao vẫn ở đây'
+PASS Day 3 khoa: finished after 1 step(s); story value D3_KHOA=im_fine
+PASS Day 3 vy: every history line resolves in vi (10 lines)
+PASS Day 3 vy: picked 'đừng đến nữa.' (replied_stop), 3 replies, last: 'nhưng nếu có lúc nào cậu muốn, cứ nói. tớ sẽ đến.' | took 8.9 s
+PASS Day 3 vy: finished after 1 step(s); story value D3_VY=replied_stop
+PASS Day 3: laptop objective complete
+PASS Day 3: Truth conversation opens with 7 talks (expected 7)
+  talk1 line: 'Đêm qua.' replies: 'Đừng.' / '...'
+PASS Day 3: all 7 Truth talks answered, truth objective complete
+language restored to en
+RESULT: all passed

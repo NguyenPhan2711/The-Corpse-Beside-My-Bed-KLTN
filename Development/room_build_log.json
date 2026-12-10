@@ -1,0 +1,165 @@
+{
+  "ok": true,
+  "door_height_before": 2.2,
+  "door_height": 2.2,
+  "door_bbox": [
+    [
+      -0.68,
+      2.75,
+      -0.0
+    ],
+    [
+      0.38,
+      2.83,
+      2.2
+    ]
+  ],
+  "bboxes": {
+    "Mattress": [
+      [
+        0.25,
+        -1.3,
+        0.44
+      ],
+      [
+        2.35,
+        0.8,
+        0.64
+      ]
+    ],
+    "Floor": [
+      [
+        -2.6,
+        -2.85,
+        -0.2
+      ],
+      [
+        2.6,
+        2.85,
+        0.0
+      ]
+    ],
+    "Desktop": [
+      [
+        -2.1,
+        -2.62,
+        0.72
+      ],
+      [
+        -0.4,
+        -1.92,
+        0.82
+      ]
+    ],
+    "Seat": [
+      [
+        -1.45,
+        -1.7,
+        0.425
+      ],
+      [
+        -0.95,
+        -1.2,
+        0.515
+      ]
+    ],
+    "Ceiling": [
+      [
+        -2.6,
+        -2.85,
+        2.725
+      ],
+      [
+        2.6,
+        2.85,
+        2.875
+      ]
+    ]
+  },
+  "unity_to_blender_matrix": [
+    [
+      -1.0,
+      -0.0,
+      0.0,
+      -0.0
+    ],
+    [
+      -0.0,
+      0.0,
+      -1.0,
+      -0.0
+    ],
+    [
+      -0.0,
+      1.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "mapping_max_error_m": 0.0,
+  "materials_applied": [
+    "BlueBlanket",
+    "DarkMetal",
+    "Floor",
+    "HallwayDark",
+    "LaptopScreenRT",
+    "Linen",
+    "StudentFurniture",
+    "SwitchPlate",
+    "SwitchRocker",
+    "WarmPlaster",
+    "WindowDaylight"
+  ],
+  "materials_without_color": [],
+  "PlayerCam_Bed": {
+    "location": [
+      0.775,
+      -0.95,
+      1.0
+    ],
+    "rotation_euler_deg": [
+      78.0,
+      0.0,
+      -0.0
+    ]
+  },
+  "counts": {
+    "room_objects": 65,
+    "room_meshes": 54,
+    "anchors": 22,
+    "anchor_names": [
+      "AttackPosition",
+      "CorpseSleepingSpot",
+      "DistantFootsteps",
+      "DoorAttackPosition",
+      "DoorwayListening",
+      "EmergingPosition",
+      "ExposedPosition",
+      "HiddenPosition",
+      "LaptopFrameAnchor",
+      "MorningBodyAnchor",
+      "MorningCameraAnchor",
+      "NightBodyAnchor",
+      "NightCameraAnchor",
+      "OpeningCameraAnchor",
+      "OutsideDoor",
+      "PlayerSleepingSpot",
+      "WindowApproachPosition",
+      "WindowAttackPosition",
+      "WindowHeadPosition",
+      "WindowHiddenPosition",
+      "WindowNightStandingExit",
+      "WindowRetreatPosition"
+    ]
+  },
+  "room_roots": [
+    "Bed",
+    "BedroomLightSwitch",
+    "Chair",
+    "Exterior__time_of_day_",
+    "Room___4m_x_5m",
+    "Study_desk",
+    "Window"
+  ],
+  "saved": "G:\\Unity Project\\The Corpse Beside My Bed\\Art\\Environment\\Room.blend"
+}

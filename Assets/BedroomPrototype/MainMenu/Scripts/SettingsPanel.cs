@@ -17,7 +17,7 @@ public sealed class SettingsPanel : MonoBehaviour
     void OnEnable() { closeAction.Enable(); }
     void OnDisable() { closeAction.Disable(); }
     void OnDestroy() { closeAction.Dispose(); }
-    void Update() { if (closeAction.WasPressedThisFrame()) Close(); }
+    void Update() { if (closeAction.WasPressedThisFrame()) { GameAudio.Ui(GameAudio.UiCue.Back); Close(); } }
     public void Open(Action onClosed) { closed = onClosed; gameObject.SetActive(true); MainMenuController.Select(firstSelected); }
     public void Close()
     {

@@ -27,8 +27,9 @@ public sealed class BedroomPlayerController : MonoBehaviour
     void Start() { CaptureCursor(); }
     void CaptureCursor() { Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false; }
     void Update()
-    {
-        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+    {if(GamePause.IsPaused)return;
+        // With a pause menu in the scene, Escape opens it instead (it unlocks the cursor and restores it on resume).
+        if (!GamePause.MenuHandlesEscape && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
         { Cursor.lockState = CursorLockMode.None; Cursor.visible = true; }
         else if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame) CaptureCursor();
         bool captured = Cursor.lockState == CursorLockMode.Locked;

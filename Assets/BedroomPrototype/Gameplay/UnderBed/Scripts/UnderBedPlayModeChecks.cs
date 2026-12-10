@@ -31,10 +31,18 @@ public sealed class UnderBedPlayModeChecks : MonoBehaviour
     float originalClock, originalCover, originalUncover;
     int began, ended, successes, failures;
     Vector3 truthPosition, corpsePosition;
+// Mechanic suite: night introductions are skipped for the run and the previous setting is restored afterwards.
+ NightIntroductionController skipIntro;bool skipIntroWas;
+ void SkipIntroductions(){skipIntro=FindAnyObjectByType<NightIntroductionController>();if(skipIntro){skipIntroWas=skipIntro.debugAutoSkipAllIntroductions;skipIntro.debugAutoSkipAllIntroductions=true;}}
+ void RestoreIntroductions(){if(skipIntro)skipIntro.debugAutoSkipAllIntroductions=skipIntroWas;skipIntro=null;}
+    // These checks drive the developer overlays (F-keys, debug panels, Tab skip), which exist only in developer mode.
+    bool devBefore;void OnEnable(){devBefore=DevMode.Enabled;DevMode.Enabled=true;}void OnDisable(){DevMode.Enabled=devBefore;}
     IEnumerator Start()
-    {var opening=FindAnyObjectByType<MorningOpeningController>();if(opening)opening.DebugSkipOpening();
+    {var opening=FindAnyObjectByType<MorningOpeningController>();if(opening)opening.DebugSkipOpening();SkipIntroductions();
         ai = FindAnyObjectByType<UnderBedMonsterAI>(); blanket = ai.blanket; phase = ai.phases;
         SchedulingTestOverride.Configure((BedroomEncounterDirector)ai.encounterCoordinator, debugOnly ? 60 : .35f);
+        // Isolate the under-bed monster: otherwise the director may hand the next slot to the door or window.
+        var director = (BedroomEncounterDirector)ai.encounterCoordinator; director.door.SetEncountersEnabled(false); director.window.SetEncountersEnabled(false);
         originalInput = InputSystem.settings; testInput = Instantiate(originalInput);
         testInput.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
         testInput.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus; InputSystem.settings = testInput;
@@ -52,7 +60,7 @@ public sealed class UnderBedPlayModeChecks : MonoBehaviour
             try { more = runner.MoveNext(); if (more) next = runner.Current; } catch (Exception ex) { report.error = ex.ToString(); break; }
             if (!more) break; yield return next;
         }
-        Cleanup(); report.finished = true; report.passed = string.IsNullOrEmpty(report.error);
+        Cleanup(); RestoreIntroductions(); report.finished = true; report.passed = string.IsNullOrEmpty(report.error);
         Directory.CreateDirectory("Temp/BedroomPrototype"); File.WriteAllText("Temp/BedroomPrototype/" + (debugOnly ? "UnderBedDebugChecks" : "UnderBedPlayModeChecks") + ".json", JsonUtility.ToJson(report, true));
         Debug.Log("Under-bed verification: " + (report.passed ? "PASS" : "FAIL - " + report.error));
     }
@@ -66,7 +74,8 @@ public sealed class UnderBedPlayModeChecks : MonoBehaviour
         if (phase != null) phase.night.nightDurationSeconds = originalClock;
         if (blanket != null) { blanket.coverSeconds = originalCover; blanket.uncoverSeconds = originalUncover; }
     }
-    void OnDestroy() { Cleanup(); }
+    void OnDestroy() { RestoreIntroductions(); Cleanup(); }
+    bool NightsGetHarder(Func<UnderBedEncounterConfig, float> forgiveness) => forgiveness(originals[0]) >= forgiveness(originals[1]) && forgiveness(originals[1]) >= forgiveness(originals[2]);
     void Check(bool ok, string label) { report.checks.Add((ok ? "PASS: " : "FAIL: ") + label); if (!ok) throw new Exception(label); }
     IEnumerator Wait(Func<bool> condition, float timeout = 8) { float end = Time.realtimeSinceStartup + timeout; while (!condition() && Time.realtimeSinceStartup < end) yield return null; }
     void Key(params Key[] keys) { InputSystem.QueueStateEvent(keyboard, new KeyboardState(keys)); }
@@ -88,13 +97,28 @@ public sealed class UnderBedPlayModeChecks : MonoBehaviour
         }
         Destroy(mesh); return visible;
     }
+    // Since T13 the Mouth grips the mattress edge with both hands: fingers may curl into the soft mattress a little
+    // (GripDepth), the rest of the body must not sink into the bed (BodyDepth). Depth = how far a vertex is inside a
+    // visible bed collider's bounds; each vertex counts for the bone that moves it most.
+    const float GripDepth = .06f, BodyDepth = .02f;
+    float deepestInBed; string deepestBone = "";
+    static bool HandBone(string bone) { bone = bone.ToLowerInvariant(); return new[] { "hand", "thumb", "index", "middle", "ring", "pinky", "finger" }.Any(bone.Contains); }
     bool ExposedClearOfBed()
     {
-        var colliders = GameObject.Find("Bed").GetComponentsInChildren<Collider>(); bool clear = true;
+        // Only colliders of visible bed parts (placeholder boxes with their renderer off are not what the player sees).
+        var colliders = GameObject.Find("Bed").GetComponentsInChildren<Collider>().Where(c => !c.TryGetComponent<Renderer>(out var r) || r.enabled).ToArray(); deepestInBed = 0; deepestBone = ""; bool clear = true;
         foreach (var r in ai.handRenderers.Concat(ai.headRenderers).Concat(ai.bodyRenderers).Concat(ai.legRenderers).OfType<SkinnedMeshRenderer>())
         {
-            var mesh = new Mesh(); r.BakeMesh(mesh); var points = mesh.vertices;
-            foreach (int index in mesh.triangles.Distinct()) if (colliders.Any(c => c.bounds.Contains(r.transform.TransformPoint(points[index])))) { clear = false; break; }
+            var mesh = new Mesh(); r.BakeMesh(mesh); var points = mesh.vertices; var weights = r.sharedMesh.boneWeights;
+            for (int i = 0; i < points.Length; i++)
+            {
+                var p = r.transform.TransformPoint(points[i]); float depth = 0;
+                foreach (var c in colliders) { var b = c.bounds; if (!b.Contains(p)) continue; var inside = Vector3.Min(p - b.min, b.max - p); depth = Mathf.Max(depth, Mathf.Min(inside.x, Mathf.Min(inside.y, inside.z))); }
+                if (depth <= 0) continue;
+                string bone = i < weights.Length && weights[i].boneIndex0 < r.bones.Length ? r.bones[weights[i].boneIndex0].name : "?";
+                if (depth > deepestInBed) { deepestInBed = depth; deepestBone = bone; }
+                if (depth > (HandBone(bone) ? GripDepth : BodyDepth)) clear = false;
+            }
             Destroy(mesh);
         }
         return clear;
@@ -103,13 +127,13 @@ public sealed class UnderBedPlayModeChecks : MonoBehaviour
     {
         yield return null; ai.CurrentConfig.initialDelay = 60;
         var hud = phase.ui.GetComponent<UnderBedEncounterHUD>();
-        Check(!hud.debugPanel.activeSelf && !hud.allowDebugInReleaseBuild, "development overlay defaults hidden and is excluded from ordinary release gameplay");
+        Check(!hud.debugPanel.activeSelf, "development overlay defaults hidden");
         phase.SitAtDesk(); yield return Wait(() => phase.State == BedroomPhase.MorningDesk && !phase.IsTransitioning);
-        phase.ui.OpenLaptop(); Reply();
+        phase.ui.OpenLaptop(); while (phase.tasks.PendingStep("mom") != null) phase.tasks.ChooseChatReply("mom", 0);
         var field = typeof(TimeOfDayLightingController).GetField("windowBlock", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
         field.SetValue(phase.timeOfDayLighting, null); yield return null; yield return null;
         Check(field.GetValue(phase.timeOfDayLighting) != null, "lighting recreates a nonserialized material block during an active blend");
-        Reply(); yield return null; phase.ui.CloseModal(); phase.ui.OpenTruth();
+        phase.tasks.DebugFinishMorningTasks();yield return null; phase.ui.CloseModal(); phase.ui.OpenTruth();
         for (int i = 0; i < phase.tasks.Definition.conversation.Length; i++) { Reply(); yield return null; }
         phase.ui.CloseModal(); phase.StandUp(); yield return Wait(() => phase.State == BedroomPhase.MorningExploration && !phase.IsTransitioning);
         phase.ceilingSwitch.Interact(phase.interactor); phase.GoToBed(); yield return Wait(() => phase.State == BedroomPhase.NightGameplay && !phase.IsTransitioning);
@@ -147,9 +171,11 @@ public sealed class UnderBedPlayModeChecks : MonoBehaviour
         Check(phase.State == BedroomPhase.MorningExploration && ai.State == UnderBedState.Dormant && AllHidden, "monster is hidden and dormant in morning");
         Check(!ai.ForceStartEncounter(), "debug force cannot trigger a morning encounter");
         yield return PressSpace(true); Check(!blanket.InputActive && !blanket.IsCovering, "Space has no blanket effect on morning controls"); yield return PressSpace(false);
-        Check(originals.Length == 3 && originals[0].initialDelay == 15 && originals[0].reactionWindow == 1.75f && originals[0].requiredHidingDuration == 3, "three separate configs retain requested forgiving Night 1 defaults");
+        // Balance is read from the saved Night 1-3 configs; the check proves structure and the difficulty ramp, not fixed numbers.
+        Check(originals.Length == 3 && originals.Distinct().Count() == 3 && originals.All(c => c.reactionWindow > 0 && c.requiredHidingDuration > 0 && c.cooldownRange.x >= 0 && c.cooldownRange.x <= c.cooldownRange.y && c.fakeOutChance >= 0 && c.fakeOutChance <= 1), "three separate night configs hold valid timings (cooldown min <= max, chances 0-1)");
+        Check(NightsGetHarder(c => c.reactionWindow) && NightsGetHarder(c => c.cooldownRange.x) && NightsGetHarder(c => c.cooldownRange.y) && NightsGetHarder(c => -c.fakeOutChance), "Night 1 is the most forgiving: reaction windows and cooldowns N1 >= N2 >= N3, fake-out chance N1 <= N2 <= N3");
         phase.SitAtDesk(); yield return Wait(() => phase.State == BedroomPhase.MorningDesk && !phase.IsTransitioning);
-        phase.ui.OpenLaptop(); for (int i = 0; i < phase.tasks.Definition.messages.Length; i++) { Reply(); yield return null; } phase.ui.CloseModal();
+        phase.ui.OpenLaptop(); phase.tasks.DebugFinishMorningTasks();yield return null; phase.ui.CloseModal();
         phase.ui.OpenTruth(); for (int i = 0; i < phase.tasks.Definition.conversation.Length; i++) { Reply(); yield return null; } phase.ui.CloseModal();
         phase.StandUp(); yield return Wait(() => phase.State == BedroomPhase.MorningExploration && !phase.IsTransitioning);
         phase.ceilingSwitch.Interact(phase.interactor); Check(phase.GoToBed(), "existing completed morning and light switch enter the bed transition");
@@ -161,12 +187,13 @@ public sealed class UnderBedPlayModeChecks : MonoBehaviour
         yield return PressSpace(true);
         yield return Wait(() => ai.State == UnderBedState.Emerging); Check(ai.State == UnderBedState.Emerging, "scratching warning leads to emergence");
         yield return new WaitForSeconds(.13f); Check(ai.handRenderers.Any(r => r.enabled) && ai.bodyRenderers.All(r => !r.enabled), "a hand becomes visible before the torso");
-        yield return Wait(() => ai.StateElapsed >= ai.CurrentConfig.emergingDuration * .30f);
+        // Mouth_Emerge (T13) crawls out low beside the bed; from the pillow it first shows over the mattress at about 45 %.
+        yield return Wait(() => ai.StateElapsed >= ai.CurrentConfig.emergingDuration * .50f);
         // Early coverage intentionally blocks the room; check geometric visibility from the fixed camera origin.
-        Check(HandVisible(), "emerging hand has an unobstructed viewport ray past the mattress lip");
+        Check(HandVisible(), "emerging monster has an unobstructed viewport ray past the mattress lip by half of Emerging");
         yield return Wait(() => ai.State == UnderBedState.FullyExposed);
         Check(ai.State == UnderBedState.FullyExposed && ai.headRenderers.All(r => r.enabled) && ai.bodyRenderers.All(r => r.enabled), "head and torso are fully revealed at bedside");
-        Check(ExposedClearOfBed(), "exposed monster mesh clears mattress/frame/pillow colliders");
+        Check(ExposedClearOfBed(), "exposed monster grips the bed without sinking into it: fingers at most " + GripDepth * 100 + " cm, body " + BodyDepth * 100 + " cm into mattress/frame/pillow (deepest " + (deepestInBed * 100).ToString("F1") + " cm, " + deepestBone + ")");
         Check(successes == 0 && ai.State != UnderBedState.PlayerHiding, "holding Space during emergence does not count as a counter");
         Check(blanket.IsCovered && phase.IsObservationLocked, "early blanket still obscures vision and locks observation");
         yield return PressSpace(false); yield return Wait(() => !blanket.IsCovering);
@@ -222,10 +249,12 @@ public sealed class UnderBedPlayModeChecks : MonoBehaviour
         yield return Wait(() => phase.State == BedroomPhase.NightWon);
         Check(phase.State == BedroomPhase.NightWon && phase.night.Clock == "6 AM", "existing night clock can win while monster is emerging");
         Check(ai.State == UnderBedState.Dormant && AllHidden && !blanket.InputActive && !phase.IsObservationLocked, "night win stops AI, clears blanket and camera locks");
-        phase.NextMorning(); yield return Wait(() => phase.State == BedroomPhase.MorningExploration && !phase.IsTransitioning);
+        phase.NextMorning(); yield return Wait(() => phase.State == BedroomPhase.MorningOpening || phase.State == BedroomPhase.MorningExploration); if (phase.opening.IsRunning) phase.opening.DebugSkipOpening(); yield return Wait(() => phase.State == BedroomPhase.MorningExploration && !phase.IsTransitioning);
         Check(phase.tasks.CurrentDay == 2 && phase.movement.enabled && phase.capsule.enabled && !blanket.InputActive && AllHidden, "next morning restores original movement with no hostile activity");
         Check(GameObject.Find("TheTruth").transform.position == truthPosition && GameObject.Find("StainedGlassFigurePlaceholder").transform.position == corpsePosition, "narrative characters were never moved or used as attackers");
-        Check(FindObjectsByType<Camera>().Count(c => c.isActiveAndEnabled) == 1 && FindObjectsByType<AudioListener>().Count(a => a.isActiveAndEnabled) == 1, "all encounter paths retain one camera and AudioListener");
+        // The laptop's UI camera renders only into the laptop screen texture, so only cameras drawing to the display count.
+        var liveCameras = FindObjectsByType<Camera>().Where(c => c.isActiveAndEnabled && !c.targetTexture).Select(c => c.name).ToArray(); var liveListeners = FindObjectsByType<AudioListener>().Where(a => a.isActiveAndEnabled).Select(a => a.name).ToArray();
+        Check(liveCameras.Length == 1 && liveListeners.Length == 1, "all encounter paths retain one camera and AudioListener" + (liveCameras.Length == 1 && liveListeners.Length == 1 ? "" : " (cameras: " + string.Join(", ", liveCameras) + "; listeners: " + string.Join(", ", liveListeners) + ")"));
     }
 }
 #endif

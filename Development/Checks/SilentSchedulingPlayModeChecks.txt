@@ -1,0 +1,42 @@
+status=done seconds=47
+phase at end: state=NightWon day=1 | intro auto-skip after suite=False
+finished=True passed=True
+checks (33):
+  PASS: window force rejects morning
+  PASS: closed window starts audible knocking mode
+  PASS: closed window executes real quiet-knock playback
+  PASS: closed knocking escalates to aggressive playback
+  PASS: closed window is thrown open with the opening sound
+  PASS: flashlight repels closed-window attack and leaves it open
+  PASS: shared scheduler excludes window during its real cooldown
+  PASS: already-open window enters silent approach directly
+  PASS: silent approach never closes or reanimates the open panel
+  PASS: silent attack emits no knock/open/listening announcement or attack text cue
+  PASS: silent head emerges visibly through opening
+  PASS: silent head grants a fair reaction window instead of instant loss
+  PASS: flashlight repels silent attack and keeps window open
+  PASS: open danger raises relative window scheduling weight
+  PASS: standing blocks both window activation and pending requests
+  PASS: standing flashlight stays disabled
+  PASS: director itself rejects standing window starts
+  PASS: standing window can be closed after retreat
+  PASS: closing resets extra danger weight
+  PASS: returning to bed restores window eligibility
+  PASS: three complete random encounters survive seed 1
+  PASS: runtime first selection matches seeded production selector for UnderBed
+  PASS: three complete random encounters survive seed 5
+  PASS: runtime first selection matches seeded production selector for Door
+  PASS: three complete random encounters survive seed 2
+  PASS: runtime first selection matches seeded production selector for Window
+  PASS: configured shared director can overlap warning stages
+  PASS: defense reservation prevents simultaneous blanket and breath requirements
+  PASS: real blanket and breath counters survive overlapping warning sequences
+  PASS: explicit Night 1 forced-first option is honored
+  PASS: missing a silent flashlight counter calls existing loss
+  PASS: retry resets encounter ownership without duplicate player
+  PASS: night victory cancels scheduled threats
+sequences (4):
+  seed 1: UnderBed -> Window -> UnderBed
+  seed 5: Door -> UnderBed -> Window
+  seed 2: Window -> UnderBed -> Door
+  overlap: Door -> UnderBed -> UnderBed -> Door -> UnderBed

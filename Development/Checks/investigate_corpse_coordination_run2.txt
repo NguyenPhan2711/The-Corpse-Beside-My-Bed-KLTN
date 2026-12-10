@@ -1,0 +1,8 @@
+0.23  phase=NightGameplay corpse=Dormant door=Dormant auto=True active= defenders=0 doorWhy='disabled' doorWeight=0 nextPick=0.05
+0.28  phase=NightGameplay corpse=Dormant door=Dormant auto=False active= defenders=0 doorWhy='disabled' doorWeight=0 nextPick=0.10
+0.35  phase=NightGameplay corpse=Beckoning door=Dormant auto=True active=StainedGlassFigurePlaceholder defenders=0 doorWhy='' doorWeight=1 nextPick=0.05
+0.45  phase=NightGameplay corpse=Beckoning door=Approaching auto=True active=StainedGlassFigurePlaceholder, DoorMonsterEncounter defenders=0 doorWhy='encounter already active' doorWeight=1 nextPick=0.10
+0.61  phase=NightGameplay corpse=Beckoning door=GentleKnocking auto=True active=StainedGlassFigurePlaceholder, DoorMonsterEncounter defenders=0 doorWhy='encounter already active' doorWeight=1 nextPick=0.41
+0.72  phase=NightGameplay corpse=Beckoning door=AggressiveKnocking auto=True active=StainedGlassFigurePlaceholder, DoorMonsterEncounter defenders=0 doorWhy='encounter already active' doorWeight=1 nextPick=0.30
+0.92  phase=NightGameplay corpse=Beckoning door=FakeRetreat auto=True active=StainedGlassFigurePlaceholder, DoorMonsterEncounter defenders=0 doorWhy='encounter already active' doorWeight=1 nextPick=0.09
+9.05  phase=NightLost corpse=Dormant door=Dormant auto=True active= defenders=0 doorWhy='night inactive' doorWeight=1 nextPick=0.10

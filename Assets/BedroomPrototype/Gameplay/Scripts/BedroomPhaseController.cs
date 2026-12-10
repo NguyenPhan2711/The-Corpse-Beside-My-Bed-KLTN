@@ -4,7 +4,8 @@ using System.Collections.Generic;
 using UnityEngine;
 
 public enum NightPlayerState { InBed, GettingOutOfBed, OutOfBed, ReturningToBed }
-public enum BedroomPhase { MorningExploration, MorningDesk, NightGameplay, NightWon, NightLost, NightIntroduction, MorningOpening }
+public enum BedroomPhase { MorningExploration, MorningDesk, NightGameplay, NightWon, NightLost, NightIntroduction, MorningOpening, MorningPry }
+public enum LoseCause { Door, Window, UnderBed, Corpse, Other }
 
 public sealed class BedroomPhaseController : MonoBehaviour
 {
@@ -37,16 +38,31 @@ public sealed class BedroomPhaseController : MonoBehaviour
     public Collider chairSeat, protagonistPillow;
     [Tooltip("Height of the body model's Hips bone above the chair seat when sitting. Depends on where the model's rig puts the hips.")]
     public float seatedHipsAboveSeat = .10f;
+    [Header("Laptop")]
+    [Tooltip("Camera pose that frames the laptop screen while the laptop is open.")] public Transform laptopFrameAnchor;
+    [Min(.01f)] public float laptopFrameSeconds = .35f;
+    float laptopFrameBlend;
     public Renderer windowPane;
     [Min(.05f)] public float cameraTransitionSeconds = .65f;
     public float deskYawLimit = 65, deskPitchLimit = 40, nightYawLimit = 165, nightPitchLimit = 65;
     [Header("Morning opening")]
     public MorningOpeningController opening;
+    public EndingController ending;
+    [Tooltip("Day 2 morning activity.")] public TornDrawingPuzzle tornDrawing;
+    [Tooltip("Day 3 morning activity.")] public FacePryActivity facePry;
     [Tooltip("Head on the pillow, looking along the bed.")] public Transform openingCameraAnchor;
     [Tooltip("Mouse-look limits around the opening anchor, in degrees. Right turns toward the corpse.")] [Range(0, 180)] public float openingLookLeft = 15, openingLookRight = 95, openingLookUp = 25, openingLookDown = 30;
     BedroomPhase state = BedroomPhase.MorningExploration;
     public event Action<BedroomPhase> PhaseChanged;
     public BedroomPhase State { get => state; private set { if (state == value) return; state = value; PhaseChanged?.Invoke(value); } }
+    [Header("Jumpscare")]
+    [Min(0)] public float jumpscareShakeSeconds = .4f;
+    [Tooltip("Camera shake strength at the start of the shake (metres / degrees); it fades out over the shake.")] public float jumpscareShakeDistance = .05f, jumpscareShakeDegrees = 3.5f;
+    public LoseCause LastLoseCause { get; private set; } = LoseCause.Other;
+    public bool EndingActive { get; private set; }
+    // A monster's attack, the black hold after it, or the night result screens: no pause menu then.
+    public bool JumpscareActive => State == BedroomPhase.NightLost || (corpse && corpse.State == CorpseEncounterState.Surrender) || (corpse && corpse.director && ((corpse.director.door && corpse.director.door.State == DoorMonsterState.Attack) || (corpse.director.window && corpse.director.window.State == WindowMonsterState.Attack) || (corpse.director.underBed && corpse.director.underBed.State == UnderBedState.Attack)));
+    float shakeRemaining; Vector3 shakeOffset; Quaternion shakeTilt = Quaternion.identity; Vector3 shakenPosition; Quaternion shakenRotation; AudioSource stingSource;
     readonly HashSet<object> observationLocks = new HashSet<object>();
     public bool IsObservationLocked => observationLocks.Count > 0;
     public void SetObservationLock(object owner, bool locked) { if (locked) observationLocks.Add(owner); else observationLocks.Remove(owner); }
@@ -65,7 +81,7 @@ public sealed class BedroomPhaseController : MonoBehaviour
     }
     void OnDestroy() { if (night != null) night.Won -= OnNightWon; }
     void Update()
-    {
+    {if(GamePause.IsPaused)return;
         if (IsTransitioning || State == BedroomPhase.MorningExploration || NightStanding) return;
         if (State == BedroomPhase.MorningOpening) { UpdateOpeningLook(); return; }
         if (State == BedroomPhase.MorningDesk && interactor.CancelPressed)
@@ -83,10 +99,92 @@ public sealed class BedroomPhaseController : MonoBehaviour
     }
     void LateUpdate()
     {
+        // Undo last frame's shake if nothing has moved the camera since, then pose it, then add this frame's shake.
+        if (view.transform.position == shakenPosition && view.transform.rotation == shakenRotation) view.transform.SetPositionAndRotation(view.transform.position - shakeOffset, view.transform.rotation * Quaternion.Inverse(shakeTilt));
+        shakeOffset = Vector3.zero; shakeTilt = Quaternion.identity;
+        PoseCamera();
+        if (shakeRemaining > 0)
+        {
+            shakeRemaining -= Time.deltaTime; float k = Mathf.Clamp01(shakeRemaining / Mathf.Max(.01f, jumpscareShakeSeconds));
+            shakeOffset = UnityEngine.Random.insideUnitSphere * jumpscareShakeDistance * k;
+            shakeTilt = Quaternion.Euler(UnityEngine.Random.Range(-1f, 1f) * jumpscareShakeDegrees * k, UnityEngine.Random.Range(-1f, 1f) * jumpscareShakeDegrees * k, UnityEngine.Random.Range(-1f, 1f) * jumpscareShakeDegrees * k);
+            view.transform.SetPositionAndRotation(view.transform.position + shakeOffset, view.transform.rotation * shakeTilt);
+        }
+        shakenPosition = view.transform.position; shakenRotation = view.transform.rotation;
+    }
+    // Loud 2D sting plus a short strong camera shake when a monster's attack starts.
+    public void PlayJumpscare(AudioClip sting, bool shake = true)
+    {
+        if (sting)
+        {
+            if (!stingSource) { stingSource = GameAudio.NewSource(gameObject); stingSource.priority = 0; }
+            stingSource.PlayOneShot(sting);
+        }
+        if (shake) shakeRemaining = jumpscareShakeSeconds;
+    }
+    // Hand-over after Night 3 (NightScreens calls it on the "6:00" screen).
+    public void StartEnding()
+    {
+        if (EndingActive) return; EndingActive = true;
+        if (ending) ending.Begin(ui.nightScreens && ui.nightScreens.IsShowing); else Debug.LogWarning("[Ending] No EndingController assigned.");
+    }
+    // Day 3: sitting on the bed, the camera moves to a fixed close-up over the corpse's face (no walking; the cursor is free).
+    public bool BeginPry(Transform closeUp)
+    {
+        if (State != BedroomPhase.MorningExploration || IsTransitioning || ui.ModalOpen) return false;
+        CacheStanding(); StartCoroutine(PryRoutine(closeUp)); return true;
+    }
+    IEnumerator PryRoutine(Transform closeUp)
+    {
+        IsTransitioning = true; SuspendMovement(); SetBodyVisible(false);
+        yield return MoveCamera(closeUp.position, closeUp.rotation);
+        State = BedroomPhase.MorningPry; IsTransitioning = false; ReleaseCursor();
+    }
+    public void EndPry() { if (State == BedroomPhase.MorningPry && !IsTransitioning) StartCoroutine(EndPryRoutine()); }
+    IEnumerator EndPryRoutine()
+    {
+        IsTransitioning = true;
+        yield return MoveCamera(standingPosition + standingRotation * cameraLocalPosition, standingRotation * cameraLocalRotation);
+        RestoreStanding(); SetBodyVisible(true); State = BedroomPhase.MorningExploration; IsTransitioning = false;
+    }
+    // The player's own body would stand between the camera and the bed during the close-up.
+    void SetBodyVisible(bool visible) { foreach (var r in bodyModel.GetComponentsInChildren<Renderer>(true)) r.forceRenderingOff = !visible; }
+    // Developer shortcut: a fresh morning of this day, standing next to the bed.
+    public void DebugBeginMorning(int day)
+    {
+        if (!(Application.isEditor || Debug.isDebugBuild)) return;
+        CancelEnding(); if (opening) opening.Cancel(); if (introductions) introductions.CancelIntroduction(); StopAllCoroutines(); nightTravel = null; IsTransitioning = false; shakeRemaining = 0;
+        night.StopNight(); ui.CancelDialogue(); if (ui.LaptopOpen) ui.laptop.Close(); ui.DismissResult(); ClearHeldDefenses(); SetPlayerState(NightPlayerState.InBed);
+        tasks.DebugResetDay(day); tasks.DebugSetDay(day); timeOfDayLighting.RestartDay(); SetBodyVisible(true);
+        RestoreStandingAt(opening.standPoint.position, opening.standPoint.rotation); standingPosition = opening.standPoint.position; standingRotation = opening.standPoint.rotation;
+        State = BedroomPhase.MorningExploration; ui.SetFade(0);
+        if (corpse) corpse.reveal.ResetForNight(day); // after leaving the night: a restarted Day 3 has its face glass back
+    }
+    void CancelEnding() { if (ending) ending.Cancel(); EndingActive = false; }
+    // Developer shortcut: straight to the ending from anywhere, as if Night 3 had just been survived.
+    public void DebugJumpToEnding()
+    {
+        if (!(Application.isEditor || Debug.isDebugBuild)) return;
+        CancelEnding(); if (opening) opening.Cancel(); if (introductions) introductions.CancelIntroduction(); StopAllCoroutines(); nightTravel = null; IsTransitioning = false; shakeRemaining = 0;
+        night.StopNight(); ui.CancelDialogue(); if (ui.LaptopOpen) ui.laptop.Close(); ui.DismissResult(); ui.SetFade(1);
+        SuspendMovement(); tasks.DebugSetDay(3); SetPlayerState(NightPlayerState.InBed); State = BedroomPhase.NightWon; ClearHeldDefenses();
+        StartEnding();
+    }
+    void PoseCamera()
+    {
         if (State == BedroomPhase.MorningOpening && !IsTransitioning) { ApplyOpeningCamera(); return; }
         if (IsTransitioning || NightStanding || (State != BedroomPhase.MorningDesk && State != BedroomPhase.NightGameplay && State != BedroomPhase.NightIntroduction)) return;
         var anchor = State == BedroomPhase.MorningDesk ? morningCameraAnchor : nightCameraAnchor;
-        view.transform.SetPositionAndRotation(anchor.position, anchor.rotation * Quaternion.Euler(pitch, yaw, 0));
+        Vector3 position = anchor.position; Quaternion rotation = anchor.rotation * Quaternion.Euler(pitch, yaw, 0);
+        // Ease the same camera in front of the laptop screen while it is open, and back out when it closes.
+        if (State == BedroomPhase.MorningDesk && laptopFrameAnchor)
+        {
+            laptopFrameBlend = Mathf.MoveTowards(laptopFrameBlend, ui.LaptopFramed ? 1 : 0, GamePause.UnscaledDeltaTime / laptopFrameSeconds);
+            float k = Mathf.SmoothStep(0, 1, laptopFrameBlend);
+            position = Vector3.Lerp(position, laptopFrameAnchor.position, k); rotation = Quaternion.Slerp(rotation, laptopFrameAnchor.rotation, k);
+        }
+        else laptopFrameBlend = 0;
+        view.transform.SetPositionAndRotation(position, rotation);
         if (State == BedroomPhase.NightIntroduction && narrativeFocus) { view.transform.position += Vector3.up*(narrativeFocusLift*narrativeFocusBlend); view.transform.rotation = Quaternion.Slerp(view.transform.rotation, Quaternion.LookRotation(narrativeFocus.position-view.transform.position, Vector3.up), narrativeFocusBlend); }
         if (State == BedroomPhase.NightGameplay && corpse) corpse.ApplyCameraEffect(view.transform);
     }
@@ -158,7 +256,7 @@ public sealed class BedroomPhaseController : MonoBehaviour
     IEnumerator MoveCamera(Vector3 destination, Quaternion rotation)
     {
         var p = view.transform.position; var q = view.transform.rotation; float time = 0;
-        while (time < cameraTransitionSeconds) { time += Time.unscaledDeltaTime; float t = Mathf.SmoothStep(0, 1, Mathf.Clamp01(time / cameraTransitionSeconds)); view.transform.SetPositionAndRotation(Vector3.Lerp(p, destination, t), Quaternion.Slerp(q, rotation, t)); yield return null; }
+        while (time < cameraTransitionSeconds) { time += GamePause.UnscaledDeltaTime; float t = Mathf.SmoothStep(0, 1, Mathf.Clamp01(time / cameraTransitionSeconds)); view.transform.SetPositionAndRotation(Vector3.Lerp(p, destination, t), Quaternion.Slerp(q, rotation, t)); yield return null; }
         view.transform.SetPositionAndRotation(destination, rotation);
     }
     public bool GoToBed()
@@ -178,13 +276,18 @@ public sealed class BedroomPhaseController : MonoBehaviour
     }
     IEnumerator Fade(float from, float to)
     {
-        float t = 0; while (t < .4f) { t += Time.unscaledDeltaTime; ui.SetFade(Mathf.Lerp(from, to, t / .4f)); yield return null; } ui.SetFade(to);
+        float t = 0; while (t < .4f) { t += GamePause.UnscaledDeltaTime; ui.SetFade(Mathf.Lerp(from, to, t / .4f)); yield return null; } ui.SetFade(to);
     }
-    void OnNightWon() { ResetNightPosture(); State = BedroomPhase.NightWon; ui.ShowNightResult(true); ReleaseCursor(); }
-    public void LoseNight()
+    void OnNightWon() { shakeRemaining = 0; ResetNightPosture(); State = BedroomPhase.NightWon; ui.ShowNightSurvived(tasks.CurrentDay, tasks.CurrentDay >= Mathf.Min(3, tasks.content.days.Length)); }
+    public void LoseNight() => LoseNight(LoseCause.Other);
+    // Called when a monster's attack has played out. The screen cuts to black at once (the corpse has already faded
+    // there), holds in silence, then shows the game over screen for this cause.
+    public void LoseNight(LoseCause cause)
     {
         if (State != BedroomPhase.NightGameplay || IsTransitioning) return;
-        ResetNightPosture(); night.StopNight(); ui.SetFade(0); State = BedroomPhase.NightLost; ui.ShowNightResult(false); ReleaseCursor();
+        LastLoseCause = cause; shakeRemaining = 0;
+        ui.ShowGameOver(cause);
+        ResetNightPosture(); night.StopNight(); ui.SetFade(0); State = BedroomPhase.NightLost;
     }
     public bool LeaveBedAtNight(Transform exit)
     {
@@ -215,7 +318,7 @@ public sealed class BedroomPhaseController : MonoBehaviour
     public void RetryNight()
     {
         if (State != BedroomPhase.NightLost) return;
-        ui.DismissResult(); night.PrepareNight(); State = BedroomPhase.NightIntroduction; ClearHeldDefenses(); if(introductions)introductions.BeginIntroduction(true);else BeginNightGameplay(); CaptureCursor();
+        ui.DismissResult(); ui.SetFade(0); night.PrepareNight(); State = BedroomPhase.NightIntroduction; ClearHeldDefenses(); if(introductions)introductions.BeginIntroduction(true);else BeginNightGameplay(); CaptureCursor();
     }
     public void NextMorning()
     {
@@ -234,7 +337,7 @@ public sealed class BedroomPhaseController : MonoBehaviour
     public void BeginNightGameplay(){if(State!=BedroomPhase.NightIntroduction||IsTransitioning)return;State=BedroomPhase.NightGameplay;ClearHeldDefenses();night.BeginNight();CaptureCursor();}
     public void DebugBeginIntroduction(int day)
     {
-        if(!(Application.isEditor||Debug.isDebugBuild))return;if(opening)opening.Cancel();if(introductions)introductions.CancelIntroduction();StopAllCoroutines();nightTravel=null;IsTransitioning=false;night.StopNight();ui.CancelDialogue();ui.DismissResult();State=BedroomPhase.MorningExploration;tasks.DebugSetDay(day);SuspendMovement();SetBody(true);view.transform.SetPositionAndRotation(nightCameraAnchor.position,nightCameraAnchor.rotation);yaw=pitch=0;SetPlayerState(NightPlayerState.InBed);timeOfDayLighting.EnterNight();night.PrepareNight();State=BedroomPhase.NightIntroduction;ClearHeldDefenses();ui.SetFade(0);introductions.BeginIntroduction();CaptureCursor();
+        if(!(Application.isEditor||Debug.isDebugBuild))return;CancelEnding();if(opening)opening.Cancel();if(introductions)introductions.CancelIntroduction();StopAllCoroutines();nightTravel=null;IsTransitioning=false;night.StopNight();ui.CancelDialogue();ui.DismissResult();State=BedroomPhase.MorningExploration;tasks.DebugSetDay(day);SuspendMovement();SetBody(true);view.transform.SetPositionAndRotation(nightCameraAnchor.position,nightCameraAnchor.rotation);yaw=pitch=0;SetPlayerState(NightPlayerState.InBed);timeOfDayLighting.EnterNight();night.PrepareNight();State=BedroomPhase.NightIntroduction;ClearHeldDefenses();ui.SetFade(0);introductions.BeginIntroduction();CaptureCursor();
     }
     // Morning opening: head on the pillow; the player only turns their head (no camera moves of its own).
     public void BeginOpening()
@@ -242,14 +345,28 @@ public sealed class BedroomPhaseController : MonoBehaviour
         IsTransitioning = false; SuspendMovement(); SetBody(true); yaw = pitch = 0;
         State = BedroomPhase.MorningOpening; view.transform.SetPositionAndRotation(openingCameraAnchor.position, openingCameraAnchor.rotation); CaptureCursor();
     }
+    // Turns the head toward a point while sitting at the desk (within the look limits).
+    public void AimDeskCamera(Vector3 point)
+    {
+        if (State != BedroomPhase.MorningDesk) return; var local = morningCameraAnchor.InverseTransformPoint(point);
+        yaw = Mathf.Clamp(Mathf.Atan2(local.x, local.z) * Mathf.Rad2Deg, -deskYawLimit, deskYawLimit); pitch = Mathf.Clamp(-Mathf.Atan2(local.y, new Vector2(local.x, local.z).magnitude) * Mathf.Rad2Deg, -deskPitchLimit, deskPitchLimit);
+    }
+    // Turns the head on the pillow toward a point (within the look limits). The ending starts this way.
+    public void AimOpeningCamera(Vector3 point)
+    {
+        var rest = openingCameraAnchor.forward; var to = point - openingCameraAnchor.position;
+        yaw = Mathf.Clamp(Mathf.DeltaAngle(Mathf.Atan2(rest.x, rest.z) * Mathf.Rad2Deg, Mathf.Atan2(to.x, to.z) * Mathf.Rad2Deg), -openingLookLeft, openingLookRight);
+        pitch = Mathf.Clamp(Mathf.Asin(rest.normalized.y) * Mathf.Rad2Deg - Mathf.Asin(to.normalized.y) * Mathf.Rad2Deg, -openingLookUp, openingLookDown);
+    }
     void UpdateOpeningLook()
     {
-        if ((ui.ModalOpen && !ui.DialogueAllowsLook) || !opening || !opening.LookEnabled) return;
+        bool inEnding = EndingActive && ending;
+        if ((ui.ModalOpen && !ui.DialogueAllowsLook) || !(inEnding ? ending.LookEnabled : opening && opening.LookEnabled)) return;
         if (interactor.ClickPressed) CaptureCursor();
         if (Cursor.lockState != CursorLockMode.Locked) return;
         var look = interactor.Look * movement.mouseSensitivity;
         yaw = Mathf.Clamp(yaw + look.x, -openingLookLeft, openingLookRight);
-        pitch = Mathf.Clamp(pitch - look.y, -openingLookUp, openingLookDown);
+        pitch = Mathf.Clamp(pitch - look.y, -(inEnding ? ending.lookUp : openingLookUp), openingLookDown);
     }
     void ApplyOpeningCamera()
     {
@@ -271,6 +388,11 @@ public sealed class BedroomPhaseController : MonoBehaviour
     public void DebugEndOpening(Transform stand)
     {
         if(!(Application.isEditor||Debug.isDebugBuild))return;
+        EndOpening(stand);
+    }
+    // Ends the opening at once (skip): standing at the stand point, no fade, movement on.
+    public void EndOpening(Transform stand)
+    {
         StopAllCoroutines(); IsTransitioning = false; ui.SetFade(0);
         if (State == BedroomPhase.MorningOpening) { RestoreStandingAt(stand.position, stand.rotation); standingPosition = stand.position; standingRotation = stand.rotation; State = BedroomPhase.MorningExploration; }
         else if (State == BedroomPhase.MorningExploration) { Physics.SyncTransforms(); capsule.enabled = true; movement.enabled = true; CaptureCursor(); }

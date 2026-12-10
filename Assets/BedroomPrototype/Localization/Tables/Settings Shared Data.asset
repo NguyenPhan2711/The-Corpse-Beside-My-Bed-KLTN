@@ -35,6 +35,10 @@ MonoBehaviour:
     m_Key: lang.vi
     m_Metadata:
       m_Items: []
+  - m_Id: 15072934889992192
+    m_Key: brightness
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

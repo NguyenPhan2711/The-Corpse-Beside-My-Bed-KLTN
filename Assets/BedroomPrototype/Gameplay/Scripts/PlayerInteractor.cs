@@ -2,6 +2,10 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+// What a prompt is: an action the player can use (an instruction, shown only with Hints), the character's own thought
+// (always shown) or the reason an action is blocked (developer mode only).
+public enum PromptKind { None, Action, Thought, Reason }
+
 [DefaultExecutionOrder(-50)]
 public sealed class PlayerInteractor : MonoBehaviour
 {
@@ -15,6 +19,7 @@ public sealed class PlayerInteractor : MonoBehaviour
     InputAction interact, look, cancel, click;
     public IInteractable CurrentTarget { get; private set; }
     public string CurrentPrompt { get; private set; } = "";
+    public PromptKind CurrentPromptKind { get; private set; }
     public Collider CurrentCollider { get; private set; }
     public float TargetDistance { get; private set; }
     public string ResolvedTargetName { get; private set; } = "None";
@@ -25,7 +30,7 @@ public sealed class PlayerInteractor : MonoBehaviour
     public Vector2 Look => look == null ? Vector2.zero : look.ReadValue<Vector2>();
     public bool CancelPressed => cancel != null && cancel.WasPressedThisFrame();
     public bool ClickPressed => click != null && click.WasPressedThisFrame();
-    string feedback;
+    string feedback; PromptKind feedbackKind, blockedKind;
     float feedbackUntil;
     int lastPressFrame = -1;
     void Awake()
@@ -41,7 +46,7 @@ public sealed class PlayerInteractor : MonoBehaviour
     void OnDisable() { if (runtime != null) runtime.Disable(); }
     void OnDestroy() { if (runtime != null) Destroy(runtime); }
     void Update()
-    {
+    {if(GamePause.IsPaused)return;
         RefreshTarget();
         var dialogue = phases.ui.CurrentDialogue;
         if (interact != null && interact.WasPressedThisFrame() && lastPressFrame != Time.frameCount && phases.ui.DialogueActive && dialogue && dialogue.advanceWithInteract)
@@ -55,10 +60,10 @@ public sealed class PlayerInteractor : MonoBehaviour
             if (logInteractions && (Application.isEditor || Debug.isDebugBuild))
                 Debug.Log("[Interaction] E pressed=True | State=" + phases.PlayerState + " | Phase=" + phases.State + " | Collider=" + (CurrentCollider ? CurrentCollider.name : "None") + " | Target=" + ResolvedTargetName + " | Distance=" + TargetDistance.ToString("F2") + " | Allowed=" + allowed + " | Reason=" + reason);
             if (allowed) { ExecutedInteractions++; target.Interact(this); }
-            else if (phases.State != BedroomPhase.MorningOpening) { feedback = reason; feedbackUntil = Time.unscaledTime + 1.2f; }
+            else if (phases.State != BedroomPhase.MorningOpening) { feedback = reason; feedbackKind = blockedKind; feedbackUntil = GamePause.UnscaledTime + 1.2f; }
             RefreshTarget(); // The same press never resolves or executes a second target.
         }
-        if (CurrentTarget == null && Time.unscaledTime < feedbackUntil) CurrentPrompt = feedback;
+        if (CurrentTarget == null && GamePause.UnscaledTime < feedbackUntil) { CurrentPrompt = feedback; CurrentPromptKind = feedbackKind; }
     }
     string UnavailableReason(IInteractable target)
     {
@@ -73,16 +78,19 @@ public sealed class PlayerInteractor : MonoBehaviour
         bool allowed = target.CanInteract(this);
         BlockedReason = allowed ? "" : UnavailableReason(target);
         CurrentPrompt = allowed ? target.GetPrompt(this) : BlockedReason;
+        blockedKind = allowed ? PromptKind.None : target is BedroomInteractable bed && bed.ShowsThought ? PromptKind.Thought : PromptKind.Reason;
+        CurrentPromptKind = allowed ? PromptKind.Action : blockedKind;
     }
     public void RefreshTarget()
     {
-        CurrentTarget = null; CurrentCollider = null; CurrentPrompt = BlockedReason = ""; TargetDistance = 0; ResolvedTargetName = "None";
+        CurrentTarget = null; CurrentCollider = null; CurrentPrompt = BlockedReason = ""; CurrentPromptKind = PromptKind.None; blockedKind = PromptKind.Reason; TargetDistance = 0; ResolvedTargetName = "None";
         if (phases == null) return;
         if (phases.IsTransitioning) { BlockedReason = "Player transition in progress."; return; }
         if (phases.ui.ModalOpen || phases.ui.GameplayInputSuppressed) { BlockedReason = "Close the current dialogue first."; return; }
         if (phases.State == BedroomPhase.MorningOpening)
         {
-            if (phases.opening != null && phases.opening.CanInteract(this)) Resolve(phases.opening);
+            if (phases.EndingActive) { if (phases.ending && phases.ending.CanInteract(this)) Resolve(phases.ending); }
+            else if (phases.opening != null && phases.opening.CanInteract(this)) Resolve(phases.opening);
             return;
         }
         bool night = phases.State == BedroomPhase.NightGameplay;

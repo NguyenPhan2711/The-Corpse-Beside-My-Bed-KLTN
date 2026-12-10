@@ -1,0 +1,8 @@
+status=done seconds=43
+phase at end: state=NightGameplay day=1 | intro auto-skip after suite=False
+finished=True passed=True
+checks (4):
+  SHOT: after_night1_empty | state NightGameplay, camera (-0.78, 1.00, 0.95) | lights on: Streetlight (sodium) 4.50, Window: moonlight 90.00, Laptop subtle glow 0.12, Hallway faint light 0.30, Standby LED glow 0.01
+  SHOT: after_window_monster | window AttackWarning | lights on: Streetlight (sodium) 4.50, Window: moonlight 90.00, Laptop subtle glow 0.12, Hallway faint light 0.30, Standby LED glow 0.01
+  SHOT: after_underbed_exposed | under bed FullyExposed, head (0.55, 1.28, -0.53) | lights on: Streetlight (sodium) 4.50, Window: moonlight 90.00, Laptop subtle glow 0.12, Hallway faint light 0.30, Standby LED glow 0.01
+  SHOT: after_door_monster | door Listening | lights on: Streetlight (sodium) 4.50, Window: moonlight 90.00, Laptop subtle glow 0.12, Door: hallway light 2.40, Door: rim on the head 0.80, Hallway faint light 0.30, Standby LED glow 0.01

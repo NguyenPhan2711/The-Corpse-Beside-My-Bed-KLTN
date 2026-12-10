@@ -1,0 +1,68 @@
+{
+  "ok": true,
+  "files": [
+    {
+      "name": "T_WindowPaint.png",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "name": "T_Metal_Worn.png",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "name": "T_Curtain.png",
+      "size": [
+        64,
+        128
+      ]
+    },
+    {
+      "name": "T_Valance.png",
+      "size": [
+        128,
+        32
+      ]
+    },
+    {
+      "name": "T_Hallway_Wall.png",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "name": "T_Hallway_Floor.png",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "name": "T_Glow_Floor.png",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "name": "T_Glow_Door.png",
+      "size": [
+        32,
+        64
+      ]
+    },
+    {
+      "name": "T_Shadow_UnderBed.png",
+      "size": [
+        64,
+        64
+      ]
+    }
+  ]
+}

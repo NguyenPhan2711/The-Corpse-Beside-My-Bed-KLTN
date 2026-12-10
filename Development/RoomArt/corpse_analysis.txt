@@ -1,0 +1,22 @@
+verts 8492
+Beckoning eul (90.0, 0.0, 0.0) moved 1552 max 0.053
+  moved verts REST-world x -2.13..-1.98 y 0.79..1.00 z 0.10..0.62
+  moved verts NOW(rel rest root) x -2.18..-1.99 y 0.79..0.99 z 0.10..0.62
+Reaching eul (90.0, 0.0, 0.0) moved 1639 max 0.260
+  moved verts REST-world x -2.13..-1.97 y 0.79..1.00 z 0.10..0.70
+  moved verts NOW(rel rest root) x -2.34..-2.00 y 0.74..0.94 z 0.15..0.71
+SurrenderHalf eul (90.0, 0.0, 0.0) moved 1641 max 0.342
+  moved verts REST-world x -2.13..-1.97 y 0.79..1.00 z 0.10..0.71
+  moved verts NOW(rel rest root) x -2.40..-2.01 y 0.73..0.92 z 0.19..0.72
+SurrenderEnd eul (90.0, 0.0, 0.0) moved 1654 max 0.342
+  moved verts REST-world x -2.13..-1.78 y 0.79..1.00 z 0.10..1.08
+  moved verts NOW(rel rest root) x -2.40..-1.79 y 0.73..0.92 z 0.19..1.08
+rest bone B-hips [-1.825, 0.889, 0.262] | reaching [-1.825, 0.889, 0.262]
+rest bone B-hand.L [-1.56, 0.867, 0.312] | reaching [-1.56, 0.867, 0.312]
+rest bone B-handProp.L [-1.57, 0.875, 0.195] | reaching [-1.57, 0.875, 0.195]
+rest bone B-hand.R [-2.09, 0.867, 0.312] | reaching [-2.247, 0.821, 0.372]
+rest bone B-handProp.R [-2.08, 0.874, 0.195] | reaching [-2.282, 0.814, 0.26]
+rest bone B-foot.L [-1.721, 0.861, -0.578] | reaching [-1.721, 0.861, -0.578]
+rest bone B-foot.R [-1.93, 0.861, -0.578] | reaching [-1.93, 0.861, -0.578]
+rest world bounds [-2.13  0.77 -0.71] [-1.52  1.12  1.09]
+legs(z<0) x -2.02..-1.63 y 0.77..1.12 z -0.71..-0.01

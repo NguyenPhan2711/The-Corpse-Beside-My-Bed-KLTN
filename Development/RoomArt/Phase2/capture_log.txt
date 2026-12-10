@@ -1,0 +1,9 @@
+Morning views (state MorningExploration, ambient RGBA(0.280, 0.330, 0.400, 1.000))
+Night views (state NightGameplay, ambient RGBA(0.040, 0.050, 0.085, 1.000))
+corpse Rest: state Dormant pull 0.00 bodyRoot (-1.83, 0.88, -0.62) | verts under drape 1658, poking through 0 (worst 0.000)
+door open: gap strips hidden while open True, visible again when closed True
+force corpse True
+corpse Beckoning: state Beckoning pull 0.00 bodyRoot (-1.83, 0.88, -0.62) | verts under drape 1658, poking through 0 (worst 0.000)
+corpse Reaching: state Reaching pull 0.90 bodyRoot (-1.83, 0.88, -0.62) | verts under drape 1658, poking through 0 (worst 0.000)
+corpse SurrenderHalf: state Surrender pull 1.00 bodyRoot (-1.30, 0.84, -0.71) | verts under drape 1658, poking through 0 (worst 0.000)
+corpse SurrenderEnd: state Surrender pull 1.00 bodyRoot (-0.78, 0.80, -0.81) | verts under drape 1658, poking through 0 (worst 0.000)

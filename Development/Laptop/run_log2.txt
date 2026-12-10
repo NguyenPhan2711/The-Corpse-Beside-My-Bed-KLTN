@@ -1,0 +1,8 @@
+click point (1161.28, 338.72) hits: Reply 1
+raycast reaches reply 1 = True
+after key 2: D1_VY=replied_lol laptopObjective=True
+mom typing after leave-on-read busy=True
+after stop busy=False D3_MOM=left_on_read transcriptCount=2
+overlay canvas mode=ScreenSpaceOverlay framed=False
+closed: open=False cursor=Locked
+camera back at desk anchor dist=0.000

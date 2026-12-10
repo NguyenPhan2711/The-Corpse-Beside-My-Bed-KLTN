@@ -171,22 +171,6 @@ MonoBehaviour:
     m_Key: result.wonTitle
     m_Metadata:
       m_Items: []
-  - m_Id: 1771797164054
-    m_Key: result.lostTitle
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1771797164055
-    m_Key: result.wonLast
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1771797164056
-    m_Key: result.wonNext
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1771797164057
-    m_Key: result.lostBody
-    m_Metadata:
-      m_Items: []
   - m_Id: 1771797164058
     m_Key: result.retry
     m_Metadata:
@@ -245,6 +229,358 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 3632542315393027
     m_Key: speaker.Thought
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8352348079861760
+    m_Key: laptop.leaveOnRead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720741781504
+    m_Key: laptop.chats
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696064
+    m_Key: laptop.search
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696065
+    m_Key: laptop.reply
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696066
+    m_Key: laptop.nothingLeft
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696067
+    m_Key: laptop.leftOnReadDone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696068
+    m_Key: laptop.selectChat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696069
+    m_Key: laptop.connected
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696070
+    m_Key: laptop.idle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696071
+    m_Key: laptop.isTyping
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696072
+    m_Key: laptop.typing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696073
+    m_Key: laptop.sent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696074
+    m_Key: laptop.seen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696075
+    m_Key: laptop.you
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696076
+    m_Key: laptop.menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696077
+    m_Key: laptop.battery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696078
+    m_Key: laptop.day
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696079
+    m_Key: laptop.menuRow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696080
+    m_Key: laptop.icon.pc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696081
+    m_Key: laptop.icon.seminar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8358720804696082
+    m_Key: laptop.icon.trash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8373374599770112
+    m_Key: objective.checkMessages
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458619129856
+    m_Key: endcard.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267200
+    m_Key: endcard.line
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267201
+    m_Key: endcard.support
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267202
+    m_Key: endcard.credit1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267203
+    m_Key: endcard.credit2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267204
+    m_Key: endcard.credit3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267205
+    m_Key: endcard.thanks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267206
+    m_Key: endcard.continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267207
+    m_Key: speaker.Mom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267208
+    m_Key: prompt.answerPhone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267209
+    m_Key: objective.answerPhone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267210
+    m_Key: phone.calling
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267211
+    m_Key: pause.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267212
+    m_Key: pause.resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267213
+    m_Key: pause.settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267214
+    m_Key: pause.mainMenu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267215
+    m_Key: pause.quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267216
+    m_Key: pause.confirmNight
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267217
+    m_Key: pause.confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267218
+    m_Key: pause.yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267219
+    m_Key: pause.no
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267220
+    m_Key: pause.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267221
+    m_Key: gameover.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458665267227
+    m_Key: result.mainMenu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458673655808
+    m_Key: result.wonSub
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12554458673655809
+    m_Key: prompt.truthLater
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715645145088
+    m_Key: settings.hints
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715833888768
+    m_Key: settings.on
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277376
+    m_Key: settings.off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277377
+    m_Key: pause.controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277378
+    m_Key: controls.move
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277379
+    m_Key: controls.look
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277380
+    m_Key: controls.interact
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277381
+    m_Key: controls.breath
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277382
+    m_Key: controls.flashlight
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277383
+    m_Key: controls.blanket
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277384
+    m_Key: controls.resist
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12745715842277385
+    m_Key: controls.pause
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13239659273379840
+    m_Key: settings.retro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14908786122108928
+    m_Key: objective.findPieces
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14908786168246272
+    m_Key: objective.assemble
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14908786168246273
+    m_Key: prompt.pickUpPiece
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14908786168246274
+    m_Key: prompt.assemble
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14908786168246275
+    m_Key: puzzle.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14908786168246276
+    m_Key: chat.none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15080726078107648
+    m_Key: objective.findTool
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15080726145216512
+    m_Key: prompt.takeRuler
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15080726145216513
+    m_Key: objective.removeGlass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15080726145216514
+    m_Key: prompt.sitBed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15080726145216515
+    m_Key: prompt.pry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15080726145216516
+    m_Key: prompt.calm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15135709490262016
+    m_Key: skip.hold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15135709548982272
+    m_Key: settings.storyScenes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15135709548982273
+    m_Key: settings.play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15135709548982274
+    m_Key: settings.skip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15149006897754112
+    m_Key: credits.game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15149007019388928
+    m_Key: credits.gameLines
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15149007019388929
+    m_Key: credits.advisor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15149007019388930
+    m_Key: credits.advisorLines
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15149007019388931
+    m_Key: credits.audio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15149007019388932
+    m_Key: credits.audioLines
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15149007019388933
+    m_Key: credits.art
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15149007019388934
+    m_Key: credits.artLines
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15149007019388935
+    m_Key: credits.font
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15149007019388936
+    m_Key: credits.fontLines
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15256888662241280
+    m_Key: settings.lightIntensity
     m_Metadata:
       m_Items: []
   m_Metadata:

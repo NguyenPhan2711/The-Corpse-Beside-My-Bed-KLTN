@@ -59,6 +59,17 @@ public sealed class BedroomFlowPlayModeChecks : MonoBehaviour
         float end = Time.realtimeSinceStartup + seconds;
         while (!condition() && Time.realtimeSinceStartup < end) yield return null;
     }
+    // Plays the night introduction like a player: Enter completes a typed line, Enter again advances it.
+    IEnumerator FinishIntroductionDialogue(float seconds = 90)
+    {
+        float end = Time.realtimeSinceStartup + seconds;
+        while (phase.State == BedroomPhase.NightIntroduction && phase.ui.DialogueActive && Time.realtimeSinceStartup < end)
+        {
+            if (phase.ui.DialogueBusy) { yield return null; continue; }
+            yield return new WaitForSecondsRealtime(.12f);
+            Key(UnityEngine.InputSystem.Key.Enter); yield return null; yield return null; Key(); yield return null;
+        }
+    }
     void ReplyButton()
     {
         var button = phase.ui.ActiveButtonRoot.GetComponentsInChildren<UnityEngine.UI.Button>().First(b => b.gameObject.activeSelf && b != phase.ui.buttonTemplate);
@@ -81,12 +92,12 @@ public sealed class BedroomFlowPlayModeChecks : MonoBehaviour
         var seatedPosition = phase.movement.transform.position;
         Key(UnityEngine.InputSystem.Key.W); yield return new WaitForSeconds(.15f); Key(); yield return null;
         Check(Vector3.Distance(seatedPosition, phase.movement.transform.position) < .001f, "W does not move seated player");
-        phase.ui.OpenLaptop(); yield return null; yield return new WaitForEndOfFrame();
+        phase.ui.OpenLaptop(); phase.ui.laptop.SelectContact("mom"); yield return new WaitForSeconds(phase.laptopFrameSeconds + .1f); yield return new WaitForEndOfFrame();
         var screenshot = ScreenCapture.CaptureScreenshotAsTexture(); File.WriteAllBytes("Temp/BedroomPrototype/LaptopUI.png", screenshot.EncodeToPNG()); Destroy(screenshot);
         Check(phase.ui.ModalOpen && Cursor.lockState == CursorLockMode.None, "laptop releases cursor for reply buttons");
         var first = phase.ui.ActiveButtonRoot.GetComponentsInChildren<UnityEngine.UI.Button>().First(b => b.gameObject.activeSelf && b != phase.ui.buttonTemplate);
         var pointer = new UnityEngine.EventSystems.PointerEventData(UnityEngine.EventSystems.EventSystem.current);
-        pointer.position = RectTransformUtility.WorldToScreenPoint(null, first.GetComponent<RectTransform>().TransformPoint(first.GetComponent<RectTransform>().rect.center));
+        pointer.position = phase.ui.laptop.DisplayPointOf(first.GetComponent<RectTransform>());
         var results = new List<UnityEngine.EventSystems.RaycastResult>(); UnityEngine.EventSystems.EventSystem.current.RaycastAll(pointer, results);
         Check(results.Any(r => r.gameObject == first.gameObject || r.gameObject.transform.IsChildOf(first.transform)), "UI graphic raycaster reaches visible reply button");
         Key(UnityEngine.InputSystem.Key.Escape); yield return null; yield return null; Key(); yield return null;
@@ -117,22 +128,21 @@ public sealed class BedroomFlowPlayModeChecks : MonoBehaviour
         Check(Vector3.Distance(phase.view.transform.position, phase.morningCameraAnchor.position) < .01f, "same camera reaches morning anchor");
         Check(!phase.tasks.BedUnlocked && phase.tasks.Current.completedObjectives.Count == 0, "sitting does not complete objectives");
         RayUse("Laptop", GameObject.Find("Laptop lit screen").transform.position); yield return null;
-        Check(phase.ui.ModalOpen && phase.ui.modalTitle.text.Contains("PROTOTYPE LAPTOP"), "visible sample laptop modal opens");
+        Check(phase.ui.LaptopOpen, "laptop chat opens"); phase.ui.laptop.SelectContact("mom");
         ReplyButton(); yield return null;
-        Check(phase.tasks.Current.repliedMessages.Count == 1 && !phase.tasks.IsComplete("laptop"), "one actual reply preserves partial laptop progress");
+        Check(phase.tasks.Choices.Count(c => c.source == "laptop") == 1 && !phase.tasks.IsComplete("laptop"), "one actual reply preserves partial laptop progress");
         phase.ui.CloseModal(); var returnPosition = new Vector3(.45f, .03f, .25f);
         Check(phase.StandUp(), "can stand before finishing objectives");
         yield return Wait(() => phase.State == BedroomPhase.MorningExploration && !phase.IsTransitioning);
         Check(phase.movement.enabled && phase.capsule.enabled && Vector3.Distance(returnPosition, phase.movement.transform.position) < .1f, "standing restores saved safe position/controller");
-        Check(phase.tasks.Current.repliedMessages.Count == 1, "standing preserves task progress");
+        Check(phase.tasks.Choices.Count(c => c.source == "laptop") == 1, "standing preserves task progress");
         for (int day = 1; day <= 3; day++)
         {
             Use("Chair"); yield return Wait(() => phase.State == BedroomPhase.MorningDesk && !phase.IsTransitioning);
             Check(phase.State == BedroomPhase.MorningDesk, "day " + day + " desk available");
             RayUse("Laptop", GameObject.Find("Laptop lit screen").transform.position); yield return null;
-            int remaining = phase.tasks.Definition.messages.Length - phase.tasks.Current.repliedMessages.Count;
-            for (int i = 0; i < remaining; i++) { ReplyButton(); yield return null; }
-            Check(phase.tasks.IsComplete("laptop") && !phase.tasks.BedUnlocked, "day " + day + " laptop complete but bed still locked");
+            phase.tasks.DebugFinishMorningTasks(); yield return null;
+            Check(phase.tasks.TruthUnlocked && !phase.tasks.BedUnlocked, "day " + day + " morning tasks complete but bed still locked");
             phase.ui.CloseModal(); RayUse("TheTruth", GameObject.Find("TruthInteractionVolume").transform.position); yield return null;
             for (int i = 0; i < phase.tasks.Definition.conversation.Length; i++) { ReplyButton(); yield return null; }
             Check(phase.tasks.IsComplete("truth") && phase.tasks.BedUnlocked, "day " + day + " conversation replies unlock bed");
@@ -143,8 +153,12 @@ public sealed class BedroomFlowPlayModeChecks : MonoBehaviour
             phase.ceilingSwitch.Interact(phase.interactor);
             Check(!phase.ceilingSwitch.IsOn && phase.CanStartNight, "manual switch interaction permits bed use");
             phase.night.nightDurationSeconds = 2f; Use("Bed");
+            yield return Wait(() => phase.State == BedroomPhase.NightIntroduction && !phase.IsTransitioning && phase.ui.DialogueActive, 10);
+            Check(phase.State == BedroomPhase.NightIntroduction && phase.ui.DialogueActive, "day " + day + " bed interaction starts the night introduction");
+            yield return FinishIntroductionDialogue();
+            Check(!phase.ui.DialogueActive, "day " + day + " night introduction dialogue finishes");
             yield return Wait(() => phase.State == BedroomPhase.NightGameplay && !phase.IsTransitioning);
-            Check(phase.State == BedroomPhase.NightGameplay, "day " + day + " bed interaction starts night");
+            Check(phase.State == BedroomPhase.NightGameplay, "day " + day + " finished introduction reaches night gameplay");
             Check(Vector3.Distance(phase.view.transform.position, phase.nightCameraAnchor.position) < .01f, "night camera remains at head anchor");
             Check(!phase.movement.enabled && !phase.capsule.enabled && !phase.StandUp(), "night cannot stand or freely walk");
             var fixedPosition = phase.movement.transform.position;
@@ -154,20 +168,23 @@ public sealed class BedroomFlowPlayModeChecks : MonoBehaviour
             if (day == 2)
             {
                 phase.LoseNight(); Check(phase.State == BedroomPhase.NightLost && phase.ui.ModalOpen, "temporary night-loss result supported");
-                ReplyButton(); yield return null; Check(phase.State == BedroomPhase.NightGameplay && !phase.ui.ModalOpen, "retry restarts night in same scene");
+                ReplyButton(); yield return null;
+                if (phase.State == BedroomPhase.NightIntroduction) yield return FinishIntroductionDialogue();
+                yield return Wait(() => phase.State == BedroomPhase.NightGameplay && !phase.IsTransitioning);
+                Check(phase.State == BedroomPhase.NightGameplay && !phase.ui.ModalOpen, "retry restarts night in same scene");
             }
             yield return Wait(() => phase.State == BedroomPhase.NightWon);
             Check(phase.State == BedroomPhase.NightWon && phase.night.Clock == "6 AM", "day " + day + " prototype clock reaches 6 AM/victory");
             if (day < 3)
             {
-                int previousChoices = phase.tasks.Choices.Count; ReplyButton();
+                int previousChoices = phase.tasks.Choices.Count; ReplyButton(); yield return Wait(() => phase.State == BedroomPhase.MorningOpening || phase.State == BedroomPhase.MorningExploration); if (phase.opening.IsRunning) phase.opening.DebugSkipOpening();
                 yield return Wait(() => phase.State == BedroomPhase.MorningExploration && !phase.IsTransitioning);
                 Check(phase.tasks.CurrentDay == day + 1 && !phase.tasks.BedUnlocked && phase.tasks.Current.completedObjectives.Count == 0, "next morning resets only new-day objectives");
                 Check(phase.tasks.Choices.Count == previousChoices, "dialogue history persists across days");
                 Check(phase.timeOfDayLighting.CurrentStage == StoryTimeOfDay.Morning && !phase.ceilingSwitch.IsOn && phase.timeOfDayLighting.MilestoneCount == 0, "new day resets lighting and lamp without old milestones");
             }
         }
-        Check(phase.tasks.CurrentDay == 3 && phase.tasks.Choices.Count == 15, "three-day sequence ends with separate choice history");
+        Check(phase.tasks.CurrentDay == 3 && phase.tasks.Choices.Count == phase.tasks.content.days.Take(3).Sum(d => d.ChatStepCount + d.conversation.Length), "three-day sequence ends with separate choice history");
         Check(phase.ui.ActiveButtonRoot.GetComponentsInChildren<UnityEngine.UI.Button>().All(b => !b.gameObject.activeSelf || b == phase.ui.buttonTemplate), "third night ends without creating a fourth day");
     }
 }

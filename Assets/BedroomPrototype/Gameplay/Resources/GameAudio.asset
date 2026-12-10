@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01dc3b0b205fa1842aa2e34d39442e0f, type: 3}
+  m_Name: GameAudio
+  m_EditorClassIdentifier: Assembly-CSharp::GameAudio
+  mixer: {fileID: 24100000, guid: 80ff0a63f3b5b414ba607918256001e8, type: 2}
+  ambience: {fileID: 1083163169762583309, guid: 80ff0a63f3b5b414ba607918256001e8, type: 2}
+  sfx: {fileID: -9101539754710844571, guid: 80ff0a63f3b5b414ba607918256001e8, type: 2}
+  ui: {fileID: 6160332288472721325, guid: 80ff0a63f3b5b414ba607918256001e8, type: 2}
+  hover: {fileID: 8300000, guid: 56d22c76563622647990287ef3ff3da0, type: 3}
+  click: {fileID: 8300000, guid: 8b4eece1e79545747ac05b90710db1cb, type: 3}
+  back: {fileID: 8300000, guid: 71420af8f94017d4586646231645d9bd, type: 3}
+  toggle: {fileID: 8300000, guid: 7490f6409c11bc243bd82d7808aea4ef, type: 3}
+  pauseOpen: {fileID: 8300000, guid: 81375605399dba6409955401dfc2ef44, type: 3}
+  pauseClose: {fileID: 8300000, guid: ea289dfe95190184e90a632a711405bc, type: 3}
+  uiVolume: 0.5
+  hoverVolume: 0.3
