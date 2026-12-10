@@ -143,6 +143,14 @@ MonoBehaviour:
     m_Localized: "Ti\u1EBFng g\xF5 ng\u1EEBng h\u1EB3n."
     m_Metadata:
       m_Items: []
+  - m_Id: 15503405857366016
+    m_Localized: "Quay l\u1EA1i gi\u01B0\u1EDDng!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15503406041915392
+    m_Localized: "Kh\xF4ng n\xEAn r\u1EDDi kh\u1ECFi gi\u01B0\u1EDDng."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

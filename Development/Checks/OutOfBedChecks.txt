@@ -1,0 +1,66 @@
+status=done seconds=194
+phase at end: state=NightGameplay day=3 | intro auto-skip after suite=False
+finished=True passed=True
+checks (62):
+  PASS: the player gets out of bed (open window)
+  PASS: warning at 12 s standing (12.004 s, frame 0.005)
+  PASS: the floor creaks at the bed
+  PASS: hint line: "You shouldn't be out of bed."
+  PASS: then a slow breath at the bed (Breath_Out, pitch 0.7)
+  PASS: nothing started before 18 s
+  PASS: forced start at 18 s standing (18.003 s): Door
+  PASS: it starts with its normal warning stage
+  PASS: the timer starts again after the forced start
+  PASS: hint while standing in its warning: "Get back in bed!"
+  PASS: the player can go back to bed
+  PASS: back in bed: the timer is 0
+  PASS: back in bed in time: the forced Door is defended normally
+  PASS: the player gets out of bed (open window)
+  PASS: the player can go back to bed
+  PASS: back in bed at 17 s: timer reset, nothing forced
+  PASS: nothing forced after returning
+  PASS: the player gets out of bed (open window)
+  PASS: standing again counts from 0 (1.00 s)
+  PASS: a door starts while standing
+  PASS: nothing forced while a threat is active (18.3 s standing, door AggressiveKnocking)
+  PASS: the player can go back to bed
+  PASS: door: back in bed during the knocking (AggressiveKnocking)
+  PASS: door: back in bed during the knocking = no fail, the listening defense works
+  PASS: the player gets out of bed (open window)
+  PASS: door starts while standing
+  PASS: door hint while standing: "Get back in bed!"
+  PASS: door: standing when DoorOpening begins = instant fail (Attack, 15.8 s standing)
+  PASS: the door is thrown open (bang) and it comes from the doorway
+  PASS: the player is frozen while it attacks
+  INFO: door attack 20%: head 2.24 m ahead, 3.22 right, 0.06 up
+  INFO: door attack 45%: head 2.74 m ahead, 0.06 right, -0.01 up
+  INFO: door attack 70%: head 1.74 m ahead, 0.02 right, 0.00 up
+  INFO: door attack 90%: head 1.21 m ahead, 0.00 right, 0.00 up
+  PASS: the standing player is turned to face it as it comes (head 2.74 m ahead)
+  PASS: lost to the door; bed state restored
+  PASS: the player gets out of bed (open window)
+  PASS: under-bed starts while standing
+  PASS: under-bed hint while standing: "Get back in bed!"
+  PASS: under-bed: standing when Emerging begins = instant fail (Mouth_Attack)
+  PASS: lost to the under-bed monster
+  PASS: the player gets out of bed (open window)
+  PASS: under-bed starts while standing
+  PASS: under-bed hint while standing: "Get back in bed!"
+  PASS: under-bed: standing when Emerging begins = instant fail (straight to the lose screen)
+  PASS: lost to the under-bed monster
+  PASS: the player gets out of bed (open window)
+  PASS: under-bed starts while standing
+  PASS: the player can go back to bed
+  PASS: back in bed during the scratching
+  PASS: under-bed: back in bed during the scratching = normal encounter, defended
+  PASS: the player gets out of bed (open window)
+  PASS: door starts while standing
+  PASS: the player starts back to bed just before the door opens
+  PASS: ReturningToBed when the door opens = no fail (ReturningToBed, DoorOpening)
+  PASS: and the listening defense works once in bed
+  PASS: the player gets out of bed (open window)
+  PASS: window cannot start while standing (window requires InBed)
+  PASS: the player can go back to bed
+  PASS: the player gets out of bed (open window)
+  PASS: corpse cannot start while standing (corpse requires InBed)
+  PASS: the player can go back to bed

@@ -26,7 +26,8 @@ public sealed class UnderBedEncounterHUD : MonoBehaviour
     {if(GamePause.IsPaused)return;
         bool night = monster.phases.State == BedroomPhase.NightGameplay && !monster.phases.IsTransitioning;
         if (!night) visible = false;
-        cue.text = night && GameSettings.HintsOn ? monster.Cue : "";
+        // Its own cue first; otherwise the out-of-bed warning line ("You shouldn't be out of bed.").
+        cue.text = !night || !GameSettings.HintsOn ? "" : monster.Cue.Length > 0 ? monster.Cue : monster.encounterCoordinator is BedroomEncounterDirector outOfBed ? outOfBed.OutOfBedCue : "";
         bool allowed = developmentDebugControls && DevMode.Enabled;
         if (!allowed && visible) { visible = false; if (night) monster.phases.CaptureCursor(); }
         if (allowed && night && toggleDebug.WasPressedThisFrame()) { visible = !visible; if (visible) monster.phases.ReleaseCursor(); else monster.phases.CaptureCursor(); }

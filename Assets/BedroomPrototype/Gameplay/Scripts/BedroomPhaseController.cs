@@ -21,6 +21,18 @@ public sealed class BedroomPhaseController : MonoBehaviour
     public Collider nightBedInteractionVolume;
     public NightPlayerState PlayerState { get; private set; } = NightPlayerState.InBed;
     public bool NightStanding => PlayerState == NightPlayerState.OutOfBed;
+    // Up or getting up: a door or under-bed monster that appears now catches the player at once (ReturningToBed counts as in bed).
+    public bool PlayerUpAtNight => PlayerState == NightPlayerState.OutOfBed || PlayerState == NightPlayerState.GettingOutOfBed;
+    bool frozenForAttack;
+    // A monster caught the player standing: no more walking or looking while its attack plays (also if they were still getting up).
+    public void FreezeForAttack() { frozenForAttack = true; SuspendMovement(); }
+    // Standing and caught: the head is whipped round toward the monster (the standing camera has no anchor to pose it).
+    public void TurnCameraToward(Vector3 point, float seconds) { if (NightStanding) StartCoroutine(TurnCamera(point, seconds)); }
+    IEnumerator TurnCamera(Vector3 point, float seconds)
+    {
+        var from = view.transform.rotation; var to = Quaternion.LookRotation(point - view.transform.position, Vector3.up); float t = 0;
+        while (t < seconds && NightStanding && State == BedroomPhase.NightGameplay) { t += Time.deltaTime; view.transform.rotation = Quaternion.Slerp(from, to, Mathf.SmoothStep(0, 1, t / seconds)); yield return null; }
+    }
     public event Action<NightPlayerState> NightPlayerStateChanged;
     public bool IsNightPhase => State == BedroomPhase.NightGameplay || State == BedroomPhase.NightIntroduction;
     public NightIntroductionController introductions; public CorpseEncounterController corpse;
@@ -284,7 +296,7 @@ public sealed class BedroomPhaseController : MonoBehaviour
     // there), holds in silence, then shows the game over screen for this cause.
     public void LoseNight(LoseCause cause)
     {
-        if (State != BedroomPhase.NightGameplay || IsTransitioning) return;
+        if (State != BedroomPhase.NightGameplay || (IsTransitioning && nightTravel == null)) return; // caught while getting up: ResetNightPosture stops the walk
         LastLoseCause = cause; shakeRemaining = 0;
         ui.ShowGameOver(cause);
         ResetNightPosture(); night.StopNight(); ui.SetFade(0); State = BedroomPhase.NightLost;
@@ -305,11 +317,12 @@ public sealed class BedroomPhaseController : MonoBehaviour
         if (returning) { SetBody(true); view.transform.SetPositionAndRotation(nightCameraAnchor.position, nightCameraAnchor.rotation); yaw = pitch = 0; }
         else { RestoreStandingAt(exit.position, exit.rotation, false); }
         yield return Fade(1, 0); IsTransitioning = false; nightTravel = null;
-        if (!returning) { Physics.SyncTransforms(); capsule.enabled = true; movement.enabled = true; }
+        if (!returning && !frozenForAttack) { Physics.SyncTransforms(); capsule.enabled = true; movement.enabled = true; }
         SetPlayerState(returning ? NightPlayerState.InBed : NightPlayerState.OutOfBed); CaptureCursor();
     }
     void ResetNightPosture()
     {
+        frozenForAttack = false;
         if (PlayerState == NightPlayerState.InBed && nightTravel == null) return;
         if (nightTravel != null) StopCoroutine(nightTravel);
         nightTravel = null; SetPlayerState(NightPlayerState.InBed); IsTransitioning = false; ui.SetFade(0);

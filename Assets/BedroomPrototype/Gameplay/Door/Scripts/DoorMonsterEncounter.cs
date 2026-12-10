@@ -25,7 +25,7 @@ public sealed class DoorMonsterEncounter : MonoBehaviour
  public int Bangs {get;private set;}
  public DoorEncounterConfig Config=>nightConfigs[Mathf.Clamp(phases.tasks.CurrentDay-1,0,nightConfigs.Length-1)];
  public bool NightActive=>phases.State==BedroomPhase.NightGameplay&&phases.night.Running;
- Quaternion hingeClosed,handleClosed,visualRest; float dormant, nextKnock; int gentleKnockCount; bool session, leased,openingAudioPending,closingAudioPlayed,bangPlayed; Vector3 attackStart,attackGoal; Quaternion attackRotation;
+ Quaternion hingeClosed,handleClosed,visualRest; float dormant, nextKnock; int gentleKnockCount; bool session, leased,openingAudioPending,closingAudioPlayed,bangPlayed,caughtStanding; Vector3 attackStart,attackGoal; Quaternion attackRotation;
  void Awake(){hingeClosed=hinge.localRotation;handleClosed=handle.localRotation;visualRest=visual.localRotation;}
  void OnEnable(){if(phases)phases.PhaseChanged+=PhaseChanged;if(breath)breath.Gasped+=OnGasp;}
  void OnDisable(){if(phases)phases.PhaseChanged-=PhaseChanged;if(breath)breath.Gasped-=OnGasp;ResetEncounter();if(attackSource)attackSource.Stop();}
@@ -70,7 +70,7 @@ public sealed class DoorMonsterEncounter : MonoBehaviour
    case DoorMonsterState.GentleKnocking:Knock(false);if(StateElapsed>=Config.gentleDuration)Change(DoorMonsterState.AggressiveKnocking);break;
    case DoorMonsterState.AggressiveKnocking:
     if(StateElapsed<Config.aggressiveDuration){Knock(true);float p=Mathf.Clamp01(StateElapsed/Mathf.Max(.01f,Config.aggressiveDuration));hinge.localRotation=hingeClosed*Quaternion.Euler(0,Mathf.Sin(StateElapsed*55)*p*.45f,0);handle.localRotation=handleClosed*Quaternion.Euler(0,0,Mathf.Sin(StateElapsed*65)*p*5);}
-    else {StopAudio();hinge.localRotation=hingeClosed;handle.localRotation=handleClosed;}if(StateElapsed>=Config.aggressiveDuration+Config.silenceAfterBanging)Change(FakeOut?DoorMonsterState.FakeRetreat:DoorMonsterState.DoorOpening);break;
+    else {StopAudio();hinge.localRotation=hingeClosed;handle.localRotation=handleClosed;}if(StateElapsed>=Config.aggressiveDuration+Config.silenceAfterBanging){if(FakeOut)Change(DoorMonsterState.FakeRetreat);else if(phases.PlayerUpAtNight)CaughtStanding();else Change(DoorMonsterState.DoorOpening);}break;
    case DoorMonsterState.DoorOpening:
    {
     // Handle snaps round and wiggles; the door jolts ajar as the hand grabs the edge, trembles, then is thrown open and bounces.
@@ -95,7 +95,7 @@ public sealed class DoorMonsterEncounter : MonoBehaviour
     // Footsteps walk away without the door opening; counts as a full encounter for pacing and cooldown.
     float f=Mathf.Clamp01(StateElapsed/Mathf.Max(.01f,Config.retreatDuration));retreatSource.transform.position=Vector3.Lerp(outsideAnchor.position,distantAnchor.position,f);retreatSource.volume=Mathf.Lerp(Config.retreatStartVolume,0,f);if(f>=1)FinishCooldown();break;
    case DoorMonsterState.Attack:
-    float t=Mathf.SmoothStep(0,1,Mathf.Clamp01(StateElapsed/Mathf.Max(.01f,Config.attackDuration)));visual.SetPositionAndRotation(Vector3.Lerp(attackStart,attackGoal,t),attackRotation);if(t>=1){if(attacksEnabled)phases.LoseNight(LoseCause.Door);else FinishCooldown();}break;
+    if(caughtStanding)AimAttack();float t=Mathf.SmoothStep(0,1,Mathf.Clamp01(StateElapsed/Mathf.Max(.01f,Config.attackDuration)));visual.SetPositionAndRotation(Vector3.Lerp(attackStart,attackGoal,t),attackRotation);if(t>=1){if(attacksEnabled)phases.LoseNight(LoseCause.Door);else FinishCooldown();}break;
   }
  }
  void LateUpdate(){if(State==DoorMonsterState.Attack&&attackSource)attackSource.transform.position=head.position;}
@@ -122,14 +122,31 @@ public sealed class DoorMonsterEncounter : MonoBehaviour
  void Bang(){Bangs++;if(Config.doorBang&&creakSource)creakSource.PlayOneShot(Config.doorBang,Config.doorBangVolume);}
  // The whole body turns (yaw only) toward the bed; the head moves only as the Ears clips have it. Not while opening: the hand is on the door.
  void FacePlayer(){var to=phases.view.transform.position-visual.position;to.y=0;if(to.sqrMagnitude<1e-4f)return;visual.rotation=Quaternion.Slerp(visual.rotation,Quaternion.LookRotation(to,Vector3.up),Time.deltaTime*3);}
- void Fail(){FailedDefenses++;if(attacksEnabled)phases.PlayJumpscare(jumpscareSting);if(Config.logResults)Debug.Log("Door defense failed: breathing or involuntary gasp");attackStart=visual.position;attackRotation=Quaternion.LookRotation(-phases.view.transform.forward,Vector3.up);attackGoal=attackAnchor.position-attackRotation*visual.InverseTransformPoint(head.position);phases.SetObservationLock(this,true);Change(DoorMonsterState.Attack);}
+ void Fail(string reason="breathing or involuntary gasp"){FailedDefenses++;if(attacksEnabled)phases.PlayJumpscare(jumpscareSting);if(Config.logResults)Debug.Log("Door defense failed: "+reason);attackStart=visual.position;AimAttack();phases.SetObservationLock(this,true);Change(DoorMonsterState.Attack);}
+ // The head ends at attackAnchor in front of the bed camera, or, for a standing player, the same distance in front of their camera.
+ void AimAttack()
+ {
+  var view=phases.view.transform;attackRotation=Quaternion.LookRotation(-view.forward,Vector3.up);
+  var target=caughtStanding?view.position+view.forward*Vector3.Distance(attackAnchor.position,phases.nightCameraAnchor.position):attackAnchor.position;
+  attackGoal=target-attackRotation*visual.InverseTransformPoint(head.position);
+ }
+ // Out of bed when it opens the door: the door is thrown open and it comes straight at the player (Ears_Attack from the doorway).
+ void CaughtStanding()
+ {
+  Change(DoorMonsterState.DoorOpening);caughtStanding=true;openingAudioPending=false;
+  handle.localRotation=handleClosed*Quaternion.Euler(0,0,-28);SetDoorAngle(Config.openingAngle);
+  visual.gameObject.SetActive(true);visual.position=doorwayAnchor.position;var to=phases.view.transform.position-visual.position;to.y=0;if(to.sqrMagnitude>1e-4f)visual.rotation=Quaternion.LookRotation(to,Vector3.up);
+  phases.FreezeForAttack();phases.TurnCameraToward(head.position,Config.attackDuration*.35f);Fail("out of bed when the door opened");bangPlayed=true;Bang();
+ }
  void FinishCooldown(){ResetEncounter();dormant=director.SampleCooldown(Config.cooldown);}
 public bool ForceStartEncounter(){if(!Application.isPlaying||!NightActive||!encountersEnabled||!Config.encounterEnabled||State!=DoorMonsterState.Dormant||!director.TryAcquire(this))return false;leased=true;session=true;FakeOut=director.RollChance(Config.fakeOutChance);Change(DoorMonsterState.Approaching);return true;}
  [ContextMenu("Force encounter (night Play mode)")]void ForceMenu(){ForceStartEncounter();}
- [ContextMenu("Reset encounter")]public void ResetEncounter(){if(director)director.CancelRequest(this);if(leased&&director)director.Release(this);leased=false;StopAudio();State=DoorMonsterState.Dormant;StateElapsed=0;dormant=0;FakeOut=false;if(visual)visual.gameObject.SetActive(false);if(hinge)hinge.localRotation=hingeClosed;if(handle)handle.localRotation=handleClosed;if(visual)visual.localRotation=visualRest;if(anim)anim.Stop();if(phases)phases.SetObservationLock(this,false);}
+ [ContextMenu("Reset encounter")]public void ResetEncounter(){if(director)director.CancelRequest(this);if(leased&&director)director.Release(this);leased=false;caughtStanding=false;StopAudio();State=DoorMonsterState.Dormant;StateElapsed=0;dormant=0;FakeOut=false;if(visual)visual.gameObject.SetActive(false);if(hinge)hinge.localRotation=hingeClosed;if(handle)handle.localRotation=handleClosed;if(visual)visual.localRotation=visualRest;if(anim)anim.Stop();if(phases)phases.SetObservationLock(this,false);}
  public void SetEncountersEnabled(bool value){encountersEnabled=value;if(!value)ResetEncounter();}
  public string Cue=>HintCue.Length>0?HintCue:StateCue;
- public string HintCue=>!NightActive||!director.CuesVisible(Config.textCues)||State==DoorMonsterState.Dormant?"":State==DoorMonsterState.FakeRetreat?GameText.Cue("door.fakeOut"):State==DoorMonsterState.Listening?(phases.PlayerState==NightPlayerState.InBed?GameText.Cue("door.listening"):GameText.Cue("door.returnToBed")):State==DoorMonsterState.DoorOpening?GameText.Cue("door.opening"):State==DoorMonsterState.Retreat?GameText.Cue("door.retreat"):State==DoorMonsterState.AggressiveKnocking&&StateElapsed>=Config.aggressiveDuration?GameText.Cue("door.silence"):"";
+ // Standing while it comes: "Get back in bed!" on every night (the Hints setting still hides it).
+ public bool WarningStage=>State==DoorMonsterState.Approaching||State==DoorMonsterState.GentleKnocking||State==DoorMonsterState.AggressiveKnocking;
+ public string HintCue=>NightActive&&WarningStage&&phases.PlayerState!=NightPlayerState.InBed?GameText.Cue("cue.getBackToBed"):!NightActive||!director.CuesVisible(Config.textCues)||State==DoorMonsterState.Dormant?"":State==DoorMonsterState.FakeRetreat?GameText.Cue("door.fakeOut"):State==DoorMonsterState.Listening?(phases.PlayerState==NightPlayerState.InBed?GameText.Cue("door.listening"):GameText.Cue("door.returnToBed")):State==DoorMonsterState.DoorOpening?GameText.Cue("door.opening"):State==DoorMonsterState.Retreat?GameText.Cue("door.retreat"):State==DoorMonsterState.AggressiveKnocking&&StateElapsed>=Config.aggressiveDuration?GameText.Cue("door.silence"):"";
  // Developer-only state text ("Door: Approaching"), used when there is no player-facing cue line for the state.
  public string StateCue=>!NightActive||!director.CuesVisible(Config.textCues)||State==DoorMonsterState.Dormant?"":GameText.Get(GameText.Cues,StateCueKeys[(int)State],"Door: "+State);
  static readonly string[] StateCueKeys={"door.state.Dormant","door.state.Approaching","door.state.GentleKnocking","door.state.AggressiveKnocking","door.state.DoorOpening","door.state.Listening","door.state.Retreat","door.state.Attack"};

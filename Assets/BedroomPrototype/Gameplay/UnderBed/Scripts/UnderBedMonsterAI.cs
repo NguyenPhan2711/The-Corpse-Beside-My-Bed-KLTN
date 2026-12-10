@@ -27,6 +27,8 @@ public sealed class UnderBedMonsterAI : MonoBehaviour
     [Tooltip("Loud 2D sting when this monster attacks (plus a short camera shake). Optional.")] public AudioClip jumpscareSting;
 
     public bool attacksEnabled = true;
+    [Tooltip("Caught out of bed when it would come out: on, the normal Mouth_Attack plays (it lunges at the bed); off, the sting and straight to the lose screen.")]
+    public bool lungeWhenCaughtStanding;
     public bool preserveAttackTailOnLoss = true;
     [SerializeField] UnderBedState currentState = UnderBedState.Dormant;
     [SerializeField] float stateTime, dormantRemaining, hiddenHoldTime;
@@ -77,7 +79,7 @@ public sealed class UnderBedMonsterAI : MonoBehaviour
                 if (dormantRemaining <= 0 && !(encounterCoordinator is BedroomEncounterDirector)) TryBegin();
                 break;
             case UnderBedState.Scratching:
-                if (stateTime >= config.scratchingDuration) { if (FakeOut) EndFakeOut(); else ChangeState(UnderBedState.Emerging); }
+                if (stateTime >= config.scratchingDuration) { if (FakeOut) EndFakeOut(); else if (phases.PlayerUpAtNight) CaughtStanding(); else ChangeState(UnderBedState.Emerging); }
                 break;
             case UnderBedState.Emerging:
                 AnimateEmergence(Mathf.Clamp01(stateTime / config.emergingDuration));
@@ -175,6 +177,15 @@ public sealed class UnderBedMonsterAI : MonoBehaviour
         Pin(); SetVisible(true, true, true, true);
         phases.SetObservationLock(this, true); ChangeState(UnderBedState.Attack); StopAudio(); Play(attackSource, CurrentConfig.attacking);
     }
+    // Out of bed when it would come out: an instant loss (ReturningToBed counts as in bed).
+    void CaughtStanding()
+    {
+        phases.FreezeForAttack();
+        if (lungeWhenCaughtStanding || !attacksEnabled) { FailDefense("Out of bed when it came out"); return; }
+        FailedDefenses++; DefenseFailed?.Invoke(this);
+        if (CurrentConfig.logDefenses) Debug.Log("Under-bed defense failed: out of bed when it came out");
+        phases.PlayJumpscare(jumpscareSting); StopAudio(); Finish(UnderBedOutcome.Failed); phases.LoseNight(LoseCause.UnderBed);
+    }
     // Scratching stops and nothing emerges; ends like a real encounter so pacing and cooldown still apply.
     void EndFakeOut()
     {
@@ -237,7 +248,9 @@ public sealed class UnderBedMonsterAI : MonoBehaviour
     {
         get
         {
-            if (CurrentConfig == null || !NightActive) return "";
+            if (CurrentConfig == null || !NightActive || State == UnderBedState.Attack) return "";
+            // Standing while it scratches: "Get back in bed!" on every night (the Hints setting still hides it).
+            if (phases.PlayerState != NightPlayerState.InBed && State == UnderBedState.Scratching) return GameText.Cue("cue.getBackToBed");
             if (!CurrentConfig.showTextCues && !(encounterCoordinator is BedroomEncounterDirector cueDirector && cueDirector.showThreatCuesOnAllNights)) return "";
             if (phases.PlayerState != NightPlayerState.InBed && State != UnderBedState.Dormant) return GameText.Cue("underBed.returnToBed");
             if (SafeToUncover && Time.time < safeCueUntil) return GameText.Cue("underBed.safe");
