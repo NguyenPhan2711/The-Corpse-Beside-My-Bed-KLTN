@@ -17371,7 +17371,15 @@ MonoBehaviour:
   encountersEnabled: 1
   jumpscareSting: {fileID: 0}
   attacksEnabled: 1
-  lungeWhenCaughtStanding: 0
+  bedFootprint: {fileID: 85740743}
+  floorHeight: 0
+  standingClipEyeHeight: 1.65
+  standingMaxLift: 0.15
+  standingBiteSeconds: 0.625
+  standingLoseSeconds: 0.875
+  standingTurnSeconds: 0.12
+  standingFollowRate: 20
+  standingBiteShake: 0.4
   preserveAttackTailOnLoss: 1
   currentState: 0
   stateTime: 0

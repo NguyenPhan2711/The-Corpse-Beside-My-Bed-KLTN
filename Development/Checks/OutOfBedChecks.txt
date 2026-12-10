@@ -1,20 +1,20 @@
-status=done seconds=194
+status=done seconds=182
 phase at end: state=NightGameplay day=3 | intro auto-skip after suite=False
 finished=True passed=True
-checks (62):
+checks (88):
   PASS: the player gets out of bed (open window)
-  PASS: warning at 12 s standing (12.004 s, frame 0.005)
+  PASS: warning at 12 s standing (12.005 s, frame 0.005)
   PASS: the floor creaks at the bed
   PASS: hint line: "You shouldn't be out of bed."
   PASS: then a slow breath at the bed (Breath_Out, pitch 0.7)
   PASS: nothing started before 18 s
-  PASS: forced start at 18 s standing (18.003 s): Door
+  PASS: forced start at 18 s standing (18.000 s): UnderBed
   PASS: it starts with its normal warning stage
   PASS: the timer starts again after the forced start
   PASS: hint while standing in its warning: "Get back in bed!"
   PASS: the player can go back to bed
   PASS: back in bed: the timer is 0
-  PASS: back in bed in time: the forced Door is defended normally
+  PASS: back in bed in time: the forced UnderBed is defended normally
   PASS: the player gets out of bed (open window)
   PASS: the player can go back to bed
   PASS: back in bed at 17 s: timer reset, nothing forced
@@ -32,22 +32,48 @@ checks (62):
   PASS: door: standing when DoorOpening begins = instant fail (Attack, 15.8 s standing)
   PASS: the door is thrown open (bang) and it comes from the doorway
   PASS: the player is frozen while it attacks
-  INFO: door attack 20%: head 2.24 m ahead, 3.22 right, 0.06 up
-  INFO: door attack 45%: head 2.74 m ahead, 0.06 right, -0.01 up
-  INFO: door attack 70%: head 1.74 m ahead, 0.02 right, 0.00 up
-  INFO: door attack 90%: head 1.21 m ahead, 0.00 right, 0.00 up
-  PASS: the standing player is turned to face it as it comes (head 2.74 m ahead)
+  INFO: door attack 20%: head 2.61 m ahead, -3.09 right, 0.06 up
+  INFO: door attack 45%: head 2.80 m ahead, -0.06 right, -0.01 up
+  INFO: door attack 70%: head 1.69 m ahead, -0.02 right, 0.00 up
+  INFO: door attack 90%: head 1.10 m ahead, 0.00 right, 0.00 up
+  PASS: the standing player is turned to face it as it comes (head 2.80 m ahead)
   PASS: lost to the door; bed state restored
   PASS: the player gets out of bed (open window)
-  PASS: under-bed starts while standing
+  PASS: under-bed starts while standing (bed)
   PASS: under-bed hint while standing: "Get back in bed!"
-  PASS: under-bed: standing when Emerging begins = instant fail (Mouth_Attack)
-  PASS: lost to the under-bed monster
+  PASS: under-bed (bed): standing when it would come out = Mouth_AttackStanding at once
+  PASS: the player is frozen and the camera tracks its head
+  PASS: root on the floor under the eye (eye height 1.63 m)
+  PASS: root faces away from the bed (0.27 m to its footprint)
+  INFO: bed f1 (0.000 s): head 0.99 m ahead, 0.00 right, -1.36 up; 1.68 m from the eye; viewport (0.50, -0.48)
+  PASS: frame 1: it starts between the player and the bed
+  INFO: bed f8 (0.297 s): head 1.28 m ahead, 0.04 right, -0.01 up; 1.28 m from the eye; viewport (0.51, 0.50)
+  PASS: frame 8: the head is on screen (the camera keeps up with the leap)
+  INFO: bed f12 (0.458 s): head 0.54 m ahead, 0.00 right, -0.13 up; 0.55 m from the eye; viewport (0.50, 0.32)
+  PASS: frame 12: the head is on screen (the camera keeps up with the leap)
+  INFO: bed f15 (0.587 s): head 0.39 m ahead, 0.00 right, -0.03 up; 0.39 m from the eye; viewport (0.50, 0.45)
+  PASS: frame 15: the head is on screen (the camera keeps up with the leap)
+  PASS: frame 15 (bite): the head is 0.39 m ahead, near the centre of the view
+  PASS: the lose screen comes at 0.881 s (frame 21 = 0.875 s)
+  PASS: lost to the under-bed monster; bed state restored
   PASS: the player gets out of bed (open window)
-  PASS: under-bed starts while standing
+  PASS: under-bed starts while standing (door)
   PASS: under-bed hint while standing: "Get back in bed!"
-  PASS: under-bed: standing when Emerging begins = instant fail (straight to the lose screen)
-  PASS: lost to the under-bed monster
+  PASS: under-bed (door): standing when it would come out = Mouth_AttackStanding at once
+  PASS: the player is frozen and the camera tracks its head
+  PASS: root on the floor under the eye (eye height 1.63 m)
+  PASS: root faces away from the bed (1.98 m to its footprint)
+  INFO: door f1 (0.000 s): head -0.78 m ahead, 0.61 right, -1.36 up; 1.68 m from the eye; viewport (0.23, 1.75)
+  PASS: frame 1: it starts between the player and the bed
+  INFO: door f8 (0.294 s): head 1.28 m ahead, 0.04 right, 0.00 up; 1.28 m from the eye; viewport (0.51, 0.50)
+  PASS: frame 8: the head is on screen (the camera keeps up with the leap)
+  INFO: door f12 (0.460 s): head 0.53 m ahead, 0.00 right, -0.14 up; 0.55 m from the eye; viewport (0.50, 0.32)
+  PASS: frame 12: the head is on screen (the camera keeps up with the leap)
+  INFO: door f15 (0.583 s): head 0.39 m ahead, 0.00 right, -0.03 up; 0.40 m from the eye; viewport (0.50, 0.44)
+  PASS: frame 15: the head is on screen (the camera keeps up with the leap)
+  PASS: frame 15 (bite): the head is 0.39 m ahead, near the centre of the view
+  PASS: the lose screen comes at 0.876 s (frame 21 = 0.875 s)
+  PASS: lost to the under-bed monster; bed state restored
   PASS: the player gets out of bed (open window)
   PASS: under-bed starts while standing
   PASS: the player can go back to bed

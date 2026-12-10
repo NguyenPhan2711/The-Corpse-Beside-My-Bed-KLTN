@@ -23,13 +23,15 @@ public sealed class MonsterAnimation : MonoBehaviour
     public float Length(string clip) { var c = Clip(clip); return c ? c.length : 0; }
 
     // duration > 0 stretches the clip to last that long; 0 plays it at its own speed. The same clip again only updates the speed.
-    public void Play(string clip, float duration = 0, bool restart = false)
+    // cut: no cross-fade (when the model was moved, the old pose would flash at the new place).
+    public void Play(string clip, float duration = 0, bool restart = false, bool cut = false)
     {
         float length = Length(clip); Speed = duration > 0 && length > 0 ? length / duration : 1;
         if (!restart && clip == Current) { if (animator) animator.speed = Speed; return; }
         Current = clip; startedAt = Time.time;
         if (!animator || !animator.isActiveAndEnabled || !animator.gameObject.activeInHierarchy) { pending = true; return; }
-        pending = false; animator.speed = Speed; animator.CrossFadeInFixedTime(clip, crossFadeSeconds, 0, 0);
+        pending = false; animator.speed = Speed;
+        if (cut) { animator.Play(clip, 0, 0); animator.Update(0); } else animator.CrossFadeInFixedTime(clip, crossFadeSeconds, 0, 0);
     }
 
     // Shows one frame of a clip and holds it (normalized 0..1).

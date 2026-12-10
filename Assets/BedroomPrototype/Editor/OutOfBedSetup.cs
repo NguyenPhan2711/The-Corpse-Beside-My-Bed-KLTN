@@ -32,7 +32,6 @@ public static class OutOfBedSetup
         Copy(template, creak, AssetDatabase.LoadAssetAtPath<AudioClip>(Creak), 1, .8f);
         Copy(template, breath, AssetDatabase.LoadAssetAtPath<AudioClip>(Breath), .7f, .45f);
         director.outOfBedCreakSource = creak; director.outOfBedBreathSource = breath; EditorUtility.SetDirty(director);
-        under.lungeWhenCaughtStanding = false; EditorUtility.SetDirty(under);
         EditorSceneManager.MarkSceneDirty(scene); EditorSceneManager.SaveScene(scene);
 
         var cues = LocalizationEditorSettings.GetStringTableCollection(GameText.Cues);

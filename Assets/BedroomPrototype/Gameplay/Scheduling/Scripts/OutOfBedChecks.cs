@@ -53,7 +53,6 @@ public sealed class OutOfBedChecks : MonoBehaviour
         InputSystem.QueueStateEvent(keyboard, new KeyboardState()); InputSystem.RemoveDevice(keyboard);
         InputSystem.settings = oldInput; if (testInput) Destroy(testInput);
         if (d) { d.automaticScheduling = true; d.disableFakeOuts = false; }
-        if (under) under.lungeWhenCaughtStanding = false;
     }
     void OnDestroy() { Restore(); }
     void Keys(params Key[] keys) => InputSystem.QueueStateEvent(keyboard, new KeyboardState(keys));
@@ -64,7 +63,7 @@ public sealed class OutOfBedChecks : MonoBehaviour
         yield return WarnThenForce();
         yield return ResetAndBusy();
         yield return DoorCaught();
-        yield return UnderBedCaught(true); yield return UnderBedCaught(false);
+        yield return UnderBedCaught("bed", new Vector3(.05f, .03f, .3f), -90); yield return UnderBedCaught("door", new Vector3(1f, .03f, -2.4f), 180);
         yield return UnderBedBackInTime();
         yield return ReturningWhenItAppears();
         yield return WindowAndCorpse();
@@ -152,19 +151,41 @@ public sealed class OutOfBedChecks : MonoBehaviour
         Check(p.LastLoseCause == LoseCause.Door && p.PlayerState == NightPlayerState.InBed && !p.IsTransitioning, "lost to the door; bed state restored");
     }
 
-    IEnumerator UnderBedCaught(bool lunge)
+    // T16: caught standing, the under-bed monster bursts out and attacks where the player stands (Mouth_AttackStanding), then
+    // the lose screen at about 0.875 s. Screenshots of frames 1, 8, 12 and 15 in Development/Monsters/standing/.
+    IEnumerator UnderBedCaught(string place, Vector3 stand, float yaw)
     {
-        yield return Night(1); under.lungeWhenCaughtStanding = lunge; yield return StandUp(); int failed = under.FailedDefenses;
-        Check(under.ForceStartEncounter(), "under-bed starts while standing"); yield return null;
+        yield return Night(1); yield return StandUp(); Place(stand, yaw); yield return null; int failed = under.FailedDefenses;
+        Check(under.ForceStartEncounter(), "under-bed starts while standing (" + place + ")"); yield return null;
         Check(under.Cue == GameText.Cue("cue.getBackToBed"), "under-bed hint while standing: \"" + under.Cue + "\"");
         yield return Wait(() => under.State != UnderBedState.Scratching || p.State != BedroomPhase.NightGameplay, 10);
-        Check(under.FailedDefenses == failed + 1 && under.State != UnderBedState.Emerging && (lunge ? under.State == UnderBedState.Attack : p.State == BedroomPhase.NightLost), "under-bed: standing when Emerging begins = instant fail (" + (lunge ? "Mouth_Attack" : "straight to the lose screen") + ")");
-        if (lunge) { yield return new WaitForSeconds(under.biteSeconds); yield return Shot("underbed_caught_standing_lunge"); }
-        yield return Wait(() => p.State == BedroomPhase.NightLost, 5);
-        if (!lunge) yield return Shot("underbed_caught_standing_losescreen");
-        Check(p.LastLoseCause == LoseCause.UnderBed && p.PlayerState == NightPlayerState.InBed, "lost to the under-bed monster");
-        under.lungeWhenCaughtStanding = false;
+        Check(under.FailedDefenses == failed + 1 && under.CatchingStanding && p.State == BedroomPhase.NightGameplay && under.anim.Current == UnderBedMonsterAI.StandingClip, "under-bed (" + place + "): standing when it would come out = Mouth_AttackStanding at once");
+        Check(!p.movement.enabled && p.TrackingCamera, "the player is frozen and the camera tracks its head");
+        Vector3 eye = p.view.transform.position, root = under.visualRoot.position, bed = under.bedFootprint.bounds.ClosestPoint(new Vector3(eye.x, under.bedFootprint.bounds.center.y, eye.z));
+        var toBed = new Vector3(bed.x - eye.x, 0, bed.z - eye.z);
+        Check(new Vector2(root.x - eye.x, root.z - eye.z).magnitude < .01f && Mathf.Abs(root.y - (under.floorHeight + Mathf.Clamp(eye.y - under.floorHeight - 1.65f, -.15f, .15f))) < .01f, "root on the floor under the eye (eye height " + (eye.y - under.floorHeight).ToString("F2") + " m)");
+        Check(Vector3.Dot(-under.visualRoot.forward, toBed.normalized) > .99f, "root faces away from the bed (" + toBed.magnitude.ToString("F2") + " m to its footprint)");
+        float ahead15 = -9, view15 = 9;
+        foreach (int f in new[] { 1, 8, 12, 15 })
+        {
+            yield return Wait(() => under.StateElapsed >= (f - 1) / 24f || p.State != BedroomPhase.NightGameplay, 3); if (p.State != BedroomPhase.NightGameplay) break;
+            yield return StandingShot("standing_" + place + "_f" + f.ToString("00"));
+            var local = p.view.transform.InverseTransformPoint(under.head.position); var vp = p.view.WorldToViewportPoint(under.head.position);
+            report.checks.Add("INFO: " + place + " f" + f + " (" + under.StateElapsed.ToString("F3") + " s): head " + local.z.ToString("F2") + " m ahead, " + local.x.ToString("F2") + " right, " + local.y.ToString("F2") + " up; " + Vector3.Distance(eye, under.head.position).ToString("F2") + " m from the eye; viewport (" + vp.x.ToString("F2") + ", " + vp.y.ToString("F2") + ")");
+            if (f == 1) Check(Vector3.Dot(under.head.position - eye, toBed) > 0 && Vector3.Distance(eye, under.head.position) > 1.2f, "frame 1: it starts between the player and the bed");
+            if (f >= 8) Check(vp.z > 0 && vp.x > 0 && vp.x < 1 && vp.y > 0 && vp.y < 1, "frame " + f + ": the head is on screen (the camera keeps up with the leap)");
+            if (f == 15) { ahead15 = local.z; view15 = Mathf.Max(Mathf.Abs(vp.x - .5f), Mathf.Abs(vp.y - .5f)); }
+        }
+        Check(ahead15 > .15f && ahead15 < .8f && view15 < .3f, "frame 15 (bite): the head is " + ahead15.ToString("F2") + " m ahead, near the centre of the view");
+        float caught = Time.time - under.StateElapsed; yield return Wait(() => p.State == BedroomPhase.NightLost, 5); float lostAfter = Time.time - caught;
+        Check(lostAfter > .8f && lostAfter < 1f, "the lose screen comes at " + lostAfter.ToString("F3") + " s (frame 21 = 0.875 s)");
+        Check(p.LastLoseCause == LoseCause.UnderBed && p.PlayerState == NightPlayerState.InBed && !p.TrackingCamera, "lost to the under-bed monster; bed state restored");
     }
+    void Place(Vector3 position, float yaw)
+    {
+        p.capsule.enabled = false; p.movement.transform.SetPositionAndRotation(position, Quaternion.Euler(0, yaw, 0)); Physics.SyncTransforms(); p.capsule.enabled = true;
+    }
+    IEnumerator StandingShot(string name) { yield return new WaitForEndOfFrame(); var image = ScreenCapture.CaptureScreenshotAsTexture(); Directory.CreateDirectory("Development/Monsters/standing/"); File.WriteAllBytes("Development/Monsters/standing/" + name + ".png", image.EncodeToPNG()); Destroy(image); }
 
     IEnumerator UnderBedBackInTime()
     {

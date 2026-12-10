@@ -149,3 +149,22 @@ def build_all():
     for nm,fn in [('Mouth_Emerge',clip_emerge),('Mouth_Exposed',clip_exposed),('Mouth_Retreat',clip_retreat),('Mouth_Attack',clip_attack)]:
         fr=fn(); bake(nm,fr); out[nm]=len(fr)
     return out
+
+# ---------------- standing catch: authored with the rig at the ORIGIN = the player's feet ----------------
+# The player's eye is at (0,0,1.65). The monster starts 1.6 m in front of the player (rig +Y side), facing -Y (toward the player).
+# Unity: put the root on the floor under the player, root.forward = direction from the bed to the player.
+EYE=V((0,0,1.65))
+def clip_attack_standing():
+    Y0=270  # heading -Y
+    burst=ST((0,1.62),Y0,h=0.20,rise=0.3,jaw=-10,curl=-30,look=tuple(EYE))
+    s1=ST((0,1.20),Y0,h=0.22,rise=0.4,jaw=-15,curl=-30,look=tuple(EYE))
+    s2=ST((0,0.86),Y0,h=0.22,rise=0.5,jaw=-20,curl=-30,look=tuple(EYE))
+    wind=mod(ST((0,0.74),Y0,h=0.17,rise=0.2,jaw=-30,curl=-40,look=tuple(EYE)),head=(0,0.40,0.30))
+    def L(head,jaw,tilt=(0,0,0),curl=-15):
+        return dict(yaw=Y0,pelvis=V((0,0.62,0.95)),chest=V((0,0.50,1.25)),neck=V((0,0.46,1.42)),head=V(head),look=EYE,
+                    handL=V((0.30,0.12,1.42)),handR=V((-0.30,0.12,1.42)),footL=V((0.22,1.05,0.35)),footR=V((-0.2,1.1,0.25)),jaw=jaw,curl=curl,tilt=V(tilt))
+    leap=L((0,0.44,1.55),GAPE); push=L((0,0.40,1.58),-58)
+    bite=L((0,0.37,1.59),SHUT,curl=-70)
+    sa=mod(bite,tilt=(4,0,26)); sb=mod(bite,tilt=(-4,0,-24))
+    keys=[(1,1,burst),(3,5,s1),(6,8,s2),(9,10,wind),(11,13,leap),(14,15,push),(15,16,bite),(16,17,sa),(17,18,sb),(18,19,sa),(19,20,sb),(20,21,bite)]
+    return timeline(keys,24)

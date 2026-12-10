@@ -28,6 +28,26 @@ public sealed class BedroomPhaseController : MonoBehaviour
     public void FreezeForAttack() { frozenForAttack = true; SuspendMovement(); }
     // Standing and caught: the head is whipped round toward the monster (the standing camera has no anchor to pose it).
     public void TurnCameraToward(Vector3 point, float seconds) { if (NightStanding) StartCoroutine(TurnCamera(point, seconds)); }
+    // Standing, frozen for an attack: the camera turns to target over turnSeconds, then follows it (slerp 1 - exp(-rate dt)).
+    // Runs in LateUpdate, after the animation, so a moving bone stays on screen.
+    public void TrackCamera(Transform target, float turnSeconds, float followRate)
+    {
+        if (!NightStanding || !target) return;
+        cameraTrack = target; trackStarted = Time.time; trackTurnSeconds = Mathf.Max(.01f, turnSeconds); trackRate = followRate; trackFrom = view.transform.rotation;
+        trackLast = target.position; trackVelocity = Vector3.zero;
+    }
+    public bool TrackingCamera => cameraTrack;
+    Transform cameraTrack; float trackStarted, trackTurnSeconds, trackRate; Quaternion trackFrom; Vector3 trackLast, trackVelocity;
+    void TrackStep()
+    {
+        if (!cameraTrack) return;
+        if (!NightStanding || State != BedroomPhase.NightGameplay) { cameraTrack = null; return; }
+        // Aimed 1/rate s ahead of the target's motion: the smoothing's lag is cancelled, so a fast leap stays on screen.
+        if (Time.deltaTime > 0) trackVelocity = Vector3.Lerp(trackVelocity, (cameraTrack.position - trackLast) / Time.deltaTime, .5f); trackLast = cameraTrack.position;
+        var aim = cameraTrack.position + (trackRate > 0 ? trackVelocity / trackRate : Vector3.zero);
+        var to = Quaternion.LookRotation(aim - view.transform.position, Vector3.up); float t = Time.time - trackStarted;
+        view.transform.rotation = t < trackTurnSeconds ? Quaternion.Slerp(trackFrom, to, Mathf.SmoothStep(0, 1, t / trackTurnSeconds)) : Quaternion.Slerp(view.transform.rotation, to, 1 - Mathf.Exp(-trackRate * Time.deltaTime));
+    }
     IEnumerator TurnCamera(Vector3 point, float seconds)
     {
         var from = view.transform.rotation; var to = Quaternion.LookRotation(point - view.transform.position, Vector3.up); float t = 0;
@@ -114,10 +134,11 @@ public sealed class BedroomPhaseController : MonoBehaviour
         // Undo last frame's shake if nothing has moved the camera since, then pose it, then add this frame's shake.
         if (view.transform.position == shakenPosition && view.transform.rotation == shakenRotation) view.transform.SetPositionAndRotation(view.transform.position - shakeOffset, view.transform.rotation * Quaternion.Inverse(shakeTilt));
         shakeOffset = Vector3.zero; shakeTilt = Quaternion.identity;
-        PoseCamera();
+        TrackStep(); PoseCamera();
         if (shakeRemaining > 0)
         {
             shakeRemaining -= Time.deltaTime; float k = Mathf.Clamp01(shakeRemaining / Mathf.Max(.01f, jumpscareShakeSeconds));
+            k *= shakeScale;
             shakeOffset = UnityEngine.Random.insideUnitSphere * jumpscareShakeDistance * k;
             shakeTilt = Quaternion.Euler(UnityEngine.Random.Range(-1f, 1f) * jumpscareShakeDegrees * k, UnityEngine.Random.Range(-1f, 1f) * jumpscareShakeDegrees * k, UnityEngine.Random.Range(-1f, 1f) * jumpscareShakeDegrees * k);
             view.transform.SetPositionAndRotation(view.transform.position + shakeOffset, view.transform.rotation * shakeTilt);
@@ -132,8 +153,11 @@ public sealed class BedroomPhaseController : MonoBehaviour
             if (!stingSource) { stingSource = GameAudio.NewSource(gameObject); stingSource.priority = 0; }
             stingSource.PlayOneShot(sting);
         }
-        if (shake) shakeRemaining = jumpscareShakeSeconds;
+        if (shake) ShakeCamera(1);
     }
+    // The jumpscare shake at a scale (1 = full).
+    public void ShakeCamera(float scale) { shakeRemaining = jumpscareShakeSeconds; shakeScale = Mathf.Max(0, scale); }
+    float shakeScale = 1;
     // Hand-over after Night 3 (NightScreens calls it on the "6:00" screen).
     public void StartEnding()
     {
@@ -331,7 +355,7 @@ public sealed class BedroomPhaseController : MonoBehaviour
     }
     void ResetNightPosture()
     {
-        frozenForAttack = false;
+        frozenForAttack = false; cameraTrack = null;
         if (PlayerState == NightPlayerState.InBed && nightTravel == null) return;
         if (nightTravel != null) StopCoroutine(nightTravel);
         nightTravel = null; SetPlayerState(NightPlayerState.InBed); IsTransitioning = false; ui.SetFade(0);

@@ -27,8 +27,21 @@ public sealed class UnderBedMonsterAI : MonoBehaviour
     [Tooltip("Loud 2D sting when this monster attacks (plus a short camera shake). Optional.")] public AudioClip jumpscareSting;
 
     public bool attacksEnabled = true;
-    [Tooltip("Caught out of bed when it would come out: on, the normal Mouth_Attack plays (it lunges at the bed); off, the sting and straight to the lose screen.")]
-    public bool lungeWhenCaughtStanding;
+    [Header("Caught standing (T16): Mouth_AttackStanding")]
+    [Tooltip("The bed's floor footprint (Bed frame). The clip's root goes under the player's eye, facing away from the nearest point of it, so the monster starts between the bed and the player.")]
+    public BoxCollider bedFootprint;
+    [Tooltip("Room floor height (world y).")] public float floorHeight;
+    [Tooltip("Eye height Mouth_AttackStanding was authored for; the root is raised/lowered by the difference (at most standingMaxLift).")] public float standingClipEyeHeight = 1.65f;
+    [Min(0)] public float standingMaxLift = .15f;
+    [Tooltip("Bite frame 15 of 24 fps: a small camera shake.")] [Min(0)] public float standingBiteSeconds = 15 / 24f;
+    [Tooltip("Frame 21, after the head shake: the lose screen.")] [Min(0)] public float standingLoseSeconds = 21 / 24f;
+    [Tooltip("The camera turns to the head over this time, then follows it at standingFollowRate (slerp 1 - exp(-rate dt)).")] [Min(.01f)] public float standingTurnSeconds = .12f;
+    [Min(0)] public float standingFollowRate = 20;
+    [Range(0, 1)] public float standingBiteShake = .4f;
+    public const string StandingClip = "Mouth_AttackStanding";
+    bool standingCatch, standingBitten;
+    // True while Mouth_AttackStanding plays (out of bed when it came out).
+    public bool CatchingStanding => State == UnderBedState.Attack && standingCatch;
     public bool preserveAttackTailOnLoss = true;
     [SerializeField] UnderBedState currentState = UnderBedState.Dormant;
     [SerializeField] float stateTime, dormantRemaining, hiddenHoldTime;
@@ -102,6 +115,13 @@ public sealed class UnderBedMonsterAI : MonoBehaviour
                 break;
             case UnderBedState.Attack:
                 if (!attacksEnabled) { Finish(UnderBedOutcome.Failed); ReturnDormant(); break; }
+                if (standingCatch)
+                {
+                    // The burst, the scuttle, the leap, the bite (frame 15) and the head shake are all in the clip; the root stays put.
+                    if (!standingBitten && stateTime >= standingBiteSeconds) { standingBitten = true; phases.ShakeCamera(standingBiteShake); }
+                    if (stateTime >= standingLoseSeconds) { Finish(UnderBedOutcome.Failed); phases.LoseNight(LoseCause.UnderBed); }
+                    break;
+                }
                 // The lunge onto the mattress, the bite (frame 11) and the head shake are all in Mouth_Attack; the root stays on its anchor.
                 if (stateTime >= config.attackDuration) { Finish(UnderBedOutcome.Failed); phases.LoseNight(LoseCause.UnderBed); }
                 break;
@@ -122,13 +142,14 @@ public sealed class UnderBedMonsterAI : MonoBehaviour
     }
     void ChangeState(UnderBedState value)
     {
+        if (value != UnderBedState.Attack) standingCatch = false;
         currentState = value; stateTime = 0; StateChanged?.Invoke(value);
         if (anim) switch (value)
         {
             case UnderBedState.Emerging: anim.Play("Mouth_Emerge", CurrentConfig.emergingDuration, true); break;
             case UnderBedState.FullyExposed: case UnderBedState.PlayerHiding: anim.Play("Mouth_Exposed"); break;
             case UnderBedState.Retreat: anim.Play("Mouth_Retreat", CurrentConfig.retreatDuration, true); break;
-            case UnderBedState.Attack: anim.Play("Mouth_Attack", 0, true); break;
+            case UnderBedState.Attack: if (standingCatch) anim.Play(StandingClip, 0, true, true); else anim.Play("Mouth_Attack", 0, true); break;
             case UnderBedState.Dormant: case UnderBedState.Scratching: anim.Stop(); break;
         }
         if (value == UnderBedState.Emerging) { Stop(scratchingSource); Play(emergingSource, CurrentConfig.emerging); }
@@ -177,14 +198,30 @@ public sealed class UnderBedMonsterAI : MonoBehaviour
         Pin(); SetVisible(true, true, true, true);
         phases.SetObservationLock(this, true); ChangeState(UnderBedState.Attack); StopAudio(); Play(attackSource, CurrentConfig.attacking);
     }
-    // Out of bed when it would come out: an instant loss (ReturningToBed counts as in bed).
+    // Out of bed when it would come out: an instant loss (ReturningToBed counts as in bed). It bursts out from under the bed
+    // and attacks the player where they stand (Mouth_AttackStanding), then the lose screen. Without the clip: sting, lose screen.
     void CaughtStanding()
     {
         phases.FreezeForAttack();
-        if (lungeWhenCaughtStanding || !attacksEnabled) { FailDefense("Out of bed when it came out"); return; }
+        if (!attacksEnabled) { FailDefense("Out of bed when it came out"); return; }
         FailedDefenses++; DefenseFailed?.Invoke(this);
         if (CurrentConfig.logDefenses) Debug.Log("Under-bed defense failed: out of bed when it came out");
-        phases.PlayJumpscare(jumpscareSting); StopAudio(); Finish(UnderBedOutcome.Failed); phases.LoseNight(LoseCause.UnderBed);
+        phases.PlayJumpscare(jumpscareSting, false); StopAudio();
+        if (!anim || anim.Length(StandingClip) <= 0) { phases.ShakeCamera(1); Finish(UnderBedOutcome.Failed); phases.LoseNight(LoseCause.UnderBed); return; }
+        PlaceStandingRoot(); SetVisible(true, true, true, true); phases.SetObservationLock(this, true);
+        standingCatch = true; standingBitten = false; ChangeState(UnderBedState.Attack); Play(attackSource, CurrentConfig.attacking);
+        phases.TrackCamera(head, standingTurnSeconds, standingFollowRate);
+    }
+    // The clip's root: on the floor under the player's eye, yaw only, forward = from the nearest point of the bed's footprint to
+    // the player (the monster starts 1.6 m behind the root, toward the bed). Inside the footprint: it comes from in front.
+    void PlaceStandingRoot()
+    {
+        var eye = phases.view.transform.position; Vector3 away = Vector3.zero;
+        if (bedFootprint) { var b = bedFootprint.bounds; away = new Vector3(eye.x - Mathf.Clamp(eye.x, b.min.x, b.max.x), 0, eye.z - Mathf.Clamp(eye.z, b.min.z, b.max.z)); }
+        if (away.sqrMagnitude < 1e-4f) away = Vector3.ProjectOnPlane(-phases.view.transform.forward, Vector3.up);
+        if (away.sqrMagnitude < 1e-4f) away = Vector3.forward;
+        float lift = Mathf.Clamp(eye.y - floorHeight - standingClipEyeHeight, -standingMaxLift, standingMaxLift);
+        visualRoot.SetPositionAndRotation(new Vector3(eye.x, floorHeight + lift, eye.z), Quaternion.LookRotation(away.normalized, Vector3.up));
     }
     // Scratching stops and nothing emerges; ends like a real encounter so pacing and cooldown still apply.
     void EndFakeOut()
