@@ -12321,6 +12321,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 716694132}
   m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!4 &721109344 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2406651371678323784, guid: b039eb521033d2942a6fe34e7f2a6edc, type: 3}
+  m_PrefabInstance: {fileID: 1090713176}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &740497077
 GameObject:
   m_ObjectHideFlags: 0
@@ -13110,10 +13115,44 @@ MonoBehaviour:
   config: {fileID: 11400000, guid: fea12d8c4e994b04fb0418c1322c263e, type: 2}
   bodyRoot: {fileID: 262615371572003890}
   head: {fileID: 1090713248}
-  reachingArm: {fileID: 1090713177}
   mattress: {fileID: 1233169273}
   creakSource: {fileID: 0}
   cue: {fileID: 1482118406}
+  reachingArm: {fileID: 1090713177}
+  animator: {fileID: 2003493410}
+  hand: {fileID: 721109344}
+  jumpscareSting: {fileID: 8300000, guid: c18a31fba21771f49ac3511978b8664b, type: 3}
+  tugClip: {fileID: 8300000, guid: b14343ffd2bfb20468381537271e1e27, type: 3}
+  breathIn: {fileID: 8300000, guid: 99f22303ca565494594ce878b784d03e, type: 3}
+  breathOut: {fileID: 8300000, guid: a415a220af5d02c4caef922f94ee0087, type: 3}
+  gasp: {fileID: 8300000, guid: 707031dcb04d92744a891f72465dc06f, type: 3}
+  heartbeatFast: {fileID: 8300000, guid: c0817e82ea360184d83848db93791ece, type: 3}
+  heartbeatCalm: {fileID: 8300000, guid: f47f7d8871e3b4347a7eefc138ba6597, type: 3}
+  tugVolume: 0.9
+  effortVolume: 0.6
+  heartbeatVolume: 0.5
+  calmVolume: 0.4
+  gaspVolume: 0.8
+  tugDistance: 0.04
+  tugYaw: 3
+  tugInSeconds: 0.06
+  tugOutSeconds: 0.35
+  tugTimes:
+  - 0.125
+  - 1.125
+  trembleDegrees: 0.4
+  lookSensitivity: 0.35
+  tugVignette: 0.45
+  breakFreeShove: 0.06
+  surrenderSpeed: 1.4
+  surrenderTugScale: 1.6
+  surrenderYaw: 6
+  jumpscareLead: 1
+  fovPunch: 8
+  fovPunchSeconds: 0.08
+  punchShake: 0.05
+  punchShakeSeconds: 0.3
+  blackHoldSeconds: 0.4
   resistAction:
     m_Name: Resist corpse
     m_Type: 1
@@ -18196,6 +18235,9 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b039eb521033d2942a6fe34e7f2a6edc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2003493410}
     - targetCorrespondingSourceObject: {fileID: -2343122141517082011, guid: b039eb521033d2942a6fe34e7f2a6edc, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1824808434}
@@ -43700,6 +43742,33 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!1 &2003493409 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: b039eb521033d2942a6fe34e7f2a6edc, type: 3}
+  m_PrefabInstance: {fileID: 1090713176}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &2003493410
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2003493409}
+  m_Enabled: 0
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: bc6119b4bcfea594db4795b354c78bb9, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &2031603246
 GameObject:
   m_ObjectHideFlags: 0

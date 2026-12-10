@@ -125,7 +125,7 @@ public sealed class BedroomPhaseController : MonoBehaviour
         if (IsNightPhase && IsObservationLocked) return;
         if (interactor.ClickPressed) CaptureCursor();
         if (Cursor.lockState != CursorLockMode.Locked) return;
-        var look = interactor.Look * movement.mouseSensitivity;
+        var look = interactor.Look * movement.mouseSensitivity * (State == BedroomPhase.NightGameplay && corpse ? corpse.LookScale : 1); // heavier while the corpse pulls (T20)
         yaw = Mathf.Clamp(yaw + look.x, -(State == BedroomPhase.MorningDesk ? deskYawLimit : nightYawLimit), State == BedroomPhase.MorningDesk ? deskYawLimit : nightYawLimit);
         pitch = Mathf.Clamp(pitch - look.y, -(State == BedroomPhase.MorningDesk ? deskPitchLimit : nightPitchLimit), State == BedroomPhase.MorningDesk ? deskPitchLimit : nightPitchLimit);
     }

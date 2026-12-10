@@ -57,6 +57,8 @@ All sounds in `Assets/BedroomPrototype/Audios/{Ambience,Player,Story,UI}` were a
 | `UI/UI_Toggle.wav` | 0.16 s |  | Kenney “Interface Sounds” 1.0 | Kenney (kenney.nl) | CC0 | https://kenney.nl/assets/interface-sounds | Menu sound (toggle_001.wav). 2D. |
 | `UI/UI_Pause_Open.wav` | 0.32 s |  | Kenney “Interface Sounds” 1.0 | Kenney (kenney.nl) | CC0 | https://kenney.nl/assets/interface-sounds | Menu sound (open_002.wav). 2D. |
 | `UI/UI_Pause_Close.wav` | 0.33 s |  | Kenney “Interface Sounds” 1.0 | Kenney (kenney.nl) | CC0 | https://kenney.nl/assets/interface-sounds | Menu sound (close_002.wav). 2D. |
+| `Story/Corpse_Jumpscare.wav` | 1.4 s |  | Made from `Story/Door_Slam.wav` (low-passed boom) + `Story/Glass_Shatter_Small.wav` (pitched down) + synthesised sub drop, screech cluster and noise hit | aroth4; Agaxly; generated | CC0 | http://www.freesound.org/people/aroth4/sounds/133889/ ; http://www.freesound.org/people/Agaxly/sounds/233607/ | Night 3 corpse jumpscare sting on Surrender: boom + breaking glass + dissonant screech, 0.3 s fade (2026-12-11). 2D, loud. |
+| `Story/Corpse_Tug.wav` | 0.45 s |  | Made from `Story/Glass_Pry_Strain.wav` (pitched down 38 %) + `Player/Blanket_Rustle_Up.wav` (sped up) + synthesised thump | Bratok999; generated | CC0 | http://www.freesound.org/people/Bratok999/sounds/173568/ | Corpse yanks the player during the struggle: joint creak, sheet drag, small thump (2026-12-11). 3D at the corpse's hand. |
 
 ## Credit lines (for the in-game Credits screen)
 

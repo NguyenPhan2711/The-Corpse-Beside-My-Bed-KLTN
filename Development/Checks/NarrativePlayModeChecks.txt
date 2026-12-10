@@ -1,10 +1,10 @@
-status=done seconds=67
+status=done seconds=72
 phase at end: state=MorningExploration day=3 | intro auto-skip after suite=False
 finished=True passed=True
 checks (93):
   PASS: editable assets contain all supplied night dialogue
   PASS: the corpse is the player: all its skinned meshes use the visible player model's skeleton (same bones, same hierarchy)
-  PASS: no narrative voice AudioSources were introduced (3 opening ambience + 3 laptop + 3 face-glass + 8 room ambience + 2 out-of-bed warning (T14) + 1 window latch + 1 more feel/SFX source allowed; 47: BedroomGameplay 6, Laptop messenger 3, BedroomEncounterDirector 2, First Person Camera 3, MorningOpening rig 3, Room ambience 8, MonsterVisual 5, DoorMonsterEncounter 3, Window 5, Door handle 1, WindowPanelHinge 1, MainDoorHinge 3, HiddenPosition 2, WindowMonsterEncounter 1, DistantFootsteps 1)
+  PASS: no narrative voice AudioSources were introduced (5 Night 3 corpse feel (T20) + 3 opening ambience + 3 laptop + 3 face-glass + 8 room ambience + 2 out-of-bed warning (T14) + 1 window latch + 1 more feel/SFX source allowed; 52: HiddenPosition 2, Window 5, MorningOpening rig 3, StainedGlassFigurePlaceholder 5, Room ambience 8, BedroomGameplay 6, MainDoorHinge 3, DistantFootsteps 1, DoorMonsterEncounter 3, Door handle 1, MonsterVisual 5, First Person Camera 3, WindowMonsterEncounter 1, Laptop messenger 3, BedroomEncounterDirector 2, WindowPanelHinge 1)
   PASS: existing glass geometry builds reusable fragments
   PASS: story skip is in the scene (hold 0.8 s)
   PASS: the Day 1 opening starts again for the skip checks
@@ -69,7 +69,7 @@ checks (93):
   PASS: early release loses partial resistance instead of allowing a tapping reset exploit
   PASS: sustained 1.75-second facing-Q resistance succeeds
   PASS: successful resistance restores camera without modifying its normal anchor
-  PASS: corpse success samples a randomized cooldown inside its config range (12-20 s, sampled 18.4 s)
+  PASS: corpse success samples a randomized cooldown inside its config range (12-20 s, sampled 13.3 s)
   PASS: corpse can begin another encounter for standing-state validation
   PASS: corpse warning safely permits getting out to close the window
   PASS: out-of-bed corpse progression and Q are safely paused
