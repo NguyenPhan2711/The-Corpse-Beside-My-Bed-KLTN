@@ -1,0 +1,12 @@
+status=done seconds=11
+phase at end: state=NightGameplay day=3 | intro auto-skip after suite=False
+finished=True passed=True
+checks (8):
+  PASS: Night 3, corpse Dormant, face bare (day 3, Dormant)
+  NIGHT1 vs NIGHT3: 0 transforms differ; renderers only on Night 1: 14, only on Night 3: 0
+  OBJ: 1 objects, 10590 vertices
+  PASS: corpse encounter starts for the full-drop camera
+  PASS: full camera drop reached during Reaching (drop 0.130, pull 1.00)
+  WROTE: Bedroom_Corpse.json 476 KB, Bedroom_Corpse_Pose.obj 1011 KB, Bedroom_Corpse_Pose.mtl 0 KB
+  TRANSFORMS: 220 (71 bones) | RENDERERS: 143 (1 drawn)
+  HEAD: face axis (local) 0.01 0.22 0.98 | The face points along the head bone's local +Z (angle to local +Z 13 deg); LookRotation aims +Z at the camera with +Y up.
