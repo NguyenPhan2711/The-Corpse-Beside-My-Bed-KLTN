@@ -172,6 +172,15 @@ public sealed class BedroomPhaseController : MonoBehaviour
         State = BedroomPhase.MorningExploration; ui.SetFade(0);
         if (corpse) corpse.reveal.ResetForNight(day); // after leaving the night: a restarted Day 3 has its face glass back
     }
+    // Developer Skip night (F7, F6 panel): ends the night as a win, exactly as if the clock reached 6 AM (monsters stop and
+    // hide, "night survived" shows, the next morning follows the normal path). From the introduction it skips that first.
+    public bool DebugSkipNight()
+    {
+        if (!DevMode.Enabled) return false;
+        if (State == BedroomPhase.NightIntroduction && !IsTransitioning) { if (introductions) introductions.DebugSkipToGameplay(); else BeginNightGameplay(); }
+        if (State != BedroomPhase.NightGameplay || !night.Running) return false;
+        night.CompleteNow(); return true;
+    }
     void CancelEnding() { if (ending) ending.Cancel(); EndingActive = false; }
     // Developer shortcut: straight to the ending from anywhere, as if Night 3 had just been survived.
     public void DebugJumpToEnding()

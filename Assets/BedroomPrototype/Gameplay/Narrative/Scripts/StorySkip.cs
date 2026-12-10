@@ -7,7 +7,7 @@ using UnityEngine.UI;
 // Day 1 laptop chat. A small, quiet pixel prompt sits in the bottom-right corner while something can be skipped (always,
 // whatever the Hints setting: players must learn about Tab); it fades in, and its bar fills over holdSeconds. Releasing
 // early resets it, so a tap never skips. After Try again the night introduction is a dialogue, so it is covered too. With Settings > Story scenes: Skip, the same skips
-// happen on their own. Escape still pauses (nothing here runs while paused). F7 (developer mode) skips at once.
+// happen on their own. Escape still pauses (nothing here runs while paused). F7 (developer mode) skips at once (in a night introduction F7 skips the whole night instead).
 public sealed class StorySkip : MonoBehaviour
 {
     public enum Target { None, Opening, Dialogue, Laptop }
@@ -45,7 +45,7 @@ public sealed class StorySkip : MonoBehaviour
     {
         var target = Current;
         if (target == Target.None) { Progress = 0; shownFor = 0; Show(false); return; }
-        if (DevMode.Enabled && Keyboard.current != null && Keyboard.current.f7Key.wasPressedThisFrame) { Skip(target); return; }
+        if (DevMode.Enabled && phases.State != BedroomPhase.NightIntroduction && Keyboard.current != null && Keyboard.current.f7Key.wasPressedThisFrame) { Skip(target); return; } // night intro: F7 is Skip night (NarrativeDebugHUD)
         if (GameSettings.SkipStoryScenes) { Skip(target); return; }
         Progress = hold.IsPressed() ? Progress + GamePause.UnscaledDeltaTime / holdSeconds : 0;
         if (Progress >= 1) { Skip(target); return; }

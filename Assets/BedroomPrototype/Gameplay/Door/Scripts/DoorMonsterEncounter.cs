@@ -23,6 +23,8 @@ public sealed class DoorMonsterEncounter : MonoBehaviour
  public bool FakeOut {get;private set;}
  public int SuccessfulDefenses {get;private set;} public int FailedDefenses {get;private set;}
  public int Bangs {get;private set;}
+ // Times the door was slammed shut (Door_Slam), separate from Bangs (thrown open).
+ public int Slams {get;private set;}
  public DoorEncounterConfig Config=>nightConfigs[Mathf.Clamp(phases.tasks.CurrentDay-1,0,nightConfigs.Length-1)];
  public bool NightActive=>phases.State==BedroomPhase.NightGameplay&&phases.night.Running;
  Quaternion hingeClosed,handleClosed,visualRest; float dormant, nextKnock; int gentleKnockCount; bool session, leased,openingAudioPending,closingAudioPlayed,bangPlayed,caughtStanding; Vector3 attackStart,attackGoal; Quaternion attackRotation;
@@ -90,7 +92,7 @@ public sealed class DoorMonsterEncounter : MonoBehaviour
     // Slammed shut once it is out of the doorway: accelerates into the frame, kicks back a little, settles.
     float slam=StateElapsed-Config.slamAt*Config.retreatDuration,full=Mathf.Abs(Config.openingAngle);
     SetDoorAngle(Mathf.Sign(Config.openingAngle)*(slam<0?full:slam<Config.slamSeconds?full*(1-Snap.QuadIn(slam/Config.slamSeconds)):Snap.Rebound(slam-Config.slamSeconds,Config.slamSettleSeconds,Config.slamRebound)));
-    if(slam>=0&&!closingAudioPlayed){closingAudioPlayed=true;Play(creakSource,Config.doorClosing);}if(slam>=Config.slamSeconds&&!bangPlayed){bangPlayed=true;Bang();}retreatSource.transform.position=Vector3.Lerp(outsideAnchor.position,distantAnchor.position,r);retreatSource.volume=Mathf.Lerp(Config.retreatStartVolume,0,r);if(r>=1)FinishCooldown();break;
+    if(slam>=0&&!closingAudioPlayed){closingAudioPlayed=true;Play(creakSource,Config.doorClosing);}if(slam>=Config.slamSeconds&&!bangPlayed){bangPlayed=true;Slam();}retreatSource.transform.position=Vector3.Lerp(outsideAnchor.position,distantAnchor.position,r);retreatSource.volume=Mathf.Lerp(Config.retreatStartVolume,0,r);if(r>=1)FinishCooldown();break;
    case DoorMonsterState.FakeRetreat:
     // Footsteps walk away without the door opening; counts as a full encounter for pacing and cooldown.
     float f=Mathf.Clamp01(StateElapsed/Mathf.Max(.01f,Config.retreatDuration));retreatSource.transform.position=Vector3.Lerp(outsideAnchor.position,distantAnchor.position,f);retreatSource.volume=Mathf.Lerp(Config.retreatStartVolume,0,f);if(f>=1)FinishCooldown();break;
@@ -120,6 +122,8 @@ public sealed class DoorMonsterEncounter : MonoBehaviour
   return Mathf.Sign(c.openingAngle)*a;
  }
  void Bang(){Bangs++;if(Config.doorBang&&creakSource)creakSource.PlayOneShot(Config.doorBang,Config.doorBangVolume);}
+ // On the frame the door hits the frame (end of the slam), 3D at the door.
+ void Slam(){Slams++;var clip=Config.doorSlam?Config.doorSlam:Config.doorBang;if(clip&&creakSource)creakSource.PlayOneShot(clip,Config.doorSlam?Config.doorSlamVolume:Config.doorBangVolume);}
  // The whole body turns (yaw only) toward the bed; the head moves only as the Ears clips have it. Not while opening: the hand is on the door.
  void FacePlayer(){var to=phases.view.transform.position-visual.position;to.y=0;if(to.sqrMagnitude<1e-4f)return;visual.rotation=Quaternion.Slerp(visual.rotation,Quaternion.LookRotation(to,Vector3.up),Time.deltaTime*3);}
  void Fail(string reason="breathing or involuntary gasp"){FailedDefenses++;if(attacksEnabled)phases.PlayJumpscare(jumpscareSting);if(Config.logResults)Debug.Log("Door defense failed: "+reason);attackStart=visual.position;AimAttack();phases.SetObservationLock(this,true);Change(DoorMonsterState.Attack);}

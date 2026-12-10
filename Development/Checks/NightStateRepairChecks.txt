@@ -1,7 +1,7 @@
-status=done seconds=27
+status=done seconds=29
 phase at end: state=NightWon day=1 | intro auto-skip after suite=False
 finished=True passed=True
-checks (103):
+checks (106):
   PASS: one centralized E handler remains enabled
   PASS: morning laptop and Truth interactions remain intact
   PASS: morning-to-night bed transition still works
@@ -28,7 +28,7 @@ checks (103):
   PASS: E reliably starts manual window closing
   PASS: closing press cannot execute a second interaction
   PASS: closing resets open-window danger
-  PASS: night clock continues through closing
+  PASS: night clock continues through closing (0.35 s slam since T12)
   PASS: return volume resolves bed from expected standing position
   PASS: E enters ReturningToBed with movement and defenses locked
   PASS: window cannot activate during return transition
@@ -54,7 +54,7 @@ checks (103):
   PASS: E reliably starts manual window closing
   PASS: closing press cannot execute a second interaction
   PASS: closing resets open-window danger
-  PASS: night clock continues through closing
+  PASS: night clock continues through closing (0.35 s slam since T12)
   PASS: return volume resolves bed from expected standing position
   PASS: E enters ReturningToBed with movement and defenses locked
   PASS: window cannot activate during return transition
@@ -80,7 +80,7 @@ checks (103):
   PASS: E reliably starts manual window closing
   PASS: closing press cannot execute a second interaction
   PASS: closing resets open-window danger
-  PASS: night clock continues through closing
+  PASS: night clock continues through closing (0.35 s slam since T12)
   PASS: return volume resolves bed from expected standing position
   PASS: E enters ReturningToBed with movement and defenses locked
   PASS: window cannot activate during return transition
@@ -91,17 +91,20 @@ checks (103):
   PASS: three cycles produce exactly four ordered states each
   PASS: window scheduling resumes in bed without resetting the night
   PASS: under-bed warnings can start while standing
-  PASS: under-bed exposure gives director-owned return grace
+  PASS: standing under-bed warning does not end the night
   PASS: active enemy lease does not block returning to bed
-  PASS: return preserves under-bed encounter progress
+  PASS: back in bed before it appears preserves the under-bed warning
   PASS: returned player can counter under-bed threat fairly
+  PASS: standing under-bed danger test starts
+  PASS: still standing when the under-bed monster appears = instant loss, no grace
+  PASS: under-bed loss restores consistent shared bed state
   PASS: door warning sequence can start while standing
   PASS: standing cannot counter door by holding R
-  PASS: door listening grants time to return instead of instant death
-  PASS: return preserves door listening and clears held R
+  PASS: standing door warning tells the player to get back in bed
+  PASS: return preserves the door warning and clears held R
   PASS: fresh in-bed R successfully counters door after return
   PASS: standing danger test starts door warnings
-  PASS: remaining out of bed beyond grace still causes intended loss
+  PASS: still standing when the door opens = instant loss, no grace
   PASS: loss restores consistent shared bed state
   PASS: retry restores in-bed gameplay
   PASS: existing night victory still works

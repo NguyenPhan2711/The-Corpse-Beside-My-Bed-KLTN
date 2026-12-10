@@ -149,7 +149,7 @@ public sealed class TextCleanupPlayModeChecks : MonoBehaviour
         scanning = false;
         var devSwitch = FindAnyObjectByType<DevModeSwitch>();
         yield return Press(Key.F1);
-        Check(DevMode.Enabled && devSwitch.TagVisible && devSwitch.TagText == "DEV", "F1 turns developer mode on and shows the DEV tag");
+        Check(DevMode.Enabled && devSwitch.TagVisible && devSwitch.TagText == DevModeSwitch.OnText, "F1 turns developer mode on and shows the DEV tag");
         Check(BedroomGameUI.PromptText(PromptKind.Reason, "Player is not in bed.") == "Player is not in bed.", "developer mode: blocked reasons are shown again");
         yield return Press(Key.F4); yield return Frames(3);
         Check(doorHud.debugPanel.activeSelf, "developer mode: F4 opens the door debug panel");

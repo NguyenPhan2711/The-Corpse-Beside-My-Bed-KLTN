@@ -19,6 +19,8 @@ public sealed class PrototypeNightManager : MonoBehaviour
     public void PrepareNight() { Elapsed=0; Running=false; }
     public void BeginNight() { Elapsed = 0; Running = true; Began?.Invoke(); }
     public void StopNight() { Running = false; }
+    // The clock jumps to 6 AM: the same win as running out the night (developer Skip night).
+    public void CompleteNow() { if (!Running) return; Elapsed = nightDurationSeconds; Running = false; Won?.Invoke(); }
     void Update()
     {
         if (!Running) return;

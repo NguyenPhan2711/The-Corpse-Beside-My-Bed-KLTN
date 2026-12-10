@@ -145,7 +145,9 @@ public sealed class BedroomFlowPlayModeChecks : MonoBehaviour
             Check(phase.tasks.TruthUnlocked && !phase.tasks.BedUnlocked, "day " + day + " morning tasks complete but bed still locked");
             phase.ui.CloseModal(); RayUse("TheTruth", GameObject.Find("TruthInteractionVolume").transform.position); yield return null;
             for (int i = 0; i < phase.tasks.Definition.conversation.Length; i++) { ReplyButton(); yield return null; }
-            Check(phase.tasks.IsComplete("truth") && phase.tasks.BedUnlocked, "day " + day + " conversation replies unlock bed");
+            // Day 3 (T5): prying the face glass comes after The Truth, so it is finished here as the activity would.
+            foreach (var o in phase.tasks.Definition.objectives.SkipWhile(o => o.id != phase.tasks.Definition.truthObjectiveId).Skip(1)) if (o.required) phase.tasks.CompleteObjective(o.id);
+            Check(phase.tasks.IsComplete("truth") && phase.tasks.BedUnlocked, "day " + day + " conversation replies (and the Day 3 pry) unlock bed");
             Check(phase.State == BedroomPhase.MorningDesk, "objectives never start night automatically");
             phase.ui.CloseModal(); phase.StandUp(); yield return Wait(() => phase.State == BedroomPhase.MorningExploration && !phase.IsTransitioning);
             Check(phase.ceilingSwitch.IsOn && !phase.CanStartNight, "late evening requires turning the ceiling light off");

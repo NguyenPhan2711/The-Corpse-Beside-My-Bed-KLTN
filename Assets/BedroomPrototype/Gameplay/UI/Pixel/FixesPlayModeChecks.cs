@@ -156,7 +156,7 @@ public sealed class FixesPlayModeChecks : MonoBehaviour
             var missing = raw.Where(c => c >= ' ' && !font.HasCharacter(c)).Distinct().ToArray();
             if (missing.Length > 0) problems.Add("'" + t.name + "' missing " + new string(missing));
             if (!(t.fontSize == 8 || t.fontSize == 16 || t.fontSize == 24 || t.fontSize == 32)) problems.Add("'" + t.name + "' size " + t.fontSize);
-            if (t.fontSize == 8 && t.text != "DEV" && t.text != "DEV OFF" && t.name != "Crosshair") problems.Add("'" + t.name + "' body text at size 8");
+            if (t.fontSize == 8 && t.text != DevModeSwitch.OnText && t.text != "DEV OFF" && t.name != "Crosshair") problems.Add("'" + t.name + "' body text at size 8");
             t.ForceMeshUpdate();
             var r = t.rectTransform.rect; var b = t.textBounds;
             bool wraps = t.textWrappingMode != TextWrappingModes.NoWrap;
