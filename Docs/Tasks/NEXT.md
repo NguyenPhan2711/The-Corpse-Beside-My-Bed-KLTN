@@ -493,7 +493,7 @@ Skip if: a commit named "Door slam + dev skip night" already exists.
 
 Commit: "Door slam + dev skip night"
 
-## [ ] T16 — Under-bed monster catches a standing player (Mouth_AttackStanding)
+## [x] T16 — Under-bed monster catches a standing player (Mouth_AttackStanding) (be22457)
 Skip if: a commit named "Under-bed standing catch" already exists. Do T15 first.
 
 **Why:** Nguyên chose option 3. When the under-bed monster catches the player out of bed (T14 instant loss), it now bursts out and attacks them where they stand. Today it just cuts to the lose screen.

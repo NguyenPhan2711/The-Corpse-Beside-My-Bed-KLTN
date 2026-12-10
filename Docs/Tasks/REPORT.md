@@ -1,5 +1,25 @@
 # Reports from Claude Code (newest first)
 
+## 2026-12-10 — T16 Under-bed standing catch — be22457
+- Monster_Mouth was re-imported with the T10 settings (Generic, compression Off). Mouth_AttackStanding is 24 f, not looping, and has its own controller state.
+- Measured on the clip, with the root at the origin: the head is 1.0 m out at frame 1. At frame 15 (the bite) it is 0.40 m from the eye, 0.04 m below eye height. This matches the notes.
+- CaughtStanding:
+  - Freeze, sting and attack sound.
+  - The root goes on the floor under the eye, facing away from the nearest point of the Bed frame footprint, with eye-height lift ±0.15.
+  - The clip plays with no cross-fade.
+  - Camera: turns to the head over 0.12 s, then follows at 20/s.
+  - Small shake at 0.625 s; lose screen at 0.875 s.
+- Two fixes found by the screenshots:
+  - A cross-fade flashed the previous bite pose in the player's face on frame 1, so the clip now starts with no cross-fade.
+  - The 20/s follow lost the head at frame 12, so the camera now aims 1/20 s ahead of the head's motion.
+- Removed the lungeWhenCaughtStanding option and the plain sting-then-lose-screen path. That path is kept only as a fallback when the clip is missing.
+- Screenshots in Development/Monsters/standing/ (next to the bed, and about 2 m away near the door; frames 1/8/12/15):
+  - The monster starts toward the bed and peeks out from under it.
+  - The open mouth fills the view at frames 12–15, head 0.39 m ahead.
+  - Clipping: by the bed it starts inside the bed frame volume (under the bed, as intended); near the door I saw none.
+- Checks pass: OutOfBed (now the standing-catch screenshots), UnderBed, NightStateRepair (expects the clip, then the lose screen at about 0.875 s), NightPacing. UnderBedPlayModeChecks had no standing section to update.
+- Small note: the "[E] Return to bed" prompt and the window cue line stay on screen during the 0.9 s attack. Say if they should be hidden while frozen.
+
 ## 2026-12-10 — T15 Door slam + dev "Skip night" — 803c29a
 - Door_Slam (0.9 s) plays 3D at the door on the frame the retreat slam hits the frame (end of the 0.15 s slam). It's on all 3 door configs. Door_Bang now only plays when the door is thrown open. The retreat is the only scripted night door close.
 - Credits: Door_Slam's sources (aroth4, YOH) were already on the in-game Credits page, so no lines were added.
