@@ -414,3 +414,37 @@ Skip if: a commit named "Monsters: in-room clips for window + under bed" already
 - MainDoorMonster/*.mp3 (knocking, walking, door open) and the other monster mp3s still have no source recorded. List them in the report as "needs a source from Nguyên".
 
 Commit: "Monsters: in-room clips for window + under bed"
+
+## [ ] T14 — Out of bed: exposure timer + 5 s return grace
+Skip if: a commit named "Out of bed: exposure timer, 5 s grace" already exists.
+
+**Why:** Nguyên's decision (2026-12-10). Standing out of bed is a partial exploit today. The window monster and the corpse never start while the player stands, and nothing punishes just walking around.
+
+**1. Exposure timer** (BedroomEncounterDirector, or a small OutOfBedPressure component next to it)
+- Count the seconds the player is OutOfBed during NightGameplay. Reset to 0 every time they get back InBed, and after each forced start.
+- New fields, with config, on the director (same place as outOfBedAttackGrace):
+  - outOfBedForceAfter = **18 s**
+  - outOfBedWarnAt = **12 s**
+- **At outOfBedWarnAt:** a warning cue. Play Amb_FloorCreak_01.wav from under/behind the bed, and a short whispered breath: Breath_Out.wav, pitched down about 0.7, quiet, 3D at the bed. If Hints are on, also show a cue line: key cue.outOfBedWarn = "You shouldn't be out of bed." / "Không nên rời khỏi giường."
+- **At outOfBedForceAfter:** force-start ONE encounter that can run while standing: the door or the under-bed monster. Pick at random between the eligible ones, weighted by the current night's schedule weights.
+  - **Do:** ignore the pacing cooldown (availableAt).
+  - **Don't:** start it while another threat is already active. If one is active, wait until it ends, then start. The timer keeps counting meanwhile.
+  - It runs its normal sequence (footsteps/knocks, or scratching then emerging), so the player still gets the usual audio warning. Log it as forced ("out of bed").
+- The window monster and the corpse still never start while standing (unchanged).
+
+**2. Return grace 10 s → 5 s**
+- Set outOfBedAttackGrace to **5** (the default in code AND the value on the scene's director).
+- returnedDefenseGrace stays 1.5 s.
+- If the under-bed "return to bed" cue shows a countdown, it must show 5.
+
+**3. Checks:** add them to NightPacingChecks, or a new OutOfBedChecks run alongside it.
+- Standing out of bed with nothing active: the warning cue fires at 12 s, and a door or under-bed encounter starts at 18 s (± one frame).
+- Returning to bed at 17 s resets the timer: no forced start, and standing again needs a full 18 s.
+- While a threat is active, nothing is force-started. It starts after that threat ends if the player is still standing.
+- Window and corpse requests are still cancelled while standing.
+- Grace: a door Listening / under-bed FullyExposed that begins while standing fails at 5 s, not before. Returning at 4 s survives, and the defence works after the 1.5 s.
+- Run NightPacingChecks (+ OutOfBedChecks), DoorPlayModeChecks, UnderBedPlayModeChecks, WindowPlayModeChecks and SilentSchedulingPlayModeChecks only.
+
+**4. Docs:** update the out-of-bed rules in the GDD notes, if a design doc in Docs/ describes them. List the new numbers in the report so Nguyên can put them in the thesis.
+
+Commit: "Out of bed: exposure timer, 5 s grace"
