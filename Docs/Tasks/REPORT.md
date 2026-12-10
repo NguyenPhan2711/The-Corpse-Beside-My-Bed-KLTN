@@ -1,5 +1,25 @@
 # Reports from Claude Code (newest first)
 
+## 2026-12-11 — T17 Corpse encounter recordings — 4d58119
+- Files in Development/Corpse/encounter/ (640×360, bed camera, retro on, Hints off, Light 100 %; each has a _sheet.png of every 12th frame):
+  - corpse_beckon_reach.gif: 9.0 s, 12 fps (24 fps went over 8 MB).
+  - corpse_resist.gif: 4.5 s, 24 fps. Q pressed 1 s into Reaching.
+  - corpse_surrender.gif: 5.5 s, 24 fps. The last 1 s of Reaching, Surrender, the 1 s black hold, then 1 s of game over.
+  - corpse_side.gif: 9.1 s, 12 fps. Fixed camera at the foot corner of the bed, FOV 45.
+- Numbers from CorpseNight3.asset:
+  - Beckoning 5 s, reaching 4 s, resistance 1.75 s, retreat 1.2 s, surrender 2.5 s.
+  - initialDelay 20 s, cooldown 12–20 s, gaze 35°.
+  - Camera drop 0.13 m (recovers at 0.25 m/s), roll 1.5°, yaw 3°, mattress 0.004 m.
+- What the corpse actually does: the body never moves before Surrender. The head turns slowly toward the player (at most 1.4° a frame) and the arm lifts up to about 22°. Most of the effect is the camera drop.
+- Looks broken:
+  - Retreat → RestorePose: the head snaps back 111° and the arm 13° in one frame. Before that, the pose is frozen for the whole 1.2 s Retreat.
+  - Surrender: the whole body slides rigidly toward the camera and passes through its pillow. The arm fills the left of the frame.
+  - The Surrender fade (`ui.SetFade`) never shows. Brightness rises 60→94, then hard-cuts to black. The cause was not investigated (review only).
+  - The arm steps 5° at the start of Beckoning and of Reaching, and 6.5° at the start of Surrender (no blend).
+  - At full drop, the player's own pillow fills about 40% of the frame.
+- Recorded with the editor-only CorpseShotsProbe (Gameplay/Scripts, `#if UNITY_EDITOR`, like the other probes; an Editor-folder script can't be run by the check runner). No gameplay changes.
+- To decide: is a real Blender animation needed for Surrender and Retreat?
+
 ## 2026-12-10 — T16 Under-bed standing catch — be22457
 - Monster_Mouth was re-imported with the T10 settings (Generic, compression Off). Mouth_AttackStanding is 24 f, not looping, and has its own controller state.
 - Measured on the clip, with the root at the origin: the head is 1.0 m out at frame 1. At frame 15 (the bite) it is 0.40 m from the eye, 0.04 m below eye height. This matches the notes.

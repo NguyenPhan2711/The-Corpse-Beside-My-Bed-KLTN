@@ -533,3 +533,20 @@ Skip if: a commit named "Under-bed standing catch" already exists. Do T15 first.
 - Run UnderBedPlayModeChecks, NightStateRepairChecks and NightPacingChecks only.
 
 Commit: "Under-bed standing catch"
+
+## [x] T17 — Record the Night 3 corpse encounter (review only, no gameplay changes) (4d58119)
+Skip if: Development/Corpse/encounter/ already holds the GIFs below.
+
+**Why:** Nguyên wants to see how the corpse encounter looks before deciding whether it needs a real Blender animation like the monsters. This task records only: change no gameplay code, scenes or configs. If you need a capture helper, put it under an Editor folder, or reuse FeelShotsProbe / MonsterShotsProbe.
+
+**Setup:** Night 3, bed camera, retro ON, Hints off, at the normal Light intensity (100 %). Keep the other monsters out of the way the way the existing checks already do (e.g. encountersEnabled off on the others), only for the recording.
+
+**Record, at 24 fps, 640×360, from the bed camera as the player sees it.** Include the camera drop and roll the corpse causes, and look toward the corpse the way a player would. Use a scripted camera yaw toward the head: about 20° off-axis during Beckoning, then on the corpse.
+1. **corpse_beckon_reach.gif:** from the start of Beckoning through all of Reaching (about 9 s), with the player doing nothing.
+2. **corpse_resist.gif:** Reaching, then hold Q while facing it until Retreat ends (about 4 s).
+3. **corpse_surrender.gif:** Reaching runs out, then the full Surrender until the lose screen (about 2.5 s plus 1 s).
+4. **corpse_side.gif:** the same as (1), but from a fixed side camera at the foot of the bed looking at the corpse, so the body, head and arm motion are visible without the player-camera effects.
+
+Also save a contact sheet of every 12th frame for each (corpse_*_sheet.png), all in Development/Corpse/encounter/. Keep GIFs under about 8 MB (drop to 12 fps if needed).
+
+**Report:** list the files, and the numbers the encounter actually uses (from CorpseNight3.asset), so Nguyên can compare. Note anything that looks broken (clipping, popping on Retreat → RestorePose, the head snapping). Commit the GIFs and sheets: "Corpse encounter recordings".
