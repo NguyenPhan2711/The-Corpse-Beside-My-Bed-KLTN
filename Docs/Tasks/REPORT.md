@@ -1,5 +1,21 @@
 # Reports from Claude Code (newest first)
 
+## 2026-12-10 — T15 Door slam + dev "Skip night" — 803c29a
+- Door_Slam (0.9 s) plays 3D at the door on the frame the retreat slam hits the frame (end of the 0.15 s slam). It's on all 3 door configs. Door_Bang now only plays when the door is thrown open. The retreat is the only scripted night door close.
+- Credits: Door_Slam's sources (aroth4, YOH) were already on the in-game Credits page, so no lines were added.
+- F7 (DevMode only):
+  - During NightGameplay it ends the night as a 6 AM win through the normal Won path.
+  - During NightIntroduction it skips the intro first.
+  - In the night intro, StorySkip's own F7 now yields to it.
+- F6 panel: "Skip night (win)", "Morning Day 2" and "Morning Day 3" were added after Start Night 1/2/3. The F4/F5/F6 overlays and the DEV tag ("DEV  F7 skip night") list F7.
+- NightStateRepairChecks standing section now follows T14: back in bed before the monster appears means a normal, defended encounter; still standing means an instant loss (UnderBed / Door cause).
+- Stale checks fixed along the way:
+  - NightStateRepair: window close is 0.35 s since T12.
+  - BedroomFlow: Day 3 pry comes after The Truth (T5).
+  - Narrative: AudioSource limit raised 43 → 47 (2 out-of-bed sources, window latch, +1 SFX).
+- Checks pass: Narrative 93 (incl. Night 1 → F7 → Day 2, Night 2 → F7 → Day 3, no-op with DevMode off), BedroomFlow, NightStateRepair, Door (door code changed).
+- Not committed (T16 art): Monster_Mouth.fbx/.blend, mouth2.py, the AttackStanding GIF. The NEXT.md edits from your chat go in the report commit.
+
 ## 2026-12-10 — T14 Out of bed: exposure timer + instant loss — 69c43c7
 - Rules for the thesis: standing (OutOfBed or GettingOutOfBed) when the door starts to open, or when the under-bed monster would come out, is an instant loss with the sting. ReturningToBed counts as in bed.
 - Door caught: the door is thrown open with a bang, the camera snaps to the doorway in 0.25 s, then Ears_Attack lunges to the player's face (Development/OutOfBed/door_caught_standing_*.png).

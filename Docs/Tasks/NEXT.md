@@ -464,7 +464,7 @@ Skip if: a commit named "Out of bed: exposure timer, instant loss" already exist
 
 Commit: "Out of bed: exposure timer, instant loss"
 
-## [ ] T15 — Door slam sound + dev "Skip night"
+## [x] T15 — Door slam sound + dev "Skip night" (803c29a)
 Skip if: a commit named "Door slam + dev skip night" already exists.
 
 **1. Door slam sound**
@@ -484,6 +484,52 @@ Skip if: a commit named "Door slam + dev skip night" already exists.
   - "Morning Day 2" and "Morning Day 3" (use the existing BedroomPhaseController.DebugBeginMorning)
 - The F4/F5 debug overlays and the "DEV" tag list F7 in their help text.
 - **Check:** in DevMode, start Night 1 → F7 → Day 2 morning loads with the Day 2 content. Do the same from Night 2 → Day 3. F7 does nothing when DevMode is off.
-- Run NarrativePlayModeChecks and BedroomFlowPlayModeChecks only.
+- Run NarrativePlayModeChecks, BedroomFlowPlayModeChecks and NightStateRepairChecks only.
+
+**3. NightStateRepairChecks: follow the T14 rules.** Decided, answering the T14 report.
+- Rewrite its standing section for instant loss at the appear moment: no 10 s grace any more.
+- Keep every other section as it is.
+- Run it with the checks above.
 
 Commit: "Door slam + dev skip night"
+
+## [ ] T16 — Under-bed monster catches a standing player (Mouth_AttackStanding)
+Skip if: a commit named "Under-bed standing catch" already exists. Do T15 first.
+
+**Why:** Nguyên chose option 3. When the under-bed monster catches the player out of bed (T14 instant loss), it now bursts out and attacks them where they stand. Today it just cuts to the lose screen.
+
+**Files**
+- Monster_Mouth.fbx was re-exported from Blender (same file and GUID). It has a NEW clip **Mouth_AttackStanding**: 24 f at 24 fps, not looping. Import it with the same settings as the other Mouth clips (Generic, compression Off).
+- Preview: Art/Monsters/AnimPreview/Final_v2/UnderBed_Mouth_5_AttackStanding.gif.
+- **What the clip does:** it bursts out low (f1), scuttles twice toward the player (f3–8), crouches (f9–10), then leaps up to face height with the jaws open (f11–14). It bites at **frame 15 (0.625 s)**, then shakes its head (f16–21).
+
+**How it's authored (this is how to place it):**
+- The clip is relative to a root on the FLOOR directly under the player's eye. The eye is 1.65 m above that root.
+- The monster starts 1.6 m in front of the root, on the root's −forward side, and runs toward the root.
+- The bite lands the mouth about 0.4 m in front of a 1.65 m eye.
+
+**In UnderBedMonsterAI.CaughtStanding**, instead of going straight to the lose screen:
+1. Freeze the player (as now) and play Jumpscare_Sting plus the attacking sound.
+2. Place the visual root:
+   - position = (player eye x, floor y, player eye z)
+   - rotation = yaw only, with root.forward = horizontal direction FROM the nearest point of the bed's floor footprint TO the player
+   - This makes the monster start between the player and the bed, so it comes out from under the bed when the player is close.
+   - If the player's real eye height differs from 1.65 m, offset the root's y by (eyeHeight − 1.65), clamped to ±0.15, so the bite still lands at the face.
+3. Show the visual and play Mouth_AttackStanding at normal speed. Don't move the root during the clip.
+4. **Camera:**
+   - Over the first 0.12 s, turn the player camera to the monster's head bone.
+   - After that, keep tracking the head with a fast follow, about 20/s (slerp factor 1 − exp(−20·dt)), so the leap stays on screen. In the preview, a slower follow lost the head at f12–13.
+   - Small shake on the bite frame.
+5. Lose screen (LoseNight(LoseCause.UnderBed)) at 0.875 s (frame 21), after the shake.
+6. Remove the `lungeWhenCaughtStanding` option and the plain "sting then lose screen" path. Keep a fallback to it only if the animation is missing.
+
+**Verify**
+- Screenshots from the standing camera, retro ON, in Development/Monsters/standing/:
+  - Stand next to the bed, then 2 m away near the door, and trigger CaughtStanding each time.
+  - Capture frames 1, 8, 12 and 15.
+  - The monster must start toward the bed and end with its open mouth filling the view at frame 12–15.
+  - Note anything clipping through furniture: it's acceptable at this speed, but list it.
+- Update the T14 standing checks in UnderBedPlayModeChecks / NightStateRepairChecks to expect the clip then the lose screen at about 0.875 s.
+- Run UnderBedPlayModeChecks, NightStateRepairChecks and NightPacingChecks only.
+
+Commit: "Under-bed standing catch"
