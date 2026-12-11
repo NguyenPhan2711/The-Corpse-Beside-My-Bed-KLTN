@@ -1,8 +1,8 @@
 Corpse_Beckon: 120 frames (5.000 s), 71 bones; first frame vs scene pose: worst 0.00 deg / 0.0 mm (root); last frame: 75.43 deg / 0.0 mm (root/pelvis/spine01/spine02/spine03/neck/head)
 Corpse_Reach: 96 frames (4.000 s), 71 bones; first frame vs scene pose: worst 75.11 deg / 0.0 mm (root/pelvis/spine01/spine02/spine03/neck/head); last frame: 82.00 deg / 302.7 mm (root/pelvis)
 Corpse_Struggle: 48 frames (2.000 s), 71 bones; first frame vs scene pose: worst 82.00 deg / 302.7 mm (root/pelvis); last frame: 82.00 deg / 302.7 mm (root/pelvis)
-Corpse_Retreat: 28 frames (1.167 s), 71 bones; first frame vs scene pose: worst 82.00 deg / 302.7 mm (root/pelvis); last frame: 0.00 deg / 0.0 mm (root/pelvis/thigh_R/calf_R/foot_R/toes_R)
-Corpse_Jumpscare: 18 frames (0.750 s), 71 bones; first frame vs scene pose: worst 82.00 deg / 302.7 mm (root/pelvis); last frame: 177.12 deg / 0.0 mm (root/pelvis/spine01/spine02/spine03/clavicle_L/upperarm_L/lowerarm_L)
+Corpse_Retreat: 28 frames (1.167 s), 71 bones; first frame vs scene pose: worst 82.00 deg / 302.7 mm (root/pelvis); last frame: 0.00 deg / 0.0 mm (root/pelvis/spine01/spine02/spine03/clavicle_R/upperarm_R/lowerarm_R/hand_R/thumb01_R/thumb02_R/thumb03_R)
+Corpse_Jumpscare: 18 frames (0.750 s), 71 bones; first frame vs scene pose: worst 82.00 deg / 302.7 mm (root/pelvis); last frame: 82.00 deg / 726.9 mm (root/pelvis)
 Armature unit scale applied to clip positions: x100
 T per bone (from Corpse_Beckon frame 0): angle deg, offset mm
   root: 179.935 deg, 2097.54 mm

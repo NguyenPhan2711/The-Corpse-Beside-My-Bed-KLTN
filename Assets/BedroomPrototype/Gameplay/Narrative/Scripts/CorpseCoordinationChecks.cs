@@ -26,13 +26,19 @@ public sealed class CorpseCoordinationChecks:MonoBehaviour
  Transform[] bones;Vector3[] scenePos;Quaternion[] sceneRot;bool watching;float worstStep;string worstStepAt="";
  string PoseError(out bool ok){float cm=0,deg=0;string where="";for(int i=0;i<bones.Length;i++){float o=Vector3.Distance(bones[i].localPosition,scenePos[i])*100,a=Quaternion.Angle(bones[i].localRotation,sceneRot[i]);if(o+a>cm+deg){cm=o;deg=a;where=bones[i].name;}}ok=cm<=.5f&&deg<=.5f;return "worst "+cm.ToString("F2")+" cm / "+deg.ToString("F2")+" deg"+(where.Length>0?" ("+where+")":"");}
  void PoseCheck(string label){var text=PoseError(out bool ok);Check(ok,label+" ("+text+")");}
- // A snap is a frame-to-frame turn (local rotation) bigger than 15 deg AND bigger than the bone's own largest step in the
- // Blender clips (the clips have deliberate hold-then-jerk keys, e.g. Reach lowerarm_R ~139 deg in one frame at f64).
- Dictionary<string,float> authored=new Dictionary<string,float>();float worstExcess=-999,worstAllowed;
- void LoadAuthoredSteps(){foreach(var n in new[]{"Corpse_Beckon","Corpse_Reach","Corpse_Struggle","Corpse_Retreat"}){var clip=UnityEditor.AssetDatabase.LoadAssetAtPath<AnimationClip>("Assets/BedroomPrototype/Characters/Corpse/Clips/"+n+".anim");int frames=Mathf.RoundToInt(clip.length*24);
+ // T22: a snap is any bone turning (local rotation) more than SnapLimit between two frames. An arm IK flip shows up as 120+ deg;
+ // the clips' deliberate hold-then-jerk keys stay under 80 (worst authored: Jumpscare lowerarm_R ~76 deg).
+ const float SnapLimit=80;
+ struct Step{public float angle;public string bone;public int frame;}
+ static void Worse(Dictionary<string,Step> worst,string key,float angle,string bone,int frame){if(!worst.TryGetValue(key,out var s)||angle>s.angle)worst[key]=new Step{angle=angle,bone=bone,frame=frame};}
+ static string Describe(KeyValuePair<string,Step> kv)=>kv.Key+" "+kv.Value.angle.ToString("F1")+" deg ("+kv.Value.bone+", f"+kv.Value.frame+")";
+ // Authored steps at the clips' 24 fps; Struggle loops, so its last-to-first frame counts too (reported as frame 0).
+ static Dictionary<string,Step> AuthoredSteps(){var worst=new Dictionary<string,Step>();foreach(var n in new[]{"Corpse_Beckon","Corpse_Reach","Corpse_Struggle","Corpse_Retreat","Corpse_Jumpscare"}){var clip=UnityEditor.AssetDatabase.LoadAssetAtPath<AnimationClip>("Assets/BedroomPrototype/Characters/Corpse/Clips/"+n+".anim");int frames=Mathf.RoundToInt(clip.length*24);string key=n.Substring(7);
   foreach(var b in UnityEditor.AnimationUtility.GetCurveBindings(clip).Where(x=>x.propertyName=="m_LocalRotation.w")){var cu="xyzw".Select(ch=>UnityEditor.AnimationUtility.GetEditorCurve(clip,UnityEditor.EditorCurveBinding.FloatCurve(b.path,typeof(Transform),"m_LocalRotation."+ch))).ToArray();Quaternion Q(int f)=>new Quaternion(cu[0].Evaluate(f/24f),cu[1].Evaluate(f/24f),cu[2].Evaluate(f/24f),cu[3].Evaluate(f/24f)).normalized;
-   string bone=b.path.Substring(b.path.LastIndexOf('/')+1);float worst=n=="Corpse_Struggle"?Quaternion.Angle(Q(frames),Q(0)):0;for(int f=1;f<=frames;f++)worst=Mathf.Max(worst,Quaternion.Angle(Q(f-1),Q(f)));authored[bone]=Mathf.Max(authored.TryGetValue(bone,out var w)?w:0,worst);}}}
- IEnumerator Watch(){var last=bones.Select(b=>b.localRotation).ToArray();while(watching){yield return new WaitForEndOfFrame();for(int i=0;i<bones.Length;i++){float a=Quaternion.Angle(last[i],bones[i].localRotation);float allowed=Mathf.Max(15,(authored.TryGetValue(bones[i].name,out var w)?w:0)+1);if(a>worstStep){worstStep=a;worstStepAt=bones[i].name+" in "+c.State;}if(a-allowed>worstExcess){worstExcess=a-allowed;worstAllowed=allowed;}last[i]=bones[i].localRotation;}}}
+   string bone=b.path.Substring(b.path.LastIndexOf('/')+1);if(n=="Corpse_Struggle")Worse(worst,key,Quaternion.Angle(Q(frames),Q(0)),bone,0);for(int f=1;f<=frames;f++)Worse(worst,key,Quaternion.Angle(Q(f-1),Q(f)),bone,f);}}return worst;}
+ // In play, at a fixed 30 fps, per encounter state (Beckoning = Beckon, Reaching = Reach, Resisting = Struggle, Retreat); frame counts from the state's start.
+ Dictionary<string,Step> playSteps=new Dictionary<string,Step>();
+ IEnumerator Watch(){var last=bones.Select(b=>b.localRotation).ToArray();var state=c.State;int frame=0;while(watching){yield return new WaitForEndOfFrame();if(c.State!=state){state=c.State;frame=0;}frame++;for(int i=0;i<bones.Length;i++){float a=Quaternion.Angle(last[i],bones[i].localRotation);Worse(playSteps,state.ToString(),a,bones[i].name,frame);if(a>worstStep){worstStep=a;worstStepAt=bones[i].name+" in "+state;}last[i]=bones[i].localRotation;}}}
  IEnumerator GlassStages()
  {
   Check(c.animator&&!c.AnimatorRunning&&bones.Length==71,"CorpseGlass has the Night 3 Animator, switched off, over the 71 bones");
@@ -46,14 +52,16 @@ public sealed class CorpseCoordinationChecks:MonoBehaviour
   c.config.beckoningSeconds=oldConfig.beckoningSeconds;c.config.reachingSeconds=oldConfig.reachingSeconds;c.config.resistanceSeconds=oldConfig.resistanceSeconds;c.config.retreatSeconds=oldConfig.retreatSeconds;Time.captureFramerate=30;
   Check(c.State==CorpseEncounterState.Dormant&&!c.AnimatorRunning,"Night 3 before the encounter: Dormant, Animator off");PoseCheck("at Dormant the bones are at the scene pose");
   Check(c.ForceStartEncounter(),"the corpse encounter starts");Check(c.AnimatorRunning,"Beckon switches the Animator on");PoseCheck("at Beckon time 0 the bones are at the scene pose");
-  LoadAuthoredSteps();worstStep=0;worstExcess=-999;watching=true;StartCoroutine(Watch());int tugs=c.Tugs;
+  var authored=AuthoredSteps();report.checks.Add("NOTE: worst authored step per clip (24 fps): "+string.Join("; ",authored.Select(Describe)));
+  foreach(var kv in authored)Check(kv.Value.angle<=SnapLimit,"no flips in "+kv.Key+": every authored step is at most "+SnapLimit+" deg ("+Describe(kv)+")");
+  playSteps.Clear();worstStep=0;watching=true;StartCoroutine(Watch());int tugs=c.Tugs;
   yield return Wait(()=>c.State==CorpseEncounterState.Reaching,oldConfig.beckoningSeconds+5);yield return new WaitForSeconds(oldConfig.reachingSeconds*.6f);
   yield return Aim();yield return Keys(UnityEngine.InputSystem.Key.Q);yield return Wait(()=>c.State==CorpseEncounterState.Resisting,3);
   yield return Wait(()=>c.State==CorpseEncounterState.Retreat,oldConfig.resistanceSeconds+5);yield return Keys();
   Check(c.Tugs>tugs,"tugs fire on Struggle's pulls while resisting ("+(c.Tugs-tugs)+")");
   yield return Wait(()=>c.State==CorpseEncounterState.Dormant,oldConfig.retreatSeconds+5);yield return null;watching=false;
-  report.checks.Add("NOTE: largest bone turn between two frames (30 fps, local) over Beckon, Reach, Struggle and Retreat: "+worstStep.ToString("F1")+" deg ("+worstStepAt+"); authored clip steps over 15 deg: "+string.Join(", ",authored.Where(kv=>kv.Value>15).OrderByDescending(kv=>kv.Value).Select(kv=>kv.Key+" "+kv.Value.ToString("F0"))));
-  Check(worstExcess<=0,"no snaps: no bone turns more than max(15 deg, its own largest step in the clips) between two frames (closest "+(worstExcess+worstAllowed).ToString("F1")+" of "+worstAllowed.ToString("F1")+" allowed)");
+  report.checks.Add("NOTE: worst step per state in play (30 fps): "+string.Join("; ",playSteps.Select(Describe)));
+  Check(worstStep<=SnapLimit,"no snaps in play: no bone turns more than "+SnapLimit+" deg between two frames (worst "+worstStep.ToString("F1")+" deg, "+worstStepAt+")");
   Check(!c.AnimatorRunning,"after Retreat the Animator is off");PoseCheck("after Retreat the bones are back at the scene pose");
   Time.captureFramerate=0;
   // Surrender: no Q. The lose screen within 3 s, one jumpscare sting.
