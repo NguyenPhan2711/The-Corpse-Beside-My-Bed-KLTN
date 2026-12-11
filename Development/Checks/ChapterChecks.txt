@@ -1,0 +1,49 @@
+status=done seconds=27
+phase at end: state=NightGameplay day=3 | intro auto-skip after suite=False
+finished=True passed=True
+checks (45):
+  PASS: main menu: Brightness < > work at both limits
+  PASS: main menu: Light intensity < > work at both limits
+  PASS: main menu: the Night length row picks and saves each of Short 2 min / Medium 3 min / Normal 5 min
+  PASS: Day 1: the main menu has Chapters right under Play
+  PASS: Day 1: Chapters lists Day 1, Night 1, Day 2, Night 2, Day 3, Night 3
+  PASS: Day 1: the body glass is the day 1 stage
+  PASS: Day 1: starts in MorningOpening
+  PASS: Day 1: that morning starts fresh
+  PASS: Night 1: the main menu has Chapters right under Play
+  PASS: Night 1: Chapters lists Day 1, Night 1, Day 2, Night 2, Day 3, Night 3
+  PASS: Night 1: the body glass is the day 1 stage
+  PASS: Night 1: starts in NightGameplay (right after the introduction, clock 12 AM)
+  PASS: Night 1: the Day 1 messages are answered (first replies, as skipped)
+  PASS: Night 1: that day's morning is done
+  PASS: Night 1 from Chapters: the lose screen has Try again
+  PASS: Night 1 from Chapters: Try again restarts Night 1
+  PASS: Night 1 from Chapters: lose, Try again, win, then the Day 2 morning (MorningOpening) with the Day 2 glass
+  PASS: Day 2: the main menu has Chapters right under Play
+  PASS: Day 2: Chapters lists Day 1, Night 1, Day 2, Night 2, Day 3, Night 3
+  PASS: Day 2: the body glass is the day 2 stage
+  PASS: Day 2: starts in MorningOpening
+  PASS: Day 2: the Day 1 messages are answered (first replies, as skipped)
+  PASS: Day 2: that morning starts fresh
+  PASS: Night 2: the main menu has Chapters right under Play
+  PASS: Night 2: Chapters lists Day 1, Night 1, Day 2, Night 2, Day 3, Night 3
+  PASS: Night 2: the body glass is the day 2 stage
+  PASS: Night 2: starts in NightGameplay (right after the introduction, clock 12 AM)
+  PASS: Night 2: the Day 1 messages are answered (first replies, as skipped)
+  PASS: Night 2: that day's morning is done
+  PASS: Night 2: Night length Medium -> Normal at 2 AM keeps the hour (33% of the night, now 100 s of 300)
+  PASS: Day 3: the main menu has Chapters right under Play
+  PASS: Day 3: Chapters lists Day 1, Night 1, Day 2, Night 2, Day 3, Night 3
+  PASS: Day 3: the body glass is the day 3 stage
+  PASS: Day 3: starts in MorningExploration
+  PASS: Day 3: the Day 1 messages are answered (first replies, as skipped)
+  PASS: Day 3: that morning starts fresh
+  PASS: Day 3: the face glass is still on (12 pieces) for the pry
+  PASS: Night 3: the main menu has Chapters right under Play
+  PASS: Night 3: Chapters lists Day 1, Night 1, Day 2, Night 2, Day 3, Night 3
+  PASS: Night 3: the body glass is the day 3 stage
+  PASS: Night 3: starts in NightGameplay (right after the introduction, clock 12 AM)
+  PASS: Night 3: the Day 1 messages are answered (first replies, as skipped)
+  PASS: Night 3: that day's morning is done
+  PASS: Night 3: the corpse is ready (reveal finished, face bare)
+  PASS: Night 3 from Chapters: the corpse encounter starts at 12.1 s of night (its scaled first delay 12.0 s, pace x1.00)

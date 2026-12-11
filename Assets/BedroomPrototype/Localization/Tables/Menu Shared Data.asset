@@ -35,6 +35,10 @@ MonoBehaviour:
     m_Key: credits
     m_Metadata:
       m_Items: []
+  - m_Id: 15765708720824320
+    m_Key: chapters
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

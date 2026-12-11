@@ -62,6 +62,15 @@ public sealed class BedroomEncounterDirector : MonoBehaviour, IMonsterEncounterC
     public bool UsingShuffleBag=>CurrentSchedule&&CurrentSchedule.useShuffleBag;
     public float NightProgress=>phases&&phases.night?Mathf.Clamp01(phases.night.Elapsed/Mathf.Max(1,phases.night.nightDurationSeconds)):0;
     public float HourMultiplier=>CurrentSchedule?CurrentSchedule.RampMultiplier(NightProgress):1;
+    // Settings > Night length: the waits between threats (first delay, opportunity and recovery intervals, every monster's
+    // cooldown) scale with the night, so a short night still shows every monster. 1 at Normal (the schedule's nightSeconds),
+    // 0.6 at Medium, 0.4 at Short. Nothing inside an encounter scales. Read at each pick, so a change mid-night applies from the next one.
+    public const float MinimumScaledDelay=2;
+    public float Pace=>GameSettings.NightLengthSeconds/Mathf.Max(1,CurrentSchedule?CurrentSchedule.nightSeconds:300);
+    // A delay at the current pace, never under 2 s (a delay already shorter than that is left as it is).
+    public float ScaleDelay(float seconds)=>seconds<=MinimumScaledDelay?seconds:Mathf.Max(MinimumScaledDelay,seconds*Pace);
+    // Night time (s) of this night's first director pick, -1 before it.
+    public float FirstPickAt {get;private set;}=-1;
     public bool CuesVisible(bool configFlag)=>configFlag||showThreatCuesOnAllNights;
     public string DebugLine=>"Night "+phases.tasks.CurrentDay+" | "+phases.night.Clock+" | ramp x"+HourMultiplier.ToString("F2")+" | next pick "+RemainingOpportunity.ToString("F1")+"s";
     // Seeded with the session, so fixed-seed replays reproduce fake-outs too.
@@ -80,16 +89,16 @@ public sealed class BedroomEncounterDirector : MonoBehaviour, IMonsterEncounterC
     {
         if(session)return;session=true;firstStarted=false;FirstSelected=LastSelected=BedroomEncounterKind.None;
         SessionSeed=useFixedSeed?fixedSeed+Mathf.Max(0,phases.tasks.CurrentDay-1)*7919:Guid.NewGuid().GetHashCode();
-        random=new System.Random(SessionSeed);nextOpportunity=Time.time+(CurrentSchedule?Mathf.Max(0,CurrentSchedule.initialDelay):18);
+        random=new System.Random(SessionSeed);nextOpportunity=Time.time+ScaleDelay(CurrentSchedule?Mathf.Max(0,CurrentSchedule.initialDelay):18);FirstPickAt=-1;
         shuffleBag.Clear();bagWaitSince=-1;
     }
     void RefillShuffleBag(){shuffleBag.Clear();foreach(var a in new Object[]{underBed,door,window,corpse})if(a&&CurrentSchedule.Weight(Kind(a))>0)shuffleBag.Add(Kind(a));}
     [ContextMenu("Restart automatic scheduling (debug)")]
     public void RestartAutomaticScheduling(){if(!Application.isPlaying)return;session=false;EnsureSession();LogDecision("explicit debug scheduler restart",null,null);}
-    public float SampleCooldown(Vector2 range){EnsureSession();float min=Mathf.Max(0,range.x),max=Mathf.Max(min,range.y);return min+(float)random.NextDouble()*(max-min);}
+    public float SampleCooldown(Vector2 range){EnsureSession();float min=Mathf.Max(0,range.x),max=Mathf.Max(min,range.y);return ScaleDelay(min+(float)random.NextDouble()*(max-min));}
     // Quiet after everything has ended; its own range, so cues can overlap closely and still leave time to recover.
-    float Recovery(){var r=CurrentSchedule?CurrentSchedule.recoveryInterval:Vector2.zero;return r.y<=0?Interval():(Mathf.Max(0,r.x)+(float)random.NextDouble()*Mathf.Max(0,r.y-Mathf.Max(0,r.x)))/HourMultiplier;}
-    float Interval(){var c=CurrentSchedule;float min=c?Mathf.Max(.05f,c.opportunityInterval.x):8,max=c?Mathf.Max(min,c.opportunityInterval.y):14;return (min+(float)random.NextDouble()*(max-min))/HourMultiplier;}
+    float Recovery(){var r=CurrentSchedule?CurrentSchedule.recoveryInterval:Vector2.zero;return r.y<=0?Interval():ScaleDelay((Mathf.Max(0,r.x)+(float)random.NextDouble()*Mathf.Max(0,r.y-Mathf.Max(0,r.x)))/HourMultiplier);}
+    float Interval(){var c=CurrentSchedule;float min=c?Mathf.Max(.05f,c.opportunityInterval.x):8,max=c?Mathf.Max(min,c.opportunityInterval.y):14;return ScaleDelay((min+(float)random.NextDouble()*(max-min))/HourMultiplier);}
     BedroomEncounterKind Kind(Object candidate)=>candidate==underBed?BedroomEncounterKind.UnderBed:candidate==door?BedroomEncounterKind.Door:candidate==window?BedroomEncounterKind.Window:candidate==corpse?BedroomEncounterKind.Corpse:BedroomEncounterKind.None;
     public float Cooldown(Object candidate)=>candidate==underBed?Mathf.Max(0,underBed.RemainingDormant):candidate==door?Mathf.Max(0,door.RemainingDormant):candidate==window?Mathf.Max(0,window.RemainingDormant):candidate==corpse?Mathf.Max(0,corpse.RemainingDormant):0;
     bool WarningOnly(Object candidate)=>candidate is UnderBedMonsterAI u?(u.State==UnderBedState.Scratching||u.State==UnderBedState.Emerging):candidate is DoorMonsterEncounter d?(d.State==DoorMonsterState.Approaching||d.State==DoorMonsterState.GentleKnocking||d.State==DoorMonsterState.AggressiveKnocking||d.State==DoorMonsterState.DoorOpening||d.State==DoorMonsterState.FakeRetreat):candidate is WindowMonsterEncounter w?(w.State==WindowMonsterState.Knocking||w.State==WindowMonsterState.SilentApproaching||w.State==WindowMonsterState.Opening||w.State==WindowMonsterState.HeadEmerging||w.State==WindowMonsterState.FakeOut):candidate is CorpseEncounterController c?(c.State==CorpseEncounterState.Beckoning||c.IsPaused):false;
@@ -157,7 +166,11 @@ public sealed class BedroomEncounterDirector : MonoBehaviour, IMonsterEncounterC
         if(candidate is CorpseEncounterController c&&!c.NightActive){CancelRequest(candidate);return false;}
         if(active.Contains(candidate))return true;requests[candidate]=weight;return false;
     }
-    void MarkStarted(Object candidate){LastSelected=Kind(candidate);if(!firstStarted){FirstSelected=LastSelected;firstStarted=true;}}
+    void MarkStarted(Object candidate)
+    {
+        LastSelected=Kind(candidate);if(firstStarted)return;FirstSelected=LastSelected;firstStarted=true;FirstPickAt=phases.night.Elapsed;
+        if(Application.isEditor||Debug.isDebugBuild)Debug.Log("[MonsterDirector] Night "+phases.tasks.CurrentDay+" first pick: "+FirstSelected+" at "+FirstPickAt.ToString("F1")+" s (night "+phases.night.nightDurationSeconds.ToString("F0")+" s, pace x"+Pace.ToString("F2")+")");
+    }
     void Update()
     {if(GamePause.IsPaused)return;
         if(!NightActive){session=false;requests.Clear();defenseGrace.Clear();active.Clear();defenders.Clear();concurrentDefenders.Clear();heldDefense.Clear();operationOwner=null;OutOfBedSeconds=0;OutOfBedWarned=false;outOfBedCueUntil=0;return;}

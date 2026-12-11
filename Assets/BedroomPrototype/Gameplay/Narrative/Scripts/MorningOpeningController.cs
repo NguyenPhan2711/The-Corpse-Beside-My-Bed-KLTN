@@ -85,6 +85,7 @@ public sealed class MorningOpeningController:MonoBehaviour,IInteractable
  }
  void Start()
  {
+  if(ChapterSelect.HasPending)return; // Main menu > Chapters: BedroomPhaseController starts that chapter instead
   TryBegin(phases.tasks.CurrentDay);
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
   if(skipOpeningOnStart)DebugSkipOpening();

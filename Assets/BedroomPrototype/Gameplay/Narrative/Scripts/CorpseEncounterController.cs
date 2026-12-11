@@ -51,7 +51,7 @@ public sealed class CorpseEncounterController:MonoBehaviour
  void OnEnable(){if(phases){phases.PhaseChanged+=PhaseChanged;phases.NightPlayerStateChanged+=PlayerStateChanged;phases.night.Began+=NewNight;}}
  void OnDisable(){if(phases){phases.PhaseChanged-=PhaseChanged;phases.NightPlayerStateChanged-=PlayerStateChanged;phases.night.Began-=NewNight;}ResetEncounter();}
  void OnDestroy(){resistAction.Dispose();if(profile)Destroy(profile);PostProcessingRequests.Set(this,false);}
- void NewNight(){ResetEncounter();RemainingDormant=config.initialDelay;requireRelease=Keyboard.current!=null&&Keyboard.current.qKey.isPressed;}
+ void NewNight(){ResetEncounter();RemainingDormant=director?director.ScaleDelay(config.initialDelay):config.initialDelay;requireRelease=Keyboard.current!=null&&Keyboard.current.qKey.isPressed;}
  void PhaseChanged(BedroomPhase phase){if(phase!=BedroomPhase.NightGameplay)ResetEncounter();}
  // Leaving the bed pauses a warning or a pull (the clip freezes); a struggle drops back to the reach.
  void PlayerStateChanged(NightPlayerState state){requireRelease=Keyboard.current!=null&&Keyboard.current.qKey.isPressed;if(state!=NightPlayerState.InBed){resistAction.Disable();director.SuspendDefense(this);if(State==CorpseEncounterState.Resisting){State=CorpseEncounterState.Reaching;ResistanceProgress=0;CrossFade(ReachState,.25f,ReachLength*.999f);}CameraDrop=0;}}

@@ -38,6 +38,10 @@ MonoBehaviour:
     m_Localized: Credits
     m_Metadata:
       m_Items: []
+  - m_Id: 15765708720824320
+    m_Localized: Chapters
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

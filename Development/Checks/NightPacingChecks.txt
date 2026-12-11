@@ -1,2 +1,55 @@
-status=play mode ended seconds=20
-phase at end: state=MorningExploration day=1 | intro auto-skip after suite=False
+status=done seconds=431
+phase at end: state=NightGameplay day=3 | intro auto-skip after suite=False
+finished=True passed=True
+checks (51):
+  PASS: Night 1 at Normal lasts 300 s (50 s per hour), pace x1.00
+  PASS: Night 1 at Normal: the first pick at 10.1 s uses the scaled first delay 10.0 s (10 s at Normal)
+  PASS: Night 1 at Normal: 1 AM after 50 s
+  PASS: Night 1 (seed 12345, session seed 12345): 7 encounters, 0 overlapping; shortest quiet 25 s, closest starts 32.8 s; UnderBed@10, Window@60, Door@102, Door@155, UnderBed@205, Window@248, Door@281 -> survived
+  PASS: Night 1: 6-9 encounters
+  PASS: Night 1 threats never overlap
+  PASS: Night 1: at least 22 s to recover once everything is quiet, and never two starts at once
+  PASS: Night 2 at Normal lasts 300 s (50 s per hour), pace x1.00
+  PASS: Night 2 at Normal: the first pick at 8.0 s uses the scaled first delay 8.0 s (8 s at Normal)
+  PASS: Night 2 at Normal: 1 AM after 50 s
+  PASS: Night 2 (seed 12345, session seed 20264): 13 encounters, 7 overlapping; shortest quiet 25 s, closest starts 5.7 s; UnderBed@8, +Window@15, Door@53, +UnderBed@67, Door@107, +Window@116, Window@165, UnderBed@201, +Door@206, +Window@216, UnderBed@255, +Door@261, +Window@271 -> survived
+  PASS: Night 2: 10-16 encounters
+  PASS: Night 2 has overlapping cues
+  PASS: Night 2: at least 20 s to recover once everything is quiet, and never two starts at once
+  PASS: Night 3 at Normal lasts 300 s (50 s per hour), pace x1.00
+  PASS: the Night 3 introduction and fracture (4 s here) leave the full 5 minutes
+  PASS: Night 3 at Normal: the first pick at 8.1 s uses the scaled first delay 8.0 s (8 s at Normal)
+  PASS: Night 3 at Normal: 1 AM after 50 s
+  PASS: Night 3 (seed 12345, session seed 28183): 11 encounters + corpse x3, 5 overlapping; shortest quiet 21 s, closest starts 4.2 s; UnderBed@8, Window@33, Corpse@71, Door@100, +Window@110, UnderBed@146, Door@178, +Corpse@185, UnderBed@214, +Window@219, Corpse@253, Door@284, +Window@289, +UnderBed@299 -> survived
+  PASS: Night 3: 9-15 encounters, and the corpse at least once
+  PASS: Night 3 has overlapping cues
+  PASS: Night 3: at least 16 s to recover once everything is quiet, and never two starts at once
+  PASS: Night 1 at Short lasts 120 s (20 s per hour), pace x0.40
+  PASS: Night 1 at Short: the first pick at 4.0 s uses the scaled first delay 4.0 s (10 s at Normal)
+  PASS: Night 1 at Short: 1 AM after 20 s
+  PASS: Night 2 at Short lasts 120 s (20 s per hour), pace x0.40
+  PASS: Night 2 at Short: the first pick at 3.3 s uses the scaled first delay 3.2 s (8 s at Normal)
+  PASS: Night 2 at Short: 1 AM after 20 s
+  PASS: Night 3 at Short lasts 120 s (20 s per hour), pace x0.40
+  PASS: Night 3 at Short: the first pick at 3.2 s uses the scaled first delay 3.2 s (8 s at Normal)
+  PASS: Night 3 at Short: 1 AM after 20 s
+  PASS: Night 1 at Medium lasts 180 s (30 s per hour), pace x0.60
+  PASS: Night 1 at Medium: the first pick at 6.0 s uses the scaled first delay 6.0 s (10 s at Normal)
+  PASS: Night 1 at Medium: 1 AM after 30 s
+  PASS: Night 1 at Medium: first threat within 10 s (6.0 s) and every monster of the night shows up (UnderBed,Door,Window)
+  PASS: Night 2 at Medium lasts 180 s (30 s per hour), pace x0.60
+  PASS: Night 2 at Medium: the first pick at 4.9 s uses the scaled first delay 4.8 s (8 s at Normal)
+  PASS: Night 2 at Medium: 1 AM after 30 s
+  PASS: Night 2 at Medium: first threat within 10 s (4.9 s) and every monster of the night shows up (UnderBed,Door,Window)
+  PASS: Night 3 at Medium lasts 180 s (30 s per hour), pace x0.60
+  PASS: Night 3 at Medium: the first pick at 4.9 s uses the scaled first delay 4.8 s (8 s at Normal)
+  PASS: Night 3 at Medium: 1 AM after 30 s
+  PASS: Night 3 at Medium: first threat within 10 s (4.9 s) and every monster of the night shows up (UnderBed,Door,Window,Corpse)
+  PASS: Night 3 open window: under-bed attack starts
+  PASS: Night 3 open window: torch on early and kept on, under-bed and window both survived (waited 7.7 s, face lit for 9.5 s before it was ready, charge 100 -> 100)
+  PASS: Night 3 open window: light on the waiting face costs no battery and does not count as repelling
+  PASS: Night 3 open window: the waiting face is further back and dimmer, then fully in and bright with its full reaction time
+  PASS: Night 3 closed window: under-bed attack starts
+  PASS: Night 3 closed window: torch on early and kept on, under-bed and window both survived (waited 7.6 s, face lit for 8.1 s before it was ready, charge 100 -> 100)
+  PASS: Night 3 closed window: light on the waiting face costs no battery and does not count as repelling
+  PASS: Night 3 closed window: the waiting face is further back and dimmer, then fully in and bright with its full reaction time

@@ -47,11 +47,11 @@ public sealed class WindowMonsterEncounter : MonoBehaviour
  {
   if(state==NightPlayerState.InBed){LogDiagnostic("bed scheduling resumed; cooldown preserved");return;}
   bool pending=director.HasPending(this);director.CancelRequest(this);Exposure=0;
-  if(State!=WindowMonsterState.Dormant){float remaining=dormant;ResetEncounter();dormant=Mathf.Max(remaining,Config.successCooldownRange.x);}
+  if(State!=WindowMonsterState.Dormant){float remaining=dormant;ResetEncounter();dormant=Mathf.Max(remaining,director.ScaleDelay(Config.successCooldownRange.x));}
   LogDiagnostic(pending?"pending encounter canceled/deferred":"spawning deferred outside bed");
  }
  void LogDiagnostic(string reason){if(logDiagnostics&&(Application.isEditor||Debug.isDebugBuild))Debug.Log("[Window] "+reason+" | Encounter="+State+" | Player="+phases.PlayerState+" | Spawn="+CanSpawn+" | FlashDetection="+FlashlightDetectionEnabled+" | Open="+panel.IsWindowOpen+" | Danger="+DangerMultiplier.ToString("F1"));}
- void OnClosed(){director.CancelRequest(this);dormant=Mathf.Max(dormant,Config.safeClosedCooldown);}
+ void OnClosed(){director.CancelRequest(this);dormant=Mathf.Max(dormant,director.ScaleDelay(Config.safeClosedCooldown));}
  AudioSource[] Sources()=>new[]{quietSource,aggressiveSource,latchSource,openingSource,breathingSource,retreatSource};
  void StopAudio(AudioSource preserve=null){if(!preserve&&preserveAttackTailOnLoss&&phases&&phases.State==BedroomPhase.NightLost&&State==WindowMonsterState.Attack)preserve=breathingSource;foreach(var s in Sources())if(s&&s!=preserve)s.Stop();}
  void Play(AudioSource s,AudioClip clip,bool loop=false){if(!s||!clip)return;s.clip=clip;s.loop=loop;s.Play();}

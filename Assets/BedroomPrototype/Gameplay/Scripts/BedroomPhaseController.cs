@@ -110,6 +110,19 @@ public sealed class BedroomPhaseController : MonoBehaviour
         developmentController = bodyAnimator.runtimeAnimatorController;
         standingPosition = movement.transform.position; standingRotation = movement.transform.rotation;
         night.Won += OnNightWon;
+        if (ChapterSelect.TryTake(out var chapter)) StartCoroutine(StartChapterNextFrame(chapter));
+    }
+    // After every Start has run (the opening stays off while a chapter is pending; the glass sets itself up on frame 2).
+    IEnumerator StartChapterNextFrame(ChapterSelect.Chapter chapter) { for (int i = 0; i < 3; i++) yield return null; StartChapter(chapter.day, chapter.night); }
+    // Main menu > Chapters: a morning, or a night right after its introduction, with the world as the earlier days leave it
+    // (the days before played as skipped; glass stage and corpse from the day, as the jumps below set them).
+    public void StartChapter(int day, bool atNight)
+    {
+        day = Mathf.Clamp(day, 1, 3); tasks.CompleteDaysAsSkipped(atNight ? day : day - 1);
+        Debug.Log("[Chapters] " + (atNight ? "Night " : "Day ") + day);
+        if (atNight) { BeginIntroductionAt(day); introductions.SkipToGameplay(); return; }
+        BeginMorningAt(day);
+        if (opening && opening.PlaysOn(day)) opening.TryBegin(day);
     }
     void OnDestroy() { if (night != null) night.Won -= OnNightWon; }
     void Update()
@@ -193,13 +206,14 @@ public sealed class BedroomPhaseController : MonoBehaviour
     // The player's own body would stand between the camera and the bed during the close-up.
     void SetBodyVisible(bool visible) { foreach (var r in bodyModel.GetComponentsInChildren<Renderer>(true)) r.forceRenderingOff = !visible; }
     // Developer shortcut: a fresh morning of this day, standing next to the bed.
-    public void DebugBeginMorning(int day)
+    public void DebugBeginMorning(int day) { if (Application.isEditor || Debug.isDebugBuild) BeginMorningAt(day); }
+    // A fresh morning of this day, standing next to the bed (developer jump and Chapters).
+    public void BeginMorningAt(int day)
     {
-        if (!(Application.isEditor || Debug.isDebugBuild)) return;
         if (State == BedroomPhase.MorningPry && pryFovWas > 0) view.fieldOfView = pryFovWas; // left mid-pry: the close-up lens goes back
         CancelEnding(); if (opening) opening.Cancel(); if (introductions) introductions.CancelIntroduction(); StopAllCoroutines(); nightTravel = null; IsTransitioning = false; shakeRemaining = 0;
         night.StopNight(); ui.CancelDialogue(); if (ui.LaptopOpen) ui.laptop.Close(); ui.DismissResult(); ClearHeldDefenses(); SetPlayerState(NightPlayerState.InBed);
-        tasks.DebugResetDay(day); tasks.DebugSetDay(day); timeOfDayLighting.RestartDay(); SetBodyVisible(true);
+        tasks.ResetDay(day); tasks.SetDay(day); timeOfDayLighting.RestartDay(); SetBodyVisible(true);
         RestoreStandingAt(opening.standPoint.position, opening.standPoint.rotation); standingPosition = opening.standPoint.position; standingRotation = opening.standPoint.rotation;
         State = BedroomPhase.MorningExploration; ui.SetFade(0);
         if (corpse) corpse.reveal.ResetForNight(day); // after leaving the night: a restarted Day 3 has its face glass back
@@ -389,9 +403,11 @@ public sealed class BedroomPhaseController : MonoBehaviour
     public void SetNarrativeFocus(Transform target,float blend){narrativeFocus=target;narrativeFocusBlend=Mathf.Clamp01(blend);}
     public void ClearHeldDefenses(){movement.GetComponent<BlanketController>()?.ClearHeldInput();movement.GetComponent<HoldBreathController>()?.ClearHeldInput();movement.GetComponent<NightFlashlightController>()?.ClearHeldInput();}
     public void BeginNightGameplay(){if(State!=BedroomPhase.NightIntroduction||IsTransitioning)return;State=BedroomPhase.NightGameplay;ClearHeldDefenses();night.BeginNight();CaptureCursor();}
-    public void DebugBeginIntroduction(int day)
+    public void DebugBeginIntroduction(int day){if(Application.isEditor||Debug.isDebugBuild)BeginIntroductionAt(day);}
+    // That night's introduction, lying in bed (developer jump and Chapters).
+    public void BeginIntroductionAt(int day)
     {
-        if(!(Application.isEditor||Debug.isDebugBuild))return;CancelEnding();if(opening)opening.Cancel();if(introductions)introductions.CancelIntroduction();StopAllCoroutines();nightTravel=null;IsTransitioning=false;night.StopNight();ui.CancelDialogue();ui.DismissResult();State=BedroomPhase.MorningExploration;tasks.DebugSetDay(day);SuspendMovement();SetBody(true);view.transform.SetPositionAndRotation(nightCameraAnchor.position,nightCameraAnchor.rotation);yaw=pitch=0;SetPlayerState(NightPlayerState.InBed);timeOfDayLighting.EnterNight();night.PrepareNight();State=BedroomPhase.NightIntroduction;ClearHeldDefenses();ui.SetFade(0);introductions.BeginIntroduction();CaptureCursor();
+        CancelEnding();if(opening)opening.Cancel();if(introductions)introductions.CancelIntroduction();StopAllCoroutines();nightTravel=null;IsTransitioning=false;night.StopNight();ui.CancelDialogue();ui.DismissResult();State=BedroomPhase.MorningExploration;tasks.SetDay(day);SuspendMovement();SetBody(true);view.transform.SetPositionAndRotation(nightCameraAnchor.position,nightCameraAnchor.rotation);yaw=pitch=0;SetPlayerState(NightPlayerState.InBed);timeOfDayLighting.EnterNight();night.PrepareNight();State=BedroomPhase.NightIntroduction;ClearHeldDefenses();ui.SetFade(0);introductions.BeginIntroduction();CaptureCursor();
     }
     // Morning opening: head on the pillow; the player only turns their head (no camera moves of its own).
     public void BeginOpening()

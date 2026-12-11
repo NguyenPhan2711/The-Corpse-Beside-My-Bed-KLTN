@@ -1,4 +1,4 @@
-status=done seconds=17
+status=done seconds=13
 phase at end: state=NightLost day=3 | intro auto-skip after suite=False
 finished=True passed=True
 checks (36):
@@ -30,11 +30,11 @@ checks (36):
   PASS: at Beckon time 0 the bones are at the scene pose (worst 0.00 cm / 0.00 deg (spine03))
   PASS: tugs fire on Struggle's pulls while resisting (2)
   NOTE: largest bone turn between two frames (30 fps, local) over Beckon, Reach, Struggle and Retreat: 122.2 deg (lowerarm_R in Resisting); authored clip steps over 15 deg: lowerarm_R 139, index03_R 92, ring03_R 92, index02_R 92, middle03_R 92, ring02_R 92, pinky02_R 92, pinky03_R 92, middle02_R 92, index01_R 64, middle01_R 64, pinky01_R 64, ring01_R 64, upperarm_R 58, lowerarm_L 57, middle02_L 30, middle03_L 30, index02_L 30, index03_L 30, pinky03_L 30, ring02_L 30, ring03_L 30, pinky02_L 30, index01_L 21, middle01_L 21, pinky01_L 21, ring01_L 21
-  PASS: no snaps: no bone turns more than max(15 deg, its own largest step in the clips) between two frames (closest 11.3 of 15.0 allowed)
+  PASS: no snaps: no bone turns more than max(15 deg, its own largest step in the clips) between two frames (closest 10.2 of 15.0 allowed)
   PASS: after Retreat the Animator is off
   PASS: after Retreat the bones are back at the scene pose (worst 0.00 cm / 0.00 deg (toes_R))
   PASS: the corpse encounter starts again for Surrender (after 0.0 s, encounter already active)
-  NOTE: Surrender to the lose screen took 2.67 s
-  PASS: Surrender reaches the lose screen within 3 s (2.67 s)
+  NOTE: Surrender to the lose screen took 2.66 s
+  PASS: Surrender reaches the lose screen within 3 s (2.66 s)
   PASS: the jumpscare sting plays once (1)
   PASS: after the loss the other sounds are back (listener unpaused) and the Animator is off

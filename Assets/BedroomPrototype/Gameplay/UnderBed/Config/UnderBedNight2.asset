@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: UnderBedNight2
   m_EditorClassIdentifier: Assembly-CSharp::UnderBedEncounterConfig
   encounterEnabled: 1
-  initialDelay: 12
+  initialDelay: 8
   scratchingDuration: 3.5
   emergingDuration: 4.3
   reactionWindow: 2.5

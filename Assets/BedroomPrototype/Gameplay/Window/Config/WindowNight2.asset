@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: WindowNight2
   m_EditorClassIdentifier: Assembly-CSharp::WindowEncounterConfig
   encounterEnabled: 1
-  initialDelay: 28
+  initialDelay: 8
   knockingDuration: 4.5
   openingDuration: 2
   emergingDuration: 1.85

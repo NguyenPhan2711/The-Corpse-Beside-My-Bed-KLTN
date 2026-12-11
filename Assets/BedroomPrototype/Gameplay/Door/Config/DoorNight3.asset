@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: DoorNight3
   m_EditorClassIdentifier: Assembly-CSharp::DoorEncounterConfig
   encounterEnabled: 1
-  initialDelay: 21
+  initialDelay: 8
   footstepsDuration: 4
   approachSilence: 0.7
   gentleDuration: 3

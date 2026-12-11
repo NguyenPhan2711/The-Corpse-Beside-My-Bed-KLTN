@@ -36,7 +36,22 @@ public sealed class MorningTaskManager : MonoBehaviour
     public void SetStoryFlagFalse(string id) => SetStoryFlag(id,false);
     public string GetStoryValue(string id) => storyValues.Find(v => v.id == id)?.value ?? "";
     public void SetStoryValue(string id, string value) { if (string.IsNullOrEmpty(id)) return; var v = storyValues.Find(x => x.id == id); if (v == null) { v = new StoryValue { id = id }; storyValues.Add(v); } v.value = value; Changed?.Invoke(); }
-    public void DebugSetDay(int day) { if(!(Application.isEditor||Debug.isDebugBuild))return;currentDay=Mathf.Clamp(day,1,Mathf.Min(3,content.days.Length));var unused=Current;Changed?.Invoke(); }
+    public void DebugSetDay(int day) { if(!(Application.isEditor||Debug.isDebugBuild))return;SetDay(day); }
+    // Chapters (and the developer jumps above): the current day without playing up to it.
+    public void SetDay(int day) { currentDay=Mathf.Clamp(day,1,Mathf.Min(3,content.days.Length));var unused=Current;Changed?.Invoke(); }
+    // Chapters: days 1..lastDay as a player who skipped them would leave them (StorySkip: first replies in every chat and
+    // talk with The Truth, every required objective done). The current day stays where it was.
+    public void CompleteDaysAsSkipped(int lastDay)
+    {
+        int keep = currentDay;
+        for (int d = 1; d <= Mathf.Min(lastDay, 3, content.days.Length); d++)
+        {
+            currentDay = d; FinishChatsWithFirstReply();
+            while (Current.conversationStep < Definition.conversation.Length && ReplyToTruth(0)) { }
+            foreach (var o in Definition.objectives) if (o.required) CompleteObjective(o.id);
+        }
+        currentDay = keep; var unused = Current; Changed?.Invoke();
+    }
     public event Action Changed;
     public int CurrentDay => currentDay;
     public IReadOnlyList<Choice> Choices => choices;
@@ -119,7 +134,8 @@ public sealed class MorningTaskManager : MonoBehaviour
     public void FinishChatsWithFirstReply() { foreach (var t in Definition.chats) { MarkChatOpened(t.contactId); while (PendingStep(t.contactId) != null && ChooseChatReply(t.contactId, 0)) { } } }
     // Development/check helper: everything the day requires before The Truth talks (chats on Day 1, the drawing on Day 2).
     public void DebugFinishMorningTasks() { DebugFinishAllChats(); foreach (var o in Definition.objectives.TakeWhile(o => o.id != Definition.truthObjectiveId)) if (o.required) CompleteObjective(o.id); }
-    public void DebugResetDay(int day) { if (Application.isEditor || Debug.isDebugBuild) progress.RemoveAll(p => p.day == day); }
+    public void DebugResetDay(int day) { if (Application.isEditor || Debug.isDebugBuild) ResetDay(day); }
+    public void ResetDay(int day) => progress.RemoveAll(p => p.day == day);
 
     public bool ReplyToTruth(int reply)
     {

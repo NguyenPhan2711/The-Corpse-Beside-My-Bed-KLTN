@@ -79,7 +79,7 @@ public sealed class NarrativePlayModeChecks:MonoBehaviour
  }
  IEnumerator SkipNightChecks()
  {
-  p.night.nightDurationSeconds=director.CurrentSchedule.nightSeconds; // ends the .2 s override of the victory section above
+  p.night.nightDurationSeconds=PrototypeNightManager.ConfiguredSeconds; // ends the .2 s override of the victory section above
   var hud=FindAnyObjectByType<NarrativeDebugHUD>(FindObjectsInactive.Include);var screens=FindAnyObjectByType<NightScreens>(FindObjectsInactive.Include);
   foreach(var (name,method) in new[]{("Skip night (win)","SkipNight"),("Morning Day 2","MorningDay2"),("Morning Day 3","MorningDay3")}){var b=hud.panel.transform.Find(name);var button=b?b.GetComponent<UnityEngine.UI.Button>():null;Check(button&&button.onClick.GetPersistentEventCount()==1&&button.onClick.GetPersistentMethodName(0)==method&&b.GetSiblingIndex()>hud.panel.transform.Find("Start Night 3 introduction").GetSiblingIndex(),"F6 panel has \""+name+"\" after Start Night 1/2/3");}
   intro.DebugStartNight(1);yield return Wait(()=>p.State==BedroomPhase.NightIntroduction&&ui.DialogueActive);yield return Keys(UnityEngine.InputSystem.Key.F7);yield return Keys();yield return Wait(()=>p.State==BedroomPhase.NightWon);
