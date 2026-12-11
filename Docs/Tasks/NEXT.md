@@ -730,3 +730,103 @@ The clips are made in Blender in the room, on the exact scene pose. Previews are
 - a contact sheet for each
 
 Commit: "Corpse: Blender clips, resist feel, jumpscare"
+
+## [x] T21 — Advisor playtest: settings arrows, night length, less waiting, chapter select (demo build) (51a3fb5)
+Skip if: the Settings/Pause menus already have a "Night length" row and the main menu has "Chapters".
+
+**Why:** the advisor (ThS. Nguyễn Minh Đức) played the build. The defense is in 2–3 days, and the reviewers must see all the gameplay in a short demo. His notes:
+1. "Brightness / Light intensity only go up, never down." The pause menu stepper: clicking a row always does +1 (PixelMenu.AddStepper → step(1)). The "< 160% >" arrows are only text; only A/D or ←/→ go down. He clicked up to the maximum and got stuck there.
+2. "Add a setting to make each night a bit shorter."
+3. "There's a long wait before anything happens with the monsters." For example:
+   - Night 1 waits 18 s plus the monster's own delay before the first threat, then 56–70 s of quiet after each one.
+   - Night 2's quiet is 58–72 s.
+4. "Make sure the reviewers can see all of the gameplay in the demo."
+
+**1. Steppers that go both ways** (pause menu, PixelMenu)
+- Clicking the "<" part of a stepper row does −1, the ">" part does +1, and clicking the label text keeps +1.
+  - Easiest: give the stepper two small invisible hit rects over the "<" and ">" glyphs (use the TMP character positions), or split the value area at its centre.
+- Right-click on a stepper row is −1, and the mouse wheel over it is ±1.
+- Keep A/D and ←/→.
+- Same for every stepper, including the new Night length row (2).
+- The main menu rows (BrightnessSelector/LightIntensitySelector) already have real < > buttons; check that they work at both limits.
+
+**2. Night length setting** (Settings screen + pause menu)
+- New `GameSettings.NightLength`: Short 2 min / Medium 3 min / Normal 5 min. Default **Medium**. Saved in PlayerPrefs.
+  - Text keys settings.nightLength / .short / .medium / .normal (EN + VI: "Độ dài đêm: Ngắn 2 phút / Vừa 3 phút / Đầy đủ 5 phút").
+  - Main menu row like RetroSelector (three choices); pause menu as a stepper.
+- `PrototypeNightManager.nightDurationSeconds` = chosen length (the schedules' nightSeconds stay 300 as the "Normal" reference). Keep the developer/test override working.
+- **Pace scales with it**, so a short night still shows every monster: pace `m` = length / 300 s (0.4 / 0.6 / 1).
+  - Multiply by `m`:
+    - the director's initialDelay, opportunityInterval and recoveryInterval
+    - each monster's first delay and cooldown (door, window, under-bed: their RemainingDormant at night start and after each encounter; corpse initialDelay and cooldown)
+  - Do **not** scale anything inside an encounter: warnings, reaction timers, Beckon 5 s, Reaching 4 s, resist 1.75 s, animations and sounds stay as they are.
+  - Floor every scaled delay at 2 s.
+  - The 3 s director quietInterval stays.
+  - The hourly ramp works as before.
+  - The out-of-bed timers stay as they are.
+- Changing it mid-night (pause menu): keep the current in-game hour (rescale Elapsed), and apply the new pace from the next pick.
+
+**3. Less waiting at every length** (new values, at Normal; the other lengths scale them)
+
+| | initialDelay | opportunityInterval | recoveryInterval |
+|---|---|---|---|
+| Night 1 | 18 → **10** | 14–20 → **10–16** | 56–70 → **30–40** |
+| Night 2 | 15 → **8** | 7–15 (keep) | 58–72 → **28–36** |
+| Night 3 | 12 → **8** | 5–12 (keep) | 30–40 → **22–30** |
+
+- Corpse initialDelay 20 → **12**. Its cooldown 12–20 stays.
+- Lower any monster first delay that's longer than its night's new initialDelay to match.
+- Re-run NightPacingChecks, update its expected ranges if they fail only because of these numbers, and say which changed.
+- **Report table:** with a fixed seed, simulate (or play headless) every night at each length and give:
+  - the time to the first threat
+  - the number of threats per night
+  - whether every monster that can appear that night appeared at least once
+
+  The target at Medium: the first threat ≤ 10 s, and each of the night's monsters at least once.
+
+**4. Chapters (for the demo)**
+- New main-menu button **"Chapters" / "Chọn chương"**, under Play. It opens a list:
+  - Day 1, Day 2, Day 3: start that morning.
+  - Night 1, Night 2, Night 3: start at that night, right after its night introduction.
+  - Back.
+- Always unlocked; no save needed.
+- The world state must be what it would be after playing the earlier days normally (glass stage, the corpse's face reveal state, puzzle and progression flags, laptop rules from T19). Reuse whatever StorySkip and the dev "Skip night" (F7) already do to reach a day. Don't make a second progression path.
+- Night 3 from Chapters must have the corpse ready (reveal finished), so the encounter can happen at its normal time.
+- The lose screen keeps "Retry night".
+- Make sure Chapters → Night N → lose → retry → win → next morning flows normally.
+
+**5. Checks**
+- PixelUi/Fixes checks: clicking "<" lowers Brightness and Light intensity from their maximum, right-click and the wheel work, and the values clamp at both ends.
+- Each night length gives the right night duration, and the scaled delays are used (log the director's first pick time).
+- Chapters: each of the 6 entries loads the right day/night with the right glass stage and corpse state; Night 3 entry → corpse encounter starts.
+- Run BedroomFlow, Narrative, NightPacing, NightStateRepair, OutOfBed and CorpseCoordination.
+
+Commit: "Demo pass: two-way steppers, night length, shorter waits, chapter select"
+
+## [ ] T22 — Corpse clips v2: no more flips (rebuild clips + tighter snap check)
+Skip if: Development/Corpse/clip_bake.txt is newer than Assets/BedroomPrototype/Characters/Corpse/Corpse_Anim.fbx.
+
+**Why:** the "decide" item from T20. The big per-frame jumps were not intended: the arm IK flipped the forearm. That's the 139° in Reach and the 169° in the Jumpscare, and the finger "jumps" were the hand flipping with it. I fixed the solver in Blender and re-exported `Corpse_Anim.fbx`. Same 5 takes, same lengths and timing marks, frame 1 still the scene pose.
+
+Largest local rotation step per frame now (every bone):
+
+| Clip | Worst step |
+|---|---|
+| Beckon | 26° (finger twitch) |
+| Reach | 61° (fingers clamping at the grab, f66) |
+| Struggle | 38° (right forearm yank) |
+| Retreat | 51° (fingers springing open) |
+| Jumpscare | 76° (right forearm, the lunge) |
+
+These remaining jerks are the intended snappy holds.
+
+1. **Rebuild the clips:** run Tools > Bedroom Prototype > Build Corpse Clips on the new FBX.
+   - The same T check applies: root ~180°/2.10 m, everything else ~0.
+   - The tug times (0.125 s / 1.125 s) and Retreat ending on the scene pose are unchanged.
+2. **Snap check:** replace the per-bone allowance with a fixed limit.
+   - 80° per frame for every bone. That catches a flip, which shows up as ≥120°, while the snappy holds stay under 80.
+   - Print the worst bone and frame per clip in the check output.
+3. **Run:** CorpseCoordinationChecks and NarrativePlayModeChecks.
+4. **Recordings:** re-record Development/Corpse/encounter_v2/corpse_resist.gif and corpse_surrender.gif with the new clips.
+
+Commit: "Corpse clips v2: flip-free arm IK, 80° snap limit"

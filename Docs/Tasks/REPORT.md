@@ -1,5 +1,22 @@
 # Reports from Claude Code (newest first)
 
+## 2026-12-11 — T21 Advisor playtest: steppers, night length, less waiting, chapters — 51a3fb5
+- **Steppers:** in the pause menu, clicking the "<" half of a value lowers it and the ">" half raises it, right-click lowers, and the wheel goes both ways. A/D still work, and every value stops at both ends. The main menu's < > buttons already worked at both limits.
+- **Night length** (Settings + pause menu): Short 2 / Medium 3 (default) / Normal 5 min. Waits between threats scale ×0.4/0.6/1 with a 2 s floor. Changing it mid-night keeps the hour.
+- **Less waiting:** the new delays from the task's table; corpse first delay 12 s. Monster first delays above their night's were lowered too (unused while the director runs). I kept the corpse at 12 s (above Night 3's 8 s) because the task gives that number.
+- **Night length table** (bot, seed 12345; first threat / threats; Development/Checks/NightLengths.txt). Every night was survived and every monster appeared at every length:
+  - Normal: N1 10 s / 7, N2 8 s / 13, N3 8 s / 14
+  - Medium: N1 6 s / 5, N2 4.8 s / 10, N3 4.8 s / 12
+  - Short: N1 4 s / 4, N2 3.2 s / 9, N3 3.2 s / 13
+- **NightPacing ranges changed** (numbers only): encounters 4–5 / 5–9 / 6–10 → 6–9 / 10–16 / 9–15; shortest quiet gap 40 / 40 / 20 → 22 / 20 / 16 s.
+- **Chapters** (main menu, under Play): Day 1–3 and Night 1–3. Earlier days count as skipped (first replies), using the existing day/night jumps (no longer dev-only). Night 3's corpse is ready and starts at 7.4 s. Night 1 → lose → retry → win → Day 2 works.
+- **Also fixed:** at 1080p the pause Settings page ran off the bottom of the screen; Back was already off-screen before this task. The page now sits higher, and a check covers it.
+- **Checks (all PASS):** Chapter 45, PixelUi 661, NightPacing 51, BedroomFlow 76, Narrative 93, NightStateRepair 107, OutOfBed 76, CorpseCoordination 34.
+- **Notes:**
+  - BedroomFlow and NightStateRepair compare English prompts, so they fail when the language is Vietnamese; run them in English.
+  - On the main menu, the three night-length texts shrink to one shared size (about 17) to fit.
+  - The check queue sometimes stalls between suites and needs a nudge.
+
 ## 2026-12-11 — T20 Corpse: Blender clips, resist feel, jumpscare — 5bed6d0
 - **Bake** (Tools > Bedroom Prototype > Build Corpse Clips, report in Development/Corpse/clip_bake.txt):
   - FBX bone positions are 1/100 of the scene's (the armature object has scale 100), so clip positions are scaled ×100.
