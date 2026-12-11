@@ -803,7 +803,7 @@ Skip if: the Settings/Pause menus already have a "Night length" row and the main
 
 Commit: "Demo pass: two-way steppers, night length, shorter waits, chapter select"
 
-## [ ] T22 — Corpse clips v2: no more flips (rebuild clips + tighter snap check)
+## [x] T22 — Corpse clips v2: no more flips (rebuild clips + tighter snap check) (2d72da6)
 Skip if: Development/Corpse/clip_bake.txt is newer than Assets/BedroomPrototype/Characters/Corpse/Corpse_Anim.fbx.
 
 **Why:** the "decide" item from T20. The big per-frame jumps were not intended: the arm IK flipped the forearm. That's the 139° in Reach and the 169° in the Jumpscare, and the finger "jumps" were the hand flipping with it. I fixed the solver in Blender and re-exported `Corpse_Anim.fbx`. Same 5 takes, same lengths and timing marks, frame 1 still the scene pose.

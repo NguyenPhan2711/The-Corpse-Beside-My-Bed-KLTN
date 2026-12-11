@@ -1,5 +1,14 @@
 # Reports from Claude Code (newest first)
 
+## 2026-12-11 — T22 Corpse clips v2: no more flips — 2d72da6
+- **Clips rebuilt** from the new Corpse_Anim.fbx (FBX committed with them). T check unchanged: root 179.9° / 2.10 m, every other bone 0. Retreat ends on the scene pose, and the tug times (0.125 / 1.125 s) are unchanged.
+- **Snap check:** now a fixed 80° per frame for every bone, both in the clip data (all 5 clips, 24 fps) and in play (30 fps). It prints the worst bone and frame per clip/state.
+  - Authored: Beckon 26.2° (index03_L f7), Reach 60.7° (index03_R f65), Struggle 37.9° (lowerarm_R f16), Retreat 50.6° (index02_R f3), Jumpscare 76.2° (lowerarm_R f2). These match your table.
+  - In play: Beckoning 19.5°, Reaching 43.7°, Resisting 51.6°, Retreat 38.8°.
+- **Narrative fix:** two checks still compared against the raw T21 delays. They now expect them scaled by night length (corpse first delay 12 → 7.2 s; cooldown 12–20 → 7.2–12 s at Medium). In T21 they only passed because Normal was set at the time.
+- **Checks (all PASS):** CorpseCoordination 39, Narrative 93. On one run Narrative's "(b) skip dialogue" Tab-hold check failed once, then passed on the rerun (a timing flake).
+- **Recordings:** encounter_v2/corpse_resist.gif and corpse_surrender.gif (plus sheets) re-recorded. corpse_beckon_reach.gif and corpse_side.gif still show the old clips; I left them as the task names only the two.
+
 ## 2026-12-11 — T21 Advisor playtest: steppers, night length, less waiting, chapters — 51a3fb5
 - **Steppers:** in the pause menu, clicking the "<" half of a value lowers it and the ">" half raises it, right-click lowers, and the wheel goes both ways. A/D still work, and every value stops at both ends. The main menu's < > buttons already worked at both limits.
 - **Night length** (Settings + pause menu): Short 2 / Medium 3 (default) / Normal 5 min. Waits between threats scale ×0.4/0.6/1 with a 2 s floor. Changing it mid-night keeps the hour.
