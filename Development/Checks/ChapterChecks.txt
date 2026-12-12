@@ -1,4 +1,4 @@
-status=done seconds=27
+status=done seconds=29
 phase at end: state=NightGameplay day=3 | intro auto-skip after suite=False
 finished=True passed=True
 checks (45):
@@ -46,4 +46,4 @@ checks (45):
   PASS: Night 3: the Day 1 messages are answered (first replies, as skipped)
   PASS: Night 3: that day's morning is done
   PASS: Night 3: the corpse is ready (reveal finished, face bare)
-  PASS: Night 3 from Chapters: the corpse encounter starts at 12.1 s of night (its scaled first delay 12.0 s, pace x1.00)
+  PASS: Night 3 from Chapters: the corpse encounter starts at 5.3 s of night (its scaled first delay 4.8 s, pace x0.40)

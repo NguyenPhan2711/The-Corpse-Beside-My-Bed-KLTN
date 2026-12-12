@@ -36,17 +36,17 @@ def two_bone(rig_, upper, lower, target_r, bias_r, tipsign=-1):
     L1,L2=LEN[upper]
     dvec=T-S; d=min(dvec.length,(L1+L2)*0.999); d=max(d,abs(L1-L2)+1e-3); n=dvec.normalized()
     a=(L1*L1-L2*L2+d*d)/(2*d); h=math.sqrt(max(0.0,L1*L1-a*a))
-    tip=tipsign*pu.matrix.to_3x3().col[2].normalized()
-    for _ in range(5):
-        t=tip+V(bias_r); t=t-n*t.dot(n)
-        if t.length<1e-6: t=n.orthogonal()
-        t.normalize(); E=S+n*a+t*h
-        pu.rotation_quaternion=q0u; bpy.context.view_layer.update()
-        aim_axis(rig,upper,E,1)                                   # swing only
-        tip=tipsign*pu.matrix.to_3x3().col[2].normalized()
+    # deterministic (no fixed-point search, so it can't jump between solutions from one frame to the next):
+    # the elbow side is the upper arm's own -Z after a swing-only aim straight at the target, nudged by a small bias
+    aim_axis(rig,upper,T,1); tip=tipsign*pu.matrix.to_3x3().col[2].normalized()
+    t=tip+V(bias_r)*0.5; t=t-n*t.dot(n)
+    if t.length<0.2: t=tip-n*tip.dot(n)                          # never let the bias cancel the natural side
+    t.normalize(); E=S+n*a+t*h
+    pu.rotation_quaternion=q0u; bpy.context.view_layer.update()
+    aim_axis(rig,upper,E,1)                                       # swing only: no roll at the shoulder
     pl.rotation_quaternion=q0l; bpy.context.view_layer.update()
-    uz=pu.matrix.to_3x3().col[2].normalized()
-    aim_axis(rig,lower,S+n*d,1,up_r=uz,up_axis=2)                 # hinge about the upper arm's X
+    ux=pu.matrix.to_3x3().col[0].normalized()
+    aim_axis(rig,lower,S+n*d,1,up_r=ux,up_axis=0)                 # true hinge: forearm X = upper-arm X (stable at any bend)
 def fingers(cl, cr, thumb=-10):
     # verified on the bind pose: finger bones' +Z is the BACK of the hand, so a negative X rotation curls toward the palm
     d={}
@@ -153,7 +153,7 @@ def side(sx,lift=0.04,**kw):
 REACH_HAND=V((1.00,-0.80,1.02))
 GRAB=side(-0.30,bend=-8,armR=1.0,handR=tuple(REACH_HAND),elbowR=(0,0.2,-0.4),cr=-80,droopR=0.35)
 def clip_beckon():
-    k=[(1,1,REST_P),(8,9,K(cl=-30)),(12,14,K(cl=-5)),(26,30,K(turn=0.25,cl=-5)),(46,50,K(turn=0.55,cl=-15,neck=-4)),
+    k=[(1,1,REST_P),(7,9,K(cl=-30)),(12,14,K(cl=-5)),(26,30,K(turn=0.25,cl=-5)),(46,50,K(turn=0.55,cl=-15,neck=-4)),
        (66,70,K(turn=0.85,cl=-10,neck=-8)),(82,86,K(turn=0.85,cl=-40,neck=-8)),(90,93,K(turn=1.0,cl=-20,neck=-12,look=tuple(CAMLOW)))]
     fr=timeline(k,120); out=[]
     for f,P in fr:
@@ -166,10 +166,11 @@ def clip_reach():
     over=side(-0.05)                                                     # on his side, facing you
     scoot1=side(-0.16,bend=-4,cl=-45)                                    # drags himself closer
     scoot2=side(-0.28,bend=-6,cl=-45)
-    lift=side(-0.28,bend=-6,armR=1.0,handR=(1.32,-0.72,1.12),elbowR=(0,0.2,-0.4),cr=20,droopR=0.1)   # top arm rises, fingers spread
+    pre=side(-0.28,bend=-6,cl=-45,armR=1.0,handR=(1.597,-0.291,1.146),elbowR=(0,0.2,-0.4),cr=-10)   # IK takes over the resting top arm
+    lift=side(-0.28,bend=-6,armR=1.0,handR=(1.34,-0.50,1.02),elbowR=(0,0.2,-0.4),cr=20,droopR=0.1)   # top arm rises, fingers spread
     near=side(-0.30,bend=-8,armR=1.0,handR=tuple(REACH_HAND+V((0.03,0,0.08))),elbowR=(0,0.2,-0.4),cr=25,droopR=0.2)
-    k=[(1,1,s),(6,16,half),(18,20,half),(22,30,over),(34,36,over),(38,44,scoot1),(46,48,scoot1),(50,56,scoot2),(57,58,scoot2),
-       (59,63,lift),(64,66,near),(67,69,GRAB)]
+    k=[(1,1,s),(6,16,half),(18,20,half),(22,30,over),(34,36,over),(38,44,scoot1),(46,48,scoot1),(50,56,scoot2),(56,57,pre),
+       (57,61,lift),(61,65,near),(65,69,GRAB)]
     fr=timeline(k,96,'snap'); out=[]
     for f,P in fr:
         if f>8: P=trem(P,f,0.45)
@@ -187,14 +188,14 @@ def clip_retreat():
     R=GRAB
     open_=mod(R,cr=25)
     drop=mod(side(-0.18),armR=0.4,handR=(1.70,-0.45,1.05),elbowR=(0,0.2,-0.4),cr=0)
-    k=[(1,1,R),(2,4,open_),(5,12,drop),(14,27,REST_P)]
+    k=[(1,1,R),(2,5,open_),(5,12,drop),(14,27,REST_P)]
     return timeline(k,28,'smooth')
 def clip_jumpscare():
     R=GRAB
     lunge=side(-0.62,lift=0.08,bend=-38,armR=1.0,handR=(0.90,-0.74,0.97),elbowR=(0,0.6,-0.8),cr=20,droopR=0.1,
                handL=(1.00,-0.66,0.88),elbowL=(0,0.4,-0.4),cl=20,droopL=0.1)
     grab=mod(lunge,cl=-80,cr=-80,shiftv=(-0.72,0,0.10),bend=-46)
-    k=[(1,1,R),(2,5,lunge),(7,9,grab)]
+    k=[(1,1,R),(2,5,lunge),(6,10,grab)]
     fr=timeline(k,18); out=[]
     for f,P in fr:
         if f>=6: P=trem(P,f,4.0)

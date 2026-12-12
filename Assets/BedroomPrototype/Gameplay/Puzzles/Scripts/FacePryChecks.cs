@@ -17,13 +17,14 @@ public sealed class FacePryChecks : MonoBehaviour
     [Serializable] public class Report { public bool finished, passed; public string error; public List<string> checks = new List<string>(); }
     public Report report = new Report();
     const string Folder = "Development/Day3/pry/";
-    BedroomPhaseController p; FacePryActivity pry; Mouse mouse; InputSettings originalInput, testInput; bool skipWas; NightIntroductionController intro;
+    BedroomPhaseController p; FacePryActivity pry; Mouse mouse; InputSettings originalInput, testInput; bool skipWas, stirsWas; NightIntroductionController intro;
 
     IEnumerator Start()
     {
         p = FindAnyObjectByType<BedroomPhaseController>(); pry = p.facePry; intro = p.introductions;
         var opening = FindAnyObjectByType<MorningOpeningController>(); if (opening) opening.DebugSkipOpening();
         skipWas = intro.debugAutoSkipAllIntroductions; intro.debugAutoSkipAllIntroductions = true;
+        stirsWas = pry.stirs; pry.stirs = false; // random stirs off; the stir section below drives them itself
         originalInput = InputSystem.settings; testInput = Instantiate(originalInput);
         testInput.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView; testInput.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
         InputSystem.settings = testInput; mouse = InputSystem.AddDevice<Mouse>("FacePryVerification"); Directory.CreateDirectory(Folder);
@@ -43,6 +44,7 @@ public sealed class FacePryChecks : MonoBehaviour
         if (originalInput) { InputSystem.settings = originalInput; originalInput = null; }
         if (testInput) Destroy(testInput);
         if (intro) intro.debugAutoSkipAllIntroductions = skipWas;
+        if (pry) pry.stirs = stirsWas;
     }
     void Check(bool ok, string label) { report.checks.Add((ok ? "PASS: " : "FAIL: ") + label); if (!ok && string.IsNullOrEmpty(report.error)) report.error = "Failed: " + label; }
     void Note(string line) => report.checks.Add("NOTE: " + line);
@@ -109,6 +111,24 @@ public sealed class FacePryChecks : MonoBehaviour
         yield return Drag(first, .4f, 8, true);
         Check(pry.Removed == removed && pry.glass.fragments[first].enabled, "a 40 % drag does not pop the piece");
         Check(Mathf.Abs(pry.Progress(first) - .2f) < .05f, "letting go keeps half the progress (" + pry.Progress(first).ToString("F2") + ")");
+
+        // Stirs: a piece held when the corpse stirs snaps back to nothing (a thought explains it the first time);
+        // a piece let go before the stir keeps its progress.
+        pry.stirs = true; int caught = pry.Caught, stirred = pry.StirCount;
+        yield return Drag(first, .4f, 8, false);
+        int held = pry.Active; float heldProgress = held >= 0 ? pry.Progress(held) : 0;
+        pry.DebugStir(); yield return null;
+        Check(pry.StirWarning, "a stir starts with its warning (he breathes in, the glass trembles)");
+        yield return Wait(() => pry.Stirring, 3); yield return null; yield return null;
+        Check(held >= 0 && pry.Caught == caught + 1 && pry.Active < 0 && pry.Progress(held) < .001f, "holding a piece when he stirs snaps it back to nothing (was " + heldProgress.ToString("F2") + ", now " + (held >= 0 ? pry.Progress(held).ToString("F2") : "-") + ")");
+        Check(p.ui.DialogueActive, "the first time, a thought says to stay still");
+        Mouse(pry.PieceScreenPoint(first), false); yield return null;
+        yield return Wait(() => !pry.Stirring && !pry.StirWarning && !p.ui.DialogueActive, 15);
+        yield return Drag(first, .4f, 8, false); int grabbed = pry.Active;
+        Mouse(pry.PieceScreenPoint(first), false); yield return null; yield return null; float kept = grabbed >= 0 ? pry.Progress(grabbed) : -1;
+        pry.DebugStir(); yield return Wait(() => pry.Stirring, 3); yield return Wait(() => !pry.Stirring, 3);
+        Check(grabbed >= 0 && kept > 0 && pry.Caught == caught + 1 && Mathf.Abs(pry.Progress(grabbed) - kept) < .01f && pry.StirCount == stirred + 2, "letting go before he stirs keeps the progress (" + kept.ToString("F2") + ")");
+        pry.stirs = false;
 
         // Every piece: drag outward past the pop distance (mid-drag screenshot on the first one).
         int ticksBefore = pry.Ticks; bool shotTaken = false; var lifted = new List<string>();

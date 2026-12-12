@@ -23,5 +23,6 @@ public sealed class UnderBedEncounterConfig : ScriptableObject
     public bool logDefenses = true;
     public AudioClip scratching, emerging, exposed, breathing, retreating, safeToUncover, attacking;
     [Tooltip("Enable only after auditioning a clean loop seam.")] public bool loopScratching=false;
+    [Tooltip("Loop the exposed clip (teeth chatter) from exposure until the defense ends: it stops when the monster has gone, so the player knows when to uncover.")] public bool loopExposed=true;
 }
 

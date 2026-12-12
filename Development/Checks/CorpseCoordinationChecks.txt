@@ -1,4 +1,4 @@
-status=done seconds=15
+status=done seconds=13
 phase at end: state=NightLost day=3 | intro auto-skip after suite=False
 finished=True passed=True
 checks (42):
@@ -35,7 +35,7 @@ checks (42):
   PASS: no flips in Retreat: every authored step is at most 80 deg (Retreat 50.6 deg (index02_R, f3))
   PASS: no flips in Jumpscare: every authored step is at most 80 deg (Jumpscare 76.2 deg (lowerarm_R, f2))
   PASS: tugs fire on Struggle's pulls while resisting (2)
-  NOTE: worst step per state in play (30 fps): Beckoning 19.5 deg (index03_L, f8); Reaching 43.7 deg (lowerarm_R, f72); Resisting 51.6 deg (index03_R, f2); Retreat 38.8 deg (index02_R, f5); Dormant 0.0 deg (root, f1)
+  NOTE: worst step per state in play (30 fps): Beckoning 18.5 deg (middle03_L, f15); Reaching 43.7 deg (lowerarm_R, f72); Resisting 51.6 deg (index03_R, f2); Retreat 38.8 deg (index02_R, f5); Dormant 0.0 deg (root, f1)
   PASS: no snaps in play: no bone turns more than 80 deg between two frames (worst 51.6 deg, index03_R in Resisting)
   PASS: after Retreat the Animator is off
   PASS: after Retreat the bones are back at the scene pose (worst 0.00 cm / 0.00 deg (thumb03_R))

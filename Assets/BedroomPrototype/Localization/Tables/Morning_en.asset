@@ -557,6 +557,10 @@ MonoBehaviour:
     m_Localized: Now you've seen him. Go to bed. I'll be here.
     m_Metadata:
       m_Items: []
+  - m_Id: 15080724480077834
+    m_Localized: He moved... Stay still. Wait until he settles.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

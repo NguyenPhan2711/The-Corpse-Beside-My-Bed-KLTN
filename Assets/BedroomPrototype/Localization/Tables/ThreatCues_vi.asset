@@ -151,6 +151,10 @@ MonoBehaviour:
     m_Localized: "Kh\xF4ng n\xEAn r\u1EDDi kh\u1ECFi gi\u01B0\u1EDDng."
     m_Metadata:
       m_Items: []
+  - m_Id: 15503406041915393
+    m_Localized: "Ph\xF2ng th\u1EE7 sai! L\u1EA7n sau n\xF3 s\u1EBD t\u1EA5n c\xF4ng."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

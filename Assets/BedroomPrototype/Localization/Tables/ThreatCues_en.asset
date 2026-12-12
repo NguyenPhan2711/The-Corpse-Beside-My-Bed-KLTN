@@ -138,6 +138,10 @@ MonoBehaviour:
     m_Localized: You shouldn't be out of bed.
     m_Metadata:
       m_Items: []
+  - m_Id: 15503406041915393
+    m_Localized: Wrong defense! Next time it will attack.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

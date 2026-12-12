@@ -159,7 +159,7 @@ public sealed class UnderBedMonsterAI : MonoBehaviour
         AnimateEmergence(1); ChangeState(UnderBedState.FullyExposed); reactionDeadline = Time.timeAsDouble + window;
         if (encounterCoordinator is BedroomEncounterDirector director) { director.BeginBedDefense(this); reactionDeadline += director.ConcurrentDefenseGrace(this); }
         exposureSequence = blanket.PressSequence;
-        Stop(scratchingSource); Stop(emergingSource); Play(exposedSource, CurrentConfig.exposed); Play(breathingSource, CurrentConfig.breathing, true);
+        Stop(scratchingSource); Stop(emergingSource); Play(exposedSource, CurrentConfig.exposed, CurrentConfig.loopExposed); Play(breathingSource, CurrentConfig.breathing, true);
     }
     void OnCoverStarted(BlanketController cover)
     {
@@ -189,6 +189,8 @@ public sealed class UnderBedMonsterAI : MonoBehaviour
         if (CurrentConfig.logDefenses) Debug.Log("Under-bed defense succeeded. Safe to uncover.");
         Finish(UnderBedOutcome.Defended); ReturnDormant();
     }
+    // Director: a wrong defense while it is out (exposed, or the player hiding from it).
+    public void FailWrongDefense() { if (NightActive && (State == UnderBedState.FullyExposed || State == UnderBedState.PlayerHiding || State == UnderBedState.Retreat)) FailDefense("Wrong defense"); }
     void FailDefense(string reason)
     {
         FailedDefenses++; DefenseFailed?.Invoke(this);
@@ -232,6 +234,7 @@ public sealed class UnderBedMonsterAI : MonoBehaviour
     }
     void ReturnDormant()
     {
+        Stop(exposedSource); // the chatter ends with the encounter: silence = it has gone
         ChangeState(UnderBedState.Dormant); HideVisual(); phases.SetObservationLock(this, false);
         dormantRemaining = encounterCoordinator is BedroomEncounterDirector scheduler ? scheduler.SampleCooldown(CurrentConfig.cooldownRange) : UnityEngine.Random.Range(Mathf.Max(0, CurrentConfig.cooldownRange.x), Mathf.Max(CurrentConfig.cooldownRange.x, CurrentConfig.cooldownRange.y));
     }

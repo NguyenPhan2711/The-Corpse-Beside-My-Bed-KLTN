@@ -30,9 +30,10 @@ MonoBehaviour:
   logDefenses: 1
   scratching: {fileID: 8300000, guid: d665fb1ca2c6b2f488bdc8f06fe57f84, type: 3}
   emerging: {fileID: 0}
-  exposed: {fileID: 0}
+  exposed: {fileID: 8300000, guid: 62684aa0630246fd9ddd8ea75a7798bd, type: 3}
   breathing: {fileID: 0}
   retreating: {fileID: 0}
   safeToUncover: {fileID: 0}
   attacking: {fileID: 8300000, guid: ec1f0f95acc4c6e4ca158942b2f3aae3, type: 3}
   loopScratching: 0
+  loopExposed: 1

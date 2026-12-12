@@ -135,6 +135,10 @@ MonoBehaviour:
     m_Key: cue.outOfBedWarn
     m_Metadata:
       m_Items: []
+  - m_Id: 15503406041915393
+    m_Key: cue.wrongDefense
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

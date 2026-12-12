@@ -520,7 +520,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 15080726145216515
-    m_Localized: Hold left mouse on a glass piece and drag it away from his face.
+    m_Localized: Hold left mouse on a glowing piece and drag to pry it off. When he stirs, let go.
     m_Metadata:
       m_Items: []
   - m_Id: 15080726145216516

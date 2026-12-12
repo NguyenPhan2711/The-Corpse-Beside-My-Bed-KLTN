@@ -1,5 +1,14 @@
 # Reports from Claude Code (newest first)
 
+## 2026-12-13 — Claude chat: under-bed cue, wrong defense, chapter nights, Day 3 pry, build tools — not committed
+- **Under-bed "now" cue:** new `Audios/UnderTheBedMonster/Mouth_Exposed.wav` (6 s seamless loop of dry teeth chatter + faint grinding, never silent > ~0.4 s) in the `exposed` slot of UnderBedNight1–3. New config `loopExposed` (on): it loops from FullyExposed until the encounter ends (`ReturnDormant` stops it), so silence = safe to uncover. CREDITS_Audio.md row added.
+- **Wrong defense** (`BedroomEncounterDirector`, LateUpdate): during a monster's act-now moment (door Listening, window AttackWarning, under-bed FullyExposed/Hiding/Retreat, corpse Reaching), a fresh R/F(on)/Space/Q that no monster *in an encounter* accepts: Night 1 = one warning per night (shake + cue `cue.wrongDefense`, EN/VI), Nights 2–3 = that monster attacks (`FailWrongDefense()` on each). Torch switched off and held keys never count; arming a defense for a monster that is on its way is fine (NightPacing found this).
+- **Chapters night = daylight:** `BeginIntroductionAt` now switches the ceiling lamp off and calls `EnterNight(immediate: true)`.
+- **Day 3 pry:** drag in any direction; idle 2 s → nearest piece pulses (works with Hints off); poseScale 1.6, drag jitter, view kick on pop; `prompt.pry` text updated.
+- **Editor tools:** Tools/Bedroom/Build Windows, Run Windows Build, Run checks from queue file (`Development/Checks/queue.txt`), Continue check queue (the runner stalls between suites while Unity is in the background).
+- **Checks (all PASS):** Door 32, Window 50, UnderBed 42, MonsterAudio 61, CorpseCoordination 39, DefenseOverlap 25, DefenseResource 52, NightPacing 51, Chapter 45, FacePry 27, new WrongDefenseChecks 16. UnderBed/MonsterAudio failed once when the editor lost focus mid-test (keyboard reset), then passed.
+- **Decide / note:** NightLengths Medium N2 is now 12 threats (was 10) — the thesis figure (Hình 2.3) uses 10. Windows build in Builds/Windows is older than these changes (rebuild when ready).
+
 ## 2026-12-11 — T22 Corpse clips v2: no more flips — 2d72da6
 - **Clips rebuilt** from the new Corpse_Anim.fbx (FBX committed with them). T check unchanged: root 179.9° / 2.10 m, every other bone 0. Retreat ends on the scene pose, and the tug times (0.125 / 1.125 s) are unchanged.
 - **Snap check:** now a fixed 80° per frame for every bone, both in the clip data (all 5 clips, 24 fps) and in play (30 fps). It prints the worst bone and frame per clip/state.

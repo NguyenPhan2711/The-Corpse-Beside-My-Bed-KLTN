@@ -33,6 +33,8 @@ public sealed class DoorMonsterEncounter : MonoBehaviour
  void OnDisable(){if(phases)phases.PhaseChanged-=PhaseChanged;if(breath)breath.Gasped-=OnGasp;ResetEncounter();if(attackSource)attackSource.Stop();}
  public bool DetectsBreathing=>NightActive&&State==DoorMonsterState.Listening&&(breath.IsGasping||(!director.DeferBedAttack(this)&&StateElapsed>=ReactionGrace&&!breath.IsQuiet));
  void OnGasp(){if(NightActive&&State==DoorMonsterState.Listening)Fail();}
+ // Director: a wrong defense while it listens.
+ public void FailWrongDefense(){if(NightActive&&State==DoorMonsterState.Listening)Fail("wrong defense");}
  void PhaseChanged(BedroomPhase value){if(value!=BedroomPhase.NightGameplay){session=false;ResetEncounter();}}
  void StopAudio(AudioSource preserve=null){if(!preserve&&preserveAttackTailOnLoss&&phases&&phases.State==BedroomPhase.NightLost&&State==DoorMonsterState.Attack)preserve=attackSource;foreach(var s in Sources())if(s&&s!=preserve)s.Stop();}
  AudioSource[] Sources()=>new[]{distantSource,approachSource,gentleSource,aggressiveSource,handleSource,creakSource,listeningSource,retreatSource,attackSource};

@@ -55,6 +55,8 @@ public sealed class CorpseEncounterController:MonoBehaviour
  void PhaseChanged(BedroomPhase phase){if(phase!=BedroomPhase.NightGameplay)ResetEncounter();}
  // Leaving the bed pauses a warning or a pull (the clip freezes); a struggle drops back to the reach.
  void PlayerStateChanged(NightPlayerState state){requireRelease=Keyboard.current!=null&&Keyboard.current.qKey.isPressed;if(state!=NightPlayerState.InBed){resistAction.Disable();director.SuspendDefense(this);if(State==CorpseEncounterState.Resisting){State=CorpseEncounterState.Reaching;ResistanceProgress=0;CrossFade(ReachState,.25f,ReachLength*.999f);}CameraDrop=0;}}
+ // Director: a wrong defense while it reaches for the player.
+ public void FailWrongDefense(){if(NightActive&&State==CorpseEncounterState.Reaching)Change(CorpseEncounterState.Surrender);}
  void Change(CorpseEncounterState next)
  {
   var previous=State;State=next;StateElapsed=0;

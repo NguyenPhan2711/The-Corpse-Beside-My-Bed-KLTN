@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using Object=UnityEngine.Object;
 
 [DefaultExecutionOrder(100)]
@@ -77,6 +78,61 @@ public sealed class BedroomEncounterDirector : MonoBehaviour, IMonsterEncounterC
     public bool RollChance(float chance){if(disableFakeOuts)return false;EnsureSession();return chance>0&&random.NextDouble()<chance;}
     public string ShuffleBagContents=>!UsingShuffleBag?"off":shuffleBag.Count==0?"(refills on next pick)":string.Join(",",shuffleBag);
     bool NightActive=>phases&&phases.State==BedroomPhase.NightGameplay&&phases.night.Running;
+    // Wrong defense: during a monster's act-now moment, a fresh press of a defense that no monster on its way accepts
+    // (any stage, warnings included, so arming the torch for a window monster that is coming is fine).
+    // Nights up to wrongDefenseWarningNights forgive the first one of each night (a jolt and a cue); otherwise the
+    // monster whose moment it is attacks at once. Keys already held, and the torch being switched off, never count.
+    public enum DefenseKey{None,Breath,Torch,Blanket,Resist}
+    [Header("Wrong defense")]
+    [Tooltip("Off: other monsters' defense keys are simply ignored, as before.")] public bool wrongDefenseLoses=true;
+    [Tooltip("Nights up to this one forgive the first wrong defense of the night.")] [Min(0)] public int wrongDefenseWarningNights=1;
+    [Min(.1f)] public float wrongDefenseCueSeconds=3;
+    [Range(0,1)] public float wrongDefenseWarningShake=.45f;
+    public int WrongDefenseWarnings {get;private set;}
+    public int WrongDefenseLosses {get;private set;}
+    public DefenseKey LastWrongDefense {get;private set;}
+    bool wrongWarnedThisNight;float wrongCueUntil;
+    public string WrongDefenseCue=>NightActive&&Time.time<wrongCueUntil?GameText.Cue("cue.wrongDefense"):"";
+    public bool InActNowMoment(Object m)=>m==null?false
+        :m==(Object)door?door.State==DoorMonsterState.Listening
+        :m==(Object)window?window.State==WindowMonsterState.AttackWarning
+        :m==(Object)underBed?underBed.State==UnderBedState.FullyExposed||underBed.State==UnderBedState.PlayerHiding||underBed.State==UnderBedState.Retreat
+        :m==(Object)corpse&&corpse.State==CorpseEncounterState.Reaching;
+    public bool InEncounter(Object m)=>m==null?false
+        :m==(Object)door?door.State!=DoorMonsterState.Dormant
+        :m==(Object)window?window.State!=WindowMonsterState.Dormant
+        :m==(Object)underBed?underBed.State!=UnderBedState.Dormant
+        :m==(Object)corpse&&corpse.State!=CorpseEncounterState.Dormant;
+    public DefenseKey Accepts(Object m)=>m==(Object)door?DefenseKey.Breath:m==(Object)window?DefenseKey.Torch:m==(Object)underBed?DefenseKey.Blanket:m==(Object)corpse?DefenseKey.Resist:DefenseKey.None;
+    void LateUpdate()
+    {
+        if(GamePause.IsPaused||!wrongDefenseLoses||!NightActive||!phases.CanUseNightDefenses)return;
+        var kb=Keyboard.current;if(kb==null)return;
+        Object[] all={door,window,underBed,corpse};var now=all.Where(m=>m&&InActNowMoment(m)).ToArray();if(now.Length==0)return;
+        // Torch: only a press that switched it on (the flashlight's own Update has already run this frame).
+        var pressed=new List<DefenseKey>();
+        if(kb.rKey.wasPressedThisFrame)pressed.Add(DefenseKey.Breath);
+        if(kb.fKey.wasPressedThisFrame&&window&&window.flashlight&&window.flashlight.SwitchedOn)pressed.Add(DefenseKey.Torch);
+        if(kb.spaceKey.wasPressedThisFrame)pressed.Add(DefenseKey.Blanket);
+        if(kb.qKey.wasPressedThisFrame)pressed.Add(DefenseKey.Resist);
+        foreach(var key in pressed)if(!all.Any(m=>m&&Accepts(m)==key&&InEncounter(m))){WrongDefense(now[0],key);return;}
+    }
+    void WrongDefense(Object monster,DefenseKey key)
+    {
+        LastWrongDefense=key;
+        if(phases.tasks.CurrentDay<=wrongDefenseWarningNights&&!wrongWarnedThisNight)
+        {
+            wrongWarnedThisNight=true;WrongDefenseWarnings++;wrongCueUntil=Time.time+wrongDefenseCueSeconds;phases.ShakeCamera(wrongDefenseWarningShake);
+            if(logScheduling)Debug.Log("[MonsterDirector] Wrong defense ("+key+") against "+Kind(monster)+": warning (Night "+phases.tasks.CurrentDay+")");
+            return;
+        }
+        WrongDefenseLosses++;
+        if(logScheduling)Debug.Log("[MonsterDirector] Wrong defense ("+key+") against "+Kind(monster)+": attack");
+        if(monster==(Object)door)door.FailWrongDefense();
+        else if(monster==(Object)window)window.FailWrongDefense();
+        else if(monster==(Object)underBed)underBed.FailWrongDefense();
+        else if(monster==(Object)corpse)corpse.FailWrongDefense();
+    }
     void OnEnable(){if(phases)phases.NightPlayerStateChanged+=PlayerStateChanged;}
     void OnDisable(){if(phases)phases.NightPlayerStateChanged-=PlayerStateChanged;}
     void PlayerStateChanged(NightPlayerState state)
@@ -173,7 +229,7 @@ public sealed class BedroomEncounterDirector : MonoBehaviour, IMonsterEncounterC
     }
     void Update()
     {if(GamePause.IsPaused)return;
-        if(!NightActive){session=false;requests.Clear();defenseGrace.Clear();active.Clear();defenders.Clear();concurrentDefenders.Clear();heldDefense.Clear();operationOwner=null;OutOfBedSeconds=0;OutOfBedWarned=false;outOfBedCueUntil=0;return;}
+        if(!NightActive){wrongWarnedThisNight=false;wrongCueUntil=0;session=false;requests.Clear();defenseGrace.Clear();active.Clear();defenders.Clear();concurrentDefenders.Clear();heldDefense.Clear();operationOwner=null;OutOfBedSeconds=0;OutOfBedWarned=false;outOfBedCueUntil=0;return;}
         EnsureSession();
         TrackOutOfBed();
         if(!automaticScheduling||Time.time<nextOpportunity)return;

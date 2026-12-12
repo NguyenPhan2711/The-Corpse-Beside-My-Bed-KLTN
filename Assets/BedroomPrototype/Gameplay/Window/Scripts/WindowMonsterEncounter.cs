@@ -147,6 +147,8 @@ public sealed class WindowMonsterEncounter : MonoBehaviour
  [ContextMenu("Force window encounter (night Play mode)")]void ForceMenu(){ForceStartEncounter();}
  public void ForceRetreat(){if(!NightActive||State==WindowMonsterState.Dormant)return;BeginRetreat();}
  void BeginRetreat(){Change(WindowMonsterState.Retreat);}
+ // Director: a wrong defense while its face is in the frame.
+ public void FailWrongDefense(){if(NightActive&&State==WindowMonsterState.AttackWarning)Fail();}
  void Fail(){FailedDefenses++;if(attacksEnabled)phases.PlayJumpscare(jumpscareSting);if(Config.logResults)Debug.Log("Window defense failed: face not illuminated continuously");phases.SetObservationLock(this,true);Change(WindowMonsterState.Attack);}
  void Finish(){Release();Hide();panel.HeadOccupiesOpening=false;Change(WindowMonsterState.Dormant);dormant=director.SampleCooldown(Config.successCooldownRange);FakeOut=false;phases.SetObservationLock(this,false);}
  void Release(){if(director){director.CancelRequest(this);if(leased)director.Release(this);}leased=false;}

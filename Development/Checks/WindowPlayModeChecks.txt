@@ -1,4 +1,4 @@
-status=done seconds=16
+status=done seconds=17
 phase at end: state=NightWon day=1 | intro auto-skip after suite=False
 finished=True passed=True
 checks (50):
@@ -22,7 +22,7 @@ checks (50):
   PASS: opening records open state and blocks premature closing
   PASS: head enters through window into bedroom
   PASS: aiming with flashlight off cannot counter
-  PASS: F flashlight detects face by aim and unobstructed raycast (on=True, angle=2.873512, head=(-0.24, 1.35, 2.06), camera=(340.82, 22.92, 355.31), hits=Headboard,WindowFaceTarget)
+  PASS: F flashlight detects face by aim and unobstructed raycast (on=True, angle=2.873307, head=(-0.23, 1.35, 2.06), camera=(340.82, 22.92, 355.31), hits=Headboard,WindowFaceTarget)
   PASS: counter requires sustained exposure
   PASS: looking away resets continuous exposure
   PASS: continuous 0.8-second face light repels monster (state Retreat, exposure 0.00, lit True)

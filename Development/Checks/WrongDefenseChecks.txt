@@ -1,0 +1,20 @@
+status=done seconds=16
+phase at end: state=NightGameplay day=2 | intro auto-skip after suite=False
+finished=True passed=True
+checks (16):
+  PASS: a jump straight into a night switches the ceiling lamp off
+  PASS: a jump straight into a night has the night light at once (no 3 s fade from the day)
+  PASS: the door encounter starts (night 1)
+  PASS: holding R at the door is not a wrong defense
+  PASS: Night 1: Space at the door is forgiven once (warning 1, door Listening)
+  PASS: the warning has its cue line ('Wrong defense! Next time it will attack.')
+  PASS: Night 1: a second wrong defense the same night makes the door attack (Attack)
+  PASS: the door encounter starts (night 1)
+  PASS: a retried Night 1 gets its warning back (Q at the door)
+  PASS: after the warning the right defense still wins
+  PASS: the door encounter starts (night 2)
+  PASS: Night 2: switching the torch on at the door is an instant loss (Attack)
+  PASS: with no monster in its moment, the torch switches on freely
+  PASS: the door encounter starts (night 2)
+  PASS: switching the torch off at the door is not a wrong defense
+  PASS: Night 2: the right defense (R) still wins

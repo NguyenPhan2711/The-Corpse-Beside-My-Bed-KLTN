@@ -139,9 +139,10 @@ public sealed class TimeOfDayLightingController : MonoBehaviour
     public void ReleaseMorning() { if (!holdMorning) return; holdMorning = false; observedDay = 0; }
     // Debug only: the current day from its first light.
     public void RestartDay() { holdMorning = false; ResetDay(true); ReevaluateMilestones(); }
-    public void EnterNight()
+    // immediate: no 3 s fade from the day (a jump straight into a night, e.g. Main menu > Chapters).
+    public void EnterNight(bool immediate = false)
     {
-        holdMorning = false; IsNight = true; BlendTo(night, false);
+        holdMorning = false; IsNight = true; BlendTo(night, immediate);
     }
     LightingProfile Capture()
     {
