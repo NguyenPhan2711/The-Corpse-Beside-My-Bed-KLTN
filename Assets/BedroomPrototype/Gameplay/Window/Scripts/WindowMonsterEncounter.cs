@@ -47,11 +47,11 @@ public sealed class WindowMonsterEncounter : MonoBehaviour
  {
   if(state==NightPlayerState.InBed){LogDiagnostic("bed scheduling resumed; cooldown preserved");return;}
   bool pending=director.HasPending(this);director.CancelRequest(this);Exposure=0;
-  if(State!=WindowMonsterState.Dormant){float remaining=dormant;ResetEncounter();dormant=Mathf.Max(remaining,Config.successCooldownRange.x);}
+  if(State!=WindowMonsterState.Dormant){float remaining=dormant;ResetEncounter();dormant=Mathf.Max(remaining,director.ScaleDelay(Config.successCooldownRange.x));}
   LogDiagnostic(pending?"pending encounter canceled/deferred":"spawning deferred outside bed");
  }
  void LogDiagnostic(string reason){if(logDiagnostics&&(Application.isEditor||Debug.isDebugBuild))Debug.Log("[Window] "+reason+" | Encounter="+State+" | Player="+phases.PlayerState+" | Spawn="+CanSpawn+" | FlashDetection="+FlashlightDetectionEnabled+" | Open="+panel.IsWindowOpen+" | Danger="+DangerMultiplier.ToString("F1"));}
- void OnClosed(){director.CancelRequest(this);dormant=Mathf.Max(dormant,Config.safeClosedCooldown);}
+ void OnClosed(){director.CancelRequest(this);dormant=Mathf.Max(dormant,director.ScaleDelay(Config.safeClosedCooldown));}
  AudioSource[] Sources()=>new[]{quietSource,aggressiveSource,latchSource,openingSource,breathingSource,retreatSource};
  void StopAudio(AudioSource preserve=null){if(!preserve&&preserveAttackTailOnLoss&&phases&&phases.State==BedroomPhase.NightLost&&State==WindowMonsterState.Attack)preserve=breathingSource;foreach(var s in Sources())if(s&&s!=preserve)s.Stop();}
  void Play(AudioSource s,AudioClip clip,bool loop=false){if(!s||!clip)return;s.clip=clip;s.loop=loop;s.Play();}
@@ -147,6 +147,8 @@ public sealed class WindowMonsterEncounter : MonoBehaviour
  [ContextMenu("Force window encounter (night Play mode)")]void ForceMenu(){ForceStartEncounter();}
  public void ForceRetreat(){if(!NightActive||State==WindowMonsterState.Dormant)return;BeginRetreat();}
  void BeginRetreat(){Change(WindowMonsterState.Retreat);}
+ // Director: a wrong defense while its face is in the frame.
+ public void FailWrongDefense(){if(NightActive&&State==WindowMonsterState.AttackWarning)Fail();}
  void Fail(){FailedDefenses++;if(attacksEnabled)phases.PlayJumpscare(jumpscareSting);if(Config.logResults)Debug.Log("Window defense failed: face not illuminated continuously");phases.SetObservationLock(this,true);Change(WindowMonsterState.Attack);}
  void Finish(){Release();Hide();panel.HeadOccupiesOpening=false;Change(WindowMonsterState.Dormant);dormant=director.SampleCooldown(Config.successCooldownRange);FakeOut=false;phases.SetObservationLock(this,false);}
  void Release(){if(director){director.CancelRequest(this);if(leased)director.Release(this);}leased=false;}

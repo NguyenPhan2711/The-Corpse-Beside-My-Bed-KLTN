@@ -32,7 +32,7 @@ public sealed partial class BedroomGameUI : MonoBehaviour
         if (desk) checklist.text = GameText.Format(GameText.GameUI, "checklist.header", tasks.CurrentDay) + "\n" + string.Join("\n", tasks.Definition.objectives.Select(o => (tasks.IsComplete(o.id) ? "[x] " : "[ ] ") + string.Format(o.Label, phases.facePry ? phases.facePry.Removed : 0))) + "\n\n" + GameText.UI("checklist.footer");
         status.text = (phases.State == BedroomPhase.NightIntroduction || phases.State == BedroomPhase.NightGameplay || phases.State == BedroomPhase.NightWon || phases.State == BedroomPhase.NightLost) ? GameText.Format(GameText.GameUI, "status.night", tasks.CurrentDay, GameText.UI(ClockKeys[phases.night.Hour])) : GameText.Format(GameText.GameUI, "status.day", tasks.CurrentDay);
         bool nightClock = phases.State == BedroomPhase.NightIntroduction || phases.State == BedroomPhase.NightGameplay || phases.State == BedroomPhase.NightWon || phases.State == BedroomPhase.NightLost;
-        status.gameObject.SetActive(!hidden && !(phases.opening && phases.opening.HidesHud) && (nightClock || DevMode.Enabled)); // the night clock is part of the game; the day counter is developer-only
+        status.gameObject.SetActive(!hidden && !(phases.opening && phases.opening.HidesHud) && (nightClock || DevMode.DebugTextVisible)); // the night clock is part of the game; the day counter is developer-only
         crosshair.gameObject.SetActive(!hidden && !ModalOpen && !phases.IsTransitioning && (phases.State == BedroomPhase.MorningExploration || desk || phases.State == BedroomPhase.NightGameplay));
         // With Hints off, the dot is the only sign that something can be used: it grows (8 -> 16) and brightens.
         bool usable = crosshair.gameObject.activeSelf && interactor.CurrentTarget != null && interactor.CurrentPromptKind == PromptKind.Action;
@@ -42,7 +42,7 @@ public sealed partial class BedroomGameUI : MonoBehaviour
     public static string PromptText(PromptKind kind, string text)
     {
         if (string.IsNullOrEmpty(text)) return "";
-        switch (kind) { case PromptKind.Action: return GameSettings.HintsOn ? text : ""; case PromptKind.Thought: return text; case PromptKind.Reason: return DevMode.Enabled ? text : ""; default: return ""; }
+        switch (kind) { case PromptKind.Action: return GameSettings.HintsOn ? text : ""; case PromptKind.Thought: return text; case PromptKind.Reason: return DevMode.DebugTextVisible ? text : ""; default: return ""; }
     }
     public void SetFade(float alpha) { var c = fade.color; c.a = Mathf.Clamp01(alpha); fade.color = c; fade.raycastTarget = alpha > .01f; }
     void ClearButtons() { foreach (Transform t in buttonRoot) if (t.gameObject != buttonTemplate.gameObject) { t.gameObject.SetActive(false); Destroy(t.gameObject); } }
@@ -67,6 +67,7 @@ public sealed partial class BedroomGameUI : MonoBehaviour
     public void OpenLaptop()
     {
         if (phases.State != BedroomPhase.MorningDesk || phases.IsTransitioning) return;
+        if (!tasks.Definition.objectives.Any(o => o.id == tasks.Definition.laptopObjectiveId)) return; // Days 2-3: nobody writes any more
         if (laptop) { if (!modalPanel.activeSelf && !DialogueActive) laptop.Open(); return; }
         // Interim text view of the chat threads (replaced by the retro laptop screen).
         var thread = tasks.Definition.chats.FirstOrDefault(t => !tasks.IsChatFinished(t.contactId));
@@ -88,7 +89,7 @@ public sealed partial class BedroomGameUI : MonoBehaviour
         int step=tasks.Current.conversationStep;var sequence=ScriptableObject.CreateInstance<DialogueSequence>();sequence.hideFlags=HideFlags.DontSave;sequence.sequenceId="morning-truth-"+tasks.CurrentDay;sequence.blockMovement=true;
         // The Truth only talks once the day's other objectives are done; with messages left (Day 1) the player thinks of them.
         if(!tasks.TruthUnlocked&&!tasks.Definition.objectives.Any(o=>o.id==tasks.Definition.laptopObjectiveId)){Destroy(sequence);return;}
-        if(!tasks.TruthUnlocked){sequence.sequenceId+="-later";sequence.autoAdvanceSeconds=2.5f;sequence.advanceWithInteract=true;sequence.lines=new[]{new DialogueLine{speaker="Thought",text=GameText.UI("prompt.truthLater")}};if(!TryShowDialogue(sequence,null,null,null))Destroy(sequence);return;}
+        if(!tasks.TruthUnlocked){sequence.sequenceId+="-later";sequence.autoAdvanceSeconds=2.5f;sequence.advanceWithInteract=true;sequence.lines=new[]{new DialogueLine{speaker="Thought",text=GameText.UI(tasks.IsComplete(tasks.Definition.laptopObjectiveId)||!System.Array.Exists(tasks.Definition.objectives,o=>o.id==tasks.Definition.laptopObjectiveId)?"prompt.truthNotYet":"prompt.truthLater")}};if(!TryShowDialogue(sequence,null,null,null))Destroy(sequence);return;}
         sequence.lines=step>=tasks.Definition.conversation.Length?new[]{new DialogueLine{speaker="TheTruth",text=GameText.UI("truth.finished")}}:tasks.Definition.conversation.Skip(step).Select(c=>new DialogueLine{speaker="TheTruth",text=c.Line,choices=Enumerable.Range(0,c.ReplyCount).Select(r=>new DialogueChoice{text=c.Reply(r)}).ToArray()}).ToArray();
         if(!TryShowDialogue(sequence,null,null,(line,reply)=>tasks.ReplyToTruth(reply)))Destroy(sequence);
     }

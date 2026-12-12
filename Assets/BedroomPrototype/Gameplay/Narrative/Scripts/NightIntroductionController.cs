@@ -18,6 +18,10 @@ public sealed class NightIntroductionController:MonoBehaviour
   if(!phases.ui.TryShowDialogue(introductions[index],FinishIntroduction))Debug.LogError("Night introduction could not open: another modal or dialogue owns input.");
  }
  public void SkipIntroduction(){if(!CanSkip)return;FinishIntroduction();}
+ // Developer Skip night: gameplay starts this frame (no pause), as the skipped introduction would leave it.
+ public void DebugSkipToGameplay(){if(DevMode.Allowed)SkipToGameplay();}
+ // Also Chapters > Night N: the night starts right after its introduction, as if it had been watched.
+ public void SkipToGameplay(){if(!IsIntroducing)return;CancelIntroduction();if(phases.tasks.CurrentDay==3)reveal.ApplyCompleted();seen[Mathf.Clamp(phases.tasks.CurrentDay-1,0,2)]=true;phases.BeginNightGameplay();}
  public void DebugSkipIntroduction(){if((Application.isEditor||Debug.isDebugBuild)&&IsIntroducing)FinishIntroduction();}
  public void FinishIntroduction()
  {

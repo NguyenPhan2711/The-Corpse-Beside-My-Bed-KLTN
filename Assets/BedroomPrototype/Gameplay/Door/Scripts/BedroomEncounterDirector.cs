@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using Object=UnityEngine.Object;
 
 [DefaultExecutionOrder(100)]
@@ -19,8 +20,16 @@ public sealed class BedroomEncounterDirector : MonoBehaviour, IMonsterEncounterC
     public bool automaticScheduling=true, logScheduling, useFixedSeed;
     public int fixedSeed=12345;
     public float quietInterval=3,selectionInterval=.5f,grantTimeout=2;
-    [Min(1)] public float outOfBedAttackGrace=10;
+    [Tooltip("After getting back into bed during a defense, this long before the monster may attack.")]
     [Min(.1f)] public float returnedDefenseGrace=1.5f;
+    [Header("Out of bed")]
+    [Tooltip("Seconds standing before the floor creaks and something breathes at the bed (and the hint line).")]
+    [Min(1)] public float outOfBedWarnAt=12;
+    [Tooltip("Seconds standing before the door or under-bed monster is started for the player (never while another threat runs).")]
+    [Min(1)] public float outOfBedForceAfter=18;
+    [Tooltip("3D at the bed: the floor creak (Amb_FloorCreak_01).")] public AudioSource outOfBedCreakSource;
+    [Tooltip("3D at the bed: a slow breath (Breath_Out at a low pitch).")] public AudioSource outOfBedBreathSource;
+    [Min(.1f)] public float outOfBedCueSeconds=4;
     [Tooltip("Testing only: show threat text cues on every night, even where the night's config turns them off.")]
     public bool showThreatCuesOnAllNights;
     [Tooltip("Testing only: every encounter plays out fully, ignoring the configs' fake-out chances.")]
@@ -39,6 +48,12 @@ public sealed class BedroomEncounterDirector : MonoBehaviour, IMonsterEncounterC
     public float LastWindowSelectionWeight {get;private set;}=1;
     public BedroomEncounterKind LastSelected {get;private set;}=BedroomEncounterKind.None;
     public BedroomEncounterKind FirstSelected {get;private set;}=BedroomEncounterKind.None;
+    public float OutOfBedSeconds {get;private set;}
+    public bool OutOfBedWarned {get;private set;}
+    public int OutOfBedForcedStarts {get;private set;}
+    float outOfBedCueUntil; bool forcing;
+    // Hint line while the warning is fresh and the player is still standing; the HUD hides it when Hints are off.
+    public string OutOfBedCue=>phases&&phases.NightStanding&&Time.time<outOfBedCueUntil?GameText.Cue("cue.outOfBedWarn"):"";
     public NightEncounterSchedule CurrentSchedule=>nightSchedules==null||nightSchedules.Length==0?null:nightSchedules[Mathf.Clamp(phases.tasks.CurrentDay-1,0,nightSchedules.Length-1)];
     public bool HasActiveThreat=>active.Count>0;
     public int ActiveCount=>active.Count;
@@ -48,33 +63,98 @@ public sealed class BedroomEncounterDirector : MonoBehaviour, IMonsterEncounterC
     public bool UsingShuffleBag=>CurrentSchedule&&CurrentSchedule.useShuffleBag;
     public float NightProgress=>phases&&phases.night?Mathf.Clamp01(phases.night.Elapsed/Mathf.Max(1,phases.night.nightDurationSeconds)):0;
     public float HourMultiplier=>CurrentSchedule?CurrentSchedule.RampMultiplier(NightProgress):1;
+    // Settings > Night length: the waits between threats (first delay, opportunity and recovery intervals, every monster's
+    // cooldown) scale with the night, so a short night still shows every monster. 1 at Normal (the schedule's nightSeconds),
+    // 0.6 at Medium, 0.4 at Short. Nothing inside an encounter scales. Read at each pick, so a change mid-night applies from the next one.
+    public const float MinimumScaledDelay=2;
+    public float Pace=>GameSettings.NightLengthSeconds/Mathf.Max(1,CurrentSchedule?CurrentSchedule.nightSeconds:300);
+    // A delay at the current pace, never under 2 s (a delay already shorter than that is left as it is).
+    public float ScaleDelay(float seconds)=>seconds<=MinimumScaledDelay?seconds:Mathf.Max(MinimumScaledDelay,seconds*Pace);
+    // Night time (s) of this night's first director pick, -1 before it.
+    public float FirstPickAt {get;private set;}=-1;
     public bool CuesVisible(bool configFlag)=>configFlag||showThreatCuesOnAllNights;
     public string DebugLine=>"Night "+phases.tasks.CurrentDay+" | "+phases.night.Clock+" | ramp x"+HourMultiplier.ToString("F2")+" | next pick "+RemainingOpportunity.ToString("F1")+"s";
     // Seeded with the session, so fixed-seed replays reproduce fake-outs too.
     public bool RollChance(float chance){if(disableFakeOuts)return false;EnsureSession();return chance>0&&random.NextDouble()<chance;}
     public string ShuffleBagContents=>!UsingShuffleBag?"off":shuffleBag.Count==0?"(refills on next pick)":string.Join(",",shuffleBag);
     bool NightActive=>phases&&phases.State==BedroomPhase.NightGameplay&&phases.night.Running;
+    // Wrong defense: during a monster's act-now moment, a fresh press of a defense that no monster on its way accepts
+    // (any stage, warnings included, so arming the torch for a window monster that is coming is fine).
+    // Nights up to wrongDefenseWarningNights forgive the first one of each night (a jolt and a cue); otherwise the
+    // monster whose moment it is attacks at once. Keys already held, and the torch being switched off, never count.
+    public enum DefenseKey{None,Breath,Torch,Blanket,Resist}
+    [Header("Wrong defense")]
+    [Tooltip("Off: other monsters' defense keys are simply ignored, as before.")] public bool wrongDefenseLoses=true;
+    [Tooltip("Nights up to this one forgive the first wrong defense of the night.")] [Min(0)] public int wrongDefenseWarningNights=1;
+    [Min(.1f)] public float wrongDefenseCueSeconds=3;
+    [Range(0,1)] public float wrongDefenseWarningShake=.45f;
+    public int WrongDefenseWarnings {get;private set;}
+    public int WrongDefenseLosses {get;private set;}
+    public DefenseKey LastWrongDefense {get;private set;}
+    bool wrongWarnedThisNight;float wrongCueUntil;
+    public string WrongDefenseCue=>NightActive&&Time.time<wrongCueUntil?GameText.Cue("cue.wrongDefense"):"";
+    public bool InActNowMoment(Object m)=>m==null?false
+        :m==(Object)door?door.State==DoorMonsterState.Listening
+        :m==(Object)window?window.State==WindowMonsterState.AttackWarning
+        :m==(Object)underBed?underBed.State==UnderBedState.FullyExposed||underBed.State==UnderBedState.PlayerHiding||underBed.State==UnderBedState.Retreat
+        :m==(Object)corpse&&corpse.State==CorpseEncounterState.Reaching;
+    public bool InEncounter(Object m)=>m==null?false
+        :m==(Object)door?door.State!=DoorMonsterState.Dormant
+        :m==(Object)window?window.State!=WindowMonsterState.Dormant
+        :m==(Object)underBed?underBed.State!=UnderBedState.Dormant
+        :m==(Object)corpse&&corpse.State!=CorpseEncounterState.Dormant;
+    public DefenseKey Accepts(Object m)=>m==(Object)door?DefenseKey.Breath:m==(Object)window?DefenseKey.Torch:m==(Object)underBed?DefenseKey.Blanket:m==(Object)corpse?DefenseKey.Resist:DefenseKey.None;
+    void LateUpdate()
+    {
+        if(GamePause.IsPaused||!wrongDefenseLoses||!NightActive||!phases.CanUseNightDefenses)return;
+        var kb=Keyboard.current;if(kb==null)return;
+        Object[] all={door,window,underBed,corpse};var now=all.Where(m=>m&&InActNowMoment(m)).ToArray();if(now.Length==0)return;
+        // Torch: only a press that switched it on (the flashlight's own Update has already run this frame).
+        var pressed=new List<DefenseKey>();
+        if(kb.rKey.wasPressedThisFrame)pressed.Add(DefenseKey.Breath);
+        if(kb.fKey.wasPressedThisFrame&&window&&window.flashlight&&window.flashlight.SwitchedOn)pressed.Add(DefenseKey.Torch);
+        if(kb.spaceKey.wasPressedThisFrame)pressed.Add(DefenseKey.Blanket);
+        if(kb.qKey.wasPressedThisFrame)pressed.Add(DefenseKey.Resist);
+        foreach(var key in pressed)if(!all.Any(m=>m&&Accepts(m)==key&&InEncounter(m))){WrongDefense(now[0],key);return;}
+    }
+    void WrongDefense(Object monster,DefenseKey key)
+    {
+        LastWrongDefense=key;
+        if(phases.tasks.CurrentDay<=wrongDefenseWarningNights&&!wrongWarnedThisNight)
+        {
+            wrongWarnedThisNight=true;WrongDefenseWarnings++;wrongCueUntil=Time.time+wrongDefenseCueSeconds;phases.ShakeCamera(wrongDefenseWarningShake);
+            if(logScheduling)Debug.Log("[MonsterDirector] Wrong defense ("+key+") against "+Kind(monster)+": warning (Night "+phases.tasks.CurrentDay+")");
+            return;
+        }
+        WrongDefenseLosses++;
+        if(logScheduling)Debug.Log("[MonsterDirector] Wrong defense ("+key+") against "+Kind(monster)+": attack");
+        if(monster==(Object)door)door.FailWrongDefense();
+        else if(monster==(Object)window)window.FailWrongDefense();
+        else if(monster==(Object)underBed)underBed.FailWrongDefense();
+        else if(monster==(Object)corpse)corpse.FailWrongDefense();
+    }
     void OnEnable(){if(phases)phases.NightPlayerStateChanged+=PlayerStateChanged;}
     void OnDisable(){if(phases)phases.NightPlayerStateChanged-=PlayerStateChanged;}
     void PlayerStateChanged(NightPlayerState state)
     {
         if(state!=NightPlayerState.InBed)foreach(var candidate in requests.Keys.Where(c=>c is WindowMonsterEncounter||c is CorpseEncounterController).ToArray())CancelRequest(candidate);
+        // Back in bed during a defense that began while they were still returning: a short grace before it may attack.
         else foreach(var candidate in defenseGrace.Keys.ToArray())defenseGrace[candidate]=Time.time+returnedDefenseGrace;
     }
     void EnsureSession()
     {
         if(session)return;session=true;firstStarted=false;FirstSelected=LastSelected=BedroomEncounterKind.None;
         SessionSeed=useFixedSeed?fixedSeed+Mathf.Max(0,phases.tasks.CurrentDay-1)*7919:Guid.NewGuid().GetHashCode();
-        random=new System.Random(SessionSeed);nextOpportunity=Time.time+(CurrentSchedule?Mathf.Max(0,CurrentSchedule.initialDelay):18);
+        random=new System.Random(SessionSeed);nextOpportunity=Time.time+ScaleDelay(CurrentSchedule?Mathf.Max(0,CurrentSchedule.initialDelay):18);FirstPickAt=-1;
         shuffleBag.Clear();bagWaitSince=-1;
     }
     void RefillShuffleBag(){shuffleBag.Clear();foreach(var a in new Object[]{underBed,door,window,corpse})if(a&&CurrentSchedule.Weight(Kind(a))>0)shuffleBag.Add(Kind(a));}
     [ContextMenu("Restart automatic scheduling (debug)")]
     public void RestartAutomaticScheduling(){if(!Application.isPlaying)return;session=false;EnsureSession();LogDecision("explicit debug scheduler restart",null,null);}
-    public float SampleCooldown(Vector2 range){EnsureSession();float min=Mathf.Max(0,range.x),max=Mathf.Max(min,range.y);return min+(float)random.NextDouble()*(max-min);}
+    public float SampleCooldown(Vector2 range){EnsureSession();float min=Mathf.Max(0,range.x),max=Mathf.Max(min,range.y);return ScaleDelay(min+(float)random.NextDouble()*(max-min));}
     // Quiet after everything has ended; its own range, so cues can overlap closely and still leave time to recover.
-    float Recovery(){var r=CurrentSchedule?CurrentSchedule.recoveryInterval:Vector2.zero;return r.y<=0?Interval():(Mathf.Max(0,r.x)+(float)random.NextDouble()*Mathf.Max(0,r.y-Mathf.Max(0,r.x)))/HourMultiplier;}
-    float Interval(){var c=CurrentSchedule;float min=c?Mathf.Max(.05f,c.opportunityInterval.x):8,max=c?Mathf.Max(min,c.opportunityInterval.y):14;return (min+(float)random.NextDouble()*(max-min))/HourMultiplier;}
+    float Recovery(){var r=CurrentSchedule?CurrentSchedule.recoveryInterval:Vector2.zero;return r.y<=0?Interval():ScaleDelay((Mathf.Max(0,r.x)+(float)random.NextDouble()*Mathf.Max(0,r.y-Mathf.Max(0,r.x)))/HourMultiplier);}
+    float Interval(){var c=CurrentSchedule;float min=c?Mathf.Max(.05f,c.opportunityInterval.x):8,max=c?Mathf.Max(min,c.opportunityInterval.y):14;return ScaleDelay((min+(float)random.NextDouble()*(max-min))/HourMultiplier);}
     BedroomEncounterKind Kind(Object candidate)=>candidate==underBed?BedroomEncounterKind.UnderBed:candidate==door?BedroomEncounterKind.Door:candidate==window?BedroomEncounterKind.Window:candidate==corpse?BedroomEncounterKind.Corpse:BedroomEncounterKind.None;
     public float Cooldown(Object candidate)=>candidate==underBed?Mathf.Max(0,underBed.RemainingDormant):candidate==door?Mathf.Max(0,door.RemainingDormant):candidate==window?Mathf.Max(0,window.RemainingDormant):candidate==corpse?Mathf.Max(0,corpse.RemainingDormant):0;
     bool WarningOnly(Object candidate)=>candidate is UnderBedMonsterAI u?(u.State==UnderBedState.Scratching||u.State==UnderBedState.Emerging):candidate is DoorMonsterEncounter d?(d.State==DoorMonsterState.Approaching||d.State==DoorMonsterState.GentleKnocking||d.State==DoorMonsterState.AggressiveKnocking||d.State==DoorMonsterState.DoorOpening||d.State==DoorMonsterState.FakeRetreat):candidate is WindowMonsterEncounter w?(w.State==WindowMonsterState.Knocking||w.State==WindowMonsterState.SilentApproaching||w.State==WindowMonsterState.Opening||w.State==WindowMonsterState.HeadEmerging||w.State==WindowMonsterState.FakeOut):candidate is CorpseEncounterController c?(c.State==CorpseEncounterState.Beckoning||c.IsPaused):false;
@@ -99,7 +179,8 @@ public sealed class BedroomEncounterDirector : MonoBehaviour, IMonsterEncounterC
         if(candidate is CorpseEncounterController c&&(!c.NightActive||phases.PlayerState!=NightPlayerState.InBed||!c.reveal.Finished))return false;
         return true;
     }
-    public string SelectionBlockedReason(Object candidate)
+    // forced: the out-of-bed start, which ignores cooldowns and selection weights (it still needs a dormant monster).
+    public string SelectionBlockedReason(Object candidate,bool forced=false)
     {
         if(!candidate)return "missing encounter";
         if(!NightActive)return "night inactive";
@@ -110,6 +191,7 @@ public sealed class BedroomEncounterDirector : MonoBehaviour, IMonsterEncounterC
         else if(candidate is DoorMonsterEncounter d){if(!d.isActiveAndEnabled||!d.encountersEnabled||!d.Config.encounterEnabled)return "disabled";if(d.State!=DoorMonsterState.Dormant)return "not dormant";}
         else if(candidate is WindowMonsterEncounter w){if(!w.isActiveAndEnabled||!w.encountersEnabled||!w.Config.encounterEnabled)return "disabled";if(phases.PlayerState!=NightPlayerState.InBed)return "window requires InBed";if(!w.CanSpawn)return "window not dormant/available";}
         else if(candidate is CorpseEncounterController c){if(!c.isActiveAndEnabled||!c.encountersEnabled)return "disabled";if(phases.tasks.CurrentDay!=3||!c.reveal.Finished)return "corpse is passive before Night 3 reveal";if(phases.PlayerState!=NightPlayerState.InBed)return "corpse requires InBed";if(c.State!=CorpseEncounterState.Dormant)return "not dormant";}
+        if(forced)return "";
         if(Cooldown(candidate)>.001f)return "cooldown "+Cooldown(candidate).ToString("F2")+"s";
         if(CurrentSchedule&&CurrentSchedule.Weight(Kind(candidate))<=0)return "selection weight is zero";
         return "";
@@ -131,7 +213,7 @@ public sealed class BedroomEncounterDirector : MonoBehaviour, IMonsterEncounterC
     public bool TryAcquire(Object candidate)
     {
         if(active.Contains(candidate))return true;
-        if(HasActiveThreat||Time.time<availableAt||!Eligible(candidate))return false;
+        if(HasActiveThreat||(!forcing&&Time.time<availableAt)||!Eligible(candidate))return false;
         EnsureSession();active.Add(candidate);MarkStarted(candidate);CancelRequest(candidate);return true;
     }
     public bool RequestScheduled(Object candidate,float weight=1)
@@ -140,11 +222,16 @@ public sealed class BedroomEncounterDirector : MonoBehaviour, IMonsterEncounterC
         if(candidate is CorpseEncounterController c&&!c.NightActive){CancelRequest(candidate);return false;}
         if(active.Contains(candidate))return true;requests[candidate]=weight;return false;
     }
-    void MarkStarted(Object candidate){LastSelected=Kind(candidate);if(!firstStarted){FirstSelected=LastSelected;firstStarted=true;}}
+    void MarkStarted(Object candidate)
+    {
+        LastSelected=Kind(candidate);if(firstStarted)return;FirstSelected=LastSelected;firstStarted=true;FirstPickAt=phases.night.Elapsed;
+        if(Application.isEditor||Debug.isDebugBuild)Debug.Log("[MonsterDirector] Night "+phases.tasks.CurrentDay+" first pick: "+FirstSelected+" at "+FirstPickAt.ToString("F1")+" s (night "+phases.night.nightDurationSeconds.ToString("F0")+" s, pace x"+Pace.ToString("F2")+")");
+    }
     void Update()
     {if(GamePause.IsPaused)return;
-        if(!NightActive){session=false;requests.Clear();defenseGrace.Clear();active.Clear();defenders.Clear();concurrentDefenders.Clear();heldDefense.Clear();operationOwner=null;return;}
+        if(!NightActive){wrongWarnedThisNight=false;wrongCueUntil=0;session=false;requests.Clear();defenseGrace.Clear();active.Clear();defenders.Clear();concurrentDefenders.Clear();heldDefense.Clear();operationOwner=null;OutOfBedSeconds=0;OutOfBedWarned=false;outOfBedCueUntil=0;return;}
         EnsureSession();
+        TrackOutOfBed();
         if(!automaticScheduling||Time.time<nextOpportunity)return;
         if(Time.time<availableAt||(!CanShareWarnings()&&HasActiveThreat)||operationOwner||phases.IsTransitioning||windowPanel.IsAnimating)
         {LogDecision("opportunity deferred by concurrency/transition",null,null);nextOpportunity=Time.time+Mathf.Max(.05f,selectionInterval);return;}
@@ -173,6 +260,35 @@ public sealed class BedroomEncounterDirector : MonoBehaviour, IMonsterEncounterC
         bool started=selected==underBed?underBed.StartScheduledEncounter():selected==door?door.ForceStartEncounter():selected==window?window.ForceStartEncounter():corpse.StartScheduledEncounter();
         if(started){SelectionCount++;MarkStarted(selected);shuffleBag.Remove(Kind(selected));bagWaitSince=-1;LogDecision("selected "+Kind(selected),eligible,weights);nextOpportunity=Time.time+Interval();}
         else{active.Remove(selected);LogDecision("selected encounter refused activation",eligible,weights);nextOpportunity=Time.time+selectionInterval;}
+    }
+    // Standing too long: a warning at the bed, then the door or under-bed monster is started for the player. It still runs its
+    // warning stage, so they can get back in time; if they are standing when it appears, they lose at once (in the encounters).
+    void TrackOutOfBed()
+    {
+        if(phases.PlayerState!=NightPlayerState.OutOfBed){OutOfBedSeconds=0;OutOfBedWarned=false;return;}
+        OutOfBedSeconds+=Time.deltaTime;
+        if(!OutOfBedWarned&&OutOfBedSeconds>=outOfBedWarnAt){OutOfBedWarned=true;WarnOutOfBed();}
+        if(OutOfBedSeconds>=outOfBedForceAfter&&ForceOutOfBedThreat()){OutOfBedSeconds=0;OutOfBedWarned=false;}
+    }
+    void WarnOutOfBed()
+    {
+        if(outOfBedCreakSource)outOfBedCreakSource.Play();
+        if(outOfBedBreathSource)outOfBedBreathSource.PlayDelayed(outOfBedCreakSource&&outOfBedCreakSource.clip?outOfBedCreakSource.clip.length*.5f:0);
+        outOfBedCueUntil=Time.time+outOfBedCueSeconds;
+    }
+    bool ForceOutOfBedThreat()
+    {
+        if(HasActiveThreat||operationOwner||phases.IsTransitioning||(windowPanel&&windowPanel.IsAnimating))return false; // waits for it to end
+        EnsureSession();
+        var eligible=new Object[]{underBed,door}.Where(a=>a&&SelectionBlockedReason(a,true).Length==0).ToArray();if(eligible.Length==0)return false;
+        var weights=eligible.Select(a=>CurrentSchedule?Math.Max(0.0,(double)CurrentSchedule.Weight(Kind(a))):1.0).ToArray();if(weights.All(w=>w<=0))weights=weights.Select(_=>1.0).ToArray();
+        int index=BedroomEncounterSelection.Choose(weights,random);if(index<0)return false;
+        var selected=eligible[index];
+        forcing=true;bool started;try{started=selected==underBed?underBed.StartScheduledEncounter():door.ForceStartEncounter();}finally{forcing=false;}
+        if(!started)return false;
+        SelectionCount++;OutOfBedForcedStarts++;shuffleBag.Remove(Kind(selected));bagWaitSince=-1;nextOpportunity=Time.time+Interval();
+        if(Application.isEditor||Debug.isDebugBuild)Debug.Log("[MonsterDirector] forced (out of bed): "+Kind(selected)+" after "+OutOfBedSeconds.ToString("F1")+" s standing | Night="+phases.tasks.CurrentDay);
+        return true;
     }
     void LogDecision(string result,Object[] eligible,double[] weights)
     {
@@ -218,7 +334,9 @@ public sealed class BedroomEncounterDirector : MonoBehaviour, IMonsterEncounterC
     public int DefenderCount=>defenders.Count;
     void RemoveDefender(Object candidate){defenders.Remove(candidate);concurrentDefenders.Remove(candidate);}
     public void SuspendDefense(Object candidate){RemoveDefender(candidate);defenseGrace.Remove(candidate);}
-    public void BeginBedDefense(Object candidate){defenders.Add(candidate);if(phases.PlayerState!=NightPlayerState.InBed||phases.IsTransitioning)defenseGrace[candidate]=Time.time+outOfBedAttackGrace;else defenseGrace.Remove(candidate);}
+    // A defense can only begin with the player out of bed while they are already on their way back (standing when the
+    // monster appears is an instant loss): it waits until they are in bed, then gives them returnedDefenseGrace.
+    public void BeginBedDefense(Object candidate){defenders.Add(candidate);if(phases.PlayerState!=NightPlayerState.InBed||phases.IsTransitioning)defenseGrace[candidate]=float.PositiveInfinity;else defenseGrace.Remove(candidate);}
     public bool DeferBedAttack(Object candidate)=>defenseGrace.TryGetValue(candidate,out float until)&&Time.time<until;
     public float RemainingBedGrace(Object candidate)=>defenseGrace.TryGetValue(candidate,out float until)?Mathf.Max(0,until-Time.time):0;
     public void CancelRequest(Object candidate){heldDefense.Remove(candidate);bool pending=requests.Remove(candidate);if(pending&&candidate is WindowMonsterEncounter w&&w.logDiagnostics&&(Application.isEditor||Debug.isDebugBuild))Debug.Log("[Window] Pending scheduling request cleared | Player="+(phases?phases.PlayerState.ToString():"Unavailable"));}

@@ -17,7 +17,8 @@ public sealed class DoorEncounterConfig : ScriptableObject
  [Range(0,1),Tooltip("Outside -> doorway: where the monster stands while its hand holds the door ajar.")] public float holdApproach=.3f;
  [Range(0,1),Tooltip("Share of the retreat when the door is slammed (the monster is out of the doorway by then).")] public float slamAt=.5f;
  [Min(.02f)] public float slamSeconds=.15f; [Tooltip("Degrees it kicks back open after the slam.")] public float slamRebound=2; [Min(.02f)] public float slamSettleSeconds=.25f;
- [Tooltip("Heavy thud on the bang and the slam (Story/Door_Bang).")] public AudioClip doorBang; [Range(0,1)] public float doorBangVolume=1;
+ [Tooltip("Heavy thud when the door is thrown open (Story/Door_Bang).")] public AudioClip doorBang; [Range(0,1)] public float doorBangVolume=1;
+ [Tooltip("The door slammed shut, played as it hits the frame (Story/Door_Slam). Empty: Door_Bang.")] public AudioClip doorSlam; [Range(0,1)] public float doorSlamVolume=1;
  public AudioClip distantFootsteps, approachingFootsteps, gentleKnocking, aggressiveKnocking, handleTurning, doorCreaking, monsterListening, retreating, attacking;
  public AudioClip doorClosing;
  [Header("Audio levels and pauses")]
