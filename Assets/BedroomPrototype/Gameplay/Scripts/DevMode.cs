@@ -14,5 +14,11 @@ public static class DevMode
         set { bool next = Allowed && value; if (next == enabled) return; enabled = next; Changed?.Invoke(next); }
     }
     public static event Action<bool> Changed;
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void ResetStatics() { enabled = false; Changed = null; }
+    // Debug/probe text (blocked-action reasons, state cues, the day counter) shows only while developer mode is on AND one of the
+    // F3-F6 debug overlays is open; each overlay reports itself here.
+    static readonly System.Collections.Generic.HashSet<UnityEngine.Object> overlays = new System.Collections.Generic.HashSet<UnityEngine.Object>();
+    public static void SetOverlay(UnityEngine.Object overlay, bool open) { if (open) overlays.Add(overlay); else overlays.Remove(overlay); }
+    public static bool OverlayOpen { get { overlays.RemoveWhere(o => !o); return overlays.Count > 0; } }
+    public static bool DebugTextVisible => Enabled && OverlayOpen;
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void ResetStatics() { enabled = false; Changed = null; overlays.Clear(); }
 }

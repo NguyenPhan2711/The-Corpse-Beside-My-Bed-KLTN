@@ -62,7 +62,7 @@ public static class MonsterModelSetup
         return "textures moved " + moved + ", .fbm folders removed " + folders;
     }
 
-    static string Import(string monster)
+    public static string Import(string monster)
     {
         var path = ModelPath(monster); var importer = (ModelImporter)AssetImporter.GetAtPath(path);
         importer.animationType = ModelImporterAnimationType.Generic; importer.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
@@ -108,7 +108,7 @@ public static class MonsterModelSetup
     }
 
     // One state per clip, named like the clip; MonsterAnimation cross-fades between them by name.
-    static string Controller(string monster)
+    public static string Controller(string monster)
     {
         EnsureFolder(Controllers); var path = ControllerPath(monster);
         var clips = AssetDatabase.LoadAllAssetsAtPath(ModelPath(monster)).OfType<AnimationClip>().Where(c => !c.name.StartsWith("__preview__")).OrderBy(c => c.name).ToArray();

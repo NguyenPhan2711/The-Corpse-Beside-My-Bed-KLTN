@@ -1,0 +1,30 @@
+status=done seconds=6
+phase at end: state=MorningExploration day=3 | intro auto-skip after suite=False
+finished=True passed=True
+checks (26):
+  PASS: seated control check starts at morning anchor
+  PASS: new Input System seated mouse-look rotates camera
+  PASS: seated look clamps pitch and yaw
+  PASS: W does not move seated player
+  PASS: laptop releases cursor for reply buttons
+  PASS: UI graphic raycaster reaches visible reply button
+  PASS: Escape closes laptop without leaving desk
+  PASS: closing laptop recaptures cursor
+  PASS: Escape outside dialogue safely stands up
+  PASS: desk seat zone is the chair seat and a thin front-edge trigger, reach 0.9 m
+  PASS: close to the chair, aiming at the seat offers Sit at desk (target Chair (BedroomInteractable), collider Seat at 1.28 m, reason '', eye (0.55, 1.63, 1.45))
+  PASS: the chair back does not sit down (target None, collider Chair back at 0.84 m, reason 'Interaction target obstructed by Chair back.', eye (0.80, 1.63, 0.95))
+  PASS: the desktop surface does not sit down
+  PASS: close to the desk, aiming at its front edge offers Sit at desk (target Study desk (BedroomInteractable), collider Desk sit zone (front edge) at 0.96 m, reason '', eye (0.75, 1.63, 1.50))
+  PASS: from about 1.7 m away the seat does not offer sitting
+  PASS: Day 2 has scraps near the desk (2)
+  PASS: aiming at Torn piece 3 near the desk targets the scrap (target Torn piece 3) at (0.62, 1.02, 2.36) (target Torn piece 3 (TornPaperScrap), collider Torn piece 3 at 0.99 m, reason '', eye (0.75, 1.63, 1.45))
+  PASS: Torn piece 3 is picked up and the player stays standing
+  PASS: aiming at Torn piece 4 near the desk targets the scrap (target Torn piece 4) at (0.89, 0.89, 2.51) (target Torn piece 4 (TornPaperScrap), collider Torn piece 4 at 1.18 m, reason '', eye (0.75, 1.63, 1.45))
+  PASS: Torn piece 4 is picked up and the player stays standing
+  PASS: day 2: sitting at the desk still works
+  PASS: day 2: the laptop has no prompt and E does nothing
+  PASS: day 2: the laptop cannot be opened
+  PASS: day 3: sitting at the desk still works
+  PASS: day 3: the laptop has no prompt and E does nothing
+  PASS: day 3: the laptop cannot be opened

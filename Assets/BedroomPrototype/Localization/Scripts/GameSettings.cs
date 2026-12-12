@@ -70,5 +70,24 @@ public static class GameSettings
         PlayerPrefs.SetInt(StoryScenesKey,skip?1:0);PlayerPrefs.Save();StoryScenesChanged?.Invoke(skip);
     }
     public static string StoryScenesLabel()=>GameText.UI("settings.storyScenes")+": "+GameText.UI(SkipStoryScenes?"settings.skip":"settings.play");
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void ResetStatics(){HintsChanged=null;RetroChanged=null;BrightnessChanged=null;LightIntensityChanged=null;StoryScenesChanged=null;}
+    // Night length: Short 2 min / Medium 3 min / Normal 5 min (default Medium). The schedules' nightSeconds (300) are the
+    // Normal reference; the waits between threats scale with the length (BedroomEncounterDirector.Pace), so a short night
+    // still shows every monster.
+    public enum NightLengthOption { Short=0, Medium=1, Normal=2 }
+    public const string NightLengthKey="settings.nightLength";
+    public const NightLengthOption DefaultNightLength=NightLengthOption.Medium;
+    static readonly float[] NightLengthSecondsByOption={120,180,300};
+    static readonly string[] NightLengthKeys={"settings.nightLength.short","settings.nightLength.medium","settings.nightLength.normal"};
+    public static event Action<NightLengthOption> NightLengthChanged;
+    public static NightLengthOption NightLength=>(NightLengthOption)Mathf.Clamp(PlayerPrefs.GetInt(NightLengthKey,(int)DefaultNightLength),0,2);
+    public static float NightLengthSeconds=>NightLengthSecondsByOption[(int)NightLength];
+    public static void SetNightLength(NightLengthOption value)
+    {
+        value=(NightLengthOption)Mathf.Clamp((int)value,0,2);if(NightLength==value)return;
+        PlayerPrefs.SetInt(NightLengthKey,(int)value);PlayerPrefs.Save();NightLengthChanged?.Invoke(value);
+    }
+    public static void StepNightLength(int steps)=>SetNightLength((NightLengthOption)Mathf.Clamp((int)NightLength+steps,0,2));
+    public static string NightLengthName(NightLengthOption value)=>GameText.UI(NightLengthKeys[(int)value]);
+    public static string NightLengthLabel(bool arrows=true)=>GameText.UI("settings.nightLength")+": "+(arrows?"< ":"")+NightLengthName(NightLength)+(arrows?" >":"");
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void ResetStatics(){HintsChanged=null;RetroChanged=null;BrightnessChanged=null;LightIntensityChanged=null;StoryScenesChanged=null;NightLengthChanged=null;}
 }

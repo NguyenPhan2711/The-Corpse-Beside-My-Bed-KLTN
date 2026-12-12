@@ -71,10 +71,12 @@ public sealed class PauseMenu : MonoBehaviour
         menu.Add("pause.mainMenu", () => GameText.UI("pause.mainMenu"), () => ShowConfirm(GoToMainMenu));
         menu.Add("pause.quit", () => GameText.UI("pause.quit"), () => ShowConfirm(QuitGame));
     }
+    // Nine rows plus the Language label: the page sits higher than the others so Back stays on screen (360 reference units).
+    const float SettingsTitleTop = 158, SettingsTop = 114;
     void ShowSettings()
     {
-        BuildPage(Page.Settings, "pause.settings", OptionsTop - PixelUi.BodyLine - 4);
-        Localized(Label("Language label", OptionsTop, 360, PixelUi.BodyLineHeight, PixelUi.Dim, false), () => GameText.Get(GameText.Settings, "language"));
+        BuildPage(Page.Settings, "pause.settings", SettingsTop - PixelUi.BodyLine - 4, SettingsTitleTop);
+        Localized(Label("Language label", SettingsTop, 360, PixelUi.BodyLineHeight, PixelUi.Dim, false), () => GameText.Get(GameText.Settings, "language"));
         // The main menu's LanguageSelector does the switching (GameSettings.SetLanguage, applied at once and saved).
         var selectorObject = new GameObject("Language selector"); selectorObject.SetActive(false); selectorObject.transform.SetParent(pageRoot, false);
         var selector = selectorObject.AddComponent<LanguageSelector>();
@@ -91,6 +93,7 @@ public sealed class PauseMenu : MonoBehaviour
         retro.onClick.AddListener(() => { GameSettings.SetRetro(!GameSettings.RetroOn); menu.Refresh(); });
         menu.AddStepper("settings.brightness", () => GameSettings.BrightnessLabel(), GameSettings.StepBrightness);
         menu.AddStepper("settings.lightIntensity", () => GameSettings.LightIntensityLabel(), GameSettings.StepLightIntensity);
+        menu.AddStepper("settings.nightLength", () => GameSettings.NightLengthLabel(), GameSettings.StepNightLength); // mid-night: keeps the hour (PrototypeNightManager)
         menu.Add("pause.back", () => GameText.UI("pause.back"), ShowMain);
     }
     static string RetroLabel() => GameText.UI("settings.retro") + ": " + GameText.UI(GameSettings.RetroOn ? "settings.on" : "settings.off");
@@ -117,11 +120,11 @@ public sealed class PauseMenu : MonoBehaviour
     }
 
     // A page: the title at size 16 on the left, then one column of options at size 8, all on the darkened screen.
-    void BuildPage(Page target, string titleKey, float optionsTop)
+    void BuildPage(Page target, string titleKey, float optionsTop, float titleTop = TitleTop)
     {
         ClearPage(); page = target;
         pageRoot = PixelUi.Stretch(root, "Page " + target);
-        var title = PixelUi.Text(Rect("Title", TitleTop, 440, 40), font, PixelUi.Huge, PixelUi.TextColor, TextAlignmentOptions.TopLeft);
+        var title = PixelUi.Text(Rect("Title", titleTop, 440, 40), font, PixelUi.Huge, PixelUi.TextColor, TextAlignmentOptions.TopLeft);
         Localized(title, () => GameText.UI(titleKey));
         menu = PixelMenu.Create(Rect("Options", optionsTop, 360, 0), font, RowHeight);
         menu.worksWhilePaused = true;

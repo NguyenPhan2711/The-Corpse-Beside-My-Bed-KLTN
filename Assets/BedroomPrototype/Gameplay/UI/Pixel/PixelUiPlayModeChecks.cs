@@ -10,6 +10,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 
 // Play-mode checks for the pixel UI restyle. For 1920x1080 and 1280x720 (Game view) in English and Vietnamese it shows
 // a Truth line, a reply choice, an inner thought, the morning objectives, the pause menu (and its settings page),
@@ -166,7 +167,10 @@ public sealed class PixelUiPlayModeChecks : MonoBehaviour
         yield return Press(Key.E);
         Check(ui.pauseMenu.CurrentPage == "Settings", "pause: E opens the settings page");
         menu = ui.pauseMenu.ButtonRoot.GetComponent<PixelMenu>();
-        Check(menu.Count == 8, "settings: English, Vietnamese, Hints, Story scenes, Retro filter, Brightness, Light intensity, Back");
+        Check(menu.Count == 9, "settings: English, Vietnamese, Hints, Story scenes, Retro filter, Brightness, Light intensity, Night length, Back");
+        var corners = new Vector3[4]; float lowest = float.MaxValue, highest = float.MinValue;
+        for (int i = 0; i < menu.Count; i++) { ((RectTransform)menu[i].transform).GetWorldCorners(corners); lowest = Mathf.Min(lowest, corners[0].y); highest = Mathf.Max(highest, corners[1].y); }
+        Check(lowest >= 0 && highest <= Screen.height, "settings: every row is on screen (rows from " + lowest.ToString("F0") + " to " + highest.ToString("F0") + " px of " + Screen.height + ")");
         bool hints = GameSettings.HintsOn;
         menu[2].onClick.Invoke(); yield return Frames(2);
         Check(GameSettings.HintsOn == !hints && PlayerPrefs.GetInt(GameSettings.HintsKey) == (hints ? 0 : 1) && ui.pauseMenu.ButtonRoot.GetComponentsInChildren<TMP_Text>().Any(t => t.text.Contains(GameText.UI(hints ? "settings.off" : "settings.on"))), "settings: the Hints row flips Hints and saves it");
@@ -182,7 +186,8 @@ public sealed class PixelUiPlayModeChecks : MonoBehaviour
         menu[6].onClick.Invoke(); yield return Frames(2);
         Check(Mathf.Approximately(GameSettings.LightIntensity, Mathf.Min(GameSettings.MaxLightIntensity, light + GameSettings.LightIntensityStep)) && ui.pauseMenu.ButtonRoot.GetComponentsInChildren<TMP_Text>().Any(t => t.text.Contains(GameText.UI("settings.lightIntensity"))), "settings: the Light intensity row steps up and saves it");
         GameSettings.SetLightIntensity(light); menu.Refresh(); yield return Frames(2);
-        menu[7].onClick.Invoke(); yield return Frames(2);
+        yield return Steppers(menu);
+        menu[8].onClick.Invoke(); yield return Frames(2);
         Check(ui.pauseMenu.CurrentPage == "Main", "settings: Back returns to the pause menu");
         menu = ui.pauseMenu.ButtonRoot.GetComponent<PixelMenu>(); menu.Select(2);
         yield return Press(Key.E);
@@ -194,6 +199,49 @@ public sealed class PixelUiPlayModeChecks : MonoBehaviour
         Check(ui.pauseMenu.CurrentPage == "Main", "controls: Back returns to the pause menu");
         ui.pauseMenu.Resume(); yield return Frames(2);
         Check(!GamePause.IsPaused, "pause closes");
+    }
+
+    // ---- T21: two-way steppers. With the mouse: "<" lowers, ">" raises (also from the maximum), right-click lowers,
+    // the wheel goes both ways, the label text still raises, and every value stops at both ends. ----
+    IEnumerator Steppers(PixelMenu menu)
+    {
+        float brightness = GameSettings.Brightness, light = GameSettings.LightIntensity; var length = GameSettings.NightLength;
+        var rows = new (int index, string name, Func<float> get, Action<float> set, float step, float min, float max)[]
+        {
+            (5, "Brightness", () => GameSettings.Brightness, GameSettings.SetBrightness, GameSettings.BrightnessStep, GameSettings.MinBrightness, GameSettings.MaxBrightness),
+            (6, "Light intensity", () => GameSettings.LightIntensity, GameSettings.SetLightIntensity, GameSettings.LightIntensityStep, GameSettings.MinLightIntensity, GameSettings.MaxLightIntensity),
+            (7, "Night length", () => (float)GameSettings.NightLength, v => GameSettings.SetNightLength((GameSettings.NightLengthOption)Mathf.RoundToInt(v)), 1, 0, 2),
+        };
+        foreach (var r in rows)
+        {
+            bool Is(float v) => Mathf.Abs(r.get() - v) < .001f;
+            r.set(r.max); menu.Refresh(); yield return Frames(2);
+            string hit = Mouse(menu, r.index, '<', PointerEventData.InputButton.Left, 0); Check(hit == "Lower" && Is(r.max - r.step), "steppers: " + r.name + ": clicking '<' lowers it from the maximum (" + r.get() + ", hit " + hit + ")");
+            hit = Mouse(menu, r.index, '>', PointerEventData.InputButton.Left, 0); Check(hit == "Higher" && Is(r.max), "steppers: " + r.name + ": clicking '>' raises it (hit " + hit + ")");
+            Mouse(menu, r.index, '>', PointerEventData.InputButton.Left, 0); Check(Is(r.max), "steppers: " + r.name + ": '>' stops at the maximum");
+            Mouse(menu, r.index, ' ', PointerEventData.InputButton.Right, 0); Check(Is(r.max - r.step), "steppers: " + r.name + ": right-click lowers it");
+            Mouse(menu, r.index, ' ', PointerEventData.InputButton.Left, 1); Check(Is(r.max), "steppers: " + r.name + ": the wheel up raises it");
+            Mouse(menu, r.index, ' ', PointerEventData.InputButton.Left, -1); Check(Is(r.max - r.step), "steppers: " + r.name + ": the wheel down lowers it");
+            r.set(r.min); menu.Refresh(); yield return Frames(2);
+            Mouse(menu, r.index, '<', PointerEventData.InputButton.Left, 0); Check(Is(r.min), "steppers: " + r.name + ": '<' stops at the minimum");
+            menu[r.index].onClick.Invoke(); yield return Frames(1); Check(Is(r.min + r.step), "steppers: " + r.name + ": pressing the row (label) still raises it");
+            menu.Select(r.index); yield return Press(Key.A); Check(Is(r.min), "steppers: " + r.name + ": A still lowers it");
+        }
+        GameSettings.SetBrightness(brightness); GameSettings.SetLightIntensity(light); GameSettings.SetNightLength(length); menu.Refresh(); yield return Frames(2);
+    }
+    // A mouse event at a stepper row, through the real UI raycast: at its '<' or '>' glyph, or (' ') at the start of its label
+    // text. wheel != 0 scrolls instead of clicking. Returns the name of the object the pointer hit.
+    string Mouse(PixelMenu menu, int index, char glyph, PointerEventData.InputButton button, int wheel)
+    {
+        var row = (RectTransform)menu[index].transform; var label = row.GetComponentsInChildren<TMP_Text>().First(t => !t.name.EndsWith("(shadow)")); label.ForceMeshUpdate(); // the shadow copy syncs a frame late
+        int at = glyph == ' ' ? 2 : PixelMenu.LastGlyph(label, glyph); var c = label.textInfo.characterInfo[at];
+        var screen = RectTransformUtility.WorldToScreenPoint(null, label.transform.TransformPoint((c.bottomLeft + c.topRight) / 2));
+        var data = new PointerEventData(EventSystem.current) { position = screen, button = button, scrollDelta = new Vector2(0, wheel) };
+        var hits = new List<RaycastResult>(); EventSystem.current.RaycastAll(data, hits);
+        if (hits.Count == 0) return "nothing";
+        var target = hits[0].gameObject; data.pointerPress = target;
+        if (wheel != 0) ExecuteEvents.ExecuteHierarchy(target, data, ExecuteEvents.scrollHandler); else ExecuteEvents.ExecuteHierarchy(target, data, ExecuteEvents.pointerClickHandler);
+        return target.name;
     }
 
     // ---- Game over: black, red title, Try again / Main menu, nothing else ----

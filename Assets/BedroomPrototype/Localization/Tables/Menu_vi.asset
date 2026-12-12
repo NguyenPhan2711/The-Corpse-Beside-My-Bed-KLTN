@@ -38,6 +38,10 @@ MonoBehaviour:
     m_Localized: "Ghi c\xF4ng"
     m_Metadata:
       m_Items: []
+  - m_Id: 15765708720824320
+    m_Localized: "Ch\u1ECDn ch\u01B0\u01A1ng"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

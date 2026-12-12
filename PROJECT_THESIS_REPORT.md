@@ -1,7 +1,7 @@
 # BÁO CÁO KỸ THUẬT DỰ ÁN THE CORPSE BESIDE MY BED
 
 **Tài liệu nguồn phục vụ viết khóa luận tốt nghiệp ngành Công nghệ thông tin**  
-**Ngày khảo sát:** 23/11/2026, múi giờ Asia/Saigon.  
+**Ngày khảo sát:** 23/11/2026, múi giờ Asia/Saigon. **Cập nhật hiện trạng:** 13/12/2026 (mục 0).  
 **Thư mục dự án:** `G:\Unity Project\The Corpse Beside My Bed`.
 
 Tài liệu mô tả hiện trạng tìm thấy trong mã C#, cấu hình Unity, scene, prefab, tài nguyên và báo cáo kiểm thử đã lưu. Đây là tài liệu kỹ thuật đầu vào, chưa phải bản khóa luận được định dạng hoàn chỉnh. Không sử dụng tài liệu thiết kế làm bằng chứng duy nhất cho việc một chức năng đã tồn tại.
@@ -15,6 +15,30 @@ Tài liệu mô tả hiện trạng tìm thấy trong mã C#, cấu hình Unity,
 - **Xác minh trực tiếp hiện tại:** các truy vấn chỉ đọc qua Unity plugin về Editor, scene đang mở, hierarchy, Inspector và cấu hình build. Không vào Play Mode, không chạy lại gameplay, không build, không chạy các fixture trong phiên khảo sát này.
 
 Khi bắt đầu khảo sát, Git đã ghi nhận thay đổi ở `Assets/Scenes/BedroomPrototype_PlayerFigure.unity` và `Assets/BedroomPrototype/Fonts/BeVietnamPro/BeVietnamPro-Regular SDF.asset`. Đây là thay đổi có sẵn. Công việc lập báo cáo chỉ tạo tệp Markdown này.
+
+## 0. Cập nhật hiện trạng đến 13/12/2026
+
+Phần này ghi lại các thay đổi sau ngày khảo sát (23/11/2026), lấy từ lịch sử commit trên nhánh `room-art-pass` (đã gộp vào `main`) và báo cáo nhiệm vụ `Docs/Tasks/REPORT.md` (T9–T22). Khi một con số ở các mục sau mâu thuẫn với bảng dưới đây, **ưu tiên bảng dưới đây**. Các mục 6.5, 6.11 và 7.1 có thêm ghi chú cập nhật tại chỗ.
+
+| Hạng mục | Hiện trạng mới | Nguồn |
+|---|---|---|
+| Độ dài đêm | Tùy chọn trong Cài đặt và menu tạm dừng: Ngắn 2 phút / Vừa 3 phút (mặc định) / Đầy đủ 5 phút. Asset lịch vẫn giữ `nightSeconds = 300` làm mốc. | T21 `51a3fb5` |
+| Nhịp xuất hiện | Mọi khoảng chờ giữa các lượt (initialDelay, opportunityInterval, recoveryInterval, cooldown riêng của quái) nhân hệ số 0,4 / 0,6 / 1 theo độ dài đêm, sàn 2 giây; thời gian bên trong một lượt tấn công không đổi. | T21 |
+| Lịch ở mức Đầy đủ | Lượt đầu 10 / 8 / 8 giây; khoảng cơ hội 10–16 / 7–15 / 5–12 giây; khoảng yên tĩnh 30–40 / 28–36 / 22–30 giây (đêm 1 / 2 / 3). Xác chết: lượt đầu 12 giây, cooldown 12–20 giây. | T21 |
+| Kết quả mô phỏng (seed 12345) | Lượt đầu / số lượt: Đầy đủ 10 s / 7, 8 s / 13, 8 s / 14; Vừa 6 s / 5, 4,9 s / 12, 4,8 s / 12; Ngắn 4 s / 4, 3,2 s / 9, 3,2 s / 13. Mọi quái vật của đêm đều xuất hiện ở mọi độ dài. | `Development/Checks/NightLengths.txt` (lần chạy 13/12/2026) |
+| Rời giường | Đứng khi cửa bắt đầu mở hoặc khi quái gầm giường sắp trồi ra: thua ngay. Đứng 12 giây: tiếng sàn và tiếng thở cảnh báo; 18 giây: director buộc quái cửa hoặc gầm giường bắt đầu. Quái gầm giường có đòn tấn công người đang đứng (`Mouth_AttackStanding`). | T14 `69c43c7`, T16 `be22457` |
+| Xác chết đêm 3 | Animator trên `CorpseGlass` chỉ bật trong lượt tấn công. Năm clip làm trong Blender: Beckon 5 s, Reach 4 s (lật nghiêng, lết lại gần, tay phải chộp vai), Struggle 2 s lặp (hai cú giật), Retreat 1,17 s (kết thúc đúng tư thế cảnh), Jumpscare 0,75 s. Mã xoay đầu `LookRotation` và mã tay cũ đã bị xóa. Surrender: 1,5 s Struggle ×1,4 → Jumpscare + âm `Corpse_Jumpscare.wav` → cắt đen → màn hình thua (≈ 2,67 s). | T20 `5bed6d0`, T22 `2d72da6` |
+| Cảm giác chống cự | Hai cú giật mỗi chu kỳ Struggle: camera kéo 4 cm và 3° về phía xác chết, `Corpse_Tug.wav` ở tay, tiếng gắng sức, viền màn hình tối; tim đập nhanh từ đầu Reach; độ nhạy chuột ×0,35; thoát được thì có tiếng thở hắt và camera bật lùi. | T20 |
+| Quy trình clip xác chết | `CorpseExportProbe` xuất tư thế/khung xương ra JSON + OBJ; dựng lại trong Blender (sai lệch ≤ 0,02 cm); clip xuất FBX chỉ khung xương; `Build Corpse Clips` tính độ lệch không gian cha cho từng xương và ghi `.anim`. Kiểm thử chặn bước xoay > 80°/khung (lỗi lật cẳng tay 139–169° đã sửa). | T18 `191d5de`, T20, T22 |
+| Ngày 3 | Nhấn E ở đầu giường → đứng cúi nhìn (≈ 58°, FOV 28, nhìn quanh ±7°); giữ chuột trái và kéo mảnh kính theo hướng bất kỳ, ≈ 120 px (ở 1080p) thì bật ra, thả giữa chừng giữ một nửa tiến độ. Không chạm mảnh nào 2 s thì mảnh gần con trỏ nhất nhấp nháy. **Xác chết cựa mình** (13/12): từ mảnh thứ hai, hít vào + kính rung 0,75 s (báo trước), rồi thở ra + mặt rung 1,1 s; đang giữ mảnh lúc đó thì mảnh bật về 0, tiếng nứt, khung hình giật; lần đầu có suy nghĩ `d3.pry.stir`. Khoảng cách giữa các lần 5,5 → 2,6 s (±30 %) theo số mảnh đã gỡ. Tham số trên `FacePryActivity` (`stirs`, `stirInterval`, …). | T19 `513b5c0`, 13/12 |
+| Laptop, bàn học | Laptop chỉ dùng ở ngày 1 (ngày 2–3 không có lời nhắc, không mở được). Vùng ngồi vào bàn thu nhỏ còn mặt ghế và mép trước bàn. Chữ gỡ lỗi chỉ hiện khi bật chế độ nhà phát triển và mở overlay F3–F6. | T19 |
+| Cài đặt | Thêm Cường độ ánh sáng (50–200%) và Độ dài đêm. Trong menu tạm dừng, mục có giá trị nhấp nửa trái để giảm, nửa phải để tăng, chuột phải và con lăn cũng dùng được. | T12 `a4df906`, T21 |
+| Chọn chương | Nút Chọn chương ở màn hình chính: Ngày 1–3, Đêm 1–3; các ngày trước được coi như đã bỏ qua (lựa chọn đầu tiên). Vào thẳng đêm: tắt đèn trần và áp ánh sáng ban đêm ngay (`EnterNight(immediate)`), sửa lỗi phòng sáng như ban ngày (13/12). | T21, 13/12 |
+| Quái vật | Mô hình và clip theo trạng thái làm trong Blender trên căn phòng xuất từ Unity (T11). Cửa sổ: Emerge, LeanIn, Stare, Flinch, Attack; gầm giường: Emerge, Exposed, Retreat, Attack, AttackStanding. Root không di chuyển. | T10 `d75f928`, T13 `335e7d2` |
+| Quái gầm giường – tín hiệu | `UnderTheBedMonster/Mouth_Exposed.wav` (tổng hợp, 6 s lặp liền mạch: răng va lập cập + nghiến răng, không im lặng quá ~0,4 s) trong ô `exposed` của UnderBedNight1–3; `loopExposed` bật: lặp từ lúc lộ diện đến khi lượt kết thúc (`ReturnDormant` dừng), im lặng = có thể bỏ chăn. | 13/12 |
+| Phòng thủ sai cách | `BedroomEncounterDirector.LateUpdate`: trong thời điểm cần phản ứng của một quái (cửa Listening, cửa sổ AttackWarning, gầm giường FullyExposed/PlayerHiding/Retreat, xác chết Reaching), nhấn mới R / F (bật) / Space / Q mà không quái nào **đang trong lượt** (kể cả giai đoạn cảnh báo) dùng phím đó: đêm 1 cảnh báo một lần mỗi đêm (rung + cue `cue.wrongDefense`), đêm 2–3 quái đó tấn công (`FailWrongDefense()`). Phím đang giữ và tắt đèn pin không tính. | 13/12 |
+| Âm thanh mới | `Door_Slam`, `Door_Bang`, `Corpse_Jumpscare`, `Corpse_Tug`, `Mouth_Exposed`, `Breath_In/Out` ngắn, ambience ban đêm điện tử, tiếng đèn pin; ghi công trong `Audios/CREDITS_Audio.md`. Bảy MP3 quái vật gốc vẫn chưa rõ nguồn. | T8, T12, T15, T20 |
+| Kiểm thử (lần chạy gần nhất) | 13/12: Door 32, Window 50, UnderBed 42, MonsterAudio 61, CorpseCoordination 39, DefenseOverlap 25, DefenseResource 52, NightPacing 51, Chapter 45, FacePry 33, WrongDefense 16 (mới). Trước đó: Narrative 93, PixelUi 661, BedroomFlow 76, NightStateRepair 107, OutOfBed 76, DeskControl 26, TextCleanup 26, SilentScheduling 33. Tất cả PASS (19 bộ, 1.544 kiểm tra). Menu Tools/Bedroom: Build Windows, Run Windows Build, Run checks from queue file (`Development/Checks/queue.txt`), Continue check queue. BedroomFlow và NightStateRepair so sánh chuỗi tiếng Anh nên phải chạy ở ngôn ngữ English. | T19–T22 |
 
 ## 1. Tổng quan đề tài
 
@@ -198,7 +222,7 @@ Không phải mọi chuyển trạng thái đều có event riêng. Chẳng hạ
 | Bắt đầu đêm sau khi tắt đèn | Đã cài đặt | `CanStartNight`, `GoToBed()` |
 | Đồng hồ 12 AM–6 AM | Đã cài đặt | Scene đặt 420 giây; `Hour`, `Won` |
 | Lịch chọn quái ngẫu nhiên | Đã cài đặt | Director, ba schedule asset, seed/shuffle bag/trọng số |
-| Gầm giường và chăn | Đã cài đặt | `UnderBedMonsterAI`, `BlanketController`; nhiều cue âm thanh thiếu clip |
+| Gầm giường và chăn | Đã cài đặt | `UnderBedMonsterAI`, `BlanketController`; cue `exposed` có clip lặp (13/12), các cue emerging/breathing/retreat/safe vẫn trống |
 | Cửa chính và nín thở | Đã cài đặt | `DoorMonsterEncounter`, `HoldBreathController`; âm thanh hơi thở chưa có clip |
 | Cửa sổ, rọi mặt, pin | Đã cài đặt | `WindowMonsterEncounter`, `NightFlashlightController` |
 | Phạt để cửa sổ mở / rời giường đóng cửa | Đã cài đặt | Hệ số danger, silent encounter, `WindowNightExcursion`, `BedroomWindowPanel` |
@@ -421,6 +445,8 @@ Các ngưỡng hiện tại: afternoon 0.2, evening 0.6; khi `BedUnlocked` thì 
 
 `PrototypeNightManager.nightDurationSeconds` trong scene là **420 giây**. `Hour` ánh xạ tỷ lệ `Elapsed / nightDurationSeconds` vào 0..6, giao diện hiển thị 12 AM tới 6 AM theo bảng chuỗi. Khi đủ thời gian, manager dừng và phát `Won`. Thời gian tăng bằng `Time.deltaTime`; phần giới thiệu/fade dùng nhiều thao tác `Time.unscaledDeltaTime` hoặc `WaitForSecondsRealtime`. Mở phần giới thiệu không tự bắt đầu clock sinh tồn.
 
+> **Cập nhật 12/12/2026:** độ dài đêm nay lấy theo tùy chọn Độ dài đêm (120 / 180 / 300 giây), không còn là 420 giây cố định trong scene; xem mục 0.
+
 ### 6.6. Chăn và gầm giường
 
 Phím **giữ Space** được `BlanketController.coverAction` đọc. `Coverage` tăng/giảm theo `coverSeconds = 0.25`, `uncoverSeconds = 0.22` mặc định; overlay RectTransform di chuyển che màn hình. Chăn khóa quan sát khi đang phủ; đèn pin không chiếu xuyên qua chăn.
@@ -497,6 +523,8 @@ Khi `Beckoning` xong, `Reaching` tăng `PullProgress`; người chơi phải **n
 
 `BlocksOtherDefenses` đúng ở `Resisting` hoặc `Surrender`; hệ thống xóa input phòng vệ đang giữ khi vào các trạng thái đó. Camera có độ tụt tối đa 0.13, phục hồi tốc độ 0.25 theo config; có xoay cảnh báo và chuyển động nệm/chi theo mã. Corpse có thể tạm dừng khi rời giường ở `Beckoning`/`Reaching`; không được coi rời giường là cách xóa encounter hoàn toàn.
 
+> **Cập nhật 12/12/2026:** hành vi corpse giờ chạy bằng clip Animator (Beckon, Reach, Struggle, Retreat, Jumpscare); trễ đầu 12 giây (nhân theo độ dài đêm); Surrender dùng Jumpscare và cắt đen thay cho fade; corpse không bao giờ phòng thủ đồng thời với quái khác. Xem mục 0.
+
 ### 6.12. Thắng, thua và tiếp tục
 
 `OnNightWon()` khôi phục tư thế nằm nếu cần, vào `NightWon`, hiện kết quả và nhả cursor. `LoseNight()` dừng clock, vào `NightLost`, hiển thị kết quả. UI tạo nút retry khi thua; thắng đêm 1/2 có nút sang sáng tiếp theo; thắng đêm 3 hiện thông báo cuối, không có ngày 4. `RetryNight()` chuẩn bị lại clock và trở về phần giới thiệu cùng ngày; `NextMorning()` tăng ngày qua `BeginNextDay()` rồi chọn mở đầu hoặc khám phá.
@@ -528,6 +556,8 @@ Director dùng thứ tự ổn định `UnderBed`, `Door`, `Window`, `Corpse`, l
 `Interval()` chia khoảng cơ sở cho `HourMultiplier`; `intervalRamp` tăng từ 1 tới 1.3 ở tiến độ đêm khoảng 0.8333. Ngoài lịch cơ sở còn có cooldown riêng, `quietInterval = 3`, trì hoãn transition/cửa đang đóng, chăn và quyền phòng vệ. Vì vậy không thể suy ra tổng số encounter trong một đêm bằng cách chỉ lấy 420 chia interval.
 
 `active`, `defenders`, `concurrentDefenders`, `operationOwner` quản lý các loại quyền khác nhau. `TryBeginDefense()` giới hạn xung đột; `TryAcquireOperation()` phục vụ rời/về giường và đóng cửa. `Release()` dọn request, grace và quyền rồi đặt nhịp nghỉ. Comment cũ trong UnderBed còn gọi coordinator là “future”, nhưng lớp director thực tế đã triển khai interface và được nối trong scene; phải ưu tiên mã/liên kết thực tế hơn comment cũ.
+
+> **Cập nhật 12/12/2026:** các giá trị lịch ở bảng trên đã đổi (lượt đầu 10 / 8 / 8 giây, khoảng cơ hội 10–16 / 7–15 / 5–12 giây, thêm khoảng yên tĩnh 30–40 / 28–36 / 22–30 giây) và mọi khoảng chờ được nhân theo độ dài đêm. Xem mục 0.
 
 ### 7.2. Sơ đồ trạng thái encounter
 

@@ -520,7 +520,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 15080726145216515
-    m_Localized: "Hold [LMB] on a piece \xB7 move the mouse to loosen it"
+    m_Localized: Hold left mouse on a glowing piece and drag to pry it off. When he stirs, let go.
     m_Metadata:
       m_Items: []
   - m_Id: 15080726145216516
@@ -613,6 +613,58 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 15256888662241280
     m_Localized: Light intensity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15649958551085056
+    m_Localized: '[E] Lean over him'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15659944832393216
+    m_Localized: Not yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15765705260523520
+    m_Localized: Night length
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15765705369575424
+    m_Localized: Short 2 min
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15765705369575425
+    m_Localized: Medium 3 min
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15765705369575426
+    m_Localized: Normal 5 min
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15765705369575427
+    m_Localized: Chapters
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15765705369575428
+    m_Localized: Day 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15765705369575429
+    m_Localized: Night 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15765705369575430
+    m_Localized: Day 2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15765705369575431
+    m_Localized: Night 2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15765705369575432
+    m_Localized: Day 3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15765705369575433
+    m_Localized: Night 3
     m_Metadata:
       m_Items: []
   references:

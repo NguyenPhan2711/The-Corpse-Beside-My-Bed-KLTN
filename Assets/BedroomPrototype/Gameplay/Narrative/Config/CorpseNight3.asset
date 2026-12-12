@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 363dec4e51ca33841a5e25820fce8a01, type: 3}
   m_Name: CorpseNight3
   m_EditorClassIdentifier: Assembly-CSharp::CorpseEncounterConfig
-  initialDelay: 20
+  initialDelay: 12
   beckoningSeconds: 5
   reachingSeconds: 4
   resistanceSeconds: 1.75

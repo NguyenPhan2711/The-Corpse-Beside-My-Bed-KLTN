@@ -130,6 +130,18 @@ MonoBehaviour:
     m_Localized: The tapping stops.
     m_Metadata:
       m_Items: []
+  - m_Id: 15503405857366016
+    m_Localized: Get back in bed!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15503406041915392
+    m_Localized: You shouldn't be out of bed.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15503406041915393
+    m_Localized: Wrong defense! Next time it will attack.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

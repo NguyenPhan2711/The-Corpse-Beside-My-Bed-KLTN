@@ -1,0 +1,11 @@
+Night length table (seed 12345, bot defending at x5; times in night seconds)
+length | night | length s | first threat | threats | monsters seen | all seen | result
+Normal | 1 | 300 | 10.1 s | 7 | UnderBed,Door,Window | yes | survived
+Normal | 2 | 300 | 8.0 s | 13 | UnderBed,Door,Window | yes | survived
+Normal | 3 | 300 | 8.0 s | 14 | UnderBed,Door,Window,Corpse | yes | survived
+Short | 1 | 120 | 4.0 s | 4 | UnderBed,Door,Window | yes | survived
+Short | 2 | 120 | 3.2 s | 9 | UnderBed,Door,Window | yes | survived
+Short | 3 | 120 | 3.2 s | 13 | UnderBed,Door,Window,Corpse | yes | survived
+Medium | 1 | 180 | 6.0 s | 5 | UnderBed,Door,Window | yes | survived
+Medium | 2 | 180 | 4.9 s | 12 | UnderBed,Door,Window | yes | survived
+Medium | 3 | 180 | 4.8 s | 12 | UnderBed,Door,Window,Corpse | yes | survived

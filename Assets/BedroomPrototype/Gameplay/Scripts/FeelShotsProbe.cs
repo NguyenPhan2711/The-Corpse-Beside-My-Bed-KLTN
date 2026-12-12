@@ -136,12 +136,12 @@ public sealed class FeelShotsProbe : MonoBehaviour
         Check(door.Bangs >= 1, "door bang plays when it is thrown open");
         yield return Wait(() => door.State == DoorMonsterState.Retreat, cfg.listeningDuration + 5);
         Key(); Check(door.State == DoorMonsterState.Retreat, "holding R through listening makes the door monster retreat (state " + door.State + ", defenses " + door.SuccessfulDefenses + ")");
-        float slamStart = cfg.slamAt * cfg.retreatDuration; t0 = Time.time; timeline.Clear(); sampling = true; int bangsBefore = door.Bangs;
+        float slamStart = cfg.slamAt * cfg.retreatDuration; t0 = Time.time; timeline.Clear(); sampling = true; int slamsBefore = door.Slams;
         StartCoroutine(Sample(() => sampling, () => timeline.Add((Time.time - t0 - slamStart).ToString("F2") + ":" + DoorAngle(door).ToString("F0"))));
         yield return Strip(() => Time.time - t0 - slamStart, new[] { -.25f, 0, .05f, .1f, .14f, .17f, .21f, .27f, .34f, .45f }, doorState);
         sampling = false; WriteStrip("door_close_strip");
         Note("door slam angle timeline (s from slam start:deg): " + string.Join(" ", timeline));
-        Check(door.Bangs == bangsBefore + 1, "door slam plays the bang");
+        Check(door.Slams == slamsBefore + 1, "door slam plays Door_Slam");
 
         // Window: latch rattle, thrown open, hands appear; then out of bed and slammed shut (rendered from the bed camera).
         yield return Night(win); yield return Seconds(1);

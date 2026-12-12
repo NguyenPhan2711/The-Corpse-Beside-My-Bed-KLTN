@@ -415,36 +415,418 @@ Skip if: a commit named "Monsters: in-room clips for window + under bed" already
 
 Commit: "Monsters: in-room clips for window + under bed"
 
-## [ ] T14 — Out of bed: exposure timer + 5 s return grace
-Skip if: a commit named "Out of bed: exposure timer, 5 s grace" already exists.
+## [x] T14 — Out of bed: exposure timer + instant loss when a monster appears (69c43c7)
+Skip if: a commit named "Out of bed: exposure timer, instant loss" already exists.
 
-**Why:** Nguyên's decision (2026-12-10). Standing out of bed is a partial exploit today. The window monster and the corpse never start while the player stands, and nothing punishes just walking around.
+**Why:** Nguyên's decision (2026-12-10, replaces the earlier 5 s idea). The knocks/footsteps and the scratching already give plenty of warning. So if the player is still out of bed when the monster actually APPEARS, they lose at once.
 
-**1. Exposure timer** (BedroomEncounterDirector, or a small OutOfBedPressure component next to it)
-- Count the seconds the player is OutOfBed during NightGameplay. Reset to 0 every time they get back InBed, and after each forced start.
-- New fields, with config, on the director (same place as outOfBedAttackGrace):
-  - outOfBedForceAfter = **18 s**
-  - outOfBedWarnAt = **12 s**
-- **At outOfBedWarnAt:** a warning cue. Play Amb_FloorCreak_01.wav from under/behind the bed, and a short whispered breath: Breath_Out.wav, pitched down about 0.7, quiet, 3D at the bed. If Hints are on, also show a cue line: key cue.outOfBedWarn = "You shouldn't be out of bed." / "Không nên rời khỏi giường."
-- **At outOfBedForceAfter:** force-start ONE encounter that can run while standing: the door or the under-bed monster. Pick at random between the eligible ones, weighted by the current night's schedule weights.
-  - **Do:** ignore the pacing cooldown (availableAt).
-  - **Don't:** start it while another threat is already active. If one is active, wait until it ends, then start. The timer keeps counting meanwhile.
-  - It runs its normal sequence (footsteps/knocks, or scratching then emerging), so the player still gets the usual audio warning. Log it as forced ("out of bed").
-- The window monster and the corpse still never start while standing (unchanged).
+**1. Instant loss**
+- **Appear moment:**
+  - Door: the moment the door starts opening (DoorOpening begins, the handle turn included).
+  - Under bed: the moment Emerging begins.
+- If the player is OutOfBed or GettingOutOfBed at that moment: Fail at once. Use the normal fail path, with the jumpscare and Jumpscare_Sting.
+  - Door: Ears_Attack from the doorway.
+  - Under bed: skip the crawl and go straight to the lose screen, or play Mouth_Attack if it reads well from a standing camera. Pick whichever looks right in a screenshot.
+- ReturningToBed counts as in bed (fair to a player who made it to the bed in time).
+- **Remove the out-of-bed defence grace:**
+  - outOfBedAttackGrace is no longer used for "player not in bed". Delete the field and the DeferBedAttack branches, or set it to 0.
+  - returnedDefenseGrace (1.5 s) stays: it only applies when the player is back in bed.
+- While out of bed, the knocking and scratching stages run normally. That is the player's warning to get back.
+- **Hint:** if Hints are on, show a cue line when a door/under-bed warning stage starts while the player is standing: key cue.getBackToBed = "Get back in bed!" / "Quay lại giường!".
 
-**2. Return grace 10 s → 5 s**
-- Set outOfBedAttackGrace to **5** (the default in code AND the value on the scene's director).
-- returnedDefenseGrace stays 1.5 s.
-- If the under-bed "return to bed" cue shows a countdown, it must show 5.
+**2. Exposure timer** (unchanged from the earlier plan)
+- Count the seconds OutOfBed during NightGameplay. Reset on returning to bed and after each forced start.
+- outOfBedWarnAt = **12 s**:
+  - floor creak (Amb_FloorCreak_01) from under/behind the bed
+  - a quiet whispered breath (Breath_Out, pitch about 0.7, 3D at the bed)
+  - with Hints on, the cue cue.outOfBedWarn = "You shouldn't be out of bed." / "Không nên rời khỏi giường."
+- outOfBedForceAfter = **18 s**:
+  - Force-start the door or the under-bed monster, picked at random by the night's schedule weights. Ignore the pacing cooldown, but never start while another threat is active (wait for it to end).
+  - It runs its normal warning stage, so the player can still get back before it appears.
+  - Log it as forced ("out of bed").
+- The window monster and the corpse still never start while standing.
 
-**3. Checks:** add them to NightPacingChecks, or a new OutOfBedChecks run alongside it.
-- Standing out of bed with nothing active: the warning cue fires at 12 s, and a door or under-bed encounter starts at 18 s (± one frame).
-- Returning to bed at 17 s resets the timer: no forced start, and standing again needs a full 18 s.
-- While a threat is active, nothing is force-started. It starts after that threat ends if the player is still standing.
-- Window and corpse requests are still cancelled while standing.
-- Grace: a door Listening / under-bed FullyExposed that begins while standing fails at 5 s, not before. Returning at 4 s survives, and the defence works after the 1.5 s.
+**3. Checks:** add to NightPacingChecks, or a new OutOfBedChecks run alongside it.
+- Warning cue at 12 s, forced door/under-bed start at 18 s (± one frame).
+- Returning at 17 s resets the timer.
+- Nothing is forced while a threat is active.
+- Window and corpse are still cancelled while standing.
+- **Door:**
+  - Standing when DoorOpening begins = immediate fail.
+  - Back in bed during the knocking = no fail; the normal listening defence works.
+- **Under bed:**
+  - Standing when Emerging begins = immediate fail.
+  - Back in bed during the scratching = normal encounter.
+- ReturningToBed at the appear moment = no fail.
 - Run NightPacingChecks (+ OutOfBedChecks), DoorPlayModeChecks, UnderBedPlayModeChecks, WindowPlayModeChecks and SilentSchedulingPlayModeChecks only.
 
-**4. Docs:** update the out-of-bed rules in the GDD notes, if a design doc in Docs/ describes them. List the new numbers in the report so Nguyên can put them in the thesis.
+**4. Docs:** list the new rules and numbers in the report for the thesis.
 
-Commit: "Out of bed: exposure timer, 5 s grace"
+Commit: "Out of bed: exposure timer, instant loss"
+
+## [x] T15 — Door slam sound + dev "Skip night" (803c29a)
+Skip if: a commit named "Door slam + dev skip night" already exists.
+
+**1. Door slam sound**
+- New file: Audios/Story/Door_Slam.wav (0.9 s, CC0, already in CREDITS_Audio.md). It's the door slammed shut: air push, thud, latch click, frame rattle.
+- Play it, 3D at the door, every time the door SLAMS shut: the door monster's retreat close, and any other scripted night close.
+  - Time it to the frame the door hits the frame (the end of the 0.15 s slam), not the start.
+  - Door_Bang stays on the door being thrown OPEN.
+- Add Door_Slam to the in-game Credits lines if the credits list per file.
+
+**2. Dev mode: Skip night** (only when DevMode.Enabled, which already means editor/development builds only)
+- **F7 = Skip night.**
+  - During NightGameplay: ends the night as a win exactly as if the clock reached 6 AM. Monsters stop and hide, the "night survived" screen shows, and the next morning follows the normal path.
+  - During NightIntroduction: skip the intro, then do the same.
+  - Does nothing in other phases.
+- **Buttons in the F6 Narrative debug panel**, next to Start Night 1/2/3:
+  - "Skip night (win)"
+  - "Morning Day 2" and "Morning Day 3" (use the existing BedroomPhaseController.DebugBeginMorning)
+- The F4/F5 debug overlays and the "DEV" tag list F7 in their help text.
+- **Check:** in DevMode, start Night 1 → F7 → Day 2 morning loads with the Day 2 content. Do the same from Night 2 → Day 3. F7 does nothing when DevMode is off.
+- Run NarrativePlayModeChecks, BedroomFlowPlayModeChecks and NightStateRepairChecks only.
+
+**3. NightStateRepairChecks: follow the T14 rules.** Decided, answering the T14 report.
+- Rewrite its standing section for instant loss at the appear moment: no 10 s grace any more.
+- Keep every other section as it is.
+- Run it with the checks above.
+
+Commit: "Door slam + dev skip night"
+
+## [x] T16 — Under-bed monster catches a standing player (Mouth_AttackStanding) (be22457)
+Skip if: a commit named "Under-bed standing catch" already exists. Do T15 first.
+
+**Why:** Nguyên chose option 3. When the under-bed monster catches the player out of bed (T14 instant loss), it now bursts out and attacks them where they stand. Today it just cuts to the lose screen.
+
+**Files**
+- Monster_Mouth.fbx was re-exported from Blender (same file and GUID). It has a NEW clip **Mouth_AttackStanding**: 24 f at 24 fps, not looping. Import it with the same settings as the other Mouth clips (Generic, compression Off).
+- Preview: Art/Monsters/AnimPreview/Final_v2/UnderBed_Mouth_5_AttackStanding.gif.
+- **What the clip does:** it bursts out low (f1), scuttles twice toward the player (f3–8), crouches (f9–10), then leaps up to face height with the jaws open (f11–14). It bites at **frame 15 (0.625 s)**, then shakes its head (f16–21).
+
+**How it's authored (this is how to place it):**
+- The clip is relative to a root on the FLOOR directly under the player's eye. The eye is 1.65 m above that root.
+- The monster starts 1.6 m in front of the root, on the root's −forward side, and runs toward the root.
+- The bite lands the mouth about 0.4 m in front of a 1.65 m eye.
+
+**In UnderBedMonsterAI.CaughtStanding**, instead of going straight to the lose screen:
+1. Freeze the player (as now) and play Jumpscare_Sting plus the attacking sound.
+2. Place the visual root:
+   - position = (player eye x, floor y, player eye z)
+   - rotation = yaw only, with root.forward = horizontal direction FROM the nearest point of the bed's floor footprint TO the player
+   - This makes the monster start between the player and the bed, so it comes out from under the bed when the player is close.
+   - If the player's real eye height differs from 1.65 m, offset the root's y by (eyeHeight − 1.65), clamped to ±0.15, so the bite still lands at the face.
+3. Show the visual and play Mouth_AttackStanding at normal speed. Don't move the root during the clip.
+4. **Camera:**
+   - Over the first 0.12 s, turn the player camera to the monster's head bone.
+   - After that, keep tracking the head with a fast follow, about 20/s (slerp factor 1 − exp(−20·dt)), so the leap stays on screen. In the preview, a slower follow lost the head at f12–13.
+   - Small shake on the bite frame.
+5. Lose screen (LoseNight(LoseCause.UnderBed)) at 0.875 s (frame 21), after the shake.
+6. Remove the `lungeWhenCaughtStanding` option and the plain "sting then lose screen" path. Keep a fallback to it only if the animation is missing.
+
+**Verify**
+- Screenshots from the standing camera, retro ON, in Development/Monsters/standing/:
+  - Stand next to the bed, then 2 m away near the door, and trigger CaughtStanding each time.
+  - Capture frames 1, 8, 12 and 15.
+  - The monster must start toward the bed and end with its open mouth filling the view at frame 12–15.
+  - Note anything clipping through furniture: it's acceptable at this speed, but list it.
+- Update the T14 standing checks in UnderBedPlayModeChecks / NightStateRepairChecks to expect the clip then the lose screen at about 0.875 s.
+- Run UnderBedPlayModeChecks, NightStateRepairChecks and NightPacingChecks only.
+
+Commit: "Under-bed standing catch"
+
+## [x] T17 — Record the Night 3 corpse encounter (review only, no gameplay changes) (4d58119)
+Skip if: Development/Corpse/encounter/ already holds the GIFs below.
+
+**Why:** Nguyên wants to see how the corpse encounter looks before deciding whether it needs a real Blender animation like the monsters. This task records only: change no gameplay code, scenes or configs. If you need a capture helper, put it under an Editor folder, or reuse FeelShotsProbe / MonsterShotsProbe.
+
+**Setup:** Night 3, bed camera, retro ON, Hints off, at the normal Light intensity (100 %). Keep the other monsters out of the way the way the existing checks already do (e.g. encountersEnabled off on the others), only for the recording.
+
+**Record, at 24 fps, 640×360, from the bed camera as the player sees it.** Include the camera drop and roll the corpse causes, and look toward the corpse the way a player would. Use a scripted camera yaw toward the head: about 20° off-axis during Beckoning, then on the corpse.
+1. **corpse_beckon_reach.gif:** from the start of Beckoning through all of Reaching (about 9 s), with the player doing nothing.
+2. **corpse_resist.gif:** Reaching, then hold Q while facing it until Retreat ends (about 4 s).
+3. **corpse_surrender.gif:** Reaching runs out, then the full Surrender until the lose screen (about 2.5 s plus 1 s).
+4. **corpse_side.gif:** the same as (1), but from a fixed side camera at the foot of the bed looking at the corpse, so the body, head and arm motion are visible without the player-camera effects.
+
+Also save a contact sheet of every 12th frame for each (corpse_*_sheet.png), all in Development/Corpse/encounter/. Keep GIFs under about 8 MB (drop to 12 fps if needed).
+
+**Report:** list the files, and the numbers the encounter actually uses (from CorpseNight3.asset), so Nguyên can compare. Note anything that looks broken (clipping, popping on Retreat → RestorePose, the head snapping). Commit the GIFs and sheets: "Corpse encounter recordings".
+
+## [x] T18 — Export the corpse rig for Blender (data only, no gameplay changes) (191d5de)
+Skip if: Art/Environment/BedroomExport/Bedroom_Corpse.json already exists.
+
+**Why:** Nguyên saw the T17 recordings and wants the corpse properly animated in Blender, like the monsters: beckon, reach, a resist struggle, a jumpscare on surrender, and a smooth retreat.
+- **The bug he noticed:** the head "spins horizontally" instead of turning sideways. It comes from CorpseEncounterController.LateUpdate: `head.rotation = Slerp(..., Quaternion.LookRotation(view - head, Vector3.up))` on a body lying on its back. The head bone's forward axis isn't the face, and world-up forces it upright, so it twists about 111°.
+- That code will be replaced by clips in a later task. Don't fix it here.
+
+Use the existing T11 exporter style: a Tools menu item or a probe like CorpseShotsProbe. Write files only.
+
+**1. Bedroom_Corpse.json** in Art/Environment/BedroomExport/
+- **When to capture:** in PLAY mode, Night 3, corpse Dormant, after its Animator has applied the resting pose (the pose players see). If Night 3's glass stage changes bone poses, also capture at Night 1.
+- **For every Transform from StainedGlassFigurePlaceholder down** (CorpseBody, CorpseGlass, CorpseRig, every bone, FaceGlass_* and other children), write:
+  - hierarchy path
+  - Unity world position, world rotation (xyzw) and lossyScale
+  - local position, local rotation and local scale
+  - Blender position, forward (Unity +Z), up (Unity +Y) and right (Unity +X), using the T11 rule bx = −ux, by = −uz, bz = uy
+- **The model asset** the CorpseGlass instance comes from (expected Characters/Corpse/CorpseGlass.fbx): path, rig type (Humanoid or Generic), avatar source, scale factor, the clips in it, the Animator controller and the state/clip it plays at night, and whether Apply Root Motion is on.
+- **Renderers:** every SkinnedMeshRenderer (name, root bone, bone count, which glass/day stage it belongs to) and every MeshRenderer parented to a bone.
+- **The encounter's references:** which Transforms CorpseEncounterController uses as bodyRoot, head, reachingArm and mattress, by path.
+- **The player's bed camera pose** at the moment of the T17 recording frames, both at full camera drop and with no drop.
+
+**2. Bedroom_Corpse_Pose.obj:** the corpse baked as rendered at that moment, same coordinate and winding rules as T11. Claude chat uses it to check the conversion.
+
+**3. Report:** the file list and anything you couldn't capture.
+
+Commit: "Export corpse rig for Blender"
+
+## [x] T19 — Morning fixes: no debug text, laptop off on Days 2–3, smaller desk seat, new Day 3 glass mini-game (513b5c0)
+Skip if: a commit named "Morning fixes + Day 3 glass rework" already exists.
+
+Nguyên's notes after playing Days 2–3 (2026-12-11).
+
+**1. Remove the "Target obstruction …" text.**
+- Search the whole project (scripts, prefabs, scenes, localization tables) for "obstruct" and any similar debug/probe strings that can reach the screen.
+- Remove every one that can show in play mode, the editor included, unless it only shows when DevMode is on AND a debug overlay (F3–F6) is open.
+- List what you removed in the report.
+
+**2. Laptop off on Days 2 and 3** (nobody writes after Day 1).
+- **Day 2 and Day 3 mornings:**
+  - The laptop can't be used: no prompt, and E does nothing.
+  - Drop the "Reply to your messages" objective (day2.obj.laptop / day3.obj.laptop) from those days, so the objective list and morning completion no longer wait for it.
+  - Keep the localization keys; just don't use them.
+- **Sitting at the desk is also off on Days 2 and 3.** It only exists for the laptop. Day 1 is unchanged.
+- **Still works on Days 2–3:** taking the ruler from the desk (Day 3), and the drawing scrap "behind the laptop" (Day 2, d2.find.laptop).
+- If a Truth line or objective refers to replying to messages on Days 2–3, list it in the report. Don't rewrite story text.
+
+**3. Smaller "sit at desk" zone (Day 1).**
+- Shrink its interaction collider to the chair seat and the front edge of the desk.
+- Require the player to be within about 0.9 m and aiming at it.
+- Pick-up interactables (the drawing scraps, the ruler, the painting/drawing on Day 2) always win over sitting when both are under the crosshair.
+- Check: on Day 2, aiming at every scrap near the desk picks it up and never sits down.
+
+**4. Day 3 glass mini-game: rework the pose and the controls** (FacePryActivity)
+- **Pose:**
+  - The player no longer sits on the bed. After taking the ruler, pressing E at the corpse moves the player (with the usual short fade) to STAND at the head of the bed. That's between the headboard and the window wall, on the corpse's side, about Unity (−1.8, 1.65, 1.75), in the space behind the headboard.
+  - The view looks DOWN at the corpse's face, about 55–65° below horizontal, with the whole face and all 12 pieces in view and comfortably large.
+  - Look-around is locked to a small range (about ±10°), so the face stays framed.
+  - Re-make the `closeUp` pose to match and check the framing with a screenshot.
+- **Controls (replace the hold-and-wiggle mechanic):**
+  - The cursor is visible. Hovering a loose piece outlines it.
+  - Hold left mouse on a piece and DRAG it away from the face, in any direction outward from the face's centre.
+  - The piece lifts and tilts with the drag. The ruler tip wedges under it. Creak/crack ticks get louder as it goes.
+  - At about 120 px of drag (scaled to the screen height) the piece pops off with the existing pop sound and falls onto the sheet.
+  - Releasing early: the piece settles back halfway (it keeps 50 % of the progress).
+  - Any piece can be taken in any order.
+- **Remove** the Unease meter, the "too fast" rule and the R "calm down" step, together with the d3.pry.calm thought. The heartbeat now rises with the number of pieces removed instead.
+- **Help line** (Hints on): prompt.pry = "Hold left mouse on a glass piece and drag it away from his face." / "Giữ chuột trái lên một mảnh kính rồi kéo nó ra khỏi mặt anh ấy."
+- Keep the thoughts after pieces 1, 4 and 8, the reveal lines, The Truth's last line and the end of the morning as they are.
+- **Check:** a test that drags each piece outward with a simulated mouse removes all 12, and the reveal plays. Short drags (< 50 %) don't pop.
+- Screenshots in Development/Day3/pry/: the start view, mid-drag on one piece, and the bare face.
+
+**Verify:** run NarrativePlayModeChecks, BedroomFlowPlayModeChecks and DeskControlChecks (update it for the smaller zone and Days 2–3 off), plus the new pry check.
+
+Commit: "Morning fixes + Day 3 glass rework"
+
+## [x] T20 — Night 3 corpse: Blender clips, resist feel, jumpscare (5bed6d0)
+Skip if: CorpseGlass already has an Animator playing the Corpse_* clips.
+
+**Why:** Nguyên wants the corpse animated properly, like the monsters. He asked for:
+- the head to turn sideways on the pillow instead of spinning (the 111° LookRotation bug)
+- a real jumpscare when he loses
+- a struggle that *feels* like resisting
+
+The clips are made in Blender in the room, on the exact scene pose. Previews are in Art/Monsters/AnimPreview/Corpse_v1/: one GIF per clip (player view + a view from the player's side of the bed), a top-view MP4 and two full-sequence MP4s, "BreakFree" and "Caught". The source is Art/Monsters/Corpse_Anim.blend, made by scripts/corpse_anim.py.
+
+**Already in the project:**
+- `Assets/BedroomPrototype/Characters/Corpse/Corpse_Anim.fbx`
+  - armature `CorpseRig` only, same bone names as CorpseGlass.fbx
+  - 5 takes, 24 fps, every bone keyed every frame
+  - frame 1 of every take is the scene's resting pose
+- `Audios/Story/Corpse_Jumpscare.wav` (1.4 s) and `Audios/Story/Corpse_Tug.wav` (0.45 s). Their CREDITS_Audio.md rows are already added; add them to the in-game credits if that lists files.
+
+| Clip | Frames (s) | Loop | What happens | Timing marks |
+|---|---|:-:|---|---|
+| Corpse_Beckon | 120 (5.0) | | finger twitch; the head rolls sideways on the pillow toward the player in 3 creaking jerks, then trembles | — |
+| Corpse_Reach | 96 (4.0) | | finger twitch, then he creaks over onto his LEFT side to face the player (two jerks), drags himself ~30 cm closer in two scoots, and his top (RIGHT) arm reaches over and grabs the player's shoulder | hand lands at f67 (2.75 s) |
+| Corpse_Struggle | 48 (2.0) | ✓ | on his side, gripping with the right hand; two yanks back toward himself | pulls start f4 / f28 (0.125 s / 1.125 s), peak f6 / f30 |
+| Corpse_Retreat | 28 (1.17) | | lets go, slides back and rolls onto his back on the pillow | last frame = the scene pose exactly |
+| Corpse_Jumpscare | 18 (0.75) | | lunges across the bed, both hands grab the player's chest, the face fills the view | hit f3 (0.083 s), face closest from f9, cut at the end |
+
+**1. Import and bake the clips**
+- **Import settings for Corpse_Anim.fbx:**
+  - Generic, no avatar.
+  - Import Animation on, Anim. Compression Off.
+  - Loop Time only on Struggle.
+  - Rename the takes to the names in the table.
+- **Add an editor tool:** Tools > Bedroom Prototype > Build Corpse Clips. It writes `Characters/Corpse/Clips/Corpse_*.anim` bound to CorpseGlass's hierarchy (paths `CorpseRig/root/...`).
+  - Blender's rig sits at the world origin, so root and pelvis are in a different parent space than in the scene. Fix that per bone:
+    - `T = sceneLocal × clipLocal(t=0)⁻¹`, as a full position + rotation matrix.
+    - sceneLocal is CorpseGlass's resting local transform, as saved in the scene (it matches Bedroom_Corpse.json).
+    - Every key becomes `T × clipLocal(t)`.
+    - Keep position and rotation curves only.
+  - Report the angle and offset of T for every bone. Root and pelvis will be large; every other bone should be under 0.5° and 1 mm. If any other bone is over 2°, stop and report it (that would mean a bone-axis mismatch). Don't hand-fix it.
+- The clip timing marks above can be AnimationEvents (with a small receiver on CorpseGlass) or normalizedTime checks in the controller. Your choice.
+
+**2. Animator on CorpseGlass**
+- Controller `Corpse_Night3.controller`:
+  - states Beckon, Reach, Struggle, Retreat, Jumpscare
+  - Write Defaults off, Apply Root Motion off, Always Animate
+- **The Animator is enabled only during the Night 3 encounter.** Everywhere else (Days 1–3, the Day 3 pry, glass stages, Nights 1–2) it stays disabled, so the bones keep the scene pose exactly as now.
+- **Disable it at the end of Retreat.** The pose is then already at rest, so nothing snaps.
+- **Keep RestorePose for retries and reloads only.** If it ever runs while the corpse is on screen, blend it over 0.3 s.
+
+**3. CorpseEncounterController**
+- **Delete the head and arm code:** the LateUpdate head LookRotation and the reachingArm rotation. The clips do it now; the grabbing hand is the RIGHT one (his top arm once he rolls onto his side). Point anything that follows the hand (Corpse_Tug at hand, the corpse fill light) at hand_R. Leave the reachingArm field unused, or remove it with its references.
+- **Beckoning:** play Beckon at speed `5.0 / beckoningSeconds`.
+- **Reaching:**
+  - Play Reach at speed `4.0 / reachingSeconds`.
+  - It holds on its last frame if time is left.
+- **Resisting** (Q held while facing it):
+  - CrossFade 0.25 s into Struggle. If Reach hadn't got there yet he jerks up and grabs; that's intended.
+  - Releasing Q: CrossFade 0.25 s back to Reach at its last frame. The timers work as now.
+- **Broke free:** CrossFade 0.1 s into Retreat, at speed `1.17 / retreatSeconds`. At its end, disable the Animator.
+- **Surrender** (2.5 s total, replaces the rigid body slide that went through the pillow):
+  - **0–1.5 s:** Struggle at 1.4× speed, with strong tugs (see 4) and the camera dragged toward the corpse (the existing drop, plus up to 6° yaw toward it).
+  - **At 1.5 s:**
+    - CrossFade 0.05 s into Jumpscare.
+    - Play Corpse_Jumpscare.wav in 2D at full volume. Duck everything else.
+    - Camera punch: FOV −8° over 0.08 s, plus shake of 0.05 m decaying over 0.3 s.
+  - **End of the clip (0.75 s):**
+    - Hard cut to black, with no fade.
+    - Hold 0.4 s, letting the sting's tail ring.
+    - Then the lose screen as now.
+  - `ui.SetFade` never showed (T17). Find out why and say so in the report. Fix it if other code relies on it; the jumpscare itself doesn't need it.
+
+**4. Resist feel** (everything scales down as resistance progress rises, so breaking free feels like winning)
+- **Tugs, synced to Struggle's pulls** (0.125 s and 1.125 s of every loop, so 2 per 2 s, scaled with the clip speed):
+  - The camera jerks 4 cm toward the corpse and 3° yaw toward its face over 0.06 s, then eases back over 0.35 s.
+  - Corpse_Tug.wav plays 3D at hand_R.
+  - The player's effort: Breath_Out at 0.6 volume, pitch random 0.9–1.1, alternating with Breath_In.
+  - The screen edges darken in a short pulse.
+- **Continuous while Struggling:**
+  - Small camera tremble (about 0.4°), which grows as Reaching's time runs out.
+  - Heartbeat_Fast_Loop fades in from the start of Reach and fades out over 1.5 s after Retreat.
+  - The mouse/look is heavier: look sensitivity × 0.35.
+- **Breaking free:**
+  - Breath_Gasp.
+  - The camera shoves back 6 cm away from the corpse over 0.1 s, then settles.
+  - The heartbeat slows (crossfade to Heartbeat_Calm_Loop for 3 s, then out).
+- Keep the existing drop/roll, but don't add a second shake on top of these.
+- Mind the AudioSource budget in NarrativePlayModeChecks (raise it if needed and say by how much).
+
+**5. Checks** (extend CorpseCoordinationChecks)
+- At Dormant, and at Beckon time 0: every bone within 0.5 cm / 0.5° of the scene pose.
+- Beckon → Reach → Struggle (hold Q until free) → Retreat:
+  - no bone turns more than 15° between two frames (catches snaps)
+  - after Retreat, every bone is within 0.5 cm / 0.5° of the scene pose, and the Animator is disabled
+- Surrender reaches the lose screen within 3 s, and the jumpscare sting plays once.
+- Day 3 pry and Day 1/2 glass stages: the Animator stays disabled and the bones are unchanged.
+- Run CorpseCoordinationChecks, NarrativePlayModeChecks and NightPacingChecks.
+
+**6. Recordings:** re-run CorpseShotsProbe (same setup as T17) into Development/Corpse/encounter_v2/:
+- corpse_beckon_reach.gif
+- corpse_resist.gif
+- corpse_surrender.gif (must include the jumpscare and the cut)
+- corpse_side.gif
+- a contact sheet for each
+
+Commit: "Corpse: Blender clips, resist feel, jumpscare"
+
+## [x] T21 — Advisor playtest: settings arrows, night length, less waiting, chapter select (demo build) (51a3fb5)
+Skip if: the Settings/Pause menus already have a "Night length" row and the main menu has "Chapters".
+
+**Why:** the advisor (ThS. Nguyễn Minh Đức) played the build. The defense is in 2–3 days, and the reviewers must see all the gameplay in a short demo. His notes:
+1. "Brightness / Light intensity only go up, never down." The pause menu stepper: clicking a row always does +1 (PixelMenu.AddStepper → step(1)). The "< 160% >" arrows are only text; only A/D or ←/→ go down. He clicked up to the maximum and got stuck there.
+2. "Add a setting to make each night a bit shorter."
+3. "There's a long wait before anything happens with the monsters." For example:
+   - Night 1 waits 18 s plus the monster's own delay before the first threat, then 56–70 s of quiet after each one.
+   - Night 2's quiet is 58–72 s.
+4. "Make sure the reviewers can see all of the gameplay in the demo."
+
+**1. Steppers that go both ways** (pause menu, PixelMenu)
+- Clicking the "<" part of a stepper row does −1, the ">" part does +1, and clicking the label text keeps +1.
+  - Easiest: give the stepper two small invisible hit rects over the "<" and ">" glyphs (use the TMP character positions), or split the value area at its centre.
+- Right-click on a stepper row is −1, and the mouse wheel over it is ±1.
+- Keep A/D and ←/→.
+- Same for every stepper, including the new Night length row (2).
+- The main menu rows (BrightnessSelector/LightIntensitySelector) already have real < > buttons; check that they work at both limits.
+
+**2. Night length setting** (Settings screen + pause menu)
+- New `GameSettings.NightLength`: Short 2 min / Medium 3 min / Normal 5 min. Default **Medium**. Saved in PlayerPrefs.
+  - Text keys settings.nightLength / .short / .medium / .normal (EN + VI: "Độ dài đêm: Ngắn 2 phút / Vừa 3 phút / Đầy đủ 5 phút").
+  - Main menu row like RetroSelector (three choices); pause menu as a stepper.
+- `PrototypeNightManager.nightDurationSeconds` = chosen length (the schedules' nightSeconds stay 300 as the "Normal" reference). Keep the developer/test override working.
+- **Pace scales with it**, so a short night still shows every monster: pace `m` = length / 300 s (0.4 / 0.6 / 1).
+  - Multiply by `m`:
+    - the director's initialDelay, opportunityInterval and recoveryInterval
+    - each monster's first delay and cooldown (door, window, under-bed: their RemainingDormant at night start and after each encounter; corpse initialDelay and cooldown)
+  - Do **not** scale anything inside an encounter: warnings, reaction timers, Beckon 5 s, Reaching 4 s, resist 1.75 s, animations and sounds stay as they are.
+  - Floor every scaled delay at 2 s.
+  - The 3 s director quietInterval stays.
+  - The hourly ramp works as before.
+  - The out-of-bed timers stay as they are.
+- Changing it mid-night (pause menu): keep the current in-game hour (rescale Elapsed), and apply the new pace from the next pick.
+
+**3. Less waiting at every length** (new values, at Normal; the other lengths scale them)
+
+| | initialDelay | opportunityInterval | recoveryInterval |
+|---|---|---|---|
+| Night 1 | 18 → **10** | 14–20 → **10–16** | 56–70 → **30–40** |
+| Night 2 | 15 → **8** | 7–15 (keep) | 58–72 → **28–36** |
+| Night 3 | 12 → **8** | 5–12 (keep) | 30–40 → **22–30** |
+
+- Corpse initialDelay 20 → **12**. Its cooldown 12–20 stays.
+- Lower any monster first delay that's longer than its night's new initialDelay to match.
+- Re-run NightPacingChecks, update its expected ranges if they fail only because of these numbers, and say which changed.
+- **Report table:** with a fixed seed, simulate (or play headless) every night at each length and give:
+  - the time to the first threat
+  - the number of threats per night
+  - whether every monster that can appear that night appeared at least once
+
+  The target at Medium: the first threat ≤ 10 s, and each of the night's monsters at least once.
+
+**4. Chapters (for the demo)**
+- New main-menu button **"Chapters" / "Chọn chương"**, under Play. It opens a list:
+  - Day 1, Day 2, Day 3: start that morning.
+  - Night 1, Night 2, Night 3: start at that night, right after its night introduction.
+  - Back.
+- Always unlocked; no save needed.
+- The world state must be what it would be after playing the earlier days normally (glass stage, the corpse's face reveal state, puzzle and progression flags, laptop rules from T19). Reuse whatever StorySkip and the dev "Skip night" (F7) already do to reach a day. Don't make a second progression path.
+- Night 3 from Chapters must have the corpse ready (reveal finished), so the encounter can happen at its normal time.
+- The lose screen keeps "Retry night".
+- Make sure Chapters → Night N → lose → retry → win → next morning flows normally.
+
+**5. Checks**
+- PixelUi/Fixes checks: clicking "<" lowers Brightness and Light intensity from their maximum, right-click and the wheel work, and the values clamp at both ends.
+- Each night length gives the right night duration, and the scaled delays are used (log the director's first pick time).
+- Chapters: each of the 6 entries loads the right day/night with the right glass stage and corpse state; Night 3 entry → corpse encounter starts.
+- Run BedroomFlow, Narrative, NightPacing, NightStateRepair, OutOfBed and CorpseCoordination.
+
+Commit: "Demo pass: two-way steppers, night length, shorter waits, chapter select"
+
+## [x] T22 — Corpse clips v2: no more flips (rebuild clips + tighter snap check) (2d72da6)
+Skip if: Development/Corpse/clip_bake.txt is newer than Assets/BedroomPrototype/Characters/Corpse/Corpse_Anim.fbx.
+
+**Why:** the "decide" item from T20. The big per-frame jumps were not intended: the arm IK flipped the forearm. That's the 139° in Reach and the 169° in the Jumpscare, and the finger "jumps" were the hand flipping with it. I fixed the solver in Blender and re-exported `Corpse_Anim.fbx`. Same 5 takes, same lengths and timing marks, frame 1 still the scene pose.
+
+Largest local rotation step per frame now (every bone):
+
+| Clip | Worst step |
+|---|---|
+| Beckon | 26° (finger twitch) |
+| Reach | 61° (fingers clamping at the grab, f66) |
+| Struggle | 38° (right forearm yank) |
+| Retreat | 51° (fingers springing open) |
+| Jumpscare | 76° (right forearm, the lunge) |
+
+These remaining jerks are the intended snappy holds.
+
+1. **Rebuild the clips:** run Tools > Bedroom Prototype > Build Corpse Clips on the new FBX.
+   - The same T check applies: root ~180°/2.10 m, everything else ~0.
+   - The tug times (0.125 s / 1.125 s) and Retreat ending on the scene pose are unchanged.
+2. **Snap check:** replace the per-bone allowance with a fixed limit.
+   - 80° per frame for every bone. That catches a flip, which shows up as ≥120°, while the snappy holds stay under 80.
+   - Print the worst bone and frame per clip in the check output.
+3. **Run:** CorpseCoordinationChecks and NarrativePlayModeChecks.
+4. **Recordings:** re-record Development/Corpse/encounter_v2/corpse_resist.gif and corpse_surrender.gif with the new clips.
+
+Commit: "Corpse clips v2: flip-free arm IK, 80° snap limit"

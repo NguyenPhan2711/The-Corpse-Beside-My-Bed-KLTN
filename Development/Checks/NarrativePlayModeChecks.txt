@@ -1,10 +1,10 @@
-status=done seconds=60
-phase at end: state=NightWon day=3 | intro auto-skip after suite=False
+status=done seconds=67
+phase at end: state=MorningExploration day=3 | intro auto-skip after suite=False
 finished=True passed=True
-checks (81):
+checks (93):
   PASS: editable assets contain all supplied night dialogue
   PASS: the corpse is the player: all its skinned meshes use the visible player model's skeleton (same bones, same hierarchy)
-  PASS: no narrative voice AudioSources were introduced (3 opening ambience + 3 laptop + 3 face-glass + 8 room ambience sources allowed)
+  PASS: no narrative voice AudioSources were introduced (5 Night 3 corpse feel (T20) + 3 opening ambience + 3 laptop + 3 face-glass + 8 room ambience + 2 out-of-bed warning (T14) + 1 window latch + 1 more feel/SFX source allowed; 52: StainedGlassFigurePlaceholder 5, Laptop messenger 3, Room ambience 8, MainDoorHinge 3, MorningOpening rig 3, MonsterVisual 5, DistantFootsteps 1, First Person Camera 3, BedroomGameplay 6, Window 5, WindowPanelHinge 1, DoorMonsterEncounter 3, HiddenPosition 2, BedroomEncounterDirector 2, WindowMonsterEncounter 1, Door handle 1)
   PASS: existing glass geometry builds reusable fragments
   PASS: story skip is in the scene (hold 0.8 s)
   PASS: the Day 1 opening starts again for the skip checks
@@ -54,7 +54,7 @@ checks (81):
   PASS: Night 3 begins with the face already bare and the correct dialogue
   PASS: the Night 3 introduction no longer breaks any glass
   PASS: corpse cannot attack during the introduction
-  PASS: corpse becomes eligible only after Night 3 intro with its configured initial delay (20 s)
+  PASS: corpse becomes eligible only after Night 3 intro with its configured initial delay scaled to the night length (12 s -> 7.2 s at 180 s nights)
   PASS: existing randomized director includes corpse weight and honors initial delay
   PASS: Night 3 retry keeps the face bare without destroying objects
   PASS: (g) Night 3 lost, Try again: the Hold [Tab] prompt shows during the night introduction
@@ -69,7 +69,7 @@ checks (81):
   PASS: early release loses partial resistance instead of allowing a tapping reset exploit
   PASS: sustained 1.75-second facing-Q resistance succeeds
   PASS: successful resistance restores camera without modifying its normal anchor
-  PASS: corpse success samples a randomized cooldown inside its config range (12-20 s, sampled 14.8 s)
+  PASS: corpse success samples a randomized cooldown inside its config range scaled to the night length (12-20 s -> 7.2-12.0 s, sampled 11.9 s)
   PASS: corpse can begin another encounter for standing-state validation
   PASS: corpse warning safely permits getting out to close the window
   PASS: out-of-bed corpse progression and Q are safely paused
@@ -83,3 +83,15 @@ checks (81):
   PASS: corpse failure uses existing loss and clears all additive effects
   PASS: existing night victory remains functional
   PASS: one existing gameplay camera and AudioListener remain
+  PASS: F6 panel has "Skip night (win)" after Start Night 1/2/3
+  PASS: F6 panel has "Morning Day 2" after Start Night 1/2/3
+  PASS: F6 panel has "Morning Day 3" after Start Night 1/2/3
+  PASS: F7 in the Night 1 introduction skips it and wins the night at 6 AM (night survived screen)
+  PASS: after F7 on Night 1 the Day 2 morning loads with the torn drawing
+  PASS: Night 2 door encounter runs before the skip
+  PASS: F7 during Night 2 gameplay wins it: monsters stop and hide
+  PASS: after F7 on Night 2 the Day 3 morning loads with the face glass to pry
+  PASS: F7 and Skip night do nothing when developer mode is off
+  PASS: F6 Morning Day 2 starts a fresh Day 2 morning
+  PASS: F6 Morning Day 3 starts a fresh Day 3 morning
+  PASS: Skip night does nothing in the morning

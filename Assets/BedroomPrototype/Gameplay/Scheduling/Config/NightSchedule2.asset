@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: NightSchedule2
   m_EditorClassIdentifier: Assembly-CSharp::NightEncounterSchedule
   nightSeconds: 300
-  initialDelay: 15
+  initialDelay: 8
   opportunityInterval: {x: 7, y: 15}
-  recoveryInterval: {x: 58, y: 72}
+  recoveryInterval: {x: 28, y: 36}
   underBedWeight: 1
   doorWeight: 1
   windowWeight: 1

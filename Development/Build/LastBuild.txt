@@ -1,0 +1,9 @@
+Started: 2026-12-12T22:05:38
+Scenes: Assets/Scenes/MainMenu.unity, Assets/Scenes/BedroomPrototype_PlayerFigure.unity
+Addressables content: built
+Result: Succeeded
+Output: G:\Unity Project\The Corpse Beside My Bed\Builds\Windows\The Corpse Beside My Bed.exe
+Build time: 00:05:20.8507746
+Errors: 0, warnings: 0
+Folder size: 166.9 MB (175017851 bytes)
+Finished: 2026-12-12T22:12:52

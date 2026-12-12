@@ -1,0 +1,7 @@
+# Bedroom_Corpse_Pose materials (Kd = base color as stored in Unity, map_Kd = absolute path)
+newmtl None
+Kd 0.8 0.8 0.8
+
+newmtl Corpse_SkinGrey
+Kd 1 1 1
+map_Kd G:/Unity Project/The Corpse Beside My Bed/Assets/BedroomPrototype/Characters/Corpse/Corpse_Skin_Albedo.png

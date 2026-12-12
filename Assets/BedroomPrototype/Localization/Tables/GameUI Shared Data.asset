@@ -583,6 +583,58 @@ MonoBehaviour:
     m_Key: settings.lightIntensity
     m_Metadata:
       m_Items: []
+  - m_Id: 15649958551085056
+    m_Key: prompt.leanOver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15659944832393216
+    m_Key: prompt.truthNotYet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15765705260523520
+    m_Key: settings.nightLength
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15765705369575424
+    m_Key: settings.nightLength.short
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15765705369575425
+    m_Key: settings.nightLength.medium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15765705369575426
+    m_Key: settings.nightLength.normal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15765705369575427
+    m_Key: chapters.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15765705369575428
+    m_Key: chapters.day1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15765705369575429
+    m_Key: chapters.night1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15765705369575430
+    m_Key: chapters.day2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15765705369575431
+    m_Key: chapters.night2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15765705369575432
+    m_Key: chapters.day3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15765705369575433
+    m_Key: chapters.night3
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

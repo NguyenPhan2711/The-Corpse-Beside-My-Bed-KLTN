@@ -1,0 +1,18 @@
+status=done seconds=31
+phase at end: state=NightGameplay day=3 | intro auto-skip after suite=False
+finished=True passed=True
+checks (14):
+  NOTE: CorpseNight3: beckoning 5 s, reaching 4 s, resistance 1.75 s, retreat 1.2 s, surrender 2.5 s, initialDelay 12 s, cooldown 12-20 s, gaze 35 deg, max camera drop 0.13 m, recovery 0.25 m/s, warning roll 1.5 deg, warning yaw 3 deg, mattress 0.004 m
+  NOTE: settings: hints False, retro True, light 1, screen 1280x720, devmode False
+  PASS: Night 3 running with the corpse active (phase NightGameplay, day 3)
+  PASS: corpse encounter force-started (Beckoning)
+  CLIP: player | 350 frames (14.58 s) | Surrender from frame 217, loss (black) from frame 282, game over screen from frame 326, black hold 1 s real time | max per-frame head turn 29.9 deg at frame 285 (Dormant 0.00 s), arm 52.7 deg at 256 (Surrender 1.63 s), body 0.000 m at -
+  PASS: player clip covers Beckoning, Reaching, Surrender and the game over screen
+  PASS: Night 3 running with the corpse active (phase NightGameplay, day 3)
+  NOTE: side camera at (-0.57, 1.55, -1.37) looking at (-1.83, 0.85, 0.34), fov 45 (head (-1.83, 0.89, 0.93), body root (-1.83, 0.88, -0.62))
+  PASS: corpse encounter force-started (Beckoning)
+  CLIP: side | 218 frames (9.08 s) | stopped at Surrender | max per-frame head turn 15.4 deg at frame 45 (Beckoning 1.87 s), arm 47.4 deg at 182 (Reaching 2.54 s), body 0.000 m at -
+  PASS: Night 3 running with the corpse active (phase NightGameplay, day 3)
+  PASS: corpse encounter force-started (Beckoning)
+  CLIP: resist | 108 frames (4.50 s) | Q pressed at frame 24, Resisting from 24, Retreat from 66, Dormant (RestorePose) from 96 | max per-frame head turn 12.7 deg at frame 89 (Retreat 0.96 s), arm 33.2 deg at 72 (Retreat 0.25 s), body 0.000 m at -
+  PASS: resist clip: Q while facing makes the corpse retreat

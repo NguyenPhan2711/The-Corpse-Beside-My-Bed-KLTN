@@ -1,4 +1,4 @@
-status=done seconds=60
+status=done seconds=61
 phase at end: state=NightWon day=1 | intro auto-skip after suite=False
 finished=True passed=True
 checks (61):
@@ -46,7 +46,7 @@ checks (61):
   PASS: opening transition stops knocks and rattles the latch first
   PASS: real opening clip starts as the panel is thrown open
   PASS: window opening tail is preserved into emergence
-  PASS: real F beam reaches face (on=True, charge=99.60667, angle=0.3000144, blanket=False, state=InBed)
+  PASS: real F beam reaches face (on=True, charge=99.67458, angle=0.2654082, blanket=False, state=InBed)
   PASS: real flashlight counter triggers retreat event without breathing leak
   PASS: actual open window selects silent mode before audio
   PASS: open-window approach/emergence/listening have no warning audio, even with sentinel clips assigned

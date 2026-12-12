@@ -149,13 +149,14 @@ public sealed class TextCleanupPlayModeChecks : MonoBehaviour
         scanning = false;
         var devSwitch = FindAnyObjectByType<DevModeSwitch>();
         yield return Press(Key.F1);
-        Check(DevMode.Enabled && devSwitch.TagVisible && devSwitch.TagText == "DEV", "F1 turns developer mode on and shows the DEV tag");
-        Check(BedroomGameUI.PromptText(PromptKind.Reason, "Player is not in bed.") == "Player is not in bed.", "developer mode: blocked reasons are shown again");
+        Check(DevMode.Enabled && devSwitch.TagVisible && devSwitch.TagText == DevModeSwitch.OnText, "F1 turns developer mode on and shows the DEV tag");
+        Check(BedroomGameUI.PromptText(PromptKind.Reason, "Player is not in bed.") == "", "developer mode without a debug overlay: blocked reasons stay hidden (T19)");
         yield return Press(Key.F4); yield return Frames(3);
         Check(doorHud.debugPanel.activeSelf, "developer mode: F4 opens the door debug panel");
+        Check(DevMode.OverlayOpen && BedroomGameUI.PromptText(PromptKind.Reason, "Player is not in bed.") == "Player is not in bed.", "developer mode with a debug overlay open: blocked reasons are shown");
         yield return Press(Key.F4);
         yield return Press(Key.F1);
-        Check(!DevMode.Enabled && !doorHud.debugPanel.activeSelf, "F1 turns developer mode off and the debug text goes away");
+        Check(!DevMode.Enabled && !doorHud.debugPanel.activeSelf && !DevMode.OverlayOpen, "F1 turns developer mode off and the debug text goes away");
         Check(devSwitch.TagText == "DEV OFF", "the tag says DEV OFF for a moment");
         yield return Press(Key.F4); yield return Frames(3);
         Check(!doorHud.debugPanel.activeSelf, "with developer mode off, F4 does nothing");

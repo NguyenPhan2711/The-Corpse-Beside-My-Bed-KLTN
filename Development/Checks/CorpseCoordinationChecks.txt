@@ -1,7 +1,14 @@
-status=done seconds=6
-phase at end: state=NightGameplay day=3 | intro auto-skip after suite=False
+status=done seconds=13
+phase at end: state=NightLost day=3 | intro auto-skip after suite=False
 finished=True passed=True
-checks (14):
+checks (42):
+  PASS: CorpseGlass has the Night 3 Animator, switched off, over the 71 bones
+  PASS: Day 1 glass stage: the Animator stays off
+  PASS: Day 1 glass stage: the bones keep the scene pose (worst 0.00 cm / 0.00 deg)
+  PASS: Day 2 glass stage: the Animator stays off
+  PASS: Day 2 glass stage: the bones keep the scene pose (worst 0.00 cm / 0.00 deg)
+  PASS: Day 3 pry: the Animator stays off
+  PASS: Day 3 pry: the bones keep the scene pose (worst 0.00 cm / 0.00 deg)
   PASS: existing director genuinely selects Night 3 corpse from its fourth weighted candidate
   PASS: corpse warning starts before coordinated door encounter
   PASS: corpse mandatory pull waits while door owns listening defense
@@ -16,3 +23,24 @@ checks (14):
   PASS: manual closing preserves danger reset
   PASS: bed return remains available after coordinated encounters
   PASS: encounter coordination never resets or stops the running night clock
+  PASS: Night 3 before the encounter: Dormant, Animator off
+  PASS: at Dormant the bones are at the scene pose (worst 0.00 cm / 0.00 deg (thumb03_R))
+  PASS: the corpse encounter starts
+  PASS: Beckon switches the Animator on
+  PASS: at Beckon time 0 the bones are at the scene pose (worst 0.00 cm / 0.00 deg (spine03))
+  NOTE: worst authored step per clip (24 fps): Beckon 26.2 deg (index03_L, f7); Reach 60.7 deg (index03_R, f65); Struggle 37.9 deg (lowerarm_R, f16); Retreat 50.6 deg (index02_R, f3); Jumpscare 76.2 deg (lowerarm_R, f2)
+  PASS: no flips in Beckon: every authored step is at most 80 deg (Beckon 26.2 deg (index03_L, f7))
+  PASS: no flips in Reach: every authored step is at most 80 deg (Reach 60.7 deg (index03_R, f65))
+  PASS: no flips in Struggle: every authored step is at most 80 deg (Struggle 37.9 deg (lowerarm_R, f16))
+  PASS: no flips in Retreat: every authored step is at most 80 deg (Retreat 50.6 deg (index02_R, f3))
+  PASS: no flips in Jumpscare: every authored step is at most 80 deg (Jumpscare 76.2 deg (lowerarm_R, f2))
+  PASS: tugs fire on Struggle's pulls while resisting (2)
+  NOTE: worst step per state in play (30 fps): Beckoning 18.5 deg (middle03_L, f15); Reaching 43.7 deg (lowerarm_R, f72); Resisting 51.6 deg (index03_R, f2); Retreat 38.8 deg (index02_R, f5); Dormant 0.0 deg (root, f1)
+  PASS: no snaps in play: no bone turns more than 80 deg between two frames (worst 51.6 deg, index03_R in Resisting)
+  PASS: after Retreat the Animator is off
+  PASS: after Retreat the bones are back at the scene pose (worst 0.00 cm / 0.00 deg (thumb03_R))
+  PASS: the corpse encounter starts again for Surrender (after 0.0 s, encounter already active)
+  NOTE: Surrender to the lose screen took 2.66 s
+  PASS: Surrender reaches the lose screen within 3 s (2.66 s)
+  PASS: the jumpscare sting plays once (1)
+  PASS: after the loss the other sounds are back (listener unpaused) and the Animator is off
